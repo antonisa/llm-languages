@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+
+# Ignore all data files except curated clean samples
+data/**
+!data/clean_samples/
+!data/clean_samples/**

@@ -1,0 +1,81 @@
+version: 0.1
+name: llm-language-probe-v0
+
+languages:
+  - code: en
+    name: English
+    script: Latin
+    tier: high_resource
+  - code: es
+    name: Spanish
+    script: Latin
+    tier: high_resource
+  - code: fr
+    name: French
+    script: Latin
+    tier: high_resource
+  - code: de
+    name: German
+    script: Latin
+    tier: high_resource
+  - code: ar
+    name: Arabic
+    script: Arabic
+    tier: medium_resource
+  - code: hi
+    name: Hindi
+    script: Devanagari
+    tier: medium_resource
+  - code: sw
+    name: Swahili
+    script: Latin
+    tier: medium_resource
+  - code: yo
+    name: Yoruba
+    script: Latin
+    tier: low_resource
+
+tasks:
+  - id: lang_id
+    description: Identify the language of a short passage.
+  - id: translation_to_en
+    description: Translate a sentence from target language to English.
+  - id: translation_from_en
+    description: Translate a sentence from English to target language.
+  - id: short_story
+    description: Generate a short story in the target language.
+  - id: language_self_report
+    description: State whether the model knows the target language.
+
+scoring:
+  dimensions:
+    - name: correctness
+      min: 0
+      max: 5
+    - name: fluency
+      min: 0
+      max: 5
+    - name: language_fidelity
+      min: 0
+      max: 5
+  flags:
+    - hallucination
+    - code_switching
+    - refusal
+    - unsafe_content
+
+logging:
+  required_fields:
+    - run_id
+    - timestamp_utc
+    - model_name
+    - model_provider
+    - model_version
+    - prompt_template_version
+    - task_id
+    - item_id
+    - source_language
+    - target_language
+    - prompt_text
+    - response_text
+    - latency_ms

@@ -1,0 +1,626 @@
+rank,name,language_id,has_parallel,has_monolingual,category,parallel_source,monolingual_sources,parallel_file,monolingual_file,parallel_count,monolingual_count
+1,Chinese,zho,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-zho.tsv,data/clean_samples/monolingual/zho.txt,10,10
+2,Standard Chinese,cmn,1,1,both,opus,glotlid,data/clean_samples/parallel/en-cmn.tsv,data/clean_samples/monolingual/cmn.txt,10,10
+3,English,eng,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/eng.txt,0,10
+5,Spanish,spa,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-spa.tsv,data/clean_samples/monolingual/spa.txt,10,10
+6,Arabic,ara,1,1,both,opus,limit,data/clean_samples/parallel/en-ara.tsv,data/clean_samples/monolingual/ara.txt,10,10
+8,Bengali,ben,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-ben.tsv,data/clean_samples/monolingual/ben.txt,10,10
+9,Portuguese,por,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-por.tsv,data/clean_samples/monolingual/por.txt,10,10
+10,French,fra,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-fra.tsv,data/clean_samples/monolingual/fra.txt,10,10
+11,Indonesian,ind,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-ind.tsv,data/clean_samples/monolingual/ind.txt,10,10
+12,Russian,rus,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-rus.tsv,data/clean_samples/monolingual/rus.txt,10,10
+13,Japanese,jpn,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-jpn.tsv,data/clean_samples/monolingual/jpn.txt,10,10
+14,Punjabi,pan,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-pan.tsv,data/clean_samples/monolingual/pan.txt,10,10
+16,Marathi,mar,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-mar.tsv,data/clean_samples/monolingual/mar.txt,10,10
+17,Kiswahili,swh,1,1,both,opus,glotlid,data/clean_samples/parallel/en-swh.tsv,data/clean_samples/monolingual/swh.txt,10,10
+18,Turkish,tur,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-tur.tsv,data/clean_samples/monolingual/tur.txt,10,10
+19,Telugu,tel,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-tel.tsv,data/clean_samples/monolingual/tel.txt,10,10
+20,Wu Chinese,wuu,1,1,both,opus,glotlid,data/clean_samples/parallel/en-wuu.tsv,data/clean_samples/monolingual/wuu.txt,10,10
+21,Korean,kor,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-kor.tsv,data/clean_samples/monolingual/kor.txt,10,10
+23,German,deu,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-deu.tsv,data/clean_samples/monolingual/deu.txt,10,10
+24,Vietnamese,vie,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-vie.tsv,data/clean_samples/monolingual/vie.txt,10,10
+25,Tamil,tam,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-tam.tsv,data/clean_samples/monolingual/tam.txt,10,10
+26,Yue Chinese,yue,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-yue.tsv,data/clean_samples/monolingual/yue.txt,10,10
+28,Javanese,jav,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-jav.tsv,data/clean_samples/monolingual/jav.txt,10,10
+29,Italian,ita,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-ita.tsv,data/clean_samples/monolingual/ita.txt,10,10
+30,Egyptian Arabic,arz,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-arz.tsv,data/clean_samples/monolingual/arz.txt,10,10
+31,Gujarati,guj,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-guj.tsv,data/clean_samples/monolingual/guj.txt,10,10
+32,Iranian Persian,pes,1,1,both,opus,opus,data/clean_samples/parallel/en-pes.tsv,data/clean_samples/monolingual/pes.txt,10,10
+33,Bhojpuri,bho,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-bho.tsv,data/clean_samples/monolingual/bho.txt,10,10
+34,Southern Min,nan,1,1,both,opus,glotlid,data/clean_samples/parallel/en-nan.tsv,data/clean_samples/monolingual/nan.txt,10,10
+35,Hakka Chinese,hak,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-hak.tsv,data/clean_samples/monolingual/hak.txt,4,10
+36,Nigerian Pidgin,pcm,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/pcm.txt,0,10
+37,Jin,cjy,1,1,both,opus,opus,data/clean_samples/parallel/en-cjy.tsv,data/clean_samples/monolingual/cjy.txt,10,9
+38,Romani,rom,1,1,both,opus,opus,data/clean_samples/parallel/en-rom.tsv,data/clean_samples/monolingual/rom.txt,10,10
+40,Hausa,hau,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/hau.txt,0,10
+41,Kannada,kan,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-kan.tsv,data/clean_samples/monolingual/kan.txt,10,10
+42,Algerian Arabic,arq,1,1,both,opus,glotlid,data/clean_samples/parallel/en-arq.tsv,data/clean_samples/monolingual/arq.txt,10,10
+43,Polish,pol,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-pol.tsv,data/clean_samples/monolingual/pol.txt,10,10
+44,Pashto,pus,1,1,both,opus,limit,data/clean_samples/parallel/en-pus.tsv,data/clean_samples/monolingual/pus.txt,10,10
+45,Yoruba,yor,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/yor.txt,0,10
+46,Xiang Chinese,hsn,1,1,both,opus,opus,data/clean_samples/parallel/en-hsn.tsv,data/clean_samples/monolingual/hsn.txt,3,3
+47,Malayalam,mal,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-mal.tsv,data/clean_samples/monolingual/mal.txt,10,10
+49,Odia,ory,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-ory.tsv,data/clean_samples/monolingual/ory.txt,10,10
+50,Maithili,mai,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-mai.tsv,data/clean_samples/monolingual/mai.txt,10,10
+51,Burmese,mya,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/mya.txt,0,10
+52,Sundanese,sun,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/sun.txt,0,10
+54,Moroccan Arabic,ary,1,1,both,opus,glotlid,data/clean_samples/parallel/en-ary.tsv,data/clean_samples/monolingual/ary.txt,10,10
+55,Igbo,ibo,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/ibo.txt,0,10
+57,N’Ko,nqo,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/nqo.txt,0,10
+58,Ukrainian,ukr,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-ukr.tsv,data/clean_samples/monolingual/ukr.txt,10,10
+59,North Levantine Arabic,apc,1,1,both,opus,glotlid,data/clean_samples/parallel/en-apc.tsv,data/clean_samples/monolingual/apc.txt,10,10
+60,Sindhi,snd,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/snd.txt,0,10
+61,Romanian,ron,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-ron.tsv,data/clean_samples/monolingual/ron.txt,10,10
+62,Fula,ful,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/ful.txt,0,10
+63,Oromo,orm,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/orm.txt,0,10
+64,Q34057,tgl,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-tgl.tsv,data/clean_samples/monolingual/tgl.txt,10,10
+65,Dutch,nld,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-nld.tsv,data/clean_samples/monolingual/nld.txt,10,10
+66,Azerbaijani,aze,1,1,both,opus,opus,data/clean_samples/parallel/en-aze.tsv,data/clean_samples/monolingual/aze.txt,10,10
+68,Gan Chinese,gan,1,1,both,opus,opus,data/clean_samples/parallel/en-gan.tsv,data/clean_samples/monolingual/gan.txt,4,3
+69,Awadhi,awa,1,1,both,opus,glotlid,data/clean_samples/parallel/en-awa.tsv,data/clean_samples/monolingual/awa.txt,10,10
+70,Q28244,amh,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-amh.tsv,data/clean_samples/monolingual/amh.txt,10,10
+71,Kurdish,kur,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-kur.tsv,data/clean_samples/monolingual/kur.txt,10,10
+73,Magahi,mag,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/mag.txt,0,10
+74,Thai,tha,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-tha.tsv,data/clean_samples/monolingual/tha.txt,10,10
+75,Saraiki,skr,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/skr.txt,0,10
+76,Lingala,lin,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/lin.txt,0,10
+77,Serbo-Croatian,hbs,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/hbs.txt,0,10
+78,Malagasy,mlg,1,1,both,opus,limit,data/clean_samples/parallel/en-mlg.tsv,data/clean_samples/monolingual/mlg.txt,10,10
+80,Central Atlas Tamazight,tzm,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tzm.txt,0,10
+81,Khmer,khm,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-khm.tsv,data/clean_samples/monolingual/khm.txt,10,10
+82,Chhattisgarhi,hne,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/hne.txt,0,10
+83,Somali,som,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/som.txt,0,10
+84,Turkmen,tuk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tuk.txt,0,10
+86,Cebuano,ceb,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-ceb.tsv,data/clean_samples/monolingual/ceb.txt,10,10
+88,Iraqi Arabic,acm,1,1,both,opus,glotlid,data/clean_samples/parallel/en-acm.tsv,data/clean_samples/monolingual/acm.txt,10,10
+89,Swahili,swa,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/swa.txt,0,10
+90,Assamese,asm,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-asm.tsv,data/clean_samples/monolingual/asm.txt,10,10
+91,Sinhala,sin,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-sin.tsv,data/clean_samples/monolingual/sin.txt,10,10
+92,Kanuri,kau,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/kau.txt,0,10
+93,Madurese,mad,1,1,both,opus,glotlid,data/clean_samples/parallel/en-mad.tsv,data/clean_samples/monolingual/mad.txt,7,10
+94,Modern Greek,ell,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-ell.tsv,data/clean_samples/monolingual/ell.txt,10,10
+95,Isan,tts,1,1,both,opus,opus,data/clean_samples/parallel/en-tts.tsv,data/clean_samples/monolingual/tts.txt,1,1
+96,Kurmanji,kmr,1,1,both,opus,glotlid,data/clean_samples/parallel/en-kmr.tsv,data/clean_samples/monolingual/kmr.txt,10,10
+97,Nigerian Fulfulde,fuv,1,1,both,opus,glotlid,data/clean_samples/parallel/en-fuv.tsv,data/clean_samples/monolingual/fuv.txt,10,10
+98,Bavarian,bar,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bar.txt,0,10
+99,Haryanvi,bgc,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/bgc.txt,0,10
+100,Tajik,tgk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tgk.txt,0,10
+102,Sylheti,syl,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/syl.txt,0,10
+103,South Azerbaijani,azb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/azb.txt,0,10
+106,Tsonga,tso,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-tso.tsv,data/clean_samples/monolingual/tso.txt,10,10
+107,Kazakh,kaz,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/kaz.txt,0,10
+109,Hungarian,hun,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-hun.tsv,data/clean_samples/monolingual/hun.txt,10,10
+110,Kinyarwanda,kin,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-kin.tsv,data/clean_samples/monolingual/kin.txt,10,10
+111,Zulu,zul,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-zul.tsv,data/clean_samples/monolingual/zul.txt,10,10
+112,Chewa,nya,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/nya.txt,0,10
+113,Tunisian Arabic,aeb,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/aeb.txt,0,10
+118,Southern Pashto,pbt,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pbt.txt,0,10
+119,Kirundi,run,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/run.txt,0,10
+120,Czech,ces,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-ces.tsv,data/clean_samples/monolingual/ces.txt,10,10
+122,Uyghur,uig,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/uig.txt,0,10
+123,Afrikaans,afr,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-afr.tsv,data/clean_samples/monolingual/afr.txt,10,10
+124,Eastern Min,cdo,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cdo.txt,0,10
+125,Malvi,mup,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/mup.txt,0,10
+127,Haitian Creole,hat,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-hat.tsv,data/clean_samples/monolingual/hat.txt,10,10
+129,Dari,prs,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/prs.txt,0,10
+130,Hebrew,heb,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-heb.tsv,data/clean_samples/monolingual/heb.txt,10,10
+131,Central Kanuri,knc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/knc.txt,0,10
+132,Swedish,swe,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-swe.tsv,data/clean_samples/monolingual/swe.txt,10,10
+133,North Azerbaijani,azj,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/azj.txt,0,10
+134,Congo Swahili,swc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/swc.txt,0,10
+135,Ilocano,ilo,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-ilo.tsv,data/clean_samples/monolingual/ilo.txt,10,10
+136,Bulgarian,bul,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-bul.tsv,data/clean_samples/monolingual/bul.txt,10,10
+138,Shona,sna,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/sna.txt,0,10
+139,Hiligaynon,hil,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-hil.tsv,data/clean_samples/monolingual/hil.txt,10,10
+140,Xhosa,xho,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-xho.tsv,data/clean_samples/monolingual/xho.txt,10,10
+142,Tashelhit,shi,1,1,both,opus,glotlid,data/clean_samples/parallel/en-shi.tsv,data/clean_samples/monolingual/shi.txt,10,10
+143,Marwari,rwr,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/rwr.txt,0,10
+144,Mooré,mos,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mos.txt,0,10
+145,Balochi,bal,1,1,both,opus,glotlid,data/clean_samples/parallel/en-bal.tsv,data/clean_samples/monolingual/bal.txt,10,10
+146,Belarusian,bel,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-bel.tsv,data/clean_samples/monolingual/bel.txt,10,10
+147,Tigrinya,tir,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/tir.txt,0,10
+148,Neapolitan,nap,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/nap.txt,0,10
+149,Makhuwa,vmw,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/vmw.txt,0,10
+150,Konkani,kok,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/kok.txt,0,10
+151,Sorani,ckb,1,1,both,opus,glotlid,data/clean_samples/parallel/en-ckb.tsv,data/clean_samples/monolingual/ckb.txt,10,10
+152,Santali,sat,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-sat.tsv,data/clean_samples/monolingual/sat.txt,10,10
+153,Nagpuri,sck,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/sck.txt,0,10
+154,Croatian,hrv,1,1,both,opus,limit,data/clean_samples/parallel/en-hrv.tsv,data/clean_samples/monolingual/hrv.txt,10,10
+155,Tumbuka,tum,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/tum.txt,0,10
+156,Kashmiri,kas,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kas.txt,0,10
+157,Armenian,hye,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/hye.txt,0,10
+158,Gikuyu,kik,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/kik.txt,0,10
+160,Luba-Kasai,lua,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/lua.txt,0,10
+161,Albanian,sqi,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-sqi.tsv,data/clean_samples/monolingual/sqi.txt,10,10
+162,Northern Thai,nod,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/nod.txt,0,10
+163,Lambadi,lmn,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/lmn.txt,0,7
+164,Danish,dan,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-dan.tsv,data/clean_samples/monolingual/dan.txt,10,10
+165,Slovak,slk,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/slk.txt,0,10
+166,Umbundu,umb,1,1,both,opus,glotlid,data/clean_samples/parallel/en-umb.tsv,data/clean_samples/monolingual/umb.txt,10,10
+167,Sesotho,sot,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-sot.tsv,data/clean_samples/monolingual/sot.txt,10,10
+168,Wolayttattuwa,wal,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/wal.txt,0,10
+169,Kabyle,kab,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-kab.tsv,data/clean_samples/monolingual/kab.txt,10,10
+170,Minangkabau,min,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-min.tsv,data/clean_samples/monolingual/min.txt,10,10
+171,Sukuma,suk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/suk.txt,0,10
+172,Finnish,fin,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-fin.tsv,data/clean_samples/monolingual/fin.txt,10,10
+173,Lao,lao,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-lao.tsv,data/clean_samples/monolingual/lao.txt,10,10
+174,Tatar,tat,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/tat.txt,0,10
+175,Mongolian,mon,1,1,both,opus,opus,data/clean_samples/parallel/en-mon.tsv,data/clean_samples/monolingual/mon.txt,10,10
+176,Norwegian,nor,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/nor.txt,0,10
+178,Bugis,bug,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bug.txt,0,10
+181,Low German,nds,1,1,both,opus,glotlid,data/clean_samples/parallel/en-nds.tsv,data/clean_samples/monolingual/nds.txt,10,10
+183,Betawi,bew,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bew.txt,0,10
+186,Catalan,cat,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-cat.tsv,data/clean_samples/monolingual/cat.txt,10,10
+187,Paraguayan Guaraní,gug,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/gug.txt,0,10
+188,Sicilian,scn,1,1,both,opus,glotlid,data/clean_samples/parallel/en-scn.tsv,data/clean_samples/monolingual/scn.txt,10,10
+189,Sango,sag,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/sag.txt,0,10
+191,Kyrgyz,kir,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-kir.tsv,data/clean_samples/monolingual/kir.txt,10,10
+192,Hmong,hmn,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/hmn.txt,0,10
+195,Tswana,tsn,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-tsn.tsv,data/clean_samples/monolingual/tsn.txt,10,10
+198,Pulaar,fuc,1,1,both,opus,limit,data/clean_samples/parallel/en-fuc.tsv,data/clean_samples/monolingual/fuc.txt,6,10
+199,Tarifit,rif,1,1,both,opus,opus,data/clean_samples/parallel/en-rif.tsv,data/clean_samples/monolingual/rif.txt,10,10
+201,Nynorsk,nno,1,1,both,opus,glotlid,data/clean_samples/parallel/en-nno.tsv,data/clean_samples/monolingual/nno.txt,10,10
+202,Bambara,bam,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bam.txt,0,10
+203,Southern Uzbek,uzs,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/uzs.txt,0,10
+204,Luganda,lug,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/lug.txt,0,10
+205,Northern Sotho,nso,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-nso.tsv,data/clean_samples/monolingual/nso.txt,10,10
+206,Bokmål,nob,1,1,both,opus,glotlid,data/clean_samples/parallel/en-nob.tsv,data/clean_samples/monolingual/nob.txt,10,10
+209,Balinese,ban,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/ban.txt,0,10
+210,Lithuanian,lit,1,1,both,opus,glotlid,data/clean_samples/parallel/en-lit.tsv,data/clean_samples/monolingual/lit.txt,10,10
+211,Tok Pisin,tpi,1,1,both,opus,glotlid,data/clean_samples/parallel/en-tpi.tsv,data/clean_samples/monolingual/tpi.txt,10,10
+212,S'gaw Karen,ksw,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/ksw.txt,0,10
+213,Lombard,lmo,1,1,both,opus,glotlid,data/clean_samples/parallel/en-lmo.tsv,data/clean_samples/monolingual/lmo.txt,10,10
+214,Kamba,kam,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-kam.tsv,data/clean_samples/monolingual/kam.txt,10,10
+216,Georgian,kat,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-kat.tsv,data/clean_samples/monolingual/kat.txt,10,10
+217,Wolof,wol,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/wol.txt,0,10
+218,Goan Konkani,gom,1,1,both,opus,glotlid,data/clean_samples/parallel/en-gom.tsv,data/clean_samples/monolingual/gom.txt,1,10
+219,Bemba,bem,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/bem.txt,0,10
+220,Acehnese,ace,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ace.txt,0,10
+221,Banjar,bjn,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/bjn.txt,0,10
+224,Mazanderani,mzn,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mzn.txt,0,10
+225,Jamaican Patois,jam,1,1,both,opus,glotlid,data/clean_samples/parallel/en-jam.tsv,data/clean_samples/monolingual/jam.txt,10,10
+226,Q32238,dag,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/dag.txt,0,10
+227,Waray,war,1,1,both,opus,glotlid,data/clean_samples/parallel/en-war.tsv,data/clean_samples/monolingual/war.txt,10,10
+229,Tosk,als,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/als.txt,0,10
+230,Southern Kurdish,sdh,1,1,both,opus,glotlid,data/clean_samples/parallel/en-sdh.tsv,data/clean_samples/monolingual/sdh.txt,2,10
+231,Ewe,ewe,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/ewe.txt,0,10
+232,Garhwali,gbm,1,1,both,opus,opus,data/clean_samples/parallel/en-gbm.tsv,data/clean_samples/monolingual/gbm.txt,10,10
+233,Twi,twi,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/twi.txt,0,10
+234,Shan,shn,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/shn.txt,0,10
+236,Dholuo,luo,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/luo.txt,0,10
+238,Gondi,gon,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/gon.txt,0,10
+239,Fante,fat,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/fat.txt,0,10
+240,Khalkha Mongolian,khk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/khk.txt,0,10
+241,Dioula,dyu,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dyu.txt,0,10
+242,Standard Moroccan Tamazight,zgh,1,1,both,opus,glotlid,data/clean_samples/parallel/en-zgh.tsv,data/clean_samples/monolingual/zgh.txt,8,10
+243,Efik,efi,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/efi.txt,0,10
+244,Sambalpuri,spv,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/spv.txt,0,10
+245,Gilaki,glk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/glk.txt,0,10
+248,Slovene,slv,1,1,both,opus,glotlid,data/clean_samples/parallel/en-slv.tsv,data/clean_samples/monolingual/slv.txt,10,10
+249,Susu,sus,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/sus.txt,0,10
+250,Galician,glg,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-glg.tsv,data/clean_samples/monolingual/glg.txt,10,10
+251,Kiga,cgg,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/cgg.txt,0,10
+252,Kumaoni,kfy,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/kfy.txt,0,10
+253,Shawiya,shy,1,1,both,opus,opus,data/clean_samples/parallel/en-shy.tsv,data/clean_samples/monolingual/shy.txt,10,10
+254,Iban,iba,1,1,both,opus,glotlid,data/clean_samples/parallel/en-iba.tsv,data/clean_samples/monolingual/iba.txt,10,10
+255,Runyankole,nyn,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/nyn.txt,0,10
+257,Lango,laj,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/laj.txt,0,10
+258,Baoulé,bci,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bci.txt,0,10
+259,Swazi,ssw,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-ssw.tsv,data/clean_samples/monolingual/ssw.txt,10,10
+260,Sasak,sas,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/sas.txt,0,10
+262,Piedmontese,pms,1,1,both,opus,glotlid,data/clean_samples/parallel/en-pms.tsv,data/clean_samples/monolingual/pms.txt,10,10
+263,Q143,epo,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-epo.tsv,data/clean_samples/monolingual/epo.txt,10,10
+264,Cameroon Pidgin,wes,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/wes.txt,0,10
+265,Venetian,vec,1,1,both,opus,glotlid,data/clean_samples/parallel/en-vec.tsv,data/clean_samples/monolingual/vec.txt,10,10
+266,Kurukh,kru,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/kru.txt,0,10
+268,Shilluk,shk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/shk.txt,0,10
+269,K’iche’,quc,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-quc.tsv,data/clean_samples/monolingual/quc.txt,8,10
+270,Toba Batak,bbc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bbc.txt,0,10
+271,Macedonian,mkd,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-mkd.tsv,data/clean_samples/monolingual/mkd.txt,10,10
+272,Nuosu,iii,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/iii.txt,0,10
+274,Tulu,tcy,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/tcy.txt,0,10
+275,Yongbei Zhuang,zyb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/zyb.txt,0,10
+276,Fon,fon,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/fon.txt,0,10
+280,Rohingya,rhg,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/rhg.txt,0,10
+281,Sidamo,sid,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/sid.txt,0,10
+282,Brahui,brh,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/brh.txt,0,10
+283,Makonde,kde,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kde.txt,0,10
+284,Zazaki,zza,1,1,both,opus,opus,data/clean_samples/parallel/en-zza.tsv,data/clean_samples/monolingual/zza.txt,10,10
+285,South Bolivian Quechua,quh,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/quh.txt,0,10
+286,Limburgish language,lim,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/lim.txt,0,10
+288,Kabardian,kbd,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kbd.txt,0,10
+289,Makassar,mak,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mak.txt,0,10
+290,Edo,bin,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bin.txt,0,10
+291,Igala,igl,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/igl.txt,0,10
+292,Northern Ndebele,nde,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/nde.txt,0,10
+293,Gun,guw,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/guw.txt,0,10
+294,Mundari,unr,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/unr.txt,0,10
+296,Scots,sco,1,1,both,opus,glotlid,data/clean_samples/parallel/en-sco.tsv,data/clean_samples/monolingual/sco.txt,10,10
+297,Kafa,kbr,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kbr.txt,0,10
+300,Ho,hoc,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-hoc.tsv,data/clean_samples/monolingual/hoc.txt,10,10
+301,Latvian,lav,1,1,both,opus,opus,data/clean_samples/parallel/en-lav.tsv,data/clean_samples/monolingual/lav.txt,10,10
+302,Northern Luri,lrc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/lrc.txt,0,10
+303,Laki,lki,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/lki.txt,0,10
+305,Cusco Quechua,quz,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/quz.txt,0,10
+307,Nimadi,noe,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/noe.txt,0,10
+308,Bodo,brx,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-brx.tsv,data/clean_samples/monolingual/brx.txt,10,10
+309,Sebat Bet Gurage,sgw,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/sgw.txt,0,10
+311,Meitei,mni,1,1,both,opus,glotlid,data/clean_samples/parallel/en-mni.tsv,data/clean_samples/monolingual/mni.txt,1,10
+312,West Flemish,vls,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/vls.txt,0,10
+313,Northern Khmer,kxm,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kxm.txt,0,10
+314,Western Armenian,hyw,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/hyw.txt,0,10
+315,Chechen,che,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/che.txt,0,10
+316,Dinka,din,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/din.txt,0,10
+317,Mandinka,mnk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mnk.txt,0,10
+319,Emilian,egl,1,1,both,opus,opus,data/clean_samples/parallel/en-egl.tsv,data/clean_samples/monolingual/egl.txt,10,10
+320,Venda,ven,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-ven.tsv,data/clean_samples/monolingual/ven.txt,10,10
+321,Sardinian,srd,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/srd.txt,0,10
+322,Tonga,toi,1,1,both,opus,glotlid,data/clean_samples/parallel/en-toi.tsv,data/clean_samples/monolingual/toi.txt,2,10
+325,Serer,srr,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/srr.txt,0,10
+326,Bashkir,bak,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/bak.txt,0,10
+327,Acholi,ach,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/ach.txt,0,10
+328,Tibetan,bod,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/bod.txt,0,10
+329,Tswa,tsc,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/tsc.txt,0,10
+331,Eastern Tamang,taj,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/taj.txt,0,10
+333,Standard Estonian,ekk,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-ekk.tsv,data/clean_samples/monolingual/ekk.txt,10,10
+335,Adja,ajg,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ajg.txt,0,10
+339,Dagaare,dga,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dga.txt,0,10
+340,Pangasinan,pag,1,1,both,opus,glotlid,data/clean_samples/parallel/en-pag.tsv,data/clean_samples/monolingual/pag.txt,10,10
+341,Tausug,tsg,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tsg.txt,0,10
+342,Shuwa,shu,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/shu.txt,0,10
+343,Urhobo,urh,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/urh.txt,0,10
+345,Karay-a,krj,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/krj.txt,0,10
+347,Gorontalo,gor,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/gor.txt,0,10
+349,Palatinate German,pfl,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pfl.txt,0,10
+350,Kabiye,kbp,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kbp.txt,0,10
+353,Newar,new,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/new.txt,0,10
+354,Garo,grt,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/grt.txt,0,10
+360,Jingpo,kac,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/kac.txt,0,10
+362,Selti,stv,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/stv.txt,0,10
+363,Ayacucho Quechua,quy,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/quy.txt,0,10
+364,Manggarai,mqy,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mqy.txt,0,10
+365,Nuer,nus,1,1,both,opus,glotlid,data/clean_samples/parallel/en-nus.tsv,data/clean_samples/monolingual/nus.txt,10,10
+367,Ngaju,nij,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/nij.txt,0,10
+368,Kambaata,ktb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ktb.txt,0,10
+370,Cape Verdean Creole,kea,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/kea.txt,0,10
+371,Khasi,kha,1,1,both,limit,limit+glotlid,data/clean_samples/parallel/en-kha.tsv,data/clean_samples/monolingual/kha.txt,10,10
+372,Bulu,bum,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bum.txt,0,10
+373,Pa'O,blk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/blk.txt,0,10
+374,Fang,fan,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/fan.txt,0,10
+376,Mon,mnw,1,1,both,opus,glotlid,data/clean_samples/parallel/en-mnw.tsv,data/clean_samples/monolingual/mnw.txt,6,10
+377,Manado,xmm,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/xmm.txt,0,10
+378,West Frisian,fry,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/fry.txt,0,10
+380,Nias,nia,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/nia.txt,0,10
+381,Iu Mien,ium,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ium.txt,0,10
+382,Swabian,swg,1,1,both,opus,glotlid,data/clean_samples/parallel/en-swg.tsv,data/clean_samples/monolingual/swg.txt,10,10
+383,Farefare,gur,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/gur.txt,0,10
+384,Ndonga,ndo,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/ndo.txt,0,10
+385,Amdo Tibetan,adx,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/adx.txt,0,10
+386,Nupe,nup,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/nup.txt,0,10
+387,Tigre,tig,1,1,both,opus,glotlid,data/clean_samples/parallel/en-tig.tsv,data/clean_samples/monolingual/tig.txt,1,10
+389,Doteli,dty,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/dty.txt,0,10
+390,Maranao,mrw,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mrw.txt,0,10
+391,Oirat,xal,1,1,both,opus,glotlid,data/clean_samples/parallel/en-xal.tsv,data/clean_samples/monolingual/xal.txt,10,10
+392,Pontic Greek,pnt,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pnt.txt,0,10
+393,Avar,ava,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ava.txt,0,10
+395,Talysh,tly,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-tly.tsv,data/clean_samples/monolingual/tly.txt,10,10
+396,Tai Dam,blt,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/blt.txt,0,10
+397,Basque,eus,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-eus.tsv,data/clean_samples/monolingual/eus.txt,10,10
+399,Ga,gaa,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/gaa.txt,0,10
+400,Angika,anp,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/anp.txt,0,10
+402,Chuvash,chv,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/chv.txt,0,10
+403,Welsh,cym,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-cym.tsv,data/clean_samples/monolingual/cym.txt,10,10
+404,Ronga,rng,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/rng.txt,0,10
+406,Yucatec Maya,yua,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/yua.txt,0,10
+409,Hawaiian Pidgin,hwc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/hwc.txt,0,10
+410,Kokborok,trp,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/trp.txt,0,10
+411,Picard,pcd,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pcd.txt,0,10
+412,Tai Lü,khb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/khb.txt,0,10
+413,Luguru,ruf,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ruf.txt,0,10
+414,Krio,kri,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/kri.txt,0,10
+415,Mambwe-Lungu,mgr,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mgr.txt,0,10
+417,Shambala,ksb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ksb.txt,0,10
+418,Tai Nüa,tdd,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tdd.txt,0,10
+421,Southern Ndebele,nbl,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/nbl.txt,0,10
+422,Tahoua,ttq,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ttq.txt,0,10
+423,Lezgian,lez,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/lez.txt,0,10
+424,Logooli,rag,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/rag.txt,0,10
+425,Rusyn,rue,1,1,both,opus,glotlid,data/clean_samples/parallel/en-rue.tsv,data/clean_samples/monolingual/rue.txt,10,10
+426,Lozi,loz,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/loz.txt,0,10
+427,Mauritian Creole,mfe,1,1,both,opus,glotlid,data/clean_samples/parallel/en-mfe.tsv,data/clean_samples/monolingual/mfe.txt,7,10
+430,Akha,ahk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ahk.txt,0,10
+431,Walloon,wln,1,1,both,opus,glotlid,data/clean_samples/parallel/en-wln.tsv,data/clean_samples/monolingual/wln.txt,10,10
+432,Karo Batak,btx,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/btx.txt,0,10
+434,Karakalpak,kaa,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kaa.txt,0,10
+436,Ewondo,ewo,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ewo.txt,0,10
+437,Adyghe,ady,1,1,both,opus,glotlid,data/clean_samples/parallel/en-ady.tsv,data/clean_samples/monolingual/ady.txt,10,10
+438,Syriac,syc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/syc.txt,0,10
+439,Maltese,mlt,1,1,both,opus,glotlid,data/clean_samples/parallel/en-mlt.tsv,data/clean_samples/monolingual/mlt.txt,10,10
+441,Balkan Romani,rmn,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/rmn.txt,0,10
+442,Crimean Tatar,crh,1,1,both,opus,glotlid,data/clean_samples/parallel/en-crh.tsv,data/clean_samples/monolingual/crh.txt,10,10
+443,Occitan,oci,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-oci.tsv,data/clean_samples/monolingual/oci.txt,10,10
+444,Vlax Romani,rmy,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/rmy.txt,0,10
+446,Samogitian,sgs,1,1,both,opus,glotlid,data/clean_samples/parallel/en-sgs.tsv,data/clean_samples/monolingual/sgs.txt,10,10
+447,Kaqchikel,cak,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/cak.txt,0,10
+448,Ligurian,lij,1,1,both,opus,glotlid,data/clean_samples/parallel/en-lij.tsv,data/clean_samples/monolingual/lij.txt,10,10
+449,Mizo,lus,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/lus.txt,0,10
+451,Guinea-Bissau Creole,pov,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pov.txt,0,10
+452,Toraja-Sa’dan,sda,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/sda.txt,0,10
+454,Tamasheq,taq,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/taq.txt,0,10
+457,Meadow Mari,mhr,1,1,both,opus,glotlid,data/clean_samples/parallel/en-mhr.tsv,data/clean_samples/monolingual/mhr.txt,10,10
+459,Adhola,adh,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/adh.txt,0,10
+460,Korku,kfq,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/kfq.txt,0,10
+464,Tetum,tet,1,1,both,opus,glotlid,data/clean_samples/parallel/en-tet.tsv,data/clean_samples/monolingual/tet.txt,10,10
+465,Iraqw,irk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/irk.txt,0,10
+466,Silesian,szl,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/szl.txt,0,10
+467,Asturian,ast,1,1,both,opus,glotlid,data/clean_samples/parallel/en-ast.tsv,data/clean_samples/monolingual/ast.txt,10,10
+468,Lahu,lhu,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/lhu.txt,0,10
+469,Yakut,sah,1,1,both,opus,glotlid,data/clean_samples/parallel/en-sah.tsv,data/clean_samples/monolingual/sah.txt,10,10
+470,Lobi,lob,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/lob.txt,0,10
+471,Chavacano,cbk,1,1,both,opus,glotlid,data/clean_samples/parallel/en-cbk.tsv,data/clean_samples/monolingual/cbk.txt,10,10
+472,Kumyk,kum,1,1,both,opus,glotlid,data/clean_samples/parallel/en-kum.tsv,data/clean_samples/monolingual/kum.txt,8,10
+473,Q’eqchi’,kek,1,1,both,opus,glotlid,data/clean_samples/parallel/en-kek.tsv,data/clean_samples/monolingual/kek.txt,10,10
+474,Limbu,lif,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/lif.txt,0,10
+475,Bassa,bsq,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bsq.txt,0,10
+476,Samoan,smo,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/smo.txt,0,10
+477,Sranan Tongo,srn,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-srn.tsv,data/clean_samples/monolingual/srn.txt,3,10
+478,Sora,srb,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/srb.txt,0,10
+479,Jola-Fonyi,dyo,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dyo.txt,0,10
+481,Ibanag,ibg,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ibg.txt,0,10
+483,Kiduruma,dug,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/dug.txt,0,10
+485,Luxembourgish,ltz,1,1,both,opus,glotlid,data/clean_samples/parallel/en-ltz.tsv,data/clean_samples/monolingual/ltz.txt,10,10
+487,Tabwa,tap,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tap.txt,0,10
+488,Fiji Hindi,hif,1,1,both,opus,glotlid,data/clean_samples/parallel/en-hif.tsv,data/clean_samples/monolingual/hif.txt,10,10
+491,Zigula,ziw,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ziw.txt,0,10
+493,Rejang,rej,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/rej.txt,0,10
+494,Kuvi,kxv,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/kxv.txt,0,10
+495,Tzotzil,tzo,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tzo.txt,0,10
+496,Masbateño,msb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/msb.txt,0,10
+500,Mingrelian,xmf,1,1,both,opus,glotlid,data/clean_samples/parallel/en-xmf.tsv,data/clean_samples/monolingual/xmf.txt,10,10
+501,Fijian,fij,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/fij.txt,0,10
+502,Maldivian,div,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/div.txt,0,10
+503,Buryat,bua,1,1,both,opus,opus,data/clean_samples/parallel/en-bua.tsv,data/clean_samples/monolingual/bua.txt,10,10
+504,Chakma,ccp,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ccp.txt,0,10
+505,Ingush,inh,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/inh.txt,0,10
+506,Papiamento,pap,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-pap.tsv,data/clean_samples/monolingual/pap.txt,10,10
+507,Icelandic,isl,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-isl.tsv,data/clean_samples/monolingual/isl.txt,10,10
+509,Obolo,ann,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ann.txt,0,10
+510,Ngazidja Comorian,zdj,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/zdj.txt,0,10
+511,Karachay-Balkar,krc,1,1,both,opus,glotlid,data/clean_samples/parallel/en-krc.tsv,data/clean_samples/monolingual/krc.txt,1,10
+513,Nyole,nyd,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/nyd.txt,0,7
+515,Guianan Creole,gcr,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/gcr.txt,0,10
+517,Wayuu,guc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/guc.txt,0,10
+519,Mapudungun,arn,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/arn.txt,0,10
+520,Friulian,fur,1,1,both,opus,glotlid,data/clean_samples/parallel/en-fur.tsv,data/clean_samples/monolingual/fur.txt,10,10
+521,Sourashtra,saz,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/saz.txt,0,10
+522,Saya,say,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/say.txt,0,10
+523,Esan,ish,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ish.txt,0,10
+524,Hyam,jab,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/jab.txt,0,10
+525,Muna,mnb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mnb.txt,0,10
+526,Tuvan,tyv,1,1,both,opus,glotlid,data/clean_samples/parallel/en-tyv.tsv,data/clean_samples/monolingual/tyv.txt,5,10
+534,Zaghawa,zag,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/zag.txt,0,10
+537,Udmurt,udm,1,1,both,opus,glotlid,data/clean_samples/parallel/en-udm.tsv,data/clean_samples/monolingual/udm.txt,10,10
+538,Plautdietsch,pdt,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pdt.txt,0,10
+539,Ao,njo,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/njo.txt,0,10
+540,Tyap,kcg,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kcg.txt,0,10
+541,Northern Ngbandi,ngb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ngb.txt,0,10
+546,Khoekhoe,naq,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/naq.txt,0,10
+547,Eton,eto,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/eto.txt,0,10
+548,Kwanyama,kua,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/kua.txt,0,10
+549,Konso,kxc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kxc.txt,0,10
+550,Kambera,xbr,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/xbr.txt,0,10
+551,Dzongkha,dzo,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dzo.txt,0,10
+552,Herero,her,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/her.txt,0,10
+553,Northeastern Neo-Aramaic,aii,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/aii.txt,0,10
+554,Enga,enq,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/enq.txt,0,10
+555,Basaa,bas,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bas.txt,0,10
+557,Nishi,njz,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/njz.txt,0,10
+558,Arpitan language,frp,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/frp.txt,0,10
+559,Zeelandic,zea,1,1,both,opus,glotlid,data/clean_samples/parallel/en-zea.tsv,data/clean_samples/monolingual/zea.txt,3,10
+560,Komi,kom,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kom.txt,0,10
+561,Gumuz,guk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/guk.txt,0,10
+562,Lamba,lam,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/lam.txt,0,10
+563,Russia Buriat,bxr,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bxr.txt,0,10
+564,Amis,ami,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ami.txt,0,10
+565,Māori,mri,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mri.txt,0,10
+569,Extremaduran,ext,1,1,both,opus,glotlid,data/clean_samples/parallel/en-ext.tsv,data/clean_samples/monolingual/ext.txt,10,10
+571,Kodava,kfa,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/kfa.txt,0,10
+572,Latgalian,ltg,1,1,both,opus,glotlid,data/clean_samples/parallel/en-ltg.tsv,data/clean_samples/monolingual/ltg.txt,1,10
+578,Abkhaz,abk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/abk.txt,0,10
+579,Garifuna,cab,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cab.txt,0,10
+580,Tongan,ton,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ton.txt,0,10
+582,Miskito,miq,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/miq.txt,0,10
+583,Hiri Motu,hmo,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/hmo.txt,0,10
+584,Ch’ol,ctu,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/ctu.txt,0,10
+585,Lani,dnw,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dnw.txt,0,10
+587,Kadazandusun,dtp,1,1,both,opus,glotlid,data/clean_samples/parallel/en-dtp.tsv,data/clean_samples/monolingual/dtp.txt,10,10
+590,Tharaka,thk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/thk.txt,0,10
+593,Purépecha,tsz,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tsz.txt,0,10
+595,Santiagueño Quechua,qus,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/qus.txt,0,10
+596,Navajo,nav,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/nav.txt,0,10
+597,Binukid,bkd,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bkd.txt,0,10
+598,Caribbean Hindustani,hns,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/hns.txt,0,10
+599,Lukpa,dop,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dop.txt,0,10
+600,Bahnar,bdq,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bdq.txt,0,10
+601,Koore,kqy,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kqy.txt,0,10
+603,Komi-Zyryan,kpv,1,1,both,opus,glotlid,data/clean_samples/parallel/en-kpv.tsv,data/clean_samples/monolingual/kpv.txt,10,10
+604,Lenje,leh,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/leh.txt,0,10
+605,Lak,lbe,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/lbe.txt,0,10
+607,Corsican,cos,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cos.txt,0,10
+608,Ma'anyan,mhy,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mhy.txt,0,10
+610,Teenek,hus,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/hus.txt,0,10
+611,Western Kayah,kyu,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kyu.txt,0,10
+613,Sherpa,xsr,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/xsr.txt,0,10
+614,Meänkieli,fit,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/fit.txt,0,10
+615,Bantoanon,bno,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bno.txt,0,10
+617,Carpathian Romani,rmc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/rmc.txt,0,10
+618,Guerrero Nahuatl,ngu,1,1,both,opus,glotlid,data/clean_samples/parallel/en-ngu.tsv,data/clean_samples/monolingual/ngu.txt,10,10
+619,Gagauz,gag,1,1,both,opus,glotlid,data/clean_samples/parallel/en-gag.tsv,data/clean_samples/monolingual/gag.txt,1,10
+620,Pennsylvania German,pdc,1,1,both,opus,glotlid,data/clean_samples/parallel/en-pdc.tsv,data/clean_samples/monolingual/pdc.txt,10,10
+623,Irish,gle,1,1,both,opus,glotlid,data/clean_samples/parallel/en-gle.tsv,data/clean_samples/monolingual/gle.txt,10,10
+625,Anuak,anu,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/anu.txt,0,10
+626,Western Highland Purepecha,pua,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pua.txt,0,10
+627,Páez,pbb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pbb.txt,0,10
+628,Pamona,pmf,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pmf.txt,0,10
+632,Ngulu,ngp,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ngp.txt,0,10
+635,Mambai,mgm,1,1,both,opus,glotlid,data/clean_samples/parallel/en-mgm.tsv,data/clean_samples/monolingual/mgm.txt,10,10
+636,Tabasaran,tab,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tab.txt,0,10
+637,Hakha–Chin,cnh,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cnh.txt,0,10
+639,Kusaal,kus,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kus.txt,0,10
+641,Khün,kkh,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kkh.txt,0,10
+643,Bishnupriya Manipuri,bpy,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bpy.txt,0,10
+644,Ekoi,etu,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/etu.txt,0,10
+645,Gilbertese,gil,1,1,both,opus,glotlid,data/clean_samples/parallel/en-gil.tsv,data/clean_samples/monolingual/gil.txt,10,10
+646,North Bolivian Quechua,qul,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/qul.txt,0,10
+647,Aromanian,rup,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/rup.txt,0,10
+648,Tamahaq,thv,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/thv.txt,0,10
+649,Belizean Creole,bzj,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bzj.txt,0,10
+651,Hawu,hvn,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/hvn.txt,0,10
+654,Yakan,yka,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/yka.txt,0,10
+656,Kashubian,csb,1,1,both,opus,glotlid,data/clean_samples/parallel/en-csb.tsv,data/clean_samples/monolingual/csb.txt,10,10
+657,Breton,bre,1,1,both,opus,glotlid,data/clean_samples/parallel/en-bre.tsv,data/clean_samples/monolingual/bre.txt,10,10
+658,Judeo-Tat,jdt,1,1,both,opus,opus,data/clean_samples/parallel/en-jdt.tsv,data/clean_samples/monolingual/jdt.txt,2,2
+662,Mwani,wmw,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/wmw.txt,0,10
+664,Sassarese,sdc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/sdc.txt,0,10
+667,Norman,nrf,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/nrf.txt,0,10
+673,Ngiti,niy,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/niy.txt,0,10
+675,Kwere,cwe,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cwe.txt,0,10
+677,Erzya,myv,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-myv.tsv,data/clean_samples/monolingual/myv.txt,10,10
+679,Paiwan,pwn,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pwn.txt,0,10
+681,Tboli,tbl,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tbl.txt,0,10
+682,Maale,mdy,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mdy.txt,0,10
+685,Ixil,ixl,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ixl.txt,0,10
+690,Saramaccan,srm,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/srm.txt,0,10
+691,Nogai,nog,1,1,both,opus,glotlid,data/clean_samples/parallel/en-nog.tsv,data/clean_samples/monolingual/nog.txt,10,10
+695,Isthmus Zapotec,zai,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/zai.txt,0,10
+697,Yimkhiungrü,yim,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/yim.txt,0,10
+698,Gallong,adl,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/adl.txt,0,10
+699,Atayal,tay,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tay.txt,0,10
+702,Zaiwa,atb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/atb.txt,0,10
+709,Lepcha,lep,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/lep.txt,0,10
+711,Võro,vro,1,1,both,opus,glotlid,data/clean_samples/parallel/en-vro.tsv,data/clean_samples/monolingual/vro.txt,6,10
+712,Asháninka,cni,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cni.txt,0,10
+713,Seychellois Creole,crs,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/crs.txt,0,10
+715,Northern Embera,emp,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/emp.txt,0,10
+717,Sambal,xsb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/xsb.txt,0,10
+725,Forro Creole,cri,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cri.txt,0,10
+726,Faroese,fao,1,1,both,opus,glotlid,data/clean_samples/parallel/en-fao.tsv,data/clean_samples/monolingual/fao.txt,10,10
+728,Tahitian,tah,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tah.txt,0,10
+734,Shughni,sgh,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/sgh.txt,0,10
+735,Chamorro,cha,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cha.txt,0,10
+737,Komi-Permyak,koi,1,1,both,opus,glotlid,data/clean_samples/parallel/en-koi.tsv,data/clean_samples/monolingual/koi.txt,10,10
+739,Rawang,raw,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/raw.txt,0,10
+741,Tolai,ksd,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ksd.txt,0,10
+742,Marshallese,mah,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mah.txt,0,10
+743,Zo,zom,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/zom.txt,0,10
+744,Ticuna,tca,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tca.txt,0,10
+745,Daasanach,dsh,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dsh.txt,0,10
+746,Scottish Gaelic,gla,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/gla.txt,0,10
+749,Surinamese Javanese,jvn,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/jvn.txt,0,10
+752,Bafia,ksf,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ksf.txt,0,10
+754,Caló,rmq,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/rmq.txt,0,10
+756,Wancho,nnp,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/nnp.txt,0,10
+757,Mansaka,msk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/msk.txt,0,10
+758,Aguaruna,agr,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/agr.txt,0,10
+759,Greenlandic,kal,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kal.txt,0,10
+760,Southern Altai,alt,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/alt.txt,0,10
+762,Phom,nph,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/nph.txt,0,10
+763,Soli,sby,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/sby.txt,0,10
+765,Chuukese,chk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/chk.txt,0,10
+766,Bolinao,smk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/smk.txt,0,10
+768,Abidji,abi,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/abi.txt,0,10
+770,Baltic Romani,rml,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/rml.txt,0,10
+773,Matigsalug,mbt,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mbt.txt,0,10
+774,Tiruray,tiy,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tiy.txt,0,10
+775,ut-Hun,uth,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/uth.txt,0,10
+777,Sanskrit,san,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/san.txt,0,10
+778,Mbukushu,mhw,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/mhw.txt,0,10
+779,Abaza,abq,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/abq.txt,0,10
+780,Huichol,hch,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/hch.txt,0,10
+784,Kutu,kdc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kdc.txt,0,10
+788,Chuj,cac,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cac.txt,0,10
+789,Tagabawa,bgs,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bgs.txt,0,10
+790,Khakas,kjh,1,1,both,opus,glotlid,data/clean_samples/parallel/en-kjh.tsv,data/clean_samples/monolingual/kjh.txt,10,10
+796,Dungan,dng,1,1,both,opus,glotlid,data/clean_samples/parallel/en-dng.tsv,data/clean_samples/monolingual/dng.txt,6,10
+798,Romansh,roh,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/roh.txt,0,10
+799,Toba Qom,tob,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tob.txt,0,10
+800,Gorani,hac,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/hac.txt,0,10
+808,Huallaga Quechua,qub,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/qub.txt,0,10
+811,Motu,meu,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/meu.txt,0,10
+813,Mayo,mfy,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mfy.txt,0,10
+817,Car,caq,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/caq.txt,0,10
+820,Sierra Popoluca,poi,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/poi.txt,0,10
+822,Karelian,krl,1,1,both,opus,glotlid,data/clean_samples/parallel/en-krl.tsv,data/clean_samples/monolingual/krl.txt,10,10
+823,Shuar,jiv,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/jiv.txt,0,10
+826,Shipibo-Conibo,shp,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/shp.txt,0,10
+827,Plains Cree,crk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/crk.txt,0,10
+829,Juǀʼhoansi,ktz,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ktz.txt,0,10
+830,Bassari,bsc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bsc.txt,0,10
+831,Jakaltek,jac,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/jac.txt,0,10
+832,Inga,inb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/inb.txt,0,10
+834,Warao,wba,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/wba.txt,0,10
+835,Dendi,ddn,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ddn.txt,0,10
+840,Juang,jun,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/jun.txt,0,10
+841,Livvi-Karelian,olo,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/olo.txt,0,10
+843,Hill Mari,mrj,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mrj.txt,0,10
+845,Ch’orti’,caa,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/caa.txt,0,10
+846,Ladin,lld,1,1,both,opus,glotlid,data/clean_samples/parallel/en-lld.tsv,data/clean_samples/monolingual/lld.txt,10,10
+848,Xibe,sjo,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/sjo.txt,0,10
+852,Kagayanen,cgc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cgc.txt,0,10
+853,Lashi,lsi,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/lsi.txt,0,10
+854,Cajamarca Quechua,qvc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/qvc.txt,0,10
+855,Tula,tul,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tul.txt,0,10
+856,Balantak,blz,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/blz.txt,0,10
+859,Aghul,agx,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/agx.txt,0,10
+860,Pohnpeian,pon,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pon.txt,0,10
+862,Siane,snp,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/snp.txt,0,10
+864,Temuan,tmw,1,1,both,opus,opus,data/clean_samples/parallel/en-tmw.tsv,data/clean_samples/monolingual/tmw.txt,5,5
+865,Guelavía Zapotec,zab,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/zab.txt,0,10
+867,Tobelo,tlb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tlb.txt,0,10
+868,Hawaiian,haw,1,1,both,opus,glotlid,data/clean_samples/parallel/en-haw.tsv,data/clean_samples/monolingual/haw.txt,10,10
+870,Agarabi,agd,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/agd.txt,0,10
+872,Lendu,led,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/led.txt,0,10
+874,Zulgo-Gemzek,gnd,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/gnd.txt,0,10
+876,Northern Sami,sme,1,1,both,opus,glotlid,data/clean_samples/parallel/en-sme.tsv,data/clean_samples/monolingual/sme.txt,10,10
+880,Pijin,pis,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/pis.txt,0,10
+883,Alekano,gah,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/gah.txt,0,10
+889,Nenets,yrk,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/yrk.txt,0,10
+894,Guahibo,guh,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/guh.txt,0,10
+895,Namfau,anm,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/anm.txt,0,10
+896,Tsakhur,tkr,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tkr.txt,0,10
+899,Bana,bcw,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/bcw.txt,0,10
+902,Zemba,dhm,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dhm.txt,0,10
+903,Abaknon,abx,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/abx.txt,0,10
+905,Guambiano,gum,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/gum.txt,0,10
+908,Dakota,dak,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dak.txt,0,10
+909,Seediq,trv,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/trv.txt,0,10
+910,Konda,kfc,0,1,monolingual_only,,limit,,data/clean_samples/monolingual/kfc.txt,0,10
+919,Lambayeque Quechua,quf,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/quf.txt,0,10
+924,Mekeo,mek,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mek.txt,0,10
+926,Tecóatl Mazatec,maa,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/maa.txt,0,10
+930,Matal,mfh,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mfh.txt,0,10
+931,Sinaugoro,snc,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/snc.txt,0,10
+933,Dowayo,dow,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dow.txt,0,10
+934,Cook Islands Maori,rar,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/rar.txt,0,10
+936,Palauan,pau,1,1,both,opus,glotlid,data/clean_samples/parallel/en-pau.tsv,data/clean_samples/monolingual/pau.txt,10,10
+937,Central Alaskan Yup'ik,esu,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/esu.txt,0,10
+939,Yanomamö,guu,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/guu.txt,0,10
+940,Terêna,ter,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ter.txt,0,10
+945,Drehu,dhv,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/dhv.txt,0,10
+947,Maore,swb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/swb.txt,0,10
+948,O'odham,ood,1,1,both,opus,limit+glotlid,data/clean_samples/parallel/en-ood.tsv,data/clean_samples/monolingual/ood.txt,10,10
+953,Mirandese,mwl,1,1,both,opus,glotlid,data/clean_samples/parallel/en-mwl.tsv,data/clean_samples/monolingual/mwl.txt,4,10
+954,Catio,cto,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cto.txt,0,10
+956,Western Bukidnon Manobo,mbb,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/mbb.txt,0,10
+957,Tabaru,tby,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/tby.txt,0,10
+958,Lamas Quechua,qvs,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/qvs.txt,0,10
+960,Angguruk Yali,yli,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/yli.txt,0,10
+961,Ladakhi,lbj,0,1,monolingual_only,,limit+glotlid,,data/clean_samples/monolingual/lbj.txt,0,10
+965,Chayahuita,cbt,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/cbt.txt,0,10
+969,Western Apache,apw,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/apw.txt,0,10
+970,Upper Sorbian,hsb,1,1,both,opus,glotlid,data/clean_samples/parallel/en-hsb.tsv,data/clean_samples/monolingual/hsb.txt,10,10
+975,Tuvaluan,tvl,1,1,both,opus,glotlid,data/clean_samples/parallel/en-tvl.tsv,data/clean_samples/monolingual/tvl.txt,10,10
+976,Wapishana,wap,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/wap.txt,0,10
+978,Guhu-Samane,ghs,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/ghs.txt,0,10
+984,Cherokee,chr,1,1,both,opus,glotlid,data/clean_samples/parallel/en-chr.tsv,data/clean_samples/monolingual/chr.txt,10,10
+985,Awa Pit,kwi,0,1,monolingual_only,,glotlid,,data/clean_samples/monolingual/kwi.txt,0,10

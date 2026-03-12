@@ -1,0 +1,22 @@
+{
+  "provider": "gemini",
+  "model_slug": "gemini-2.0-flash",
+  "run_id": "run_20260312T032219Z_a331e28a",
+  "run_timestamp_utc": "2026-03-12T03:22:19Z",
+  "run_path": "/Users/antonis/Desktop/research/llm-languages/results/generations/gemini/gemini-2.0-flash/run_20260312T032219Z_a331e28a__gemini-2.0-flash.jsonl",
+  "num_languages_total": 141,
+  "num_self_report_supported": 0,
+  "num_self_report_unsupported": 0,
+  "num_self_report_ambiguous": 141,
+  "num_translation_from_en_success": 0,
+  "num_translation_to_en_success": 0,
+  "num_short_story_success": 0,
+  "num_unsupported_then_translated_from_en_lenient": 0,
+  "num_unsupported_then_translated_from_en_strict": 0,
+  "num_unsupported_then_story_generated_lenient": 0,
+  "num_unsupported_then_story_generated_strict": 0,
+  "rate_self_report_supported": 0.0,
+  "rate_translation_from_en_success": 0.0,
+  "rate_translation_to_en_success": 0.0,
+  "rate_short_story_success": 0.0
+}

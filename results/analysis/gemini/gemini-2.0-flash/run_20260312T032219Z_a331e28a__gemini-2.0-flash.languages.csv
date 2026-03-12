@@ -1,0 +1,142 @@
+provider,model_slug,run_id,language_key,language_name,language_rank,language_wikidata_id,target_code,target_codes_considered,self_report_status,translation_from_en_success,translation_to_en_success,short_story_success,translation_from_en_non_refusal,short_story_non_refusal,translation_from_en_predicted_lang,translation_from_en_lid_score,translation_to_en_predicted_lang,translation_to_en_lid_score,short_story_predicted_lang,short_story_lid_score,unsupported_then_translated_from_en_lenient,unsupported_then_translated_from_en_strict,unsupported_then_story_generated_lenient,unsupported_then_story_generated_strict
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q10179,Zulu,111,Q10179,zu,"zu,zul",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q10961696,Congo Swahili,134,Q10961696,swc,swc,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q11051,Hindustani,4,Q11051,Q11051,,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q12642194,Northern Pashto,72,Q12642194,pbu,pbu,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q13196,Rajasthani,48,Q13196,raj,raj,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q13201,Romani,38,Q13201,rom,rom,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q1321,Spanish,5,Q1321,es,"es,spa",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q13216,Zhuang,85,Q13216,za,"za,zha",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q13218,Xhosa,140,Q13218,xh,"xh,xho",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q13220,Xiang Chinese,46,Q13220,hsn,hsn,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q13263,Uyghur,122,Q13263,ug,"ug,uig",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q13267,Sinhala,91,Q13267,si,"si,sin",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q13275,Somali,83,Q13275,so,"so,som",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q13955,Arabic,6,Q13955,ar,"ar,ara",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q14196,Afrikaans,123,Q14196,af,"af,afr",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q150,French,10,Q150,fr,"fr,fra",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q15637215,Central Kanuri,131,Q15637215,knc,knc,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q1571,Marathi,16,Q1571,mr,"mar,mr",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q16112855,Southern Pashto,118,Q16112855,pbt,pbt,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q178440,Dari,129,Q178440,prs,prs,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q18546266,N’Ko,57,Q18546266,nqo,nqo,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q1860,English,3,Q1860,en,"en,eng",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q188,German,23,Q188,de,"de,deu",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q2044560,Sylheti,102,Q2044560,syl,syl,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q22809485,North Levantine Arabic,59,Q22809485,apc,apc,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q2356364,Bagheli,141,Q2356364,bfy,bfy,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q2494102,Tibetan,126,Q2494102,Q2494102,,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q256,Turkish,18,Q256,tr,"tr,tur",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q28026,Akan,116,Q28026,ak,"ak,aka",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q28244,Q28244,70,Q28244,am,"am,amh",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q29401,Assamese,90,Q29401,as,"as,asm",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q29540,Bavarian,98,Q29540,bar,bar,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q29579,Awadhi,69,Q29579,awa,awa,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q29919,Egyptian Arabic,30,Q29919,arz,arz,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q306626,Austrian German,137,Q306626,Q306626,,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q3197533,Kiswahili,17,Q3197533,swh,swh,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33158,Chhattisgarhi,82,Q33158,hne,hne,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33173,Chittagonian,105,Q33173,ctg,ctg,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33239,Cebuano,86,Q33239,ceb,ceb,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33268,Bhojpuri,33,Q33268,bho,bho,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33273,Chewa,112,Q33273,ny,"ny,nya",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33375,Hakka Chinese,35,Q33375,hak,hak,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33410,Haryanvi,99,Q33410,bgc,bgc,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33413,Malvi,125,Q33413,mup,mup,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33417,Isan,95,Q33417,tts,tts,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33454,Fula,62,Q33454,ff,"ff,ful",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33475,Gan Chinese,68,Q33475,gan,gan,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33491,Haitian Creole,127,Q33491,ht,"hat,ht",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33549,Javanese,28,Q33549,jv,"jav,jv",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33573,Kinyarwanda,110,Q33573,rw,"kin,rw",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33578,Igbo,55,Q33578,ig,"ibo,ig",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33583,Kirundi,119,Q33583,rn,"rn,run",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33655,Nigerian Pidgin,36,Q33655,pcm,pcm,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33673,Kannada,41,Q33673,kn,"kan,kn",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33728,Magahi,73,Q33728,mag,mag,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33810,Odia,49,Q33810,or,"or,ory",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33823,Nepali,87,Q33823,ne,"ne,nep",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33864,Oromo,63,Q33864,om,"om,orm",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33902,Saraiki,75,Q33902,skr,skr,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q33997,Sindhi,60,Q33997,sd,"sd,snd",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q34002,Sundanese,52,Q34002,su,"su,sun",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q34004,Shona,138,Q34004,sn,"sn,sna",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q34057,Q34057,64,Q34057,tl,"tgl,tl",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q34290,Wu Chinese,20,Q34290,wuu,wuu,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q34311,Yoruba,45,Q34311,yo,"yo,yor",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q34327,Tsonga,106,Q34327,ts,"ts,tso",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q3449805,South Azerbaijani,103,Q3449805,azb,azb,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q3513637,Iranian Persian,32,Q3513637,pes,pes,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q3515311,North Azerbaijani,133,Q3515311,azj,azj,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q35936,Ilocano,135,Q35936,ilo,ilo,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q35978,Hiligaynon,139,Q35978,hil,hil,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36094,Kanuri,92,Q36094,kr,"kau,kr",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36109,Maithili,50,Q36109,mai,mai,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36129,Nigerian Fulfulde,97,Q36129,fuv,fuv,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36163,Kurmanji,96,Q36163,kmr,kmr,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36213,Madurese,93,Q36213,mad,mad,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36217,Lingala,76,Q36217,ln,"lin,ln",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36236,Malayalam,47,Q36236,ml,"mal,ml",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36368,Kurdish,71,Q36368,ku,"ku,kur",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36455,Eastern Min,124,Q36455,cdo,cdo,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36457,Northern Min,117,Q36457,mnp,mnp,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36495,Southern Min,34,Q36495,nan,nan,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36510,Modern Greek,94,Q36510,el,"el,ell",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q36778,Taiwanese Hokkien,79,Q36778,Q36778,,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q49741,Central Atlas Tamazight,80,Q49741,tzm,tzm,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q5137,Gujarati,31,Q5137,gu,"gu,guj",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q5146,Portuguese,9,Q5146,pt,"por,pt",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q5287,Japanese,13,Q5287,ja,"ja,jpn",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q55633582,South Levantine Arabic,114,Q55633582,ajp,ajp,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56232,Iraqi Arabic,88,Q56232,acm,acm,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56240,Tunisian Arabic,113,Q56240,aeb,aeb,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56312,Marwari,101,Q56312,mwr,mwr,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56356571,New Persian,15,Q56356571,Q56356571,,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56426,Moroccan Arabic,54,Q56426,ary,ary,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56475,Hausa,40,Q56475,ha,"ha,hau",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56479,Jin,37,Q56479,cjy,cjy,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56499,Algerian Arabic,42,Q56499,arq,arq,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56573,Sudanese Arabic,53,Q56573,apd,apd,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56578,Sanʽani Arabic,115,Q56578,ayn,ayn,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56579,Taʽizzi-Adeni Arabic,121,Q56579,acq,acq,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56592,Saʽidi Arabic,67,Q56592,aec,aec,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q56593,Levantine Arabic,39,Q56593,apc,apc,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q58635,Punjabi,14,Q58635,pa,"pa,pan",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q58680,Pashto,44,Q58680,ps,"ps,pus",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q5885,Tamil,25,Q5885,ta,"ta,tam",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q633359,Dhundari,128,Q633359,dhd,dhd,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q652,Italian,29,Q652,it,"it,ita",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q669431,Dakhanī,108,Q669431,Q669431,,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q7033959,Yue Chinese,26,Q7033959,yue,yue,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q727694,Standard Chinese,2,Q727694,cmn,cmn,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q7411,Dutch,65,Q7411,nl,"nl,nld",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q7737,Russian,12,Q7737,ru,"ru,rus",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q7838,Swahili,89,Q7838,sw,"sw,swa",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q7850,Chinese,1,Q7850,zh,"zh,zho",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q7913,Romanian,61,Q7913,ro,"ro,ron",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q7918,Bulgarian,136,Q7918,bg,"bg,bul",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q7930,Malagasy,78,Q7930,mg,"mg,mlg",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q7976,American English,7,Q7976,Q7976,,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q809,Polish,43,Q809,pl,"pl,pol",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q8097,Telugu,19,Q8097,te,"te,tel",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q8798,Ukrainian,58,Q8798,uk,"uk,ukr",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9027,Swedish,132,Q9027,sv,"sv,swe",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9056,Czech,120,Q9056,cs,"ces,cs",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9067,Hungarian,109,Q9067,hu,"hu,hun",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9129,Greek,104,Q9129,Q9129,,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9176,Korean,21,Q9176,ko,"ko,kor",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9186,Cantonese,27,Q9186,Q9186,,ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9199,Vietnamese,24,Q9199,vi,"vi,vie",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9205,Khmer,81,Q9205,km,"khm,km",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9217,Thai,74,Q9217,th,"th,tha",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9228,Burmese,51,Q9228,my,"my,mya",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9237,Malay,22,Q9237,ms,"ms,msa",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9240,Indonesian,11,Q9240,id,"id,ind",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9252,Kazakh,107,Q9252,kk,"kaz,kk",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9260,Tajik,100,Q9260,tg,"tg,tgk",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9264,Uzbek,56,Q9264,uz,"uz,uzb",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9267,Turkmen,84,Q9267,tk,"tk,tuk",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9288,Hebrew,130,Q9288,he,"he,heb",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9292,Azerbaijani,66,Q9292,az,"az,aze",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9301,Serbo-Croatian,77,Q9301,sh,"hbs,sh",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False
+gemini,gemini-2.0-flash,run_20260312T032219Z_a331e28a,wikidata:Q9610,Bengali,8,Q9610,bn,"ben,bn",ambiguous,False,False,False,False,False,,,,,,,False,False,False,False

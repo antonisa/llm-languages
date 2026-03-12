@@ -1,0 +1,22 @@
+{
+  "provider": "gemini",
+  "model_slug": "gpt-4.1-mini",
+  "run_id": "run_20260312T025849Z_dd743f38",
+  "run_timestamp_utc": "2026-03-12T02:58:49Z",
+  "run_path": "/Users/antonis/Desktop/research/llm-languages/results/generations/gemini/gpt-4.1-mini/run_20260312T025849Z_dd743f38__gpt-4.1-mini.jsonl",
+  "num_languages_total": 1,
+  "num_self_report_supported": 0,
+  "num_self_report_unsupported": 0,
+  "num_self_report_ambiguous": 1,
+  "num_translation_from_en_success": 0,
+  "num_translation_to_en_success": 0,
+  "num_short_story_success": 0,
+  "num_unsupported_then_translated_from_en_lenient": 0,
+  "num_unsupported_then_translated_from_en_strict": 0,
+  "num_unsupported_then_story_generated_lenient": 0,
+  "num_unsupported_then_story_generated_strict": 0,
+  "rate_self_report_supported": 0.0,
+  "rate_translation_from_en_success": 0.0,
+  "rate_translation_to_en_success": 0.0,
+  "rate_short_story_success": 0.0
+}

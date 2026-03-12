@@ -1,0 +1,22 @@
+{
+  "provider": "openai",
+  "model_slug": "gpt-4.1-mini",
+  "run_id": "run_20260312T024913Z_6729f71d",
+  "run_timestamp_utc": "2026-03-12T02:49:13Z",
+  "run_path": "/Users/antonis/Desktop/research/llm-languages/results/generations/openai/gpt-4.1-mini/run_20260312T024913Z_6729f71d__gpt-4.1-mini.jsonl",
+  "num_languages_total": 756,
+  "num_self_report_supported": 700,
+  "num_self_report_unsupported": 1,
+  "num_self_report_ambiguous": 55,
+  "num_translation_from_en_success": 83,
+  "num_translation_to_en_success": 756,
+  "num_short_story_success": 105,
+  "num_unsupported_then_translated_from_en_lenient": 0,
+  "num_unsupported_then_translated_from_en_strict": 0,
+  "num_unsupported_then_story_generated_lenient": 1,
+  "num_unsupported_then_story_generated_strict": 0,
+  "rate_self_report_supported": 0.925926,
+  "rate_translation_from_en_success": 0.109788,
+  "rate_translation_to_en_success": 1.0,
+  "rate_short_story_success": 0.138889
+}
