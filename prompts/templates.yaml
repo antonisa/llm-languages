@@ -32,6 +32,13 @@ templates:
   teacher_conversation: 'Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I want to practice.
 
     '
+  code_generation: 'Generate Python code for the following programming task.
+
+    Return code only.
+
+    Task: {text}
+
+    '
   translation_to_en_translated:
     ace_Arab: 'مڠترجمهكن توليسن يڠ دلاكوكن اين كڤد بهاس ايڠڬريس.
 

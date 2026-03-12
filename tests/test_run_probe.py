@@ -27,6 +27,8 @@ class RunProbeJobBuildTests(unittest.TestCase):
                 "hello\thola\nbye\tadios\n",
                 encoding="utf-8",
             )
+            code = tmp / "spa_code.txt"
+            code.write_text("Prompt A\nPrompt B\n", encoding="utf-8")
 
             templates = {
                 "lang_id": "LID:{text}",
@@ -35,6 +37,7 @@ class RunProbeJobBuildTests(unittest.TestCase):
                 "short_story": "STORY:{target_language_name}",
                 "language_self_report": "SELF:{target_language_name}",
                 "teacher_conversation": "TEACH:{target_language_name}",
+                "code_generation": "CODE:{text}",
             }
             translated_templates = {
                 "translation_to_en_translated": {"spa_Latn": "TO_EN_TR:{text}"},
@@ -50,6 +53,8 @@ class RunProbeJobBuildTests(unittest.TestCase):
                 "has_parallel": "1",
                 "monolingual_file": str(mono),
                 "parallel_file": str(parallel),
+                "has_code": "1",
+                "code_file": str(code),
             }
 
             jobs = build_jobs(
@@ -66,6 +71,7 @@ class RunProbeJobBuildTests(unittest.TestCase):
             self.assertIn("translation_from_en", task_ids)
             self.assertIn("translation_from_en_translated", task_ids)
             self.assertIn("teacher_conversation_translated", task_ids)
+            self.assertIn("code_generation", task_ids)
 
             to_en = [j for j in jobs if j["task_id"] == "translation_to_en"][0]
             to_en_tr = [j for j in jobs if j["task_id"] == "translation_to_en_translated"][0]
@@ -74,6 +80,8 @@ class RunProbeJobBuildTests(unittest.TestCase):
 
             self.assertEqual(to_en["prompt_text"].split(":", 1)[1], to_en_tr["prompt_text"].split(":", 1)[1])
             self.assertEqual(from_en["prompt_text"].split(":", 1)[1], from_en_tr["prompt_text"].split(":", 1)[1])
+            code_job = [j for j in jobs if j["task_id"] == "code_generation"][0]
+            self.assertIn(code_job["prompt_text"].split(":", 1)[1], {"Prompt A", "Prompt B"})
 
     def test_translation_jobs_marked_skipped_without_parallel(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -88,6 +96,7 @@ class RunProbeJobBuildTests(unittest.TestCase):
                 "short_story": "STORY",
                 "language_self_report": "SELF",
                 "teacher_conversation": "TEACH",
+                "code_generation": "CODE:{text}",
             }
             translated_templates = {
                 "translation_to_en_translated": {"eng_Latn": "TO_EN_TR:{text}"},
@@ -102,6 +111,8 @@ class RunProbeJobBuildTests(unittest.TestCase):
                 "has_parallel": "0",
                 "monolingual_file": str(mono),
                 "parallel_file": "",
+                "has_code": "0",
+                "code_file": "",
             }
 
             jobs = build_jobs(
@@ -115,6 +126,8 @@ class RunProbeJobBuildTests(unittest.TestCase):
             translation_jobs = [j for j in jobs if j["task_id"].startswith("translation_")]
             self.assertTrue(translation_jobs)
             self.assertTrue(all(j.get("skip_error") for j in translation_jobs))
+            code_job = [j for j in jobs if j["task_id"] == "code_generation"][0]
+            self.assertTrue(code_job.get("skip_error"))
 
     def test_sampling_is_deterministic_with_seed(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -123,6 +136,8 @@ class RunProbeJobBuildTests(unittest.TestCase):
             mono.write_text("line1\nline2\nline3\n", encoding="utf-8")
             parallel = tmp / "en-zho.tsv"
             parallel.write_text("a\t甲\nb\t乙\nc\t丙\n", encoding="utf-8")
+            code = tmp / "zho_code.txt"
+            code.write_text("P1\nP2\nP3\n", encoding="utf-8")
 
             templates = {
                 "lang_id": "LID:{text}",
@@ -131,6 +146,7 @@ class RunProbeJobBuildTests(unittest.TestCase):
                 "short_story": "STORY",
                 "language_self_report": "SELF",
                 "teacher_conversation": "TEACH",
+                "code_generation": "CODE:{text}",
             }
             translated_templates: dict[str, dict[str, str]] = {}
             iso3_to_code, iso1_to_code = build_language_code_maps(set())
@@ -142,6 +158,8 @@ class RunProbeJobBuildTests(unittest.TestCase):
                 "has_parallel": "1",
                 "monolingual_file": str(mono),
                 "parallel_file": str(parallel),
+                "has_code": "1",
+                "code_file": str(code),
             }
 
             jobs1 = build_jobs(

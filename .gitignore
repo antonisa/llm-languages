@@ -7,3 +7,4 @@ __pycache__/
 data/**
 !data/clean_samples/
 !data/clean_samples/**
+data/mhumaneval-benchmark/

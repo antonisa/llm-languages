@@ -162,6 +162,25 @@ def sample_parallel_pair(
     return rng.choice(pairs), None
 
 
+def sample_code_prompt(
+    lang_row: dict[str, str], rng: random.Random, file_cache: dict[Path, list[str]]
+) -> tuple[str | None, str | None]:
+    if (lang_row.get("has_code") or "").strip() != "1":
+        return None, "SKIP: No code prompts for language (has_code != 1)."
+    path_value = (lang_row.get("code_file") or "").strip()
+    if not path_value:
+        return None, "SKIP: Missing code_file in coverage row."
+    path = resolve_path(path_value)
+    if not path.exists():
+        return None, f"SKIP: Code prompt file not found: {path}"
+    if path not in file_cache:
+        file_cache[path] = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    lines = file_cache[path]
+    if not lines:
+        return None, f"SKIP: Code prompt file has no non-empty lines: {path}"
+    return rng.choice(lines), None
+
+
 def render_prompt(template: str, lang_row: dict[str, str], text: str = "") -> str:
     return template.format(target_language_name=lang_row.get("name", "target language"), text=text)
 
@@ -178,6 +197,7 @@ def build_jobs(
     rng = random.Random(seed)
     mono_cache: dict[Path, list[str]] = {}
     pair_cache: dict[Path, list[tuple[str, str]]] = {}
+    code_cache: dict[Path, list[str]] = {}
     jobs: list[dict[str, Any]] = []
     call_idx = 0
 
@@ -190,6 +210,8 @@ def build_jobs(
         mono_err: str | None = None
         pair: tuple[str, str] | None = None
         pair_err: str | None = None
+        code_text: str | None = None
+        code_err: str | None = None
 
         for task_id in base_task_ids:
             call_idx += 1
@@ -207,6 +229,11 @@ def build_jobs(
                     skip_error = pair_err
                 elif pair is not None:
                     sample_text = pair[1] if task_id == "translation_to_en" else pair[0]
+            elif task_id == "code_generation":
+                if code_text is None and code_err is None:
+                    code_text, code_err = sample_code_prompt(lang, rng, code_cache)
+                sample_text = code_text or ""
+                skip_error = code_err
 
             source_language = "en" if task_id == "translation_from_en" else target_language
             jobs.append(
