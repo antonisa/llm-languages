@@ -43,6 +43,7 @@ REQUIRED_FILES = [
 OPENAI_API_URL = "https://api.openai.com/v1/chat/completions"
 GEMINI_API_URL_TEMPLATE = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
 COHERE_API_URL = "https://api.cohere.com/v2/chat"
+ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
 
 
 def load_dotenv(dotenv_path: Path) -> None:
@@ -61,16 +62,18 @@ def load_dotenv(dotenv_path: Path) -> None:
 
 def parse_args() -> argparse.Namespace:
     default_provider = os.getenv("MODEL_PROVIDER", "openai").strip().lower()
-    default_provider = default_provider if default_provider in {"openai", "gemini", "cohere"} else "openai"
+    default_provider = default_provider if default_provider in {"openai", "gemini", "cohere", "anthropic"} else "openai"
     if default_provider == "gemini":
         default_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
     elif default_provider == "cohere":
         default_model = os.getenv("COHERE_MODEL", "command-a-03-2025")
+    elif default_provider == "anthropic":
+        default_model = os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest")
     else:
         default_model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--provider", choices=["openai", "gemini", "cohere"], default=default_provider)
+    parser.add_argument("--provider", choices=["openai", "gemini", "cohere", "anthropic"], default=default_provider)
     parser.add_argument("--model", default=default_model)
     parser.add_argument("--top-n", type=int, default=0, help="Top N languages from coverage CSV. 0 means all.")
     parser.add_argument(
@@ -85,8 +88,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--max-tokens", type=int, default=512)
     parser.add_argument("--max-concurrency", type=int, default=1)
+    parser.add_argument(
+        "--tasks",
+        type=str,
+        default="",
+        help="Comma-separated base task IDs to run (default: all non-_translated templates).",
+    )
     parser.add_argument("--pause-ms", type=int, default=0)
     parser.add_argument("--cohere-max-calls-per-minute", type=float, default=20.0)
+    parser.add_argument("--anthropic-max-calls-per-minute", type=float, default=60.0)
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
 
@@ -193,6 +203,7 @@ def build_jobs(
     iso3_to_code: dict[str, str],
     iso1_to_code: dict[str, str],
     seed: int,
+    selected_task_ids: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     rng = random.Random(seed)
     mono_cache: dict[Path, list[str]] = {}
@@ -201,7 +212,7 @@ def build_jobs(
     jobs: list[dict[str, Any]] = []
     call_idx = 0
 
-    base_task_ids = discover_base_task_ids(templates)
+    base_task_ids = selected_task_ids or discover_base_task_ids(templates)
     for lang in languages:
         target_language = (lang.get("language_id") or "").strip() or (lang.get("iso639_3") or "").strip()
         flores_code = resolve_flores_code_for_language(lang, iso3_to_code, iso1_to_code)
@@ -354,6 +365,46 @@ def call_cohere(api_key: str, model: str, prompt: str, temperature: float, max_t
     return message, str(response_payload.get("model") or model)
 
 
+def extract_anthropic_text(response_payload: dict[str, Any]) -> str:
+    content = response_payload.get("content")
+    if isinstance(content, str):
+        return content.strip()
+    if isinstance(content, list):
+        parts: list[str] = []
+        for block in content:
+            if not isinstance(block, dict):
+                continue
+            if block.get("type") == "text":
+                text = block.get("text")
+                if isinstance(text, str):
+                    parts.append(text)
+        return "".join(parts).strip()
+    return ""
+
+
+def call_anthropic(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+    payload = {
+        "model": model,
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "system": "You are a careful multilingual assistant.",
+        "messages": [{"role": "user", "content": prompt}],
+    }
+    req = urllib.request.Request(
+        ANTHROPIC_API_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers={
+            "x-api-key": api_key,
+            "anthropic-version": "2023-06-01",
+            "content-type": "application/json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        response_payload = json.loads(resp.read().decode("utf-8"))
+    return extract_anthropic_text(response_payload), str(response_payload.get("model") or model)
+
+
 def call_model(provider: str, api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
     if provider == "openai":
         return call_openai(api_key, model, prompt, temperature, max_tokens)
@@ -361,6 +412,8 @@ def call_model(provider: str, api_key: str, model: str, prompt: str, temperature
         return call_gemini(api_key, model, prompt, temperature, max_tokens)
     if provider == "cohere":
         return call_cohere(api_key, model, prompt, temperature, max_tokens)
+    if provider == "anthropic":
+        return call_anthropic(api_key, model, prompt, temperature, max_tokens)
     raise ValueError(f"Unsupported provider: {provider}")
 
 
@@ -398,6 +451,18 @@ def ensure_required_files(files: list[Path]) -> list[str]:
     return [str(path) for path in files if not path.exists()]
 
 
+def api_key_env_for_provider(provider: str) -> str:
+    if provider == "openai":
+        return "OPENAI_API_KEY"
+    if provider == "gemini":
+        return "GEMINI_API_KEY"
+    if provider == "cohere":
+        return "COHERE_API_KEY"
+    if provider == "anthropic":
+        return "ANTHROPIC_API_KEY"
+    raise ValueError(f"Unsupported provider: {provider}")
+
+
 def run_single_call(
     *,
     run_id: str,
@@ -417,7 +482,7 @@ def run_single_call(
     model_version = model_name
 
     if error is None:
-        max_attempts = 3 if provider == "cohere" else 1
+        max_attempts = 3 if provider in {"cohere", "anthropic"} else 1
         for attempt_idx in range(max_attempts):
             try:
                 if pause_ms > 0:
@@ -437,7 +502,7 @@ def run_single_call(
             except urllib.error.HTTPError as exc:
                 body = exc.read().decode("utf-8", errors="replace")
                 error = f"HTTP {exc.code}: {body}"
-                if provider == "cohere" and exc.code == 429 and attempt_idx < (max_attempts - 1):
+                if provider in {"cohere", "anthropic"} and exc.code == 429 and attempt_idx < (max_attempts - 1):
                     retry_after = parse_retry_after_seconds(exc.headers.get("Retry-After"))
                     backoff_s = retry_after if retry_after is not None else float(2**attempt_idx)
                     time.sleep(min(60.0, max(1.0, backoff_s)))
@@ -511,22 +576,25 @@ def main() -> int:
     if provider == "cohere" and args.cohere_max_calls_per_minute <= 0:
         print("--cohere-max-calls-per-minute must be > 0.")
         return 5
+    if provider == "anthropic" and args.anthropic_max_calls_per_minute <= 0:
+        print("--anthropic-max-calls-per-minute must be > 0.")
+        return 5
 
-    if provider == "openai":
-        api_key_env = "OPENAI_API_KEY"
-    elif provider == "gemini":
-        api_key_env = "GEMINI_API_KEY"
-    else:
-        api_key_env = "COHERE_API_KEY"
+    api_key_env = api_key_env_for_provider(provider)
     api_key = os.getenv(api_key_env, "").strip()
     if not api_key:
         print(f"{api_key_env} is not set.")
         return 2
 
-    rate_limiter = RateLimiter(args.cohere_max_calls_per_minute) if provider == "cohere" else None
+    rate_limiter: RateLimiter | None = None
     if provider == "cohere":
+        rate_limiter = RateLimiter(args.cohere_max_calls_per_minute)
         interval = 60.0 / args.cohere_max_calls_per_minute
         print(f"Cohere rate limit pacing enabled: {args.cohere_max_calls_per_minute:g} calls/min (~{interval:.2f}s between call starts).")
+    if provider == "anthropic":
+        rate_limiter = RateLimiter(args.anthropic_max_calls_per_minute)
+        interval = 60.0 / args.anthropic_max_calls_per_minute
+        print(f"Anthropic rate limit pacing enabled: {args.anthropic_max_calls_per_minute:g} calls/min (~{interval:.2f}s between call starts).")
 
     templates_document = load_templates_document(args.templates)
     templates_payload = templates_document.get("templates")
@@ -534,6 +602,17 @@ def main() -> int:
         print("Invalid templates file: missing 'templates' mapping.")
         return 6
     templates, translated_templates = split_template_groups(templates_payload)
+    available_base_task_ids = discover_base_task_ids(templates)
+    selected_task_ids = available_base_task_ids
+    if args.tasks.strip():
+        requested = [task.strip() for task in args.tasks.split(",") if task.strip()]
+        invalid = sorted(task for task in requested if task not in available_base_task_ids)
+        if invalid:
+            print(f"Unknown task IDs in --tasks: {', '.join(invalid)}")
+            print(f"Available base task IDs: {', '.join(available_base_task_ids)}")
+            return 7
+        selected_task_ids = requested
+
     translated_codes: set[str] = set()
     for group in translated_templates.values():
         translated_codes.update(group.keys())
@@ -547,6 +626,7 @@ def main() -> int:
         iso3_to_code=iso3_to_code,
         iso1_to_code=iso1_to_code,
         seed=args.seed,
+        selected_task_ids=selected_task_ids,
     )
     total_calls = len(jobs)
 

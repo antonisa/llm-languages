@@ -90,6 +90,7 @@ Coverage CSV contract (`data/clean_samples/final_language_coverage.csv`):
   - OpenAI
   - Gemini
   - Cohere
+  - Anthropic
 - Python dependencies in `requirements.txt`
 
 Install:
@@ -118,6 +119,9 @@ GEMINI_MODEL=gemini-2.5-flash
 COHERE_API_KEY=...
 COHERE_MODEL=command-a-03-2025
 
+ANTHROPIC_API_KEY=...
+ANTHROPIC_MODEL=claude-3-5-haiku-latest
+
 MODEL_PROVIDER=openai
 ```
 
@@ -145,17 +149,31 @@ Run all coverage languages (`--top-n 0` means all rows):
 python3 scripts/run_probe.py --top-n 0
 ```
 
+Run only selected base tasks:
+
+```bash
+python3 scripts/run_probe.py --top-n 100 --tasks lang_id,short_story,code_generation
+```
+
+`--tasks` accepts comma-separated base task IDs from `prompts/templates.yaml` (non-`_translated` keys).
+When selected tasks have translated groups, translated variants are still added automatically.
+
 Run specific providers/models:
 
 ```bash
 python3 scripts/run_probe.py --provider openai --model gpt-4.1-mini --top-n 0 --seed 42 --max-concurrency 16
 python3 scripts/run_probe.py --provider gemini --model gemini-2.5-flash --top-n 0 --seed 42 --max-concurrency 16
 python3 scripts/run_probe.py --provider cohere --model command-a-03-2025 --top-n 0 --seed 42 --max-concurrency 16
+python3 scripts/run_probe.py --provider anthropic --model claude-3-5-haiku-latest --top-n 0 --seed 42 --max-concurrency 16
 ```
 
 Cohere note:
 
 - `run_probe.py` applies built-in pacing (default `--cohere-max-calls-per-minute 20`) even with high concurrency.
+
+Anthropic note:
+
+- `run_probe.py` applies built-in pacing for Anthropic requests (default `--anthropic-max-calls-per-minute 60`).
 
 ## Outputs
 
@@ -237,7 +255,7 @@ For `code_generation`:
 
 ## Troubleshooting
 
-Missing key errors (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `COHERE_API_KEY`):
+Missing key errors (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `COHERE_API_KEY`, `ANTHROPIC_API_KEY`):
 
 - Ensure the selected provider key exists in `.env`, or export it in your shell.
 
