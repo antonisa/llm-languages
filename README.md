@@ -256,6 +256,21 @@ python3 scripts/plot_task_model_comparisons.py \
   --out-dir results/analysis/visualizations/aggregate
 ```
 
+Official-support gap analysis (languages beyond each model's official support list):
+
+```bash
+python3 scripts/analyze_official_support_gap.py \
+  --activity-csv results/analysis/task_language_activity_all_models.csv \
+  --support-yaml configs/model_official_language_support.yaml \
+  --out-csv results/analysis/official_support_gap_by_task_model.csv \
+  --charts-dir results/analysis/visualizations/official_support_gap
+```
+
+Outputs:
+
+- `results/analysis/official_support_gap_by_task_model.csv`
+- `results/analysis/visualizations/official_support_gap/*.png` (one chart per base template)
+
 Official supported-language reference for model claims used in analysis:
 
 - `configs/model_official_language_support.yaml` (normalized as `{name, code}` with project-style codes)
