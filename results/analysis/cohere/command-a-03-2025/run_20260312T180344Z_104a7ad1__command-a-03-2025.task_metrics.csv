@@ -1,0 +1,17 @@
+provider,model_slug,run_id,task_id,base_task_id,is_base_rollup,total_records,skipped_records,error_records,evaluated_records,refusal_records,non_refusal_records,positive_records,positive_rate_evaluated,performed_language_count,refused_language_count,lang_id_correct,lang_id_denom,lang_id_accuracy,lid_match_records,lid_match_denom,lid_match_rate,self_report_yes,self_report_no,self_report_ambiguous,python_like_count,python_like_denom,python_like_rate,translation_ref_count,translation_chrf_sentence_mean,translation_chrf_corpus
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,False,124,0,4,120,5,115,5,0.041667,5,5,5,115,0.043478,0,0,0.0,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,False,124,0,4,120,0,120,54,0.45,54,0,0,0,0.0,0,0,0.0,54,66,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,False,124,0,4,120,22,98,72,0.6,72,22,0,0,0.0,72,98,0.734694,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,False,97,0,2,95,2,93,70,0.736842,70,2,0,0,0.0,70,93,0.752688,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,False,124,0,3,121,6,115,48,0.396694,48,6,0,0,0.0,48,115,0.417391,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,False,97,0,2,95,0,95,59,0.621053,59,0,0,0,0.0,59,95,0.621053,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,False,125,46,1,78,6,72,72,0.923077,72,6,0,0,0.0,32,72,0.444444,0,0,0,0,0,0.0,72,42.985752,31.60267
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,False,97,31,1,65,1,64,64,0.984615,64,1,0,0,0.0,40,64,0.625,0,0,0,0,0,0.0,8,21.794618,13.643136
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,False,125,46,1,78,4,74,74,0.948718,74,4,0,0,0.0,51,74,0.689189,0,0,0,0,0,0.0,74,56.653486,45.836764
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,False,97,31,1,65,13,52,52,0.8,52,13,0,0,0.0,46,52,0.884615,0,0,0,0,0,0.0,14,47.660301,28.419502
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,True,124,0,4,120,5,115,5,0.041667,5,5,5,115,0.043478,0,0,0.0,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,True,124,0,4,120,0,120,54,0.45,54,0,0,0,0.0,0,0,0.0,54,66,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,True,221,0,6,215,24,191,142,0.660465,82,24,0,0,0.0,142,191,0.743455,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,True,221,0,5,216,6,210,107,0.49537,68,6,0,0,0.0,107,210,0.509524,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,True,222,77,2,143,7,136,136,0.951049,74,7,0,0,0.0,72,136,0.529412,0,0,0,0,0,0.0,80,40.866639,27.684766
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,True,222,77,2,143,17,126,126,0.881119,75,16,0,0,0.0,97,126,0.769841,0,0,0,0,0,0.0,88,55.222752,41.027906

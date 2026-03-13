@@ -1,0 +1,626 @@
+provider,model_slug,run_id,language_key,language_name,target_code,self_report_status,lang_id_correct,translation_from_en_success,translation_to_en_success,short_story_success,teacher_conversation_success,code_generation_success
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zho,Chinese,zho,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cmn,Standard Chinese,cmn,supported,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,eng,English,eng,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,spa,Spanish,spa,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ara,Arabic,ara,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ben,Bengali,ben,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,por,Portuguese,por,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fra,French,fra,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ind,Indonesian,ind,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rus,Russian,rus,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,jpn,Japanese,jpn,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pan,Punjabi,pan,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mar,Marathi,mar,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,swh,Kiswahili,swh,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tur,Turkish,tur,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tel,Telugu,tel,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wuu,Wu Chinese,wuu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kor,Korean,kor,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,deu,German,deu,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,vie,Vietnamese,vie,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tam,Tamil,tam,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,yue,Yue Chinese,yue,unsupported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,jav,Javanese,jav,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ita,Italian,ita,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,arz,Egyptian Arabic,arz,supported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,guj,Gujarati,guj,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pes,Iranian Persian,pes,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bho,Bhojpuri,bho,unsupported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nan,Southern Min,nan,unsupported,True,True,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hak,Hakka Chinese,hak,unsupported,False,True,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pcm,Nigerian Pidgin,pcm,supported,True,False,False,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cjy,Jin,cjy,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rom,Romani,rom,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hau,Hausa,hau,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kan,Kannada,kan,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,arq,Algerian Arabic,arq,supported,False,True,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pol,Polish,pol,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pus,Pashto,pus,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,yor,Yoruba,yor,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hsn,Xiang Chinese,hsn,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mal,Malayalam,mal,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ory,Odia,ory,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mai,Maithili,mai,unsupported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mya,Burmese,mya,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sun,Sundanese,sun,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ary,Moroccan Arabic,ary,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ibo,Igbo,ibo,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nqo,N’Ko,nqo,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ukr,Ukrainian,ukr,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,apc,North Levantine Arabic,apc,unsupported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,snd,Sindhi,snd,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ron,Romanian,ron,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ful,Fula,ful,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,orm,Oromo,orm,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tgl,Q34057,tgl,unsupported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nld,Dutch,nld,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,aze,Azerbaijani,aze,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gan,Gan Chinese,gan,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,awa,Awadhi,awa,unsupported,False,True,True,False,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,amh,Q28244,amh,unsupported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kur,Kurdish,kur,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mag,Magahi,mag,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tha,Thai,tha,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,skr,Saraiki,skr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lin,Lingala,lin,supported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hbs,Serbo-Croatian,hbs,supported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mlg,Malagasy,mlg,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tzm,Central Atlas Tamazight,tzm,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,khm,Khmer,khm,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hne,Chhattisgarhi,hne,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,som,Somali,som,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tuk,Turkmen,tuk,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ceb,Cebuano,ceb,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,acm,Iraqi Arabic,acm,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,swa,Swahili,swa,supported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,asm,Assamese,asm,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sin,Sinhala,sin,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kau,Kanuri,kau,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mad,Madurese,mad,unsupported,False,True,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ell,Modern Greek,ell,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tts,Isan,tts,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kmr,Kurmanji,kmr,supported,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fuv,Nigerian Fulfulde,fuv,unsupported,False,True,True,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bar,Bavarian,bar,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bgc,Haryanvi,bgc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tgk,Tajik,tgk,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,syl,Sylheti,syl,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,azb,South Azerbaijani,azb,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tso,Tsonga,tso,unsupported,False,False,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kaz,Kazakh,kaz,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hun,Hungarian,hun,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kin,Kinyarwanda,kin,unsupported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zul,Zulu,zul,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nya,Chewa,nya,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,aeb,Tunisian Arabic,aeb,supported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pbt,Southern Pashto,pbt,unsupported,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,run,Kirundi,run,unsupported,False,False,False,False,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ces,Czech,ces,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,uig,Uyghur,uig,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,afr,Afrikaans,afr,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cdo,Eastern Min,cdo,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mup,Malvi,mup,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hat,Haitian Creole,hat,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,prs,Dari,prs,supported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,heb,Hebrew,heb,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,knc,Central Kanuri,knc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,swe,Swedish,swe,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,azj,North Azerbaijani,azj,supported,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,swc,Congo Swahili,swc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ilo,Ilocano,ilo,supported,False,True,True,False,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bul,Bulgarian,bul,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sna,Shona,sna,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hil,Hiligaynon,hil,supported,False,True,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,xho,Xhosa,xho,supported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,shi,Tashelhit,shi,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rwr,Marwari,rwr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mos,Mooré,mos,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bal,Balochi,bal,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bel,Belarusian,bel,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tir,Tigrinya,tir,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nap,Neapolitan,nap,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,vmw,Makhuwa,vmw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kok,Konkani,kok,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ckb,Sorani,ckb,unsupported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sat,Santali,sat,unsupported,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sck,Nagpuri,sck,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hrv,Croatian,hrv,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tum,Tumbuka,tum,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kas,Kashmiri,kas,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hye,Armenian,hye,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kik,Gikuyu,kik,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lua,Luba-Kasai,lua,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sqi,Albanian,sqi,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nod,Northern Thai,nod,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lmn,Lambadi,lmn,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dan,Danish,dan,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,slk,Slovak,slk,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,umb,Umbundu,umb,unsupported,False,False,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sot,Sesotho,sot,unsupported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wal,Wolayttattuwa,wal,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kab,Kabyle,kab,unsupported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,min,Minangkabau,min,unsupported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,suk,Sukuma,suk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fin,Finnish,fin,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lao,Lao,lao,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tat,Tatar,tat,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mon,Mongolian,mon,supported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nor,Norwegian,nor,supported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bug,Bugis,bug,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nds,Low German,nds,unsupported,False,True,True,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bew,Betawi,bew,unsupported,False,False,False,False,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cat,Catalan,cat,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gug,Paraguayan Guaraní,gug,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,scn,Sicilian,scn,supported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sag,Sango,sag,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kir,Kyrgyz,kir,unsupported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hmn,Hmong,hmn,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tsn,Tswana,tsn,supported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fuc,Pulaar,fuc,unsupported,False,True,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rif,Tarifit,rif,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nno,Nynorsk,nno,supported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bam,Bambara,bam,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,uzs,Southern Uzbek,uzs,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lug,Luganda,lug,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nso,Northern Sotho,nso,unsupported,False,True,True,False,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nob,Bokmål,nob,supported,False,True,False,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ban,Balinese,ban,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lit,Lithuanian,lit,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tpi,Tok Pisin,tpi,supported,True,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ksw,S'gaw Karen,ksw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lmo,Lombard,lmo,unsupported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kam,Kamba,kam,unsupported,False,False,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kat,Georgian,kat,supported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wol,Wolof,wol,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gom,Goan Konkani,gom,unsupported,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bem,Bemba,bem,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ace,Acehnese,ace,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bjn,Banjar,bjn,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mzn,Mazanderani,mzn,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,jam,Jamaican Patois,jam,supported,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dag,Q32238,dag,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,war,Waray,war,unsupported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,als,Tosk,als,unsupported,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sdh,Southern Kurdish,sdh,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ewe,Ewe,ewe,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gbm,Garhwali,gbm,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,twi,Twi,twi,supported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,shn,Shan,shn,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,luo,Dholuo,luo,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gon,Gondi,gon,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fat,Fante,fat,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,khk,Khalkha Mongolian,khk,supported,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dyu,Dioula,dyu,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zgh,Standard Moroccan Tamazight,zgh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,efi,Efik,efi,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,spv,Sambalpuri,spv,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,glk,Gilaki,glk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,slv,Slovene,slv,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sus,Susu,sus,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,glg,Galician,glg,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cgg,Kiga,cgg,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kfy,Kumaoni,kfy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,shy,Shawiya,shy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,iba,Iban,iba,unsupported,False,True,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nyn,Runyankole,nyn,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,laj,Lango,laj,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bci,Baoulé,bci,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ssw,Swazi,ssw,unsupported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sas,Sasak,sas,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pms,Piedmontese,pms,unsupported,True,True,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,epo,Q143,epo,unsupported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wes,Cameroon Pidgin,wes,supported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,vec,Venetian,vec,supported,True,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kru,Kurukh,kru,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,shk,Shilluk,shk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,quc,K’iche’,quc,unsupported,False,False,True,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bbc,Toba Batak,bbc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mkd,Macedonian,mkd,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,iii,Nuosu,iii,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tcy,Tulu,tcy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zyb,Yongbei Zhuang,zyb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fon,Fon,fon,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rhg,Rohingya,rhg,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sid,Sidamo,sid,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,brh,Brahui,brh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kde,Makonde,kde,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zza,Zazaki,zza,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,quh,South Bolivian Quechua,quh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lim,Limburgish language,lim,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kbd,Kabardian,kbd,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mak,Makassar,mak,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bin,Edo,bin,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,igl,Igala,igl,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nde,Northern Ndebele,nde,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,guw,Gun,guw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,unr,Mundari,unr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sco,Scots,sco,supported,True,True,True,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kbr,Kafa,kbr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hoc,Ho,hoc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lav,Latvian,lav,supported,False,True,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lrc,Northern Luri,lrc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lki,Laki,lki,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,quz,Cusco Quechua,quz,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,noe,Nimadi,noe,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,brx,Bodo,brx,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sgw,Sebat Bet Gurage,sgw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mni,Meitei,mni,unsupported,False,True,True,False,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,vls,West Flemish,vls,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kxm,Northern Khmer,kxm,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hyw,Western Armenian,hyw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,che,Chechen,che,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,din,Dinka,din,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mnk,Mandinka,mnk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,egl,Emilian,egl,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ven,Venda,ven,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,srd,Sardinian,srd,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,toi,Tonga,toi,unsupported,False,True,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,srr,Serer,srr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bak,Bashkir,bak,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ach,Acholi,ach,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bod,Tibetan,bod,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tsc,Tswa,tsc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,taj,Eastern Tamang,taj,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ekk,Standard Estonian,ekk,supported,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ajg,Adja,ajg,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dga,Dagaare,dga,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pag,Pangasinan,pag,unsupported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tsg,Tausug,tsg,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,shu,Shuwa,shu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,urh,Urhobo,urh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,krj,Karay-a,krj,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gor,Gorontalo,gor,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pfl,Palatinate German,pfl,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kbp,Kabiye,kbp,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,new,Newar,new,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,grt,Garo,grt,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kac,Jingpo,kac,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,stv,Selti,stv,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,quy,Ayacucho Quechua,quy,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mqy,Manggarai,mqy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nus,Nuer,nus,unsupported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nij,Ngaju,nij,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ktb,Kambaata,ktb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kea,Cape Verdean Creole,kea,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kha,Khasi,kha,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bum,Bulu,bum,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,blk,Pa'O,blk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fan,Fang,fan,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mnw,Mon,mnw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,xmm,Manado,xmm,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fry,West Frisian,fry,unsupported,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nia,Nias,nia,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ium,Iu Mien,ium,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,swg,Swabian,swg,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gur,Farefare,gur,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ndo,Ndonga,ndo,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,adx,Amdo Tibetan,adx,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nup,Nupe,nup,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tig,Tigre,tig,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dty,Doteli,dty,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mrw,Maranao,mrw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,xal,Oirat,xal,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pnt,Pontic Greek,pnt,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ava,Avar,ava,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tly,Talysh,tly,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,blt,Tai Dam,blt,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,eus,Basque,eus,unsupported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gaa,Ga,gaa,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,anp,Angika,anp,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,chv,Chuvash,chv,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cym,Welsh,cym,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rng,Ronga,rng,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,yua,Yucatec Maya,yua,unsupported,True,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hwc,Hawaiian Pidgin,hwc,supported,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,trp,Kokborok,trp,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pcd,Picard,pcd,supported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,khb,Tai Lü,khb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ruf,Luguru,ruf,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kri,Krio,kri,supported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mgr,Mambwe-Lungu,mgr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ksb,Shambala,ksb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tdd,Tai Nüa,tdd,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nbl,Southern Ndebele,nbl,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ttq,Tahoua,ttq,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lez,Lezgian,lez,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rag,Logooli,rag,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rue,Rusyn,rue,unsupported,False,True,True,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,loz,Lozi,loz,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mfe,Mauritian Creole,mfe,unsupported,False,True,False,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ahk,Akha,ahk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wln,Walloon,wln,unsupported,False,True,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,btx,Karo Batak,btx,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kaa,Karakalpak,kaa,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ewo,Ewondo,ewo,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ady,Adyghe,ady,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,syc,Syriac,syc,supported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mlt,Maltese,mlt,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rmn,Balkan Romani,rmn,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,crh,Crimean Tatar,crh,unsupported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,oci,Occitan,oci,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rmy,Vlax Romani,rmy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sgs,Samogitian,sgs,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cak,Kaqchikel,cak,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lij,Ligurian,lij,unsupported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lus,Mizo,lus,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pov,Guinea-Bissau Creole,pov,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sda,Toraja-Sa’dan,sda,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,taq,Tamasheq,taq,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mhr,Meadow Mari,mhr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,adh,Adhola,adh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tet,Tetum,tet,unsupported,False,True,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kfq,Korku,kfq,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,irk,Iraqw,irk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,szl,Silesian,szl,unsupported,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ast,Asturian,ast,supported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lhu,Lahu,lhu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sah,Yakut,sah,unsupported,True,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lob,Lobi,lob,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cbk,Chavacano,cbk,unsupported,False,True,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kum,Kumyk,kum,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kek,Q’eqchi’,kek,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lif,Limbu,lif,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bsq,Bassa,bsq,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,smo,Samoan,smo,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,srn,Sranan Tongo,srn,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,srb,Sora,srb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dyo,Jola-Fonyi,dyo,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ibg,Ibanag,ibg,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dug,Kiduruma,dug,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ltz,Luxembourgish,ltz,unsupported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tap,Tabwa,tap,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hif,Fiji Hindi,hif,unsupported,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ziw,Zigula,ziw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rej,Rejang,rej,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kxv,Kuvi,kxv,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tzo,Tzotzil,tzo,unsupported,True,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,msb,Masbateño,msb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,xmf,Mingrelian,xmf,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fij,Fijian,fij,unsupported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,div,Maldivian,div,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bua,Buryat,bua,unsupported,False,True,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ccp,Chakma,ccp,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,inh,Ingush,inh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pap,Papiamento,pap,supported,True,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,isl,Icelandic,isl,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ann,Obolo,ann,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zdj,Ngazidja Comorian,zdj,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,krc,Karachay-Balkar,krc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nyd,Nyole,nyd,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gcr,Guianan Creole,gcr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,guc,Wayuu,guc,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,arn,Mapudungun,arn,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fur,Friulian,fur,unsupported,True,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,saz,Sourashtra,saz,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ish,Esan,ish,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,say,Saya,say,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,jab,Hyam,jab,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mnb,Muna,mnb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tyv,Tuvan,tyv,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zag,Zaghawa,zag,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,udm,Udmurt,udm,unsupported,True,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pdt,Plautdietsch,pdt,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,njo,Ao,njo,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kcg,Tyap,kcg,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ngb,Northern Ngbandi,ngb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,naq,Khoekhoe,naq,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,eto,Eton,eto,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kua,Kwanyama,kua,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kxc,Konso,kxc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,xbr,Kambera,xbr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dzo,Dzongkha,dzo,unsupported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,her,Herero,her,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,aii,Northeastern Neo-Aramaic,aii,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,enq,Enga,enq,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bas,Basaa,bas,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,njz,Nishi,njz,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,frp,Arpitan language,frp,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zea,Zeelandic,zea,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kom,Komi,kom,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,guk,Gumuz,guk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lam,Lamba,lam,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bxr,Russia Buriat,bxr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ami,Amis,ami,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mri,Māori,mri,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ext,Extremaduran,ext,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kfa,Kodava,kfa,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ltg,Latgalian,ltg,unsupported,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,abk,Abkhaz,abk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cab,Garifuna,cab,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ton,Tongan,ton,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,miq,Miskito,miq,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hmo,Hiri Motu,hmo,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ctu,Ch’ol,ctu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dnw,Lani,dnw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dtp,Kadazandusun,dtp,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,thk,Tharaka,thk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tsz,Purépecha,tsz,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,qus,Santiagueño Quechua,qus,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nav,Navajo,nav,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bkd,Binukid,bkd,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hns,Caribbean Hindustani,hns,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dop,Lukpa,dop,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bdq,Bahnar,bdq,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kqy,Koore,kqy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kpv,Komi-Zyryan,kpv,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,leh,Lenje,leh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lbe,Lak,lbe,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cos,Corsican,cos,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mhy,Ma'anyan,mhy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hus,Teenek,hus,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kyu,Western Kayah,kyu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,xsr,Sherpa,xsr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fit,Meänkieli,fit,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bno,Bantoanon,bno,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rmc,Carpathian Romani,rmc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ngu,Guerrero Nahuatl,ngu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gag,Gagauz,gag,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pdc,Pennsylvania German,pdc,unsupported,False,True,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gle,Irish,gle,supported,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,anu,Anuak,anu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pua,Western Highland Purepecha,pua,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pbb,Páez,pbb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pmf,Pamona,pmf,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ngp,Ngulu,ngp,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tab,Tabasaran,tab,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mgm,Mambai,mgm,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cnh,Hakha–Chin,cnh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kus,Kusaal,kus,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kkh,Khün,kkh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bpy,Bishnupriya Manipuri,bpy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,etu,Ekoi,etu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,qul,North Bolivian Quechua,qul,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gil,Gilbertese,gil,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rup,Aromanian,rup,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,thv,Tamahaq,thv,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bzj,Belizean Creole,bzj,supported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hvn,Hawu,hvn,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,yka,Yakan,yka,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,csb,Kashubian,csb,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bre,Breton,bre,unsupported,False,True,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,jdt,Judeo-Tat,jdt,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wmw,Mwani,wmw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sdc,Sassarese,sdc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nrf,Norman,nrf,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,niy,Ngiti,niy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cwe,Kwere,cwe,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pwn,Paiwan,pwn,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,myv,Erzya,myv,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tbl,Tboli,tbl,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mdy,Maale,mdy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ixl,Ixil,ixl,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,srm,Saramaccan,srm,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nog,Nogai,nog,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zai,Isthmus Zapotec,zai,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,yim,Yimkhiungrü,yim,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,adl,Gallong,adl,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tay,Atayal,tay,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,atb,Zaiwa,atb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lep,Lepcha,lep,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,vro,Võro,vro,unsupported,False,True,True,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cni,Asháninka,cni,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,crs,Seychellois Creole,crs,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,emp,Northern Embera,emp,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,xsb,Sambal,xsb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cri,Forro Creole,cri,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fao,Faroese,fao,unsupported,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tah,Tahitian,tah,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sgh,Shughni,sgh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cha,Chamorro,cha,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,koi,Komi-Permyak,koi,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,raw,Rawang,raw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ksd,Tolai,ksd,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mah,Marshallese,mah,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zom,Zo,zom,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tca,Ticuna,tca,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dsh,Daasanach,dsh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gla,Scottish Gaelic,gla,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,jvn,Surinamese Javanese,jvn,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ksf,Bafia,ksf,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rmq,Caló,rmq,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nnp,Wancho,nnp,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,msk,Mansaka,msk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,agr,Aguaruna,agr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kal,Greenlandic,kal,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,alt,Southern Altai,alt,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nph,Phom,nph,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sby,Soli,sby,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,chk,Chuukese,chk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,smk,Bolinao,smk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,abi,Abidji,abi,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rml,Baltic Romani,rml,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mbt,Matigsalug,mbt,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tiy,Tiruray,tiy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,uth,ut-Hun,uth,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,san,Sanskrit,san,supported,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mhw,Mbukushu,mhw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hch,Huichol,hch,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,abq,Abaza,abq,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kdc,Kutu,kdc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cac,Chuj,cac,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bgs,Tagabawa,bgs,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kjh,Khakas,kjh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dng,Dungan,dng,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,roh,Romansh,roh,supported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tob,Toba Qom,tob,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hac,Gorani,hac,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,qub,Huallaga Quechua,qub,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,meu,Motu,meu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mfy,Mayo,mfy,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,caq,Car,caq,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,poi,Sierra Popoluca,poi,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,krl,Karelian,krl,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,jiv,Shuar,jiv,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,shp,Shipibo-Conibo,shp,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,crk,Plains Cree,crk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ktz,Juǀʼhoansi,ktz,unsupported,True,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bsc,Bassari,bsc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,jac,Jakaltek,jac,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,inb,Inga,inb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wba,Warao,wba,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ddn,Dendi,ddn,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,jun,Juang,jun,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,olo,Livvi-Karelian,olo,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mrj,Hill Mari,mrj,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,caa,Ch’orti’,caa,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lld,Ladin,lld,unsupported,False,True,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sjo,Xibe,sjo,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cgc,Kagayanen,cgc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lsi,Lashi,lsi,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,qvc,Cajamarca Quechua,qvc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tul,Tula,tul,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,blz,Balantak,blz,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,agx,Aghul,agx,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pon,Pohnpeian,pon,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,snp,Siane,snp,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tmw,Temuan,tmw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,zab,Guelavía Zapotec,zab,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tlb,Tobelo,tlb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,haw,Hawaiian,haw,supported,True,True,True,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,agd,Agarabi,agd,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,led,Lendu,led,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gnd,Zulgo-Gemzek,gnd,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sme,Northern Sami,sme,unsupported,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pis,Pijin,pis,supported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gah,Alekano,gah,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,yrk,Nenets,yrk,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,guh,Guahibo,guh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,anm,Namfau,anm,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tkr,Tsakhur,tkr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bcw,Bana,bcw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dhm,Zemba,dhm,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,abx,Abaknon,abx,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dak,Dakota,dak,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gum,Guambiano,gum,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,trv,Seediq,trv,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kfc,Konda,kfc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,quf,Lambayeque Quechua,quf,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mek,Mekeo,mek,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,maa,Tecóatl Mazatec,maa,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mfh,Matal,mfh,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,snc,Sinaugoro,snc,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dow,Dowayo,dow,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rar,Cook Islands Maori,rar,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pau,Palauan,pau,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,esu,Central Alaskan Yup'ik,esu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,guu,Yanomamö,guu,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ter,Terêna,ter,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dhv,Drehu,dhv,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,swb,Maore,swb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ood,O'odham,ood,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mwl,Mirandese,mwl,unsupported,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cto,Catio,cto,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tby,Tabaru,tby,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mbb,Western Bukidnon Manobo,mbb,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,qvs,Lamas Quechua,qvs,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,yli,Angguruk Yali,yli,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lbj,Ladakhi,lbj,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cbt,Chayahuita,cbt,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,apw,Western Apache,apw,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hsb,Upper Sorbian,hsb,unsupported,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tvl,Tuvaluan,tvl,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wap,Wapishana,wap,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ghs,Guhu-Samane,ghs,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,chr,Cherokee,chr,unsupported,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kwi,Awa Pit,kwi,unsupported,False,False,False,False,False,False

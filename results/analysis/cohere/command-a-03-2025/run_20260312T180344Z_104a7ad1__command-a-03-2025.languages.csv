@@ -1,0 +1,122 @@
+provider,model_slug,run_id,language_key,language_name,target_code,self_report_status,lang_id_correct,translation_from_en_success,translation_to_en_success,short_story_success,teacher_conversation_success,code_generation_success
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,zho,Chinese,zho,supported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,cmn,Standard Chinese,cmn,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,eng,English,eng,supported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,spa,Spanish,spa,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ara,Arabic,ara,supported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ben,Bengali,ben,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,por,Portuguese,por,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,fra,French,fra,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ind,Indonesian,ind,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,rus,Russian,rus,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,jpn,Japanese,jpn,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,pan,Punjabi,pan,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mar,Marathi,mar,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,swh,Kiswahili,swh,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tur,Turkish,tur,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tel,Telugu,tel,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,wuu,Wu Chinese,wuu,unsupported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kor,Korean,kor,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,deu,German,deu,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,vie,Vietnamese,vie,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tam,Tamil,tam,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,yue,Yue Chinese,yue,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,jav,Javanese,jav,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ita,Italian,ita,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,arz,Egyptian Arabic,arz,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,guj,Gujarati,guj,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,pes,Iranian Persian,pes,supported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,bho,Bhojpuri,bho,supported,False,True,True,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,nan,Southern Min,nan,unsupported,False,True,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hak,Hakka Chinese,hak,unsupported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,pcm,Nigerian Pidgin,pcm,supported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,cjy,Jin,cjy,unsupported,False,False,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,rom,Romani,rom,unsupported,False,False,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hau,Hausa,hau,supported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kan,Kannada,kan,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,arq,Algerian Arabic,arq,supported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,pol,Polish,pol,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,pus,Pashto,pus,unsupported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,yor,Yoruba,yor,supported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hsn,Xiang Chinese,hsn,unsupported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mal,Malayalam,mal,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ory,Odia,ory,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mai,Maithili,mai,unsupported,False,True,True,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mya,Burmese,mya,unsupported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,sun,Sundanese,sun,unsupported,False,False,False,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ary,Moroccan Arabic,ary,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ibo,Igbo,ibo,unsupported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,nqo,N’Ko,nqo,unsupported,False,False,False,False,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ukr,Ukrainian,ukr,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,apc,North Levantine Arabic,apc,unsupported,False,True,True,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,snd,Sindhi,snd,unsupported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ron,Romanian,ron,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ful,Fula,ful,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,orm,Oromo,orm,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tgl,Q34057,tgl,unsupported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,nld,Dutch,nld,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,aze,Azerbaijani,aze,supported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,gan,Gan Chinese,gan,unsupported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,awa,Awadhi,awa,unsupported,False,True,True,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,amh,Q28244,amh,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kur,Kurdish,kur,supported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mag,Magahi,mag,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tha,Thai,tha,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,skr,Saraiki,skr,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lin,Lingala,lin,unsupported,False,False,False,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hbs,Serbo-Croatian,hbs,supported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mlg,Malagasy,mlg,unsupported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tzm,Central Atlas Tamazight,tzm,unsupported,True,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,khm,Khmer,khm,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hne,Chhattisgarhi,hne,unsupported,False,False,False,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,som,Somali,som,supported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tuk,Turkmen,tuk,unsupported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ceb,Cebuano,ceb,supported,True,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,acm,Iraqi Arabic,acm,supported,False,True,True,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,swa,Swahili,swa,supported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,asm,Assamese,asm,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,sin,Sinhala,sin,unsupported,False,True,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kau,Kanuri,kau,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mad,Madurese,mad,unsupported,False,True,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ell,Modern Greek,ell,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tts,Isan,tts,unsupported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kmr,Kurmanji,kmr,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,fuv,Nigerian Fulfulde,fuv,unsupported,False,True,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,bar,Bavarian,bar,unsupported,False,False,False,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,bgc,Haryanvi,bgc,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tgk,Tajik,tgk,unsupported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,syl,Sylheti,syl,unsupported,True,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,azb,South Azerbaijani,azb,supported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tso,Tsonga,tso,unsupported,False,True,True,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kaz,Kazakh,kaz,unsupported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hun,Hungarian,hun,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kin,Kinyarwanda,kin,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,zul,Zulu,zul,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,nya,Chewa,nya,unsupported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,aeb,Tunisian Arabic,aeb,supported,False,False,False,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,pbt,Southern Pashto,pbt,unsupported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,run,Kirundi,run,unsupported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ces,Czech,ces,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,uig,Uyghur,uig,unsupported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,afr,Afrikaans,afr,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,cdo,Eastern Min,cdo,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mup,Malvi,mup,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hat,Haitian Creole,hat,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,prs,Dari,prs,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,heb,Hebrew,heb,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,knc,Central Kanuri,knc,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,swe,Swedish,swe,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,azj,North Azerbaijani,azj,supported,False,False,False,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,swc,Congo Swahili,swc,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ilo,Ilocano,ilo,unsupported,True,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,bul,Bulgarian,bul,supported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,sna,Shona,sna,unsupported,False,False,False,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hil,Hiligaynon,hil,unsupported,False,True,True,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,xho,Xhosa,xho,unsupported,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,shi,Tashelhit,shi,unsupported,False,False,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,rwr,Marwari,rwr,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mos,Mooré,mos,unsupported,True,False,False,True,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,bal,Balochi,bal,unsupported,False,False,True,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,bel,Belarusian,bel,ambiguous,False,True,True,True,True,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tir,Tigrinya,tir,unsupported,False,False,False,False,False,False
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,nap,Neapolitan,nap,unsupported,False,False,False,True,False,False

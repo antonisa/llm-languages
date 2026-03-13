@@ -1,0 +1,65 @@
+provider,model_slug,run_id,language_key,language_name,task_id,target_language_match_strict
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,wuu,Wu Chinese,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,yue,Yue Chinese,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,yue,Yue Chinese,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,jav,Javanese,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,jav,Javanese,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,nan,Southern Min,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hak,Hakka Chinese,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kan,Kannada,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kan,Kannada,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,pus,Pashto,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hsn,Xiang Chinese,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ory,Odia,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ory,Odia,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mai,Maithili,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mai,Maithili,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mya,Burmese,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,sun,Sundanese,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ibo,Igbo,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,apc,North Levantine Arabic,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,apc,North Levantine Arabic,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,snd,Sindhi,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tgl,Q34057,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,gan,Gan Chinese,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,awa,Awadhi,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,awa,Awadhi,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,amh,Q28244,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,amh,Q28244,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lin,Lingala,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mlg,Malagasy,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,khm,Khmer,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,khm,Khmer,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hne,Chhattisgarhi,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tuk,Turkmen,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,asm,Assamese,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,asm,Assamese,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,sin,Sinhala,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,sin,Sinhala,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mad,Madurese,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tts,Isan,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kmr,Kurmanji,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kmr,Kurmanji,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,fuv,Nigerian Fulfulde,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,bar,Bavarian,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tgk,Tajik,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tso,Tsonga,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,tso,Tsonga,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kaz,Kazakh,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kin,Kinyarwanda,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,kin,Kinyarwanda,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,zul,Zulu,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,zul,Zulu,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,nya,Chewa,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,pbt,Southern Pashto,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,run,Kirundi,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,uig,Uyghur,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ilo,Ilocano,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,ilo,Ilocano,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,sna,Shona,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hil,Hiligaynon,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,hil,Hiligaynon,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,xho,Xhosa,translation_from_en,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,xho,Xhosa,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,mos,Mooré,short_story,True
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,nap,Neapolitan,short_story,True

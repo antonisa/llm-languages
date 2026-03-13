@@ -226,6 +226,40 @@ python3 scripts/analyze_runs.py
 
 Outputs are written under `results/analysis/`.
 
+Recommended full analysis command (prefers combined runs when present):
+
+```bash
+python3 scripts/analyze_runs.py --run-scope latest-prefer-combined
+```
+
+Useful analysis flags:
+
+- `--coverage-csv data/clean_samples/final_language_coverage.csv`
+- `--results-filter-provider openai`
+- `--results-filter-model gpt-4.1-mini`
+- `--glotlid-model-path data/models/glotlid_model.bin`
+- `--glotlid-repo cis-lmu/glotlid --glotlid-filename model.bin`
+- `--charts-dir results/analysis/visualizations`
+
+New analysis outputs per model/run include:
+
+- `*.task_metrics.csv` (task-level raw counts + percentages)
+- `*.task_language_lists.csv` (performed/refused language lists)
+- `*.task_language_activity.csv` (per-language/per-task frequencies)
+- `charts/*.png` or custom `--charts-dir` PNGs (bar charts for performed vs refused language counts)
+
+Cross-model comparison charts:
+
+```bash
+python3 scripts/plot_task_model_comparisons.py \
+  --task-metrics-csv results/analysis/task_metrics_all_models.csv \
+  --out-dir results/analysis/visualizations/aggregate
+```
+
+Official supported-language reference for model claims used in analysis:
+
+- `configs/model_official_language_support.yaml` (normalized as `{name, code}` with project-style codes)
+
 ## Extension Guide
 
 ### Add a new task

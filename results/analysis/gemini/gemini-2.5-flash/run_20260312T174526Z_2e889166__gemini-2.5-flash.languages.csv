@@ -1,0 +1,626 @@
+provider,model_slug,run_id,language_key,language_name,target_code,self_report_status,lang_id_correct,translation_from_en_success,translation_to_en_success,short_story_success,teacher_conversation_success,code_generation_success
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zho,Chinese,zho,supported,False,True,True,False,False,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cmn,Standard Chinese,cmn,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,eng,English,eng,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,spa,Spanish,spa,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ara,Arabic,ara,supported,False,True,True,False,False,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ben,Bengali,ben,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,por,Portuguese,por,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fra,French,fra,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ind,Indonesian,ind,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rus,Russian,rus,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,jpn,Japanese,jpn,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pan,Punjabi,pan,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mar,Marathi,mar,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,swh,Kiswahili,swh,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tur,Turkish,tur,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tel,Telugu,tel,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kor,Korean,kor,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,wuu,Wu Chinese,wuu,unsupported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,deu,German,deu,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,vie,Vietnamese,vie,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tam,Tamil,tam,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,yue,Yue Chinese,yue,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,jav,Javanese,jav,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ita,Italian,ita,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,arz,Egyptian Arabic,arz,supported,False,True,True,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,guj,Gujarati,guj,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pes,Iranian Persian,pes,supported,False,True,True,False,False,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bho,Bhojpuri,bho,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nan,Southern Min,nan,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hak,Hakka Chinese,hak,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pcm,Nigerian Pidgin,pcm,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cjy,Jin,cjy,unsupported,False,False,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rom,Romani,rom,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hau,Hausa,hau,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kan,Kannada,kan,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,arq,Algerian Arabic,arq,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pol,Polish,pol,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pus,Pashto,pus,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,yor,Yoruba,yor,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hsn,Xiang Chinese,hsn,unsupported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mal,Malayalam,mal,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ory,Odia,ory,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mai,Maithili,mai,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mya,Burmese,mya,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sun,Sundanese,sun,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ary,Moroccan Arabic,ary,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ibo,Igbo,ibo,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ukr,Ukrainian,ukr,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nqo,N’Ko,nqo,unsupported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,apc,North Levantine Arabic,apc,supported,False,True,True,True,False,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,snd,Sindhi,snd,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ron,Romanian,ron,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ful,Fula,ful,supported,False,False,False,False,False,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,orm,Oromo,orm,supported,False,False,False,False,False,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tgl,Q34057,tgl,unsupported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nld,Dutch,nld,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,aze,Azerbaijani,aze,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,awa,Awadhi,awa,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gan,Gan Chinese,gan,unsupported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,amh,Q28244,amh,unsupported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kur,Kurdish,kur,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mag,Magahi,mag,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tha,Thai,tha,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,skr,Saraiki,skr,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lin,Lingala,lin,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hbs,Serbo-Croatian,hbs,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mlg,Malagasy,mlg,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,khm,Khmer,khm,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tzm,Central Atlas Tamazight,tzm,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hne,Chhattisgarhi,hne,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,som,Somali,som,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tuk,Turkmen,tuk,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ceb,Cebuano,ceb,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,acm,Iraqi Arabic,acm,supported,False,True,True,False,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,swa,Swahili,swa,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,asm,Assamese,asm,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sin,Sinhala,sin,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kau,Kanuri,kau,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mad,Madurese,mad,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ell,Modern Greek,ell,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kmr,Kurmanji,kmr,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tts,Isan,tts,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fuv,Nigerian Fulfulde,fuv,unsupported,False,True,True,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bar,Bavarian,bar,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tgk,Tajik,tgk,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bgc,Haryanvi,bgc,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,syl,Sylheti,syl,supported,True,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,azb,South Azerbaijani,azb,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tso,Tsonga,tso,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kaz,Kazakh,kaz,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hun,Hungarian,hun,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kin,Kinyarwanda,kin,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zul,Zulu,zul,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nya,Chewa,nya,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,aeb,Tunisian Arabic,aeb,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pbt,Southern Pashto,pbt,unsupported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,run,Kirundi,run,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ces,Czech,ces,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,uig,Uyghur,uig,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,afr,Afrikaans,afr,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hat,Haitian Creole,hat,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cdo,Eastern Min,cdo,unsupported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,prs,Dari,prs,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mup,Malvi,mup,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,heb,Hebrew,heb,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,swe,Swedish,swe,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,knc,Central Kanuri,knc,unsupported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,azj,North Azerbaijani,azj,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ilo,Ilocano,ilo,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,swc,Congo Swahili,swc,unsupported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bul,Bulgarian,bul,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sna,Shona,sna,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hil,Hiligaynon,hil,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,xho,Xhosa,xho,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,shi,Tashelhit,shi,supported,True,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rwr,Marwari,rwr,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mos,Mooré,mos,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bal,Balochi,bal,supported,True,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bel,Belarusian,bel,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tir,Tigrinya,tir,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nap,Neapolitan,nap,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kok,Konkani,kok,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,vmw,Makhuwa,vmw,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ckb,Sorani,ckb,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sat,Santali,sat,supported,True,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sck,Nagpuri,sck,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hrv,Croatian,hrv,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tum,Tumbuka,tum,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kas,Kashmiri,kas,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hye,Armenian,hye,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kik,Gikuyu,kik,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lua,Luba-Kasai,lua,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sqi,Albanian,sqi,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dan,Danish,dan,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nod,Northern Thai,nod,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lmn,Lambadi,lmn,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,slk,Slovak,slk,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,umb,Umbundu,umb,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sot,Sesotho,sot,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,wal,Wolayttattuwa,wal,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kab,Kabyle,kab,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,min,Minangkabau,min,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fin,Finnish,fin,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,suk,Sukuma,suk,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lao,Lao,lao,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tat,Tatar,tat,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mon,Mongolian,mon,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nor,Norwegian,nor,supported,False,False,False,False,False,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bug,Bugis,bug,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nds,Low German,nds,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bew,Betawi,bew,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cat,Catalan,cat,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gug,Paraguayan Guaraní,gug,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sag,Sango,sag,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,scn,Sicilian,scn,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kir,Kyrgyz,kir,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hmn,Hmong,hmn,supported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tsn,Tswana,tsn,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fuc,Pulaar,fuc,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rif,Tarifit,rif,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nno,Nynorsk,nno,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bam,Bambara,bam,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lug,Luganda,lug,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,uzs,Southern Uzbek,uzs,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nso,Northern Sotho,nso,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nob,Bokmål,nob,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ban,Balinese,ban,supported,True,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lit,Lithuanian,lit,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tpi,Tok Pisin,tpi,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lmo,Lombard,lmo,supported,True,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ksw,S'gaw Karen,ksw,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kam,Kamba,kam,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kat,Georgian,kat,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,wol,Wolof,wol,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bem,Bemba,bem,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gom,Goan Konkani,gom,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ace,Acehnese,ace,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bjn,Banjar,bjn,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mzn,Mazanderani,mzn,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,jam,Jamaican Patois,jam,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,war,Waray,war,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dag,Q32238,dag,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,als,Tosk,als,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sdh,Southern Kurdish,sdh,supported,False,True,True,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ewe,Ewe,ewe,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gbm,Garhwali,gbm,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,twi,Twi,twi,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,shn,Shan,shn,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,luo,Dholuo,luo,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fat,Fante,fat,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,khk,Khalkha Mongolian,khk,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gon,Gondi,gon,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dyu,Dioula,dyu,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zgh,Standard Moroccan Tamazight,zgh,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,efi,Efik,efi,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,spv,Sambalpuri,spv,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,slv,Slovene,slv,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,glk,Gilaki,glk,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,glg,Galician,glg,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sus,Susu,sus,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,shy,Shawiya,shy,supported,False,False,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cgg,Kiga,cgg,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kfy,Kumaoni,kfy,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,iba,Iban,iba,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nyn,Runyankole,nyn,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ssw,Swazi,ssw,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,laj,Lango,laj,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bci,Baoulé,bci,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,epo,Q143,epo,unsupported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pms,Piedmontese,pms,unsupported,True,True,True,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sas,Sasak,sas,unsupported,True,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,wes,Cameroon Pidgin,wes,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,vec,Venetian,vec,supported,True,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,quc,K’iche’,quc,supported,False,True,True,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kru,Kurukh,kru,supported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,shk,Shilluk,shk,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bbc,Toba Batak,bbc,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mkd,Macedonian,mkd,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,iii,Nuosu,iii,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tcy,Tulu,tcy,supported,True,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zyb,Yongbei Zhuang,zyb,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fon,Fon,fon,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rhg,Rohingya,rhg,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sid,Sidamo,sid,unsupported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,brh,Brahui,brh,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kde,Makonde,kde,unsupported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zza,Zazaki,zza,supported,True,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,quh,South Bolivian Quechua,quh,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lim,Limburgish language,lim,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kbd,Kabardian,kbd,supported,True,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mak,Makassar,mak,supported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,igl,Igala,igl,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nde,Northern Ndebele,nde,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bin,Edo,bin,unsupported,True,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,guw,Gun,guw,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,unr,Mundari,unr,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sco,Scots,sco,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lav,Latvian,lav,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kbr,Kafa,kbr,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hoc,Ho,hoc,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,quz,Cusco Quechua,quz,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,noe,Nimadi,noe,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lrc,Northern Luri,lrc,unsupported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lki,Laki,lki,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,brx,Bodo,brx,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mni,Meitei,mni,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sgw,Sebat Bet Gurage,sgw,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,vls,West Flemish,vls,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hyw,Western Armenian,hyw,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kxm,Northern Khmer,kxm,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,che,Chechen,che,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,din,Dinka,din,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mnk,Mandinka,mnk,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ven,Venda,ven,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,egl,Emilian,egl,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,srd,Sardinian,srd,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,toi,Tonga,toi,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,srr,Serer,srr,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bak,Bashkir,bak,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ach,Acholi,ach,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bod,Tibetan,bod,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tsc,Tswa,tsc,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ekk,Standard Estonian,ekk,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,taj,Eastern Tamang,taj,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dga,Dagaare,dga,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ajg,Adja,ajg,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pag,Pangasinan,pag,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tsg,Tausug,tsg,supported,True,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,shu,Shuwa,shu,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,urh,Urhobo,urh,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,krj,Karay-a,krj,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gor,Gorontalo,gor,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kbp,Kabiye,kbp,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pfl,Palatinate German,pfl,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,new,Newar,new,supported,True,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kac,Jingpo,kac,supported,True,False,False,True,False,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,grt,Garo,grt,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,stv,Selti,stv,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,quy,Ayacucho Quechua,quy,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mqy,Manggarai,mqy,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nus,Nuer,nus,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kea,Cape Verdean Creole,kea,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ktb,Kambaata,ktb,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nij,Ngaju,nij,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kha,Khasi,kha,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bum,Bulu,bum,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fan,Fang,fan,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,blk,Pa'O,blk,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,xmm,Manado,xmm,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fry,West Frisian,fry,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mnw,Mon,mnw,supported,True,True,True,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,swg,Swabian,swg,unsupported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nia,Nias,nia,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ium,Iu Mien,ium,unsupported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,adx,Amdo Tibetan,adx,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ndo,Ndonga,ndo,unsupported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gur,Farefare,gur,unsupported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tig,Tigre,tig,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nup,Nupe,nup,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mrw,Maranao,mrw,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dty,Doteli,dty,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,xal,Oirat,xal,supported,True,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pnt,Pontic Greek,pnt,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ava,Avar,ava,unsupported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tly,Talysh,tly,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,eus,Basque,eus,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,blt,Tai Dam,blt,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,anp,Angika,anp,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,chv,Chuvash,chv,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cym,Welsh,cym,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gaa,Ga,gaa,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rng,Ronga,rng,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hwc,Hawaiian Pidgin,hwc,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,trp,Kokborok,trp,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,yua,Yucatec Maya,yua,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pcd,Picard,pcd,unsupported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kri,Krio,kri,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ruf,Luguru,ruf,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,khb,Tai Lü,khb,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mgr,Mambwe-Lungu,mgr,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nbl,Southern Ndebele,nbl,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ksb,Shambala,ksb,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tdd,Tai Nüa,tdd,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lez,Lezgian,lez,supported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ttq,Tahoua,ttq,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,loz,Lozi,loz,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rag,Logooli,rag,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rue,Rusyn,rue,supported,False,True,True,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mfe,Mauritian Creole,mfe,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ahk,Akha,ahk,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,wln,Walloon,wln,supported,False,True,True,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kaa,Karakalpak,kaa,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,btx,Karo Batak,btx,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ady,Adyghe,ady,supported,True,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,syc,Syriac,syc,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ewo,Ewondo,ewo,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mlt,Maltese,mlt,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,crh,Crimean Tatar,crh,supported,True,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rmn,Balkan Romani,rmn,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,oci,Occitan,oci,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rmy,Vlax Romani,rmy,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cak,Kaqchikel,cak,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sgs,Samogitian,sgs,unsupported,False,True,True,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lij,Ligurian,lij,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lus,Mizo,lus,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pov,Guinea-Bissau Creole,pov,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,taq,Tamasheq,taq,supported,False,False,False,True,False,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sda,Toraja-Sa’dan,sda,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mhr,Meadow Mari,mhr,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,adh,Adhola,adh,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tet,Tetum,tet,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kfq,Korku,kfq,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,irk,Iraqw,irk,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ast,Asturian,ast,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,szl,Silesian,szl,unsupported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lhu,Lahu,lhu,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sah,Yakut,sah,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cbk,Chavacano,cbk,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lob,Lobi,lob,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kum,Kumyk,kum,supported,True,True,True,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kek,Q’eqchi’,kek,unsupported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,smo,Samoan,smo,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lif,Limbu,lif,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bsq,Bassa,bsq,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,srn,Sranan Tongo,srn,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,srb,Sora,srb,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ibg,Ibanag,ibg,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dyo,Jola-Fonyi,dyo,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ltz,Luxembourgish,ltz,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dug,Kiduruma,dug,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hif,Fiji Hindi,hif,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tap,Tabwa,tap,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rej,Rejang,rej,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ziw,Zigula,ziw,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,msb,Masbateño,msb,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kxv,Kuvi,kxv,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,xmf,Mingrelian,xmf,supported,False,True,True,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tzo,Tzotzil,tzo,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fij,Fijian,fij,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,div,Maldivian,div,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bua,Buryat,bua,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,inh,Ingush,inh,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ccp,Chakma,ccp,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pap,Papiamento,pap,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,isl,Icelandic,isl,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ann,Obolo,ann,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zdj,Ngazidja Comorian,zdj,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nyd,Nyole,nyd,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,krc,Karachay-Balkar,krc,supported,True,True,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gcr,Guianan Creole,gcr,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,arn,Mapudungun,arn,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fur,Friulian,fur,unsupported,True,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,guc,Wayuu,guc,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,say,Saya,say,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,saz,Sourashtra,saz,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ish,Esan,ish,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tyv,Tuvan,tyv,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,jab,Hyam,jab,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mnb,Muna,mnb,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zag,Zaghawa,zag,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,udm,Udmurt,udm,unsupported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pdt,Plautdietsch,pdt,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,njo,Ao,njo,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kcg,Tyap,kcg,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ngb,Northern Ngbandi,ngb,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,naq,Khoekhoe,naq,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kua,Kwanyama,kua,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,eto,Eton,eto,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dzo,Dzongkha,dzo,supported,False,False,False,True,False,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,xbr,Kambera,xbr,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kxc,Konso,kxc,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,her,Herero,her,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bas,Basaa,bas,unsupported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,aii,Northeastern Neo-Aramaic,aii,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,enq,Enga,enq,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,frp,Arpitan language,frp,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kom,Komi,kom,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,njz,Nishi,njz,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zea,Zeelandic,zea,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bxr,Russia Buriat,bxr,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,guk,Gumuz,guk,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lam,Lamba,lam,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ami,Amis,ami,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mri,Māori,mri,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kfa,Kodava,kfa,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ext,Extremaduran,ext,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ltg,Latgalian,ltg,supported,False,True,True,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,abk,Abkhaz,abk,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cab,Garifuna,cab,unsupported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ton,Tongan,ton,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hmo,Hiri Motu,hmo,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,miq,Miskito,miq,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ctu,Ch’ol,ctu,unsupported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dtp,Kadazandusun,dtp,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dnw,Lani,dnw,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tsz,Purépecha,tsz,unsupported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,thk,Tharaka,thk,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nav,Navajo,nav,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,qus,Santiagueño Quechua,qus,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bkd,Binukid,bkd,unsupported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hns,Caribbean Hindustani,hns,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kqy,Koore,kqy,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dop,Lukpa,dop,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bdq,Bahnar,bdq,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kpv,Komi-Zyryan,kpv,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,leh,Lenje,leh,unsupported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cos,Corsican,cos,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lbe,Lak,lbe,unsupported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hus,Teenek,hus,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mhy,Ma'anyan,mhy,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kyu,Western Kayah,kyu,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fit,Meänkieli,fit,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,xsr,Sherpa,xsr,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bno,Bantoanon,bno,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ngu,Guerrero Nahuatl,ngu,unsupported,False,False,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rmc,Carpathian Romani,rmc,unsupported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gag,Gagauz,gag,supported,False,True,True,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pdc,Pennsylvania German,pdc,supported,False,True,True,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gle,Irish,gle,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,anu,Anuak,anu,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pua,Western Highland Purepecha,pua,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pbb,Páez,pbb,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pmf,Pamona,pmf,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ngp,Ngulu,ngp,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tab,Tabasaran,tab,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mgm,Mambai,mgm,unsupported,False,False,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kkh,Khün,kkh,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bpy,Bishnupriya Manipuri,bpy,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cnh,Hakha–Chin,cnh,unsupported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kus,Kusaal,kus,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gil,Gilbertese,gil,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,etu,Ekoi,etu,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,qul,North Bolivian Quechua,qul,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rup,Aromanian,rup,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bzj,Belizean Creole,bzj,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,thv,Tamahaq,thv,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hvn,Hawu,hvn,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,yka,Yakan,yka,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bre,Breton,bre,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,csb,Kashubian,csb,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,jdt,Judeo-Tat,jdt,unsupported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,wmw,Mwani,wmw,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sdc,Sassarese,sdc,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nrf,Norman,nrf,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,myv,Erzya,myv,unsupported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,niy,Ngiti,niy,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cwe,Kwere,cwe,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tbl,Tboli,tbl,supported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pwn,Paiwan,pwn,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mdy,Maale,mdy,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ixl,Ixil,ixl,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nog,Nogai,nog,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,srm,Saramaccan,srm,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,yim,Yimkhiungrü,yim,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zai,Isthmus Zapotec,zai,unsupported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,adl,Gallong,adl,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lep,Lepcha,lep,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tay,Atayal,tay,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,atb,Zaiwa,atb,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,vro,Võro,vro,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,crs,Seychellois Creole,crs,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cni,Asháninka,cni,unsupported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,emp,Northern Embera,emp,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,xsb,Sambal,xsb,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fao,Faroese,fao,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cri,Forro Creole,cri,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tah,Tahitian,tah,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cha,Chamorro,cha,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sgh,Shughni,sgh,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,koi,Komi-Permyak,koi,supported,False,True,True,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ksd,Tolai,ksd,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mah,Marshallese,mah,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,raw,Rawang,raw,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zom,Zo,zom,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gla,Scottish Gaelic,gla,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tca,Ticuna,tca,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dsh,Daasanach,dsh,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,jvn,Surinamese Javanese,jvn,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ksf,Bafia,ksf,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rmq,Caló,rmq,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nnp,Wancho,nnp,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kal,Greenlandic,kal,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,msk,Mansaka,msk,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,agr,Aguaruna,agr,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,alt,Southern Altai,alt,unsupported,True,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,nph,Phom,nph,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sby,Soli,sby,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,chk,Chuukese,chk,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,smk,Bolinao,smk,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,abi,Abidji,abi,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rml,Baltic Romani,rml,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mbt,Matigsalug,mbt,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,uth,ut-Hun,uth,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,san,Sanskrit,san,supported,False,False,False,True,True,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tiy,Tiruray,tiy,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,abq,Abaza,abq,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mhw,Mbukushu,mhw,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hch,Huichol,hch,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kdc,Kutu,kdc,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cac,Chuj,cac,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kjh,Khakas,kjh,supported,False,True,True,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bgs,Tagabawa,bgs,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dng,Dungan,dng,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,roh,Romansh,roh,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tob,Toba Qom,tob,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,meu,Motu,meu,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hac,Gorani,hac,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,qub,Huallaga Quechua,qub,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,caq,Car,caq,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mfy,Mayo,mfy,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,krl,Karelian,krl,unsupported,False,True,True,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,poi,Sierra Popoluca,poi,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,jiv,Shuar,jiv,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,shp,Shipibo-Conibo,shp,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,crk,Plains Cree,crk,supported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ktz,Juǀʼhoansi,ktz,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bsc,Bassari,bsc,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,jac,Jakaltek,jac,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,inb,Inga,inb,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,jun,Juang,jun,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,wba,Warao,wba,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ddn,Dendi,ddn,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,olo,Livvi-Karelian,olo,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mrj,Hill Mari,mrj,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,caa,Ch’orti’,caa,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lld,Ladin,lld,supported,True,True,True,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sjo,Xibe,sjo,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cgc,Kagayanen,cgc,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lsi,Lashi,lsi,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,qvc,Cajamarca Quechua,qvc,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tul,Tula,tul,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,blz,Balantak,blz,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pon,Pohnpeian,pon,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tmw,Temuan,tmw,supported,False,True,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,agx,Aghul,agx,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,snp,Siane,snp,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,zab,Guelavía Zapotec,zab,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tlb,Tobelo,tlb,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,haw,Hawaiian,haw,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,agd,Agarabi,agd,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sme,Northern Sami,sme,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gnd,Zulgo-Gemzek,gnd,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,led,Lendu,led,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pis,Pijin,pis,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,yrk,Nenets,yrk,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gah,Alekano,gah,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,guh,Guahibo,guh,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,anm,Namfau,anm,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bcw,Bana,bcw,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dhm,Zemba,dhm,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tkr,Tsakhur,tkr,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,abx,Abaknon,abx,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dak,Dakota,dak,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gum,Guambiano,gum,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kfc,Konda,kfc,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,trv,Seediq,trv,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,quf,Lambayeque Quechua,quf,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mek,Mekeo,mek,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,maa,Tecóatl Mazatec,maa,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mfh,Matal,mfh,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rar,Cook Islands Maori,rar,supported,True,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,snc,Sinaugoro,snc,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pau,Palauan,pau,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dow,Dowayo,dow,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,esu,Central Alaskan Yup'ik,esu,unsupported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,guu,Yanomamö,guu,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ter,Terêna,ter,unsupported,False,False,False,False,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ood,O'odham,ood,supported,False,True,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,dhv,Drehu,dhv,supported,False,False,False,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,swb,Maore,swb,supported,False,False,False,True,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mwl,Mirandese,mwl,supported,False,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cto,Catio,cto,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,mbb,Western Bukidnon Manobo,mbb,unsupported,True,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,qvs,Lamas Quechua,qvs,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tby,Tabaru,tby,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,lbj,Ladakhi,lbj,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,yli,Angguruk Yali,yli,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hsb,Upper Sorbian,hsb,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cbt,Chayahuita,cbt,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,apw,Western Apache,apw,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tvl,Tuvaluan,tvl,supported,True,True,True,True,True,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,wap,Wapishana,wap,supported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ghs,Guhu-Samane,ghs,unsupported,False,False,False,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,chr,Cherokee,chr,supported,True,False,True,False,False,False
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kwi,Awa Pit,kwi,unsupported,False,False,False,False,False,False

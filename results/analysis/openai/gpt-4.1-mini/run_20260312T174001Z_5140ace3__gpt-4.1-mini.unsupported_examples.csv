@@ -1,0 +1,42 @@
+provider,model_slug,run_id,language_key,language_name,task_id,target_language_match_strict
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hsn,Xiang Chinese,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tgl,Q34057,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,amh,Q28244,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,amh,Q28244,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mos,Mooré,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lua,Luba-Kasai,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,umb,Umbundu,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,umb,Umbundu,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,shn,Shan,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,epo,Q143,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,epo,Q143,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bin,Edo,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dga,Dagaare,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,urh,Urhobo,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nus,Nuer,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mnw,Mon,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tig,Tigre,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tly,Talysh,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mhr,Meadow Mari,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mhr,Meadow Mari,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sah,Yakut,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kum,Kumyk,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bua,Buryat,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,guc,Wayuu,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tyv,Tuvan,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,udm,Udmurt,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,naq,Khoekhoe,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,her,Herero,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ami,Amis,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ext,Extremaduran,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,miq,Miskito,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tsz,Purépecha,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kpv,Komi-Zyryan,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kpv,Komi-Zyryan,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gil,Gilbertese,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gil,Gilbertese,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,myv,Erzya,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,myv,Erzya,short_story,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nog,Nogai,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,koi,Komi-Permyak,translation_from_en,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kjh,Khakas,translation_from_en,True

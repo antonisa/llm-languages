@@ -1,0 +1,139 @@
+provider,model_slug,run_id,language_key,language_name,task_id,target_language_match_strict
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,yue,Yue Chinese,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,yue,Yue Chinese,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bho,Bhojpuri,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bho,Bhojpuri,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nan,Southern Min,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hak,Hakka Chinese,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mai,Maithili,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mai,Maithili,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mya,Burmese,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,apc,North Levantine Arabic,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,snd,Sindhi,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tgl,Q34057,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,awa,Awadhi,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,amh,Q28244,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,amh,Q28244,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mag,Magahi,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tzm,Central Atlas Tamazight,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mad,Madurese,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fuv,Nigerian Fulfulde,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fuv,Nigerian Fulfulde,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bar,Bavarian,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tgk,Tajik,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tso,Tsonga,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kaz,Kazakh,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kin,Kinyarwanda,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kin,Kinyarwanda,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nya,Chewa,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pbt,Southern Pashto,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nap,Neapolitan,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ckb,Sorani,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ckb,Sorani,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sat,Santali,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sat,Santali,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kik,Gikuyu,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sot,Sesotho,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sot,Sesotho,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kab,Kabyle,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kab,Kabyle,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,min,Minangkabau,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,min,Minangkabau,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tat,Tatar,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bug,Bugis,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nds,Low German,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nds,Low German,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gug,Paraguayan Guaraní,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kir,Kyrgyz,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kir,Kyrgyz,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fuc,Pulaar,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bam,Bambara,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lug,Luganda,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nso,Northern Sotho,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ban,Balinese,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lmo,Lombard,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lmo,Lombard,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wol,Wolof,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gom,Goan Konkani,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,gom,Goan Konkani,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bem,Bemba,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,war,Waray,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,als,Tosk,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ewe,Ewe,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,luo,Dholuo,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dyu,Dioula,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,iba,Iban,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ssw,Swazi,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ssw,Swazi,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pms,Piedmontese,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,epo,Q143,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,epo,Q143,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,quc,K’iche’,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lim,Limburgish language,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mni,Meitei,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,che,Chechen,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ven,Venda,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,srd,Sardinian,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,toi,Tonga,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bak,Bashkir,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bod,Tibetan,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pag,Pangasinan,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pfl,Palatinate German,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nus,Nuer,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,kea,Cape Verdean Creole,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fry,West Frisian,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,eus,Basque,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,eus,Basque,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,chv,Chuvash,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,yua,Yucatec Maya,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rue,Rusyn,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,rue,Rusyn,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,loz,Lozi,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mfe,Mauritian Creole,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mfe,Mauritian Creole,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wln,Walloon,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,wln,Walloon,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,crh,Crimean Tatar,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,crh,Crimean Tatar,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lij,Ligurian,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lij,Ligurian,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lus,Mizo,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tet,Tetum,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sah,Yakut,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cbk,Chavacano,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,srn,Sranan Tongo,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ltz,Luxembourgish,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ltz,Luxembourgish,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hif,Fiji Hindi,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hif,Fiji Hindi,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fij,Fijian,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,div,Maldivian,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bua,Buryat,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,guc,Wayuu,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,arn,Mapudungun,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fur,Friulian,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fur,Friulian,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,udm,Udmurt,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,dzo,Dzongkha,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,her,Herero,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,frp,Arpitan language,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ltg,Latgalian,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,ton,Tongan,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,nav,Navajo,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cos,Corsican,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pdc,Pennsylvania German,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,csb,Kashubian,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bre,Breton,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,bre,Breton,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,vro,Võro,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,vro,Võro,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,crs,Seychellois Creole,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fao,Faroese,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,fao,Faroese,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,tah,Tahitian,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,cha,Chamorro,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,mah,Marshallese,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,lld,Ladin,translation_from_en,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,sme,Northern Sami,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,pau,Palauan,short_story,True
+anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,hsb,Upper Sorbian,short_story,True

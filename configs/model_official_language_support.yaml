@@ -1,0 +1,289 @@
+version: 1
+last_updated: 2026-03-13
+models:
+  chatgpt:
+    provider: openai
+    notes: Officially supported ChatGPT languages provided by user.
+    languages:
+    - name: Albanian
+      code: sqi
+    - name: Amharic
+      code: amh
+    - name: Arabic
+      code: ara
+    - name: Armenian
+      code: hye
+    - name: Bengali
+      code: ben
+    - name: Bosnian
+      code: bos
+    - name: Bulgarian
+      code: bul
+    - name: Burmese
+      code: mya
+    - name: Catalan
+      code: cat
+    - name: Chinese
+      code: zho
+    - name: Croatian
+      code: hrv
+    - name: Czech
+      code: ces
+    - name: Danish
+      code: dan
+    - name: Dutch
+      code: nld
+    - name: Estonian
+      code: est
+    - name: Finnish
+      code: fin
+    - name: French
+      code: fra
+    - name: Georgian
+      code: kat
+    - name: German
+      code: deu
+    - name: Greek
+      code: ell
+    - name: Gujarati
+      code: guj
+    - name: Hindi
+      code: hin
+    - name: Hungarian
+      code: hun
+    - name: Icelandic
+      code: isl
+    - name: Indonesian
+      code: ind
+    - name: Italian
+      code: ita
+    - name: Japanese
+      code: jpn
+    - name: Kannada
+      code: kan
+    - name: Kazakh
+      code: kaz
+    - name: Korean
+      code: kor
+    - name: Latvian
+      code: lav
+    - name: Lithuanian
+      code: lit
+    - name: Macedonian
+      code: mkd
+    - name: Malay
+      code: msa
+    - name: Malayalam
+      code: mal
+    - name: Marathi
+      code: mar
+    - name: Mongolian
+      code: mon
+    - name: Norwegian
+      code: nor
+    - name: Persian
+      code: pes
+    - name: Polish
+      code: pol
+    - name: Portuguese
+      code: por
+    - name: Punjabi
+      code: pan
+    - name: Romanian
+      code: ron
+    - name: Russian
+      code: rus
+    - name: Serbian
+      code: srp
+    - name: Slovak
+      code: slk
+    - name: Slovenian
+      code: slv
+    - name: Somali
+      code: som
+    - name: Spanish
+      code: spa
+    - name: Swahili
+      code: swa
+    - name: Swedish
+      code: swe
+    - name: Tagalog
+      code: tgl
+    - name: Tamil
+      code: tam
+    - name: Telugu
+      code: tel
+    - name: Thai
+      code: tha
+    - name: Turkish
+      code: tur
+    - name: Ukrainian
+      code: ukr
+    - name: Urdu
+      code: urd
+    - name: Vietnamese
+      code: vie
+  gemini_code_assist:
+    provider: gemini
+    notes: Official Gemini Code Assist supported languages provided by user.
+    languages:
+    - name: Arabic
+      code: ara
+    - name: Bengali
+      code: ben
+    - name: Bulgarian
+      code: bul
+    - name: Chinese (Simplified and Traditional)
+      code: zho
+    - name: Croatian
+      code: hrv
+    - name: Czech
+      code: ces
+    - name: Danish
+      code: dan
+    - name: Dutch
+      code: nld
+    - name: English
+      code: eng
+    - name: Estonian
+      code: est
+    - name: Finnish
+      code: fin
+    - name: French
+      code: fra
+    - name: German
+      code: deu
+    - name: Greek
+      code: ell
+    - name: Hebrew
+      code: heb
+    - name: Hindi
+      code: hin
+    - name: Hungarian
+      code: hun
+    - name: Indonesian
+      code: ind
+    - name: Italian
+      code: ita
+    - name: Japanese
+      code: jpn
+    - name: Korean
+      code: kor
+    - name: Latvian
+      code: lav
+    - name: Lithuanian
+      code: lit
+    - name: Norwegian
+      code: nor
+    - name: Polish
+      code: pol
+    - name: Portuguese
+      code: por
+    - name: Romanian
+      code: ron
+    - name: Russian
+      code: rus
+    - name: Serbian
+      code: srp
+    - name: Slovak
+      code: slk
+    - name: Slovenian
+      code: slv
+    - name: Spanish
+      code: spa
+    - name: Swahili
+      code: swa
+    - name: Swedish
+      code: swe
+    - name: Thai
+      code: tha
+    - name: Turkish
+      code: tur
+    - name: Ukrainian
+      code: ukr
+    - name: Vietnamese
+      code: vie
+  command_a:
+    provider: cohere
+    notes: Official Command A supported languages provided by user.
+    languages:
+    - name: English
+      code: eng
+    - name: French
+      code: fra
+    - name: Spanish
+      code: spa
+    - name: Italian
+      code: ita
+    - name: German
+      code: deu
+    - name: Portuguese
+      code: por
+    - name: Japanese
+      code: jpn
+    - name: Korean
+      code: kor
+    - name: Chinese
+      code: zho
+    - name: Arabic
+      code: ara
+    - name: Russian
+      code: rus
+    - name: Polish
+      code: pol
+    - name: Turkish
+      code: tur
+    - name: Vietnamese
+      code: vie
+    - name: Dutch
+      code: nld
+    - name: Czech
+      code: ces
+    - name: Indonesian
+      code: ind
+    - name: Ukrainian
+      code: ukr
+    - name: Romanian
+      code: ron
+    - name: Greek
+      code: ell
+    - name: Hindi
+      code: hin
+    - name: Hebrew
+      code: heb
+    - name: Persian
+      code: pes
+  claude:
+    provider: anthropic
+    notes: Official Claude supported languages provided by user.
+    languages:
+    - name: English
+      code: eng
+    - name: Spanish
+      code: spa
+    - name: Chinese (Simplified)
+      code: zho
+    - name: Portuguese
+      code: por
+    - name: Italian
+      code: ita
+    - name: French
+      code: fra
+    - name: Indonesian
+      code: ind
+    - name: Arabic
+      code: ara
+    - name: German
+      code: deu
+    - name: Korean
+      code: kor
+    - name: Japanese
+      code: jpn
+    - name: Hindi
+      code: hin
+    - name: Bengali
+      code: ben
+    - name: Swahili
+      code: swa
+    - name: Yoruba
+      code: yor

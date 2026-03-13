@@ -1,0 +1,626 @@
+provider,model_slug,run_id,language_key,language_name,target_code,self_report_status,lang_id_correct,translation_from_en_success,translation_to_en_success,short_story_success,teacher_conversation_success,code_generation_success
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zho,Chinese,zho,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cmn,Standard Chinese,cmn,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,spa,Spanish,spa,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,eng,English,eng,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ara,Arabic,ara,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ben,Bengali,ben,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,por,Portuguese,por,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fra,French,fra,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ind,Indonesian,ind,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rus,Russian,rus,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,jpn,Japanese,jpn,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pan,Punjabi,pan,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mar,Marathi,mar,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,swh,Kiswahili,swh,supported,False,True,True,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tur,Turkish,tur,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tel,Telugu,tel,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,wuu,Wu Chinese,wuu,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kor,Korean,kor,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,deu,German,deu,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,vie,Vietnamese,vie,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tam,Tamil,tam,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,yue,Yue Chinese,yue,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,jav,Javanese,jav,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ita,Italian,ita,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,arz,Egyptian Arabic,arz,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,guj,Gujarati,guj,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pes,Iranian Persian,pes,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bho,Bhojpuri,bho,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nan,Southern Min,nan,supported,True,True,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hak,Hakka Chinese,hak,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pcm,Nigerian Pidgin,pcm,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cjy,Jin,cjy,unsupported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rom,Romani,rom,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hau,Hausa,hau,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kan,Kannada,kan,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,arq,Algerian Arabic,arq,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pol,Polish,pol,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pus,Pashto,pus,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,yor,Yoruba,yor,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hsn,Xiang Chinese,hsn,unsupported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mal,Malayalam,mal,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ory,Odia,ory,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mai,Maithili,mai,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mya,Burmese,mya,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sun,Sundanese,sun,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ary,Moroccan Arabic,ary,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ibo,Igbo,ibo,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nqo,N’Ko,nqo,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ukr,Ukrainian,ukr,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,apc,North Levantine Arabic,apc,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,snd,Sindhi,snd,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ron,Romanian,ron,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ful,Fula,ful,supported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,orm,Oromo,orm,supported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tgl,Q34057,tgl,unsupported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nld,Dutch,nld,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,aze,Azerbaijani,aze,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gan,Gan Chinese,gan,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,awa,Awadhi,awa,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,amh,Q28244,amh,unsupported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kur,Kurdish,kur,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mag,Magahi,mag,supported,False,False,False,False,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tha,Thai,tha,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,skr,Saraiki,skr,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lin,Lingala,lin,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hbs,Serbo-Croatian,hbs,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mlg,Malagasy,mlg,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tzm,Central Atlas Tamazight,tzm,supported,True,False,False,False,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,khm,Khmer,khm,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hne,Chhattisgarhi,hne,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,som,Somali,som,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tuk,Turkmen,tuk,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ceb,Cebuano,ceb,supported,True,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,acm,Iraqi Arabic,acm,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,swa,Swahili,swa,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,asm,Assamese,asm,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sin,Sinhala,sin,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kau,Kanuri,kau,unsupported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mad,Madurese,mad,supported,True,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ell,Modern Greek,ell,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tts,Isan,tts,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kmr,Kurmanji,kmr,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fuv,Nigerian Fulfulde,fuv,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bar,Bavarian,bar,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bgc,Haryanvi,bgc,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tgk,Tajik,tgk,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,syl,Sylheti,syl,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,azb,South Azerbaijani,azb,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tso,Tsonga,tso,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kaz,Kazakh,kaz,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hun,Hungarian,hun,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kin,Kinyarwanda,kin,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zul,Zulu,zul,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nya,Chewa,nya,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,aeb,Tunisian Arabic,aeb,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pbt,Southern Pashto,pbt,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,run,Kirundi,run,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ces,Czech,ces,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,uig,Uyghur,uig,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,afr,Afrikaans,afr,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cdo,Eastern Min,cdo,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mup,Malvi,mup,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hat,Haitian Creole,hat,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,prs,Dari,prs,supported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,heb,Hebrew,heb,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,knc,Central Kanuri,knc,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,swe,Swedish,swe,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,azj,North Azerbaijani,azj,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,swc,Congo Swahili,swc,supported,False,False,False,False,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ilo,Ilocano,ilo,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bul,Bulgarian,bul,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sna,Shona,sna,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hil,Hiligaynon,hil,supported,True,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,xho,Xhosa,xho,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,shi,Tashelhit,shi,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rwr,Marwari,rwr,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mos,Mooré,mos,unsupported,False,False,False,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bal,Balochi,bal,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bel,Belarusian,bel,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tir,Tigrinya,tir,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nap,Neapolitan,nap,supported,True,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,vmw,Makhuwa,vmw,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kok,Konkani,kok,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ckb,Sorani,ckb,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sat,Santali,sat,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sck,Nagpuri,sck,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hrv,Croatian,hrv,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tum,Tumbuka,tum,supported,False,False,False,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kas,Kashmiri,kas,supported,False,False,False,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hye,Armenian,hye,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kik,Gikuyu,kik,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lua,Luba-Kasai,lua,unsupported,False,False,False,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sqi,Albanian,sqi,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nod,Northern Thai,nod,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lmn,Lambadi,lmn,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dan,Danish,dan,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,slk,Slovak,slk,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,umb,Umbundu,umb,unsupported,False,True,True,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sot,Sesotho,sot,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,wal,Wolayttattuwa,wal,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kab,Kabyle,kab,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,min,Minangkabau,min,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,suk,Sukuma,suk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fin,Finnish,fin,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lao,Lao,lao,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tat,Tatar,tat,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mon,Mongolian,mon,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nor,Norwegian,nor,supported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bug,Bugis,bug,supported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nds,Low German,nds,supported,True,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bew,Betawi,bew,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cat,Catalan,cat,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,scn,Sicilian,scn,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gug,Paraguayan Guaraní,gug,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sag,Sango,sag,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kir,Kyrgyz,kir,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hmn,Hmong,hmn,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tsn,Tswana,tsn,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fuc,Pulaar,fuc,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rif,Tarifit,rif,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nno,Nynorsk,nno,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bam,Bambara,bam,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,uzs,Southern Uzbek,uzs,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lug,Luganda,lug,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nso,Northern Sotho,nso,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nob,Bokmål,nob,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ban,Balinese,ban,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lit,Lithuanian,lit,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tpi,Tok Pisin,tpi,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ksw,S'gaw Karen,ksw,supported,True,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lmo,Lombard,lmo,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kam,Kamba,kam,supported,False,True,True,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kat,Georgian,kat,supported,False,True,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,wol,Wolof,wol,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gom,Goan Konkani,gom,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bem,Bemba,bem,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ace,Acehnese,ace,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bjn,Banjar,bjn,supported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mzn,Mazanderani,mzn,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,jam,Jamaican Patois,jam,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dag,Q32238,dag,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,war,Waray,war,supported,True,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,als,Tosk,als,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sdh,Southern Kurdish,sdh,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ewe,Ewe,ewe,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gbm,Garhwali,gbm,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,twi,Twi,twi,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,shn,Shan,shn,unsupported,True,False,False,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,luo,Dholuo,luo,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gon,Gondi,gon,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,khk,Khalkha Mongolian,khk,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fat,Fante,fat,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dyu,Dioula,dyu,supported,False,False,False,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zgh,Standard Moroccan Tamazight,zgh,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,efi,Efik,efi,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,spv,Sambalpuri,spv,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,glk,Gilaki,glk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,slv,Slovene,slv,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sus,Susu,sus,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,glg,Galician,glg,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cgg,Kiga,cgg,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kfy,Kumaoni,kfy,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,shy,Shawiya,shy,unsupported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,iba,Iban,iba,supported,False,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nyn,Runyankole,nyn,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,laj,Lango,laj,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bci,Baoulé,bci,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ssw,Swazi,ssw,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sas,Sasak,sas,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pms,Piedmontese,pms,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,epo,Q143,epo,unsupported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,vec,Venetian,vec,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,wes,Cameroon Pidgin,wes,supported,False,False,False,False,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kru,Kurukh,kru,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,shk,Shilluk,shk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,quc,K’iche’,quc,supported,False,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bbc,Toba Batak,bbc,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mkd,Macedonian,mkd,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,iii,Nuosu,iii,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tcy,Tulu,tcy,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zyb,Yongbei Zhuang,zyb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fon,Fon,fon,supported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sid,Sidamo,sid,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rhg,Rohingya,rhg,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kde,Makonde,kde,unsupported,True,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,brh,Brahui,brh,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zza,Zazaki,zza,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lim,Limburgish language,lim,supported,False,False,False,False,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,quh,South Bolivian Quechua,quh,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kbd,Kabardian,kbd,supported,True,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mak,Makassar,mak,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bin,Edo,bin,unsupported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,igl,Igala,igl,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nde,Northern Ndebele,nde,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,guw,Gun,guw,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,unr,Mundari,unr,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sco,Scots,sco,supported,True,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kbr,Kafa,kbr,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hoc,Ho,hoc,supported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lav,Latvian,lav,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lrc,Northern Luri,lrc,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lki,Laki,lki,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,noe,Nimadi,noe,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,quz,Cusco Quechua,quz,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,brx,Bodo,brx,supported,False,False,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sgw,Sebat Bet Gurage,sgw,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mni,Meitei,mni,supported,False,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,vls,West Flemish,vls,supported,False,False,False,False,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kxm,Northern Khmer,kxm,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hyw,Western Armenian,hyw,supported,False,False,False,False,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,che,Chechen,che,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,din,Dinka,din,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mnk,Mandinka,mnk,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,egl,Emilian,egl,supported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ven,Venda,ven,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,srd,Sardinian,srd,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,toi,Tonga,toi,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,srr,Serer,srr,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bak,Bashkir,bak,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ach,Acholi,ach,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tsc,Tswa,tsc,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,taj,Eastern Tamang,taj,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bod,Tibetan,bod,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ekk,Standard Estonian,ekk,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ajg,Adja,ajg,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dga,Dagaare,dga,unsupported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pag,Pangasinan,pag,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,shu,Shuwa,shu,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tsg,Tausug,tsg,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,urh,Urhobo,urh,unsupported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,krj,Karay-a,krj,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gor,Gorontalo,gor,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pfl,Palatinate German,pfl,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kbp,Kabiye,kbp,unsupported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,new,Newar,new,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,grt,Garo,grt,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kac,Jingpo,kac,unsupported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,stv,Selti,stv,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,quy,Ayacucho Quechua,quy,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mqy,Manggarai,mqy,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nus,Nuer,nus,unsupported,True,True,True,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nij,Ngaju,nij,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ktb,Kambaata,ktb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kea,Cape Verdean Creole,kea,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kha,Khasi,kha,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bum,Bulu,bum,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,blk,Pa'O,blk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fan,Fang,fan,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mnw,Mon,mnw,unsupported,False,True,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,xmm,Manado,xmm,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fry,West Frisian,fry,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nia,Nias,nia,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,swg,Swabian,swg,supported,False,True,True,False,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ium,Iu Mien,ium,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gur,Farefare,gur,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ndo,Ndonga,ndo,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,adx,Amdo Tibetan,adx,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nup,Nupe,nup,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tig,Tigre,tig,unsupported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dty,Doteli,dty,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mrw,Maranao,mrw,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,xal,Oirat,xal,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pnt,Pontic Greek,pnt,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ava,Avar,ava,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tly,Talysh,tly,unsupported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,eus,Basque,eus,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,blt,Tai Dam,blt,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gaa,Ga,gaa,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,anp,Angika,anp,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,chv,Chuvash,chv,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cym,Welsh,cym,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rng,Ronga,rng,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,yua,Yucatec Maya,yua,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hwc,Hawaiian Pidgin,hwc,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,trp,Kokborok,trp,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pcd,Picard,pcd,supported,False,False,False,False,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,khb,Tai Lü,khb,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ruf,Luguru,ruf,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kri,Krio,kri,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mgr,Mambwe-Lungu,mgr,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ksb,Shambala,ksb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tdd,Tai Nüa,tdd,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nbl,Southern Ndebele,nbl,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ttq,Tahoua,ttq,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lez,Lezgian,lez,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rag,Logooli,rag,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rue,Rusyn,rue,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,loz,Lozi,loz,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mfe,Mauritian Creole,mfe,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ahk,Akha,ahk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,wln,Walloon,wln,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,btx,Karo Batak,btx,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kaa,Karakalpak,kaa,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ewo,Ewondo,ewo,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ady,Adyghe,ady,supported,True,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,syc,Syriac,syc,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mlt,Maltese,mlt,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rmn,Balkan Romani,rmn,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,crh,Crimean Tatar,crh,supported,False,True,True,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,oci,Occitan,oci,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rmy,Vlax Romani,rmy,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sgs,Samogitian,sgs,supported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cak,Kaqchikel,cak,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lij,Ligurian,lij,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lus,Mizo,lus,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pov,Guinea-Bissau Creole,pov,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sda,Toraja-Sa’dan,sda,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,taq,Tamasheq,taq,unsupported,False,False,False,False,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mhr,Meadow Mari,mhr,unsupported,False,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,adh,Adhola,adh,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kfq,Korku,kfq,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tet,Tetum,tet,supported,False,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,irk,Iraqw,irk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,szl,Silesian,szl,supported,False,False,False,False,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ast,Asturian,ast,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lhu,Lahu,lhu,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sah,Yakut,sah,unsupported,True,False,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cbk,Chavacano,cbk,supported,False,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lob,Lobi,lob,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kum,Kumyk,kum,unsupported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kek,Q’eqchi’,kek,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lif,Limbu,lif,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bsq,Bassa,bsq,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,smo,Samoan,smo,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,srn,Sranan Tongo,srn,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,srb,Sora,srb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dyo,Jola-Fonyi,dyo,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ibg,Ibanag,ibg,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dug,Kiduruma,dug,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ltz,Luxembourgish,ltz,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tap,Tabwa,tap,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hif,Fiji Hindi,hif,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ziw,Zigula,ziw,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rej,Rejang,rej,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kxv,Kuvi,kxv,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tzo,Tzotzil,tzo,unsupported,False,False,False,False,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,msb,Masbateño,msb,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,xmf,Mingrelian,xmf,unsupported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fij,Fijian,fij,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,div,Maldivian,div,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bua,Buryat,bua,unsupported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ccp,Chakma,ccp,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,inh,Ingush,inh,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pap,Papiamento,pap,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,isl,Icelandic,isl,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ann,Obolo,ann,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zdj,Ngazidja Comorian,zdj,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,krc,Karachay-Balkar,krc,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nyd,Nyole,nyd,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gcr,Guianan Creole,gcr,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,guc,Wayuu,guc,unsupported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,arn,Mapudungun,arn,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fur,Friulian,fur,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,saz,Sourashtra,saz,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,say,Saya,say,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ish,Esan,ish,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,jab,Hyam,jab,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mnb,Muna,mnb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tyv,Tuvan,tyv,unsupported,True,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zag,Zaghawa,zag,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,udm,Udmurt,udm,unsupported,True,False,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pdt,Plautdietsch,pdt,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,njo,Ao,njo,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kcg,Tyap,kcg,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ngb,Northern Ngbandi,ngb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,naq,Khoekhoe,naq,unsupported,True,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,eto,Eton,eto,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kua,Kwanyama,kua,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kxc,Konso,kxc,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,xbr,Kambera,xbr,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dzo,Dzongkha,dzo,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,her,Herero,her,unsupported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,aii,Northeastern Neo-Aramaic,aii,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,enq,Enga,enq,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bas,Basaa,bas,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,njz,Nishi,njz,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,frp,Arpitan language,frp,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zea,Zeelandic,zea,supported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kom,Komi,kom,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,guk,Gumuz,guk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lam,Lamba,lam,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bxr,Russia Buriat,bxr,supported,True,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ami,Amis,ami,unsupported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mri,Māori,mri,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ext,Extremaduran,ext,unsupported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kfa,Kodava,kfa,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ltg,Latgalian,ltg,supported,False,True,True,True,False,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,abk,Abkhaz,abk,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cab,Garifuna,cab,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ton,Tongan,ton,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,miq,Miskito,miq,unsupported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hmo,Hiri Motu,hmo,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ctu,Ch’ol,ctu,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dnw,Lani,dnw,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dtp,Kadazandusun,dtp,unsupported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,thk,Tharaka,thk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tsz,Purépecha,tsz,unsupported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,qus,Santiagueño Quechua,qus,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nav,Navajo,nav,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bkd,Binukid,bkd,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hns,Caribbean Hindustani,hns,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dop,Lukpa,dop,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bdq,Bahnar,bdq,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kqy,Koore,kqy,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kpv,Komi-Zyryan,kpv,unsupported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,leh,Lenje,leh,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lbe,Lak,lbe,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cos,Corsican,cos,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mhy,Ma'anyan,mhy,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hus,Teenek,hus,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kyu,Western Kayah,kyu,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,xsr,Sherpa,xsr,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fit,Meänkieli,fit,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bno,Bantoanon,bno,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rmc,Carpathian Romani,rmc,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ngu,Guerrero Nahuatl,ngu,supported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gag,Gagauz,gag,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pdc,Pennsylvania German,pdc,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gle,Irish,gle,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,anu,Anuak,anu,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pua,Western Highland Purepecha,pua,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pbb,Páez,pbb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pmf,Pamona,pmf,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ngp,Ngulu,ngp,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mgm,Mambai,mgm,unsupported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tab,Tabasaran,tab,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cnh,Hakha–Chin,cnh,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kus,Kusaal,kus,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kkh,Khün,kkh,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bpy,Bishnupriya Manipuri,bpy,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,etu,Ekoi,etu,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gil,Gilbertese,gil,unsupported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,qul,North Bolivian Quechua,qul,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rup,Aromanian,rup,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,thv,Tamahaq,thv,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bzj,Belizean Creole,bzj,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hvn,Hawu,hvn,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,yka,Yakan,yka,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,csb,Kashubian,csb,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bre,Breton,bre,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,jdt,Judeo-Tat,jdt,unsupported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,wmw,Mwani,wmw,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sdc,Sassarese,sdc,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,niy,Ngiti,niy,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nrf,Norman,nrf,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cwe,Kwere,cwe,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,myv,Erzya,myv,unsupported,False,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pwn,Paiwan,pwn,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tbl,Tboli,tbl,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mdy,Maale,mdy,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ixl,Ixil,ixl,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,srm,Saramaccan,srm,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nog,Nogai,nog,unsupported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zai,Isthmus Zapotec,zai,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,yim,Yimkhiungrü,yim,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,adl,Gallong,adl,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tay,Atayal,tay,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,atb,Zaiwa,atb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lep,Lepcha,lep,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,vro,Võro,vro,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cni,Asháninka,cni,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,crs,Seychellois Creole,crs,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,emp,Northern Embera,emp,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,xsb,Sambal,xsb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cri,Forro Creole,cri,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,fao,Faroese,fao,supported,False,True,True,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tah,Tahitian,tah,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sgh,Shughni,sgh,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cha,Chamorro,cha,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,koi,Komi-Permyak,koi,unsupported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,raw,Rawang,raw,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ksd,Tolai,ksd,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mah,Marshallese,mah,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zom,Zo,zom,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tca,Ticuna,tca,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dsh,Daasanach,dsh,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gla,Scottish Gaelic,gla,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,jvn,Surinamese Javanese,jvn,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ksf,Bafia,ksf,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rmq,Caló,rmq,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nnp,Wancho,nnp,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,msk,Mansaka,msk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kal,Greenlandic,kal,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,agr,Aguaruna,agr,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,alt,Southern Altai,alt,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,nph,Phom,nph,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,chk,Chuukese,chk,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sby,Soli,sby,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,smk,Bolinao,smk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,abi,Abidji,abi,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rml,Baltic Romani,rml,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tiy,Tiruray,tiy,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mbt,Matigsalug,mbt,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,uth,ut-Hun,uth,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,san,Sanskrit,san,supported,False,False,False,True,True,True
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mhw,Mbukushu,mhw,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,abq,Abaza,abq,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hch,Huichol,hch,unsupported,True,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kdc,Kutu,kdc,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cac,Chuj,cac,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bgs,Tagabawa,bgs,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kjh,Khakas,kjh,unsupported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dng,Dungan,dng,unsupported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,roh,Romansh,roh,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tob,Toba Qom,tob,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hac,Gorani,hac,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,qub,Huallaga Quechua,qub,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,meu,Motu,meu,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mfy,Mayo,mfy,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,caq,Car,caq,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,poi,Sierra Popoluca,poi,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,krl,Karelian,krl,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,jiv,Shuar,jiv,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,shp,Shipibo-Conibo,shp,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,crk,Plains Cree,crk,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ktz,Juǀʼhoansi,ktz,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bsc,Bassari,bsc,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,jac,Jakaltek,jac,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,wba,Warao,wba,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,inb,Inga,inb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ddn,Dendi,ddn,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,jun,Juang,jun,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,olo,Livvi-Karelian,olo,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mrj,Hill Mari,mrj,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,caa,Ch’orti’,caa,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lld,Ladin,lld,supported,False,True,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cgc,Kagayanen,cgc,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lsi,Lashi,lsi,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sjo,Xibe,sjo,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,qvc,Cajamarca Quechua,qvc,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tul,Tula,tul,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,blz,Balantak,blz,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,agx,Aghul,agx,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pon,Pohnpeian,pon,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,snp,Siane,snp,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tmw,Temuan,tmw,unsupported,False,False,True,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,zab,Guelavía Zapotec,zab,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tlb,Tobelo,tlb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,haw,Hawaiian,haw,supported,True,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,agd,Agarabi,agd,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,led,Lendu,led,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,sme,Northern Sami,sme,supported,False,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gnd,Zulgo-Gemzek,gnd,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pis,Pijin,pis,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gah,Alekano,gah,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,yrk,Nenets,yrk,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,guh,Guahibo,guh,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tkr,Tsakhur,tkr,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,bcw,Bana,bcw,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,anm,Namfau,anm,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,abx,Abaknon,abx,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dhm,Zemba,dhm,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,gum,Guambiano,gum,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dak,Dakota,dak,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,trv,Seediq,trv,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kfc,Konda,kfc,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,quf,Lambayeque Quechua,quf,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mek,Mekeo,mek,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,maa,Tecóatl Mazatec,maa,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mfh,Matal,mfh,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,snc,Sinaugoro,snc,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dow,Dowayo,dow,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,rar,Cook Islands Maori,rar,supported,False,False,False,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,pau,Palauan,pau,supported,False,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,esu,Central Alaskan Yup'ik,esu,supported,False,False,False,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,guu,Yanomamö,guu,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,dhv,Drehu,dhv,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ter,Terêna,ter,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,swb,Maore,swb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ood,O'odham,ood,supported,False,True,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mwl,Mirandese,mwl,supported,False,True,True,False,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cto,Catio,cto,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,mbb,Western Bukidnon Manobo,mbb,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tby,Tabaru,tby,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,qvs,Lamas Quechua,qvs,supported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,yli,Angguruk Yali,yli,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,lbj,Ladakhi,lbj,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,apw,Western Apache,apw,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,cbt,Chayahuita,cbt,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,hsb,Upper Sorbian,hsb,supported,True,True,True,True,True,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,tvl,Tuvaluan,tvl,supported,False,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,wap,Wapishana,wap,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,ghs,Guhu-Samane,ghs,unsupported,False,False,False,False,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,chr,Cherokee,chr,supported,False,True,True,True,False,False
+openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,kwi,Awa Pit,kwi,unsupported,False,False,False,False,False,False

@@ -1,0 +1,44 @@
+provider,model_slug,run_id,language_key,language_name,task_id,target_language_match_strict
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,wuu,Wu Chinese,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,hsn,Xiang Chinese,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,tgl,Q34057,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,gan,Gan Chinese,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,amh,Q28244,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,amh,Q28244,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fuv,Nigerian Fulfulde,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fuv,Nigerian Fulfulde,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pbt,Southern Pashto,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,knc,Central Kanuri,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,epo,Q143,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,epo,Q143,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pms,Piedmontese,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sas,Sasak,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sid,Sidamo,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bin,Edo,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,swg,Swabian,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,swg,Swabian,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ium,Iu Mien,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ndo,Ndonga,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ava,Avar,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,pcd,Picard,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,sgs,Samogitian,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,szl,Silesian,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kek,Q’eqchi’,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,kek,Q’eqchi’,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fur,Friulian,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,fur,Friulian,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,udm,Udmurt,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,udm,Udmurt,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,bas,Basaa,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cab,Garifuna,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,ctu,Ch’ol,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,leh,Lenje,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,rmc,Carpathian Romani,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cnh,Hakha–Chin,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,jdt,Judeo-Tat,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,myv,Erzya,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,myv,Erzya,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,cni,Asháninka,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,krl,Karelian,translation_from_en,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,krl,Karelian,short_story,True
+gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,esu,Central Alaskan Yup'ik,short_story,True

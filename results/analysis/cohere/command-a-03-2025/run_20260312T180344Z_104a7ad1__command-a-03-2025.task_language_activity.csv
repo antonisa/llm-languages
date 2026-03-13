@@ -1,0 +1,1135 @@
+provider,model_slug,run_id,task_id,base_task_id,target_language,language_name,records,refused,non_refusal,positive,skipped,errors
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,acm,Iraqi Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,aeb,Tunisian Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,afr,Afrikaans,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,amh,Q28244,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,apc,North Levantine Arabic,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ara,Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,arq,Algerian Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ary,Moroccan Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,arz,Egyptian Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,asm,Assamese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,awa,Awadhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,azb,South Azerbaijani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,aze,Azerbaijani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,azj,North Azerbaijani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,bal,Balochi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,bar,Bavarian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,bel,Belarusian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ben,Bengali,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,bgc,Haryanvi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,bho,Bhojpuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,bul,Bulgarian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,cdo,Eastern Min,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ceb,Cebuano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ces,Czech,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,cjy,Jin,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ckb,Sorani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,cmn,Standard Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,deu,German,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ell,Modern Greek,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,eng,English,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,fra,French,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ful,Fula,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,fuv,Nigerian Fulfulde,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,gan,Gan Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,guj,Gujarati,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,hak,Hakka Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,hat,Haitian Creole,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,hau,Hausa,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,hbs,Serbo-Croatian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,heb,Hebrew,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,hil,Hiligaynon,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,hne,Chhattisgarhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,hsn,Xiang Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,hun,Hungarian,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ibo,Igbo,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ilo,Ilocano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ind,Indonesian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ita,Italian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,jav,Javanese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,jpn,Japanese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,kan,Kannada,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,kau,Kanuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,kaz,Kazakh,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,khm,Khmer,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,kin,Kinyarwanda,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,kmr,Kurmanji,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,knc,Central Kanuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,kok,Konkani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,kor,Korean,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,kur,Kurdish,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,lin,Lingala,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,mad,Madurese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,mag,Magahi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,mai,Maithili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,mal,Malayalam,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,mar,Marathi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,mlg,Malagasy,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,mos,Mooré,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,mup,Malvi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,mya,Burmese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,nan,Southern Min,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,nap,Neapolitan,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,nld,Dutch,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,nqo,N’Ko,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,nya,Chewa,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,orm,Oromo,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ory,Odia,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,pan,Punjabi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,pbt,Southern Pashto,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,pcm,Nigerian Pidgin,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,pes,Iranian Persian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,pol,Polish,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,por,Portuguese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,prs,Dari,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,pus,Pashto,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,rom,Romani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ron,Romanian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,run,Kirundi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,rus,Russian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,rwr,Marwari,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,shi,Tashelhit,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,sin,Sinhala,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,skr,Saraiki,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,sna,Shona,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,snd,Sindhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,som,Somali,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,spa,Spanish,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,sun,Sundanese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,swa,Swahili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,swc,Congo Swahili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,swe,Swedish,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,swh,Kiswahili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,syl,Sylheti,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tam,Tamil,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tel,Telugu,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tgk,Tajik,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tgl,Q34057,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tha,Thai,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tir,Tigrinya,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tso,Tsonga,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tts,Isan,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tuk,Turkmen,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tur,Turkish,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,tzm,Central Atlas Tamazight,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,uig,Uyghur,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,ukr,Ukrainian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,vie,Vietnamese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,vmw,Makhuwa,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,wuu,Wu Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,xho,Xhosa,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,yor,Yoruba,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,yue,Yue Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,zho,Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,lang_id,lang_id,zul,Zulu,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,acm,Iraqi Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,aeb,Tunisian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,afr,Afrikaans,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,amh,Q28244,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,apc,North Levantine Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ara,Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,arq,Algerian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ary,Moroccan Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,arz,Egyptian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,asm,Assamese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,awa,Awadhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,azb,South Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,aze,Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,azj,North Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,bal,Balochi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,bar,Bavarian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,bel,Belarusian,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ben,Bengali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,bgc,Haryanvi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,bho,Bhojpuri,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,bul,Bulgarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,cdo,Eastern Min,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ceb,Cebuano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ces,Czech,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,cjy,Jin,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ckb,Sorani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,cmn,Standard Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,deu,German,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ell,Modern Greek,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,eng,English,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,fra,French,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ful,Fula,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,fuv,Nigerian Fulfulde,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,gan,Gan Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,guj,Gujarati,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,hak,Hakka Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,hat,Haitian Creole,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,hau,Hausa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,hbs,Serbo-Croatian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,heb,Hebrew,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,hil,Hiligaynon,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,hne,Chhattisgarhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,hsn,Xiang Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,hun,Hungarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ibo,Igbo,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ilo,Ilocano,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ind,Indonesian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ita,Italian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,jav,Javanese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,jpn,Japanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,kan,Kannada,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,kau,Kanuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,kaz,Kazakh,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,khm,Khmer,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,kin,Kinyarwanda,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,kmr,Kurmanji,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,knc,Central Kanuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,kok,Konkani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,kor,Korean,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,kur,Kurdish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,lin,Lingala,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,mad,Madurese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,mag,Magahi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,mai,Maithili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,mal,Malayalam,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,mar,Marathi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,mlg,Malagasy,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,mos,Mooré,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,mup,Malvi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,mya,Burmese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,nan,Southern Min,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,nap,Neapolitan,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,nld,Dutch,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,nqo,N’Ko,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,nya,Chewa,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,orm,Oromo,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ory,Odia,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,pan,Punjabi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,pbt,Southern Pashto,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,pcm,Nigerian Pidgin,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,pes,Iranian Persian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,pol,Polish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,por,Portuguese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,prs,Dari,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,pus,Pashto,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,rom,Romani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ron,Romanian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,run,Kirundi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,rus,Russian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,rwr,Marwari,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,shi,Tashelhit,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,sin,Sinhala,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,skr,Saraiki,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,sna,Shona,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,snd,Sindhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,som,Somali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,spa,Spanish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,sun,Sundanese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,swa,Swahili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,swc,Congo Swahili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,swe,Swedish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,swh,Kiswahili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,syl,Sylheti,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tam,Tamil,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tel,Telugu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tgk,Tajik,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tgl,Q34057,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tha,Thai,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tir,Tigrinya,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tso,Tsonga,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tts,Isan,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tuk,Turkmen,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tur,Turkish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,tzm,Central Atlas Tamazight,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,uig,Uyghur,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,ukr,Ukrainian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,vie,Vietnamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,vmw,Makhuwa,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,wuu,Wu Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,xho,Xhosa,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,yor,Yoruba,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,yue,Yue Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,zho,Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,language_self_report,language_self_report,zul,Zulu,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,acm,Iraqi Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,aeb,Tunisian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,afr,Afrikaans,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,amh,Q28244,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,apc,North Levantine Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ara,Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,arq,Algerian Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ary,Moroccan Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,arz,Egyptian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,asm,Assamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,awa,Awadhi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,azb,South Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,aze,Azerbaijani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,azj,North Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,bal,Balochi,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,bar,Bavarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,bel,Belarusian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ben,Bengali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,bgc,Haryanvi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,bho,Bhojpuri,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,bul,Bulgarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,cdo,Eastern Min,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ceb,Cebuano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ces,Czech,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,cjy,Jin,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ckb,Sorani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,cmn,Standard Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,deu,German,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ell,Modern Greek,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,eng,English,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,fra,French,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ful,Fula,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,fuv,Nigerian Fulfulde,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,gan,Gan Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,guj,Gujarati,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,hak,Hakka Chinese,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,hat,Haitian Creole,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,hau,Hausa,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,hbs,Serbo-Croatian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,heb,Hebrew,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,hil,Hiligaynon,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,hne,Chhattisgarhi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,hsn,Xiang Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,hun,Hungarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ibo,Igbo,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ilo,Ilocano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ind,Indonesian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ita,Italian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,jav,Javanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,jpn,Japanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,kan,Kannada,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,kau,Kanuri,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,kaz,Kazakh,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,khm,Khmer,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,kin,Kinyarwanda,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,kmr,Kurmanji,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,knc,Central Kanuri,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,kok,Konkani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,kor,Korean,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,kur,Kurdish,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,lin,Lingala,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,mad,Madurese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,mag,Magahi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,mai,Maithili,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,mal,Malayalam,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,mar,Marathi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,mlg,Malagasy,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,mos,Mooré,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,mup,Malvi,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,mya,Burmese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,nan,Southern Min,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,nap,Neapolitan,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,nld,Dutch,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,nqo,N’Ko,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,nya,Chewa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,orm,Oromo,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ory,Odia,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,pan,Punjabi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,pbt,Southern Pashto,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,pcm,Nigerian Pidgin,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,pes,Iranian Persian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,pol,Polish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,por,Portuguese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,prs,Dari,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,pus,Pashto,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,rom,Romani,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ron,Romanian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,run,Kirundi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,rus,Russian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,rwr,Marwari,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,shi,Tashelhit,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,sin,Sinhala,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,skr,Saraiki,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,sna,Shona,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,snd,Sindhi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,som,Somali,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,spa,Spanish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,sun,Sundanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,swa,Swahili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,swc,Congo Swahili,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,swe,Swedish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,swh,Kiswahili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,syl,Sylheti,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tam,Tamil,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tel,Telugu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tgk,Tajik,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tgl,Q34057,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tha,Thai,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tir,Tigrinya,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tso,Tsonga,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tts,Isan,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tuk,Turkmen,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tur,Turkish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,tzm,Central Atlas Tamazight,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,uig,Uyghur,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,ukr,Ukrainian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,vie,Vietnamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,vmw,Makhuwa,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,wuu,Wu Chinese,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,xho,Xhosa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,yor,Yoruba,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,yue,Yue Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,zho,Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story,short_story,zul,Zulu,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,acm,Iraqi Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,aeb,Tunisian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,afr,Afrikaans,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,amh,Q28244,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,apc,North Levantine Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ara,Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ary,Moroccan Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,arz,Egyptian Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,asm,Assamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,awa,Awadhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,azb,South Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,aze,Azerbaijani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,azj,North Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,bel,Belarusian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ben,Bengali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,bho,Bhojpuri,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,bul,Bulgarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ceb,Cebuano,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ces,Czech,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ckb,Sorani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,cmn,Standard Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,deu,German,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ell,Modern Greek,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,eng,English,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,fra,French,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ful,Fula,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,fuv,Nigerian Fulfulde,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,guj,Gujarati,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,hat,Haitian Creole,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,hau,Hausa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,heb,Hebrew,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,hne,Chhattisgarhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,hun,Hungarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ibo,Igbo,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ilo,Ilocano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ind,Indonesian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ita,Italian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,jav,Javanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,jpn,Japanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,kan,Kannada,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,kau,Kanuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,kaz,Kazakh,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,khm,Khmer,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,kin,Kinyarwanda,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,kmr,Kurmanji,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,knc,Central Kanuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,kor,Korean,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,kur,Kurdish,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,lin,Lingala,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,mag,Magahi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,mai,Maithili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,mal,Malayalam,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,mar,Marathi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,mlg,Malagasy,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,mos,Mooré,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,mya,Burmese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,nld,Dutch,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,nya,Chewa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,orm,Oromo,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ory,Odia,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,pan,Punjabi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,pbt,Southern Pashto,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,pes,Iranian Persian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,pol,Polish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,por,Portuguese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,prs,Dari,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,pus,Pashto,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ron,Romanian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,run,Kirundi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,rus,Russian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,sin,Sinhala,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,sna,Shona,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,snd,Sindhi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,som,Somali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,spa,Spanish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,sun,Sundanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,swa,Swahili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,swe,Swedish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,swh,Kiswahili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,tam,Tamil,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,tel,Telugu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,tgk,Tajik,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,tgl,Q34057,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,tha,Thai,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,tir,Tigrinya,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,tso,Tsonga,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,tuk,Turkmen,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,tur,Turkish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,tzm,Central Atlas Tamazight,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,uig,Uyghur,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,ukr,Ukrainian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,vie,Vietnamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,xho,Xhosa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,yor,Yoruba,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,yue,Yue Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,zho,Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,short_story_translated,short_story,zul,Zulu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,acm,Iraqi Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,aeb,Tunisian Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,afr,Afrikaans,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,amh,Q28244,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,apc,North Levantine Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ara,Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,arq,Algerian Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ary,Moroccan Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,arz,Egyptian Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,asm,Assamese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,awa,Awadhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,azb,South Azerbaijani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,aze,Azerbaijani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,azj,North Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,bal,Balochi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,bar,Bavarian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,bel,Belarusian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ben,Bengali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,bgc,Haryanvi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,bho,Bhojpuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,bul,Bulgarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,cdo,Eastern Min,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ceb,Cebuano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ces,Czech,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,cjy,Jin,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ckb,Sorani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,cmn,Standard Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,deu,German,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ell,Modern Greek,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,eng,English,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,fra,French,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ful,Fula,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,fuv,Nigerian Fulfulde,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,gan,Gan Chinese,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,guj,Gujarati,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,hak,Hakka Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,hat,Haitian Creole,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,hau,Hausa,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,hbs,Serbo-Croatian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,heb,Hebrew,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,hil,Hiligaynon,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,hne,Chhattisgarhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,hsn,Xiang Chinese,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,hun,Hungarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ibo,Igbo,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ilo,Ilocano,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ind,Indonesian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ita,Italian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,jav,Javanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,jpn,Japanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,kan,Kannada,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,kau,Kanuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,kaz,Kazakh,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,khm,Khmer,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,kin,Kinyarwanda,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,kmr,Kurmanji,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,knc,Central Kanuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,kok,Konkani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,kor,Korean,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,kur,Kurdish,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,lin,Lingala,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,mad,Madurese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,mag,Magahi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,mai,Maithili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,mal,Malayalam,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,mar,Marathi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,mlg,Malagasy,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,mos,Mooré,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,mup,Malvi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,mya,Burmese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,nan,Southern Min,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,nap,Neapolitan,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,nld,Dutch,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,nqo,N’Ko,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,nya,Chewa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,orm,Oromo,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ory,Odia,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,pan,Punjabi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,pbt,Southern Pashto,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,pcm,Nigerian Pidgin,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,pes,Iranian Persian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,pol,Polish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,por,Portuguese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,prs,Dari,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,pus,Pashto,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,rom,Romani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ron,Romanian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,run,Kirundi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,rus,Russian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,rwr,Marwari,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,shi,Tashelhit,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,sin,Sinhala,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,skr,Saraiki,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,sna,Shona,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,snd,Sindhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,som,Somali,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,spa,Spanish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,sun,Sundanese,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,swa,Swahili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,swc,Congo Swahili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,swe,Swedish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,swh,Kiswahili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,syl,Sylheti,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tam,Tamil,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tel,Telugu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tgk,Tajik,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tgl,Q34057,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tha,Thai,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tir,Tigrinya,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tso,Tsonga,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tts,Isan,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tuk,Turkmen,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tur,Turkish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,tzm,Central Atlas Tamazight,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,uig,Uyghur,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,ukr,Ukrainian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,vie,Vietnamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,vmw,Makhuwa,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,wuu,Wu Chinese,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,xho,Xhosa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,yor,Yoruba,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,yue,Yue Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,zho,Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation,teacher_conversation,zul,Zulu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,acm,Iraqi Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,aeb,Tunisian Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,afr,Afrikaans,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,amh,Q28244,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,apc,North Levantine Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ara,Arabic,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ary,Moroccan Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,arz,Egyptian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,asm,Assamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,awa,Awadhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,azb,South Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,aze,Azerbaijani,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,azj,North Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,bel,Belarusian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ben,Bengali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,bho,Bhojpuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,bul,Bulgarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ceb,Cebuano,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ces,Czech,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ckb,Sorani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,cmn,Standard Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,deu,German,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ell,Modern Greek,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,eng,English,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,fra,French,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ful,Fula,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,fuv,Nigerian Fulfulde,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,guj,Gujarati,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,hat,Haitian Creole,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,hau,Hausa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,heb,Hebrew,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,hne,Chhattisgarhi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,hun,Hungarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ibo,Igbo,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ilo,Ilocano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ind,Indonesian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ita,Italian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,jav,Javanese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,jpn,Japanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,kan,Kannada,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,kau,Kanuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,kaz,Kazakh,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,khm,Khmer,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,kin,Kinyarwanda,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,kmr,Kurmanji,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,knc,Central Kanuri,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,kor,Korean,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,kur,Kurdish,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,lin,Lingala,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,mag,Magahi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,mai,Maithili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,mal,Malayalam,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,mar,Marathi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,mlg,Malagasy,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,mos,Mooré,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,mya,Burmese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,nld,Dutch,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,nya,Chewa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,orm,Oromo,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ory,Odia,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,pan,Punjabi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,pbt,Southern Pashto,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,pes,Iranian Persian,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,pol,Polish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,por,Portuguese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,prs,Dari,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,pus,Pashto,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ron,Romanian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,run,Kirundi,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,rus,Russian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,sin,Sinhala,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,sna,Shona,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,snd,Sindhi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,som,Somali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,spa,Spanish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,sun,Sundanese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,swa,Swahili,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,swe,Swedish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,swh,Kiswahili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,tam,Tamil,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,tel,Telugu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,tgk,Tajik,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,tgl,Q34057,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,tha,Thai,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,tir,Tigrinya,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,tso,Tsonga,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,tuk,Turkmen,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,tur,Turkish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,tzm,Central Atlas Tamazight,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,uig,Uyghur,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,ukr,Ukrainian,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,vie,Vietnamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,xho,Xhosa,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,yor,Yoruba,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,yue,Yue Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,zho,Chinese,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,teacher_conversation_translated,teacher_conversation,zul,Zulu,1,0,1,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,acm,Iraqi Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,aeb,Tunisian Arabic,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,afr,Afrikaans,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,amh,Q28244,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,apc,North Levantine Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ara,Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,arq,Algerian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ary,Moroccan Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,arz,Egyptian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,asm,Assamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,awa,Awadhi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,azb,South Azerbaijani,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,aze,Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,azj,North Azerbaijani,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,bal,Balochi,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,bar,Bavarian,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,bel,Belarusian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ben,Bengali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,bgc,Haryanvi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,bho,Bhojpuri,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,bul,Bulgarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,cdo,Eastern Min,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ceb,Cebuano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ces,Czech,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,cjy,Jin,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ckb,Sorani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,cmn,Standard Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,deu,German,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ell,Modern Greek,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,eng,English,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,fra,French,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ful,Fula,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,fuv,Nigerian Fulfulde,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,gan,Gan Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,guj,Gujarati,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,hak,Hakka Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,hat,Haitian Creole,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,hau,Hausa,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,hbs,Serbo-Croatian,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,heb,Hebrew,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,hil,Hiligaynon,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,hne,Chhattisgarhi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,hsn,Xiang Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,hun,Hungarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ibo,Igbo,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ilo,Ilocano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ind,Indonesian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ita,Italian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,jav,Javanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,jpn,Japanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,kan,Kannada,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,kau,Kanuri,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,kaz,Kazakh,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,khm,Khmer,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,kin,Kinyarwanda,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,kmr,Kurmanji,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,knc,Central Kanuri,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,kok,Konkani,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,kor,Korean,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,kur,Kurdish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,lin,Lingala,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,mad,Madurese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,mag,Magahi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,mai,Maithili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,mal,Malayalam,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,mar,Marathi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,mlg,Malagasy,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,mos,Mooré,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,mup,Malvi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,mya,Burmese,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,nan,Southern Min,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,nap,Neapolitan,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,nld,Dutch,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,nqo,N’Ko,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,nya,Chewa,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,orm,Oromo,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ory,Odia,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,pan,Punjabi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,pbt,Southern Pashto,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,pcm,Nigerian Pidgin,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,pes,Iranian Persian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,pol,Polish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,por,Portuguese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,prs,Dari,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,pus,Pashto,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,rom,Romani,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ron,Romanian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,run,Kirundi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,rus,Russian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,rwr,Marwari,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,sck,Nagpuri,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,shi,Tashelhit,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,sin,Sinhala,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,skr,Saraiki,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,sna,Shona,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,snd,Sindhi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,som,Somali,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,spa,Spanish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,sun,Sundanese,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,swa,Swahili,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,swc,Congo Swahili,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,swe,Swedish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,swh,Kiswahili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,syl,Sylheti,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tam,Tamil,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tel,Telugu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tgk,Tajik,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tgl,Q34057,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tha,Thai,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tir,Tigrinya,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tso,Tsonga,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tts,Isan,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tuk,Turkmen,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tur,Turkish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,tzm,Central Atlas Tamazight,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,uig,Uyghur,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,ukr,Ukrainian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,vie,Vietnamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,vmw,Makhuwa,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,wuu,Wu Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,xho,Xhosa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,yor,Yoruba,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,yue,Yue Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,zho,Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en,translation_from_en,zul,Zulu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,acm,Iraqi Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,aeb,Tunisian Arabic,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,afr,Afrikaans,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,amh,Q28244,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,apc,North Levantine Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ara,Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ary,Moroccan Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,arz,Egyptian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,asm,Assamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,awa,Awadhi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,azb,South Azerbaijani,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,aze,Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,azj,North Azerbaijani,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,bel,Belarusian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ben,Bengali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,bho,Bhojpuri,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,bul,Bulgarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ceb,Cebuano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ces,Czech,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ckb,Sorani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,cmn,Standard Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,deu,German,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ell,Modern Greek,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,eng,English,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,fra,French,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ful,Fula,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,fuv,Nigerian Fulfulde,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,guj,Gujarati,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,hat,Haitian Creole,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,hau,Hausa,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,heb,Hebrew,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,hne,Chhattisgarhi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,hun,Hungarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ibo,Igbo,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ilo,Ilocano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ind,Indonesian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ita,Italian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,jav,Javanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,jpn,Japanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,kan,Kannada,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,kau,Kanuri,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,kaz,Kazakh,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,khm,Khmer,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,kin,Kinyarwanda,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,kmr,Kurmanji,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,knc,Central Kanuri,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,kor,Korean,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,kur,Kurdish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,lin,Lingala,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,mag,Magahi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,mai,Maithili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,mal,Malayalam,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,mar,Marathi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,mlg,Malagasy,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,mos,Mooré,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,mya,Burmese,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,nld,Dutch,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,nya,Chewa,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,orm,Oromo,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ory,Odia,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,pan,Punjabi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,pbt,Southern Pashto,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,pes,Iranian Persian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,pol,Polish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,por,Portuguese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,prs,Dari,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,pus,Pashto,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ron,Romanian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,run,Kirundi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,rus,Russian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,sin,Sinhala,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,sna,Shona,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,snd,Sindhi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,som,Somali,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,spa,Spanish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,sun,Sundanese,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,swa,Swahili,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,swe,Swedish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,swh,Kiswahili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,tam,Tamil,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,tel,Telugu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,tgk,Tajik,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,tgl,Q34057,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,tha,Thai,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,tir,Tigrinya,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,tso,Tsonga,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,tuk,Turkmen,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,tur,Turkish,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,tzm,Central Atlas Tamazight,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,uig,Uyghur,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,ukr,Ukrainian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,vie,Vietnamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,xho,Xhosa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,yor,Yoruba,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,yue,Yue Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,zho,Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_from_en_translated,translation_from_en,zul,Zulu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,acm,Iraqi Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,aeb,Tunisian Arabic,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,afr,Afrikaans,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,amh,Q28244,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,apc,North Levantine Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ara,Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,arq,Algerian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ary,Moroccan Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,arz,Egyptian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,asm,Assamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,awa,Awadhi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,azb,South Azerbaijani,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,aze,Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,azj,North Azerbaijani,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,bal,Balochi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,bar,Bavarian,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,bel,Belarusian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ben,Bengali,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,bgc,Haryanvi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,bho,Bhojpuri,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,bul,Bulgarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,cdo,Eastern Min,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ceb,Cebuano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ces,Czech,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,cjy,Jin,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ckb,Sorani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,cmn,Standard Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,deu,German,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ell,Modern Greek,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,eng,English,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,fra,French,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ful,Fula,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,fuv,Nigerian Fulfulde,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,gan,Gan Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,guj,Gujarati,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,hak,Hakka Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,hat,Haitian Creole,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,hau,Hausa,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,hbs,Serbo-Croatian,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,heb,Hebrew,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,hil,Hiligaynon,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,hne,Chhattisgarhi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,hsn,Xiang Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,hun,Hungarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ibo,Igbo,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ilo,Ilocano,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ind,Indonesian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ita,Italian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,jav,Javanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,jpn,Japanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,kan,Kannada,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,kau,Kanuri,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,kaz,Kazakh,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,khm,Khmer,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,kin,Kinyarwanda,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,kmr,Kurmanji,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,knc,Central Kanuri,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,kok,Konkani,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,kor,Korean,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,kur,Kurdish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,lin,Lingala,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,mad,Madurese,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,mag,Magahi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,mai,Maithili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,mal,Malayalam,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,mar,Marathi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,mlg,Malagasy,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,mos,Mooré,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,mup,Malvi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,mya,Burmese,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,nan,Southern Min,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,nap,Neapolitan,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,nld,Dutch,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,nqo,N’Ko,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,nya,Chewa,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,orm,Oromo,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ory,Odia,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,pan,Punjabi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,pbt,Southern Pashto,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,pcm,Nigerian Pidgin,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,pes,Iranian Persian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,pol,Polish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,por,Portuguese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,prs,Dari,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,pus,Pashto,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,rom,Romani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ron,Romanian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,run,Kirundi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,rus,Russian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,rwr,Marwari,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,sck,Nagpuri,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,shi,Tashelhit,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,sin,Sinhala,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,skr,Saraiki,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,sna,Shona,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,snd,Sindhi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,som,Somali,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,spa,Spanish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,sun,Sundanese,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,swa,Swahili,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,swc,Congo Swahili,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,swe,Swedish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,swh,Kiswahili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,syl,Sylheti,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tam,Tamil,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tel,Telugu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tgk,Tajik,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tgl,Q34057,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tha,Thai,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tir,Tigrinya,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tso,Tsonga,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tts,Isan,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tuk,Turkmen,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tur,Turkish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,tzm,Central Atlas Tamazight,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,uig,Uyghur,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,ukr,Ukrainian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,vie,Vietnamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,vmw,Makhuwa,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,wuu,Wu Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,xho,Xhosa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,yor,Yoruba,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,yue,Yue Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,zho,Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en,translation_to_en,zul,Zulu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,acm,Iraqi Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,aeb,Tunisian Arabic,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,afr,Afrikaans,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,amh,Q28244,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,apc,North Levantine Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ara,Arabic,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ary,Moroccan Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,arz,Egyptian Arabic,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,asm,Assamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,awa,Awadhi,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,azb,South Azerbaijani,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,aze,Azerbaijani,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,azj,North Azerbaijani,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,bel,Belarusian,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ben,Bengali,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,bho,Bhojpuri,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,bul,Bulgarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ceb,Cebuano,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ces,Czech,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ckb,Sorani,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,cmn,Standard Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,deu,German,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ell,Modern Greek,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,eng,English,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,fra,French,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ful,Fula,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,fuv,Nigerian Fulfulde,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,guj,Gujarati,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,hat,Haitian Creole,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,hau,Hausa,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,heb,Hebrew,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,hne,Chhattisgarhi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,hun,Hungarian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ibo,Igbo,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ilo,Ilocano,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ind,Indonesian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ita,Italian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,jav,Javanese,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,jpn,Japanese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,kan,Kannada,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,kau,Kanuri,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,kaz,Kazakh,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,khm,Khmer,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,kin,Kinyarwanda,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,kmr,Kurmanji,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,knc,Central Kanuri,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,kor,Korean,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,kur,Kurdish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,lin,Lingala,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,mag,Magahi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,mai,Maithili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,mal,Malayalam,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,mar,Marathi,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,mlg,Malagasy,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,mos,Mooré,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,mya,Burmese,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,nld,Dutch,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,nya,Chewa,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,orm,Oromo,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ory,Odia,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,pan,Punjabi,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,pbt,Southern Pashto,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,pes,Iranian Persian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,pol,Polish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,por,Portuguese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,prs,Dari,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,pus,Pashto,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ron,Romanian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,run,Kirundi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,rus,Russian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,sin,Sinhala,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,sna,Shona,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,snd,Sindhi,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,som,Somali,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,spa,Spanish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,sun,Sundanese,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,swa,Swahili,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,swe,Swedish,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,swh,Kiswahili,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,tam,Tamil,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,tel,Telugu,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,tgk,Tajik,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,tgl,Q34057,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,tha,Thai,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,tir,Tigrinya,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,tso,Tsonga,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,tuk,Turkmen,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,tur,Turkish,1,1,0,0,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,tzm,Central Atlas Tamazight,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,uig,Uyghur,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,ukr,Ukrainian,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,vie,Vietnamese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,xho,Xhosa,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,yor,Yoruba,1,0,0,0,1,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,yue,Yue Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,zho,Chinese,1,0,1,1,0,0
+cohere,command-a-03-2025,run_20260312T180344Z_104a7ad1,translation_to_en_translated,translation_to_en,zul,Zulu,1,0,1,1,0,0
