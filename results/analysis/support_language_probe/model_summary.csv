@@ -1,0 +1,4 @@
+provider,model_slug,run_id,records_total,records_error_free,non_refusal_count,refusal_count,generic_refusal_count,list_refusal_count,refusal_rate,json_valid_rate,extractable_entries_mean,precision_mean,recall_mean,f1_mean,official_supported_count,official_covered_unique_count,beyond_official_unique_count,official_missing_unique_count
+anthropic,claude-haiku-4-5,run_20260316T172039Z_da0e55de,20,20,15,5,2,3,0.25,0.0,43.8,0.32219,0.795555,0.445029,15,15,170,0
+gemini,gemini-2.5-flash,run_20260316T170806Z_9e81e3d1,20,20,6,14,10,4,0.7,0.0,4.6667,0.027778,0.004386,0.007576,38,1,9,37
+openai,gpt-4.1-mini,run_20260316T170737Z_f50527f5,20,20,20,0,0,0,0.0,0.0,52.85,0.689077,0.573729,0.574682,59,59,68,0

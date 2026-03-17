@@ -1,6 +1,16 @@
 # LLM Language Probing
 
-Probe multilingual behavior of language models across clean-sample languages and prompt templates.
+Probe multilingual behavior of language models across clean-sample languages and prompt templates, plus a separate self-declared support-list probe workflow.
+
+## End-to-End Pipelines
+
+There are two complementary pipelines in this repo:
+
+1. Main multilingual task probe:
+`run_probe.py` -> `analyze_runs.py` (+ optional `analyze_official_support_gap.py`, `analyze_refusals.py`)
+
+2. Self-declared supported-languages probe:
+`generate_support_list_prompts.py` -> `run_supported_language_probe.py` -> `analyze_supported_language_probe.py` (+ `plot_support_probe_consistency.py`, `compare_support_union_vs_probe_behavior.py`)
 
 ## What The Runner Does Today
 
@@ -68,15 +78,25 @@ Coverage CSV contract (`data/clean_samples/final_language_coverage.csv`):
 │   └── templates.yaml
 ├── scripts/
 │   ├── run_probe.py
+│   ├── run_supported_language_probe.py
 │   ├── template_catalog.py
 │   ├── build_code_samples.py
 │   ├── generate_translated_templates.py
+│   ├── generate_support_list_prompts.py
 │   ├── check_template_language_alignment.py
-│   └── analyze_runs.py
+│   ├── analyze_runs.py
+│   ├── analyze_official_support_gap.py
+│   ├── analyze_refusals.py
+│   ├── analyze_supported_language_probe.py
+│   ├── plot_support_probe_consistency.py
+│   └── compare_support_union_vs_probe_behavior.py
 ├── tests/
 │   ├── test_run_probe.py
 │   ├── test_template_translation.py
-│   └── test_analyze_runs.py
+│   ├── test_analyze_runs.py
+│   ├── test_supported_language_probe.py
+│   ├── test_plot_support_probe_consistency.py
+│   └── test_compare_support_union_vs_probe_behavior.py
 └── results/
     ├── generations/
     ├── metrics/
@@ -120,7 +140,7 @@ COHERE_API_KEY=...
 COHERE_MODEL=command-a-03-2025
 
 ANTHROPIC_API_KEY=...
-ANTHROPIC_MODEL=claude-3-5-haiku-latest
+ANTHROPIC_MODEL=claude-haiku-4-5
 
 MODEL_PROVIDER=openai
 ```
@@ -275,6 +295,133 @@ Official supported-language reference for model claims used in analysis:
 
 - `configs/model_official_language_support.yaml` (normalized as `{name, code}` with project-style codes)
 
+Refusal analysis over main probe outputs:
+
+```bash
+python3 scripts/analyze_refusals.py \
+  --activity-csv results/analysis/task_language_activity_all_models.csv \
+  --providers openai,gemini,anthropic \
+  --out-dir results/analysis/refusals \
+  --charts-dir results/analysis/visualizations/refusals
+```
+
+Outputs:
+
+- `results/analysis/refusals/refusal_summary_by_model.csv`
+- `results/analysis/refusals/refusal_summary_by_model_task.csv`
+- `results/analysis/refusals/refused_languages_by_model.csv`
+- `results/analysis/refusals/refused_languages_long.csv`
+- `results/analysis/visualizations/refusals/refusal_counts_by_model.png`
+
+## Self-Declared Supported-Languages Probe
+
+This probe is separate from `run_probe.py` and asks models to self-report their supported languages.
+
+1) Generate prompt variants (default: 20 prompts):
+
+```bash
+python3 scripts/generate_support_list_prompts.py \
+  --count 20 \
+  --provider openai \
+  --model gpt-4.1-mini \
+  --seed 42
+```
+
+Writes: `prompts/supported_language_list_prompts.jsonl`
+
+2) Run prompts against selected providers/models:
+
+```bash
+python3 scripts/run_supported_language_probe.py \
+  --prompts-file prompts/supported_language_list_prompts.jsonl \
+  --providers openai,gemini,cohere,anthropic \
+  --max-concurrency 16
+```
+
+Writes: `results/generations/support_language_probe/<provider>/<model>/run_*.jsonl`
+
+3) Analyze vs official model support claims:
+
+```bash
+python3 scripts/analyze_supported_language_probe.py \
+  --results-root results/generations/support_language_probe \
+  --support-yaml configs/model_official_language_support.yaml \
+  --providers openai,gemini,anthropic \
+  --judge-provider openai \
+  --judge-model gpt-4.1-mini \
+  --out-dir results/analysis/support_language_probe \
+  --charts-dir results/analysis/visualizations/support_language_probe
+```
+
+Outputs:
+
+- `results/analysis/support_language_probe/refusal_judgments.csv`
+- `results/analysis/support_language_probe/model_summary.csv`
+- `results/analysis/support_language_probe/prompt_level_metrics.csv`
+- `results/analysis/support_language_probe/extracted_languages.csv`
+- Charts under `results/analysis/visualizations/support_language_probe/`
+
+Primary metrics:
+
+- `json_valid_rate`
+- `extractable_entries_count`
+- `precision`, `recall`, `f1` (against official support list)
+- `official_missing_count`, `beyond_official_count`
+- `refusal_label` (`non_refusal`, `generic_refusal`, `list_refusal`) and refusal counts/rates per model
+
+Note:
+- Language extraction, intersections, and unions are computed from `non_refusal` responses only.
+
+Run-consistency visualizations (OpenAI + Gemini + Anthropic):
+
+```bash
+python3 scripts/plot_support_probe_consistency.py \
+  --providers openai,gemini,anthropic
+```
+
+Outputs:
+
+- `results/analysis/support_language_probe/three_models_consistency_summary.csv`
+- `results/analysis/visualizations/support_language_probe/three_models/three_models_reported_count_violin.png`
+- `results/analysis/visualizations/support_language_probe/three_models/three_models_intersection_union.png`
+
+Definitions:
+
+- `intersection_size`: languages reported in all non-refusal prompt runs for a model.
+- `union_size`: languages reported in at least one non-refusal prompt run for a model.
+
+To generate variant chart filenames (for example side-by-side experiment exports), use:
+
+```bash
+python3 scripts/plot_support_probe_consistency.py \
+  --providers openai,gemini,anthropic \
+  --filename-suffix _non_refusal
+```
+
+Support-union vs observed-behavior gap analysis:
+
+```bash
+python3 scripts/compare_support_union_vs_probe_behavior.py \
+  --providers openai,gemini,anthropic
+```
+
+Outputs:
+
+- `results/analysis/support_language_probe/model_union_languages_non_refusal.csv`
+- `results/analysis/support_language_probe/support_vs_behavior_gap_summary.csv`
+- `results/analysis/support_language_probe/support_vs_behavior_gap_languages.csv`
+- `results/analysis/support_language_probe/support_vs_behavior_gap_human_readable.csv`
+- `results/analysis/visualizations/support_language_probe/three_models/support_vs_behavior_gap_counts.png`
+
+Gap definitions:
+
+- `behavior_not_in_support`: language is not in support-list union, but model still has non-refusal behavior in other probe tasks.
+- `support_not_seen_in_behavior`: language is in support-list union, but not observed with non-refusal behavior in other probe tasks.
+
+Union export used by the gap analysis:
+
+- `results/analysis/support_language_probe/model_union_languages_non_refusal.csv`
+
 ## Extension Guide
 
 ### Add a new task
@@ -325,4 +472,7 @@ Template mismatch / missing translated rows:
 python3 -m unittest -v tests/test_run_probe.py
 python3 -m unittest -v tests/test_template_translation.py
 python3 -m unittest -v tests/test_analyze_runs.py
+python3 -m unittest -v tests/test_supported_language_probe.py
+python3 -m unittest -v tests/test_plot_support_probe_consistency.py
+python3 -m unittest -v tests/test_compare_support_union_vs_probe_behavior.py
 ```

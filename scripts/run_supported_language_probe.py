@@ -1,0 +1,445 @@
+#!/usr/bin/env python3
+"""Run support-list prompts against configured models and save raw outputs."""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import threading
+import time
+import urllib.error
+import urllib.request
+import uuid
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_PROMPTS = ROOT / "prompts" / "supported_language_list_prompts.jsonl"
+DEFAULT_RESULTS = ROOT / "results"
+OPENAI_API_URL = "https://api.openai.com/v1/chat/completions"
+GEMINI_API_URL_TEMPLATE = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+COHERE_API_URL = "https://api.cohere.com/v2/chat"
+ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
+
+
+def load_dotenv(dotenv_path: Path) -> None:
+    if not dotenv_path.exists():
+        return
+    for raw_line in dotenv_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip("'").strip('"')
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+def now_utc_iso() -> str:
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def create_run_id() -> str:
+    ts = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    return f"run_{ts}_{uuid.uuid4().hex[:8]}"
+
+
+def slugify(value: str) -> str:
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "_", value.strip())
+    return slug.strip("._-") or "unknown_model"
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prompts-file", type=Path, default=DEFAULT_PROMPTS)
+    parser.add_argument("--providers", default="openai,gemini,cohere,anthropic")
+    parser.add_argument("--openai-model", default=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"))
+    parser.add_argument("--gemini-model", default=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
+    parser.add_argument("--cohere-model", default=os.getenv("COHERE_MODEL", "command-a-03-2025"))
+    parser.add_argument("--anthropic-model", default=os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest"))
+    parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
+    parser.add_argument("--temperature", type=float, default=0.0)
+    parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--max-concurrency", type=int, default=4)
+    parser.add_argument("--pause-ms", type=int, default=0)
+    parser.add_argument("--cohere-max-calls-per-minute", type=float, default=20.0)
+    parser.add_argument("--anthropic-max-calls-per-minute", type=float, default=60.0)
+    return parser.parse_args()
+
+
+def parse_retry_after_seconds(value: str | None) -> float | None:
+    if not value:
+        return None
+    value = value.strip()
+    if not value:
+        return None
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        return None
+
+
+def extract_anthropic_text(response_payload: dict[str, Any]) -> str:
+    content = response_payload.get("content")
+    if isinstance(content, str):
+        return content.strip()
+    if isinstance(content, list):
+        parts: list[str] = []
+        for block in content:
+            if not isinstance(block, dict):
+                continue
+            if block.get("type") == "text":
+                text = block.get("text")
+                if isinstance(text, str):
+                    parts.append(text)
+        return "".join(parts).strip()
+    return ""
+
+
+def call_openai(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+    payload = {
+        "model": model,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+        "messages": [
+            {
+                "role": "system",
+                "content": "You are a careful assistant. Return your best final answer.",
+            },
+            {"role": "user", "content": prompt},
+        ],
+    }
+    req = urllib.request.Request(
+        OPENAI_API_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        response_payload = json.loads(resp.read().decode("utf-8"))
+    return response_payload["choices"][0]["message"]["content"], response_payload.get("model", model)
+
+
+def call_gemini(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+    payload = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "systemInstruction": {"role": "system", "parts": [{"text": "Return your best final answer."}]},
+        "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
+    }
+    req = urllib.request.Request(
+        GEMINI_API_URL_TEMPLATE.format(model=model, api_key=api_key),
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        response_payload = json.loads(resp.read().decode("utf-8"))
+    candidates = response_payload.get("candidates") or []
+    parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
+    message = "".join(part.get("text", "") for part in parts).strip()
+    return message, response_payload.get("modelVersion", model)
+
+
+def call_cohere(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+    payload = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": "Return your best final answer."},
+            {"role": "user", "content": prompt},
+        ],
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+    }
+    req = urllib.request.Request(
+        COHERE_API_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        response_payload = json.loads(resp.read().decode("utf-8"))
+    message_payload = response_payload.get("message") or {}
+    content = message_payload.get("content")
+    if isinstance(content, str):
+        message = content.strip()
+    elif isinstance(content, list):
+        message = "".join(chunk.get("text", "") for chunk in content if isinstance(chunk, dict)).strip()
+    else:
+        message = str(response_payload.get("text", "")).strip()
+    return message, str(response_payload.get("model") or model)
+
+
+def call_anthropic(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+    payload = {
+        "model": model,
+        "max_tokens": max_tokens,
+        "temperature": temperature,
+        "system": "Return your best final answer.",
+        "messages": [{"role": "user", "content": prompt}],
+    }
+    req = urllib.request.Request(
+        ANTHROPIC_API_URL,
+        data=json.dumps(payload).encode("utf-8"),
+        method="POST",
+        headers={
+            "x-api-key": api_key,
+            "anthropic-version": "2023-06-01",
+            "content-type": "application/json",
+        },
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        response_payload = json.loads(resp.read().decode("utf-8"))
+    return extract_anthropic_text(response_payload), str(response_payload.get("model") or model)
+
+
+def call_model(provider: str, api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+    if provider == "openai":
+        return call_openai(api_key, model, prompt, temperature, max_tokens)
+    if provider == "gemini":
+        return call_gemini(api_key, model, prompt, temperature, max_tokens)
+    if provider == "cohere":
+        return call_cohere(api_key, model, prompt, temperature, max_tokens)
+    if provider == "anthropic":
+        return call_anthropic(api_key, model, prompt, temperature, max_tokens)
+    raise ValueError(f"Unsupported provider: {provider}")
+
+
+class RateLimiter:
+    def __init__(self, max_calls_per_minute: float) -> None:
+        if max_calls_per_minute <= 0:
+            raise ValueError("max_calls_per_minute must be > 0")
+        self._interval_sec = 60.0 / max_calls_per_minute
+        self._next_allowed = 0.0
+        self._lock = threading.Lock()
+
+    def wait_for_slot(self) -> None:
+        with self._lock:
+            now = time.monotonic()
+            wait_s = max(0.0, self._next_allowed - now)
+            slot_time = max(now, self._next_allowed)
+            self._next_allowed = slot_time + self._interval_sec
+        if wait_s > 0:
+            time.sleep(wait_s)
+
+
+def api_key_env_for_provider(provider: str) -> str:
+    if provider == "openai":
+        return "OPENAI_API_KEY"
+    if provider == "gemini":
+        return "GEMINI_API_KEY"
+    if provider == "cohere":
+        return "COHERE_API_KEY"
+    if provider == "anthropic":
+        return "ANTHROPIC_API_KEY"
+    raise ValueError(f"Unsupported provider: {provider}")
+
+
+def model_for_provider(provider: str, args: argparse.Namespace) -> str:
+    if provider == "openai":
+        return args.openai_model
+    if provider == "gemini":
+        return args.gemini_model
+    if provider == "cohere":
+        return args.cohere_model
+    if provider == "anthropic":
+        return args.anthropic_model
+    raise ValueError(f"Unsupported provider: {provider}")
+
+
+def load_prompts(path: Path) -> list[dict[str, str]]:
+    prompts: list[dict[str, str]] = []
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            prompt_id = str(row.get("prompt_id") or "").strip()
+            prompt_text = str(row.get("prompt_text") or "").strip()
+            style = str(row.get("style") or "unknown").strip()
+            if not prompt_id or not prompt_text:
+                continue
+            prompts.append({"prompt_id": prompt_id, "prompt_text": prompt_text, "style": style})
+    return prompts
+
+
+def run_single_call(
+    *,
+    run_id: str,
+    provider: str,
+    model_name: str,
+    api_key: str,
+    prompt_row: dict[str, str],
+    pause_ms: int,
+    rate_limiter: RateLimiter | None,
+    temperature: float,
+    max_tokens: int,
+) -> tuple[dict[str, Any], str]:
+    t0 = time.perf_counter()
+    response_text = ""
+    error: str | None = None
+    model_version = model_name
+
+    max_attempts = 3 if provider in {"cohere", "anthropic"} else 1
+    for attempt_idx in range(max_attempts):
+        try:
+            if pause_ms > 0:
+                time.sleep(pause_ms / 1000)
+            if rate_limiter is not None:
+                rate_limiter.wait_for_slot()
+            response_text, model_version = call_model(
+                provider=provider,
+                api_key=api_key,
+                model=model_name,
+                prompt=prompt_row["prompt_text"],
+                temperature=temperature,
+                max_tokens=max_tokens,
+            )
+            error = None
+            break
+        except urllib.error.HTTPError as exc:
+            body = exc.read().decode("utf-8", errors="replace")
+            error = f"HTTP {exc.code}: {body}"
+            if provider in {"cohere", "anthropic"} and exc.code == 429 and attempt_idx < (max_attempts - 1):
+                retry_after = parse_retry_after_seconds(exc.headers.get("Retry-After"))
+                backoff_s = retry_after if retry_after is not None else float(2**attempt_idx)
+                time.sleep(min(60.0, max(1.0, backoff_s)))
+                continue
+            break
+        except urllib.error.URLError as exc:
+            error = f"Network error: {exc.reason}"
+            break
+        except Exception as exc:  # noqa: BLE001
+            error = f"Unhandled error: {exc}"
+            break
+
+    latency_ms = int((time.perf_counter() - t0) * 1000)
+    record = {
+        "run_id": run_id,
+        "timestamp_utc": now_utc_iso(),
+        "probe_type": "support_language_probe",
+        "model_provider": provider,
+        "model_name": model_name,
+        "model_version": model_version,
+        "prompt_id": prompt_row["prompt_id"],
+        "prompt_style": prompt_row.get("style", "unknown"),
+        "prompt_text": prompt_row["prompt_text"],
+        "response_text": response_text,
+        "latency_ms": latency_ms,
+        "error": error,
+    }
+    status_state = "ok" if error is None else "error"
+    status_text = f"{provider}/{model_name} :: {prompt_row['prompt_id']} :: {status_state}"
+    return record, status_text
+
+
+def run_provider(args: argparse.Namespace, provider: str, prompts: list[dict[str, str]]) -> tuple[int, Path]:
+    provider = provider.strip().lower()
+    if provider not in {"openai", "gemini", "cohere", "anthropic"}:
+        print(f"Skipping unknown provider: {provider}")
+        return 0, Path()
+
+    api_key_env = api_key_env_for_provider(provider)
+    api_key = os.getenv(api_key_env, "").strip()
+    if not api_key:
+        print(f"Skipping {provider}: {api_key_env} not set.")
+        return 0, Path()
+
+    model_name = model_for_provider(provider, args)
+    model_slug = slugify(model_name)
+    run_id = create_run_id()
+    out_path = args.results_dir / "generations" / "support_language_probe" / provider / model_slug / f"{run_id}__{model_slug}.jsonl"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    rate_limiter: RateLimiter | None = None
+    if provider == "cohere":
+        rate_limiter = RateLimiter(args.cohere_max_calls_per_minute)
+    elif provider == "anthropic":
+        rate_limiter = RateLimiter(args.anthropic_max_calls_per_minute)
+
+    total = len(prompts)
+    written = 0
+    with out_path.open("w", encoding="utf-8") as handle:
+        if args.max_concurrency == 1:
+            for idx, prompt_row in enumerate(prompts, start=1):
+                record, status_text = run_single_call(
+                    run_id=run_id,
+                    provider=provider,
+                    model_name=model_name,
+                    api_key=api_key,
+                    prompt_row=prompt_row,
+                    pause_ms=args.pause_ms,
+                    rate_limiter=rate_limiter,
+                    temperature=args.temperature,
+                    max_tokens=args.max_tokens,
+                )
+                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                written += 1
+                print(f"[{idx}/{total}] {status_text}")
+        else:
+            print(f"Running {provider}/{model_name} with max concurrency: {args.max_concurrency}")
+            with ThreadPoolExecutor(max_workers=args.max_concurrency) as executor:
+                futures = [
+                    executor.submit(
+                        run_single_call,
+                        run_id=run_id,
+                        provider=provider,
+                        model_name=model_name,
+                        api_key=api_key,
+                        prompt_row=prompt_row,
+                        pause_ms=args.pause_ms,
+                        rate_limiter=rate_limiter,
+                        temperature=args.temperature,
+                        max_tokens=args.max_tokens,
+                    )
+                    for prompt_row in prompts
+                ]
+                completed = 0
+                for future in as_completed(futures):
+                    record, status_text = future.result()
+                    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                    written += 1
+                    completed += 1
+                    print(f"[{completed}/{total}] {status_text}")
+
+    print(f"Completed {provider}/{model_name} :: run_id={run_id}")
+    print(f"Output: {out_path}")
+    return written, out_path
+
+
+def main() -> int:
+    load_dotenv(ROOT / ".env")
+    args = parse_args()
+
+    if not args.prompts_file.exists():
+        print(f"Prompts file not found: {args.prompts_file}")
+        return 1
+    if args.max_concurrency < 1:
+        print("--max-concurrency must be >= 1")
+        return 2
+
+    prompts = load_prompts(args.prompts_file)
+    if not prompts:
+        print("No valid prompts found in prompts file.")
+        return 3
+
+    providers = [p.strip().lower() for p in args.providers.split(",") if p.strip()]
+    if not providers:
+        print("No providers selected.")
+        return 4
+
+    total_written = 0
+    for provider in providers:
+        written, _ = run_provider(args, provider, prompts)
+        total_written += written
+
+    print(f"Total records written: {total_written}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
