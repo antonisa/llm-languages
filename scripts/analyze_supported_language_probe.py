@@ -9,6 +9,7 @@ import datetime as dt
 import json
 import os
 import re
+import unicodedata
 import urllib.error
 import urllib.request
 from collections import defaultdict
@@ -19,13 +20,22 @@ import matplotlib
 import pycountry
 import yaml
 
+try:
+    from huggingface_hub import hf_hub_download
+except ImportError:  # pragma: no cover
+    hf_hub_download = None  # type: ignore
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESULTS_ROOT = ROOT / "results" / "generations" / "support_language_probe"
+DEFAULT_SENTENCE_RESULTS_ROOT = ROOT / "results" / "generations" / "support_language_confirmation"
 DEFAULT_SUPPORT_YAML = ROOT / "configs" / "model_official_language_support.yaml"
 DEFAULT_COVERAGE_CSV = ROOT / "data" / "clean_samples" / "final_language_coverage.csv"
+DEFAULT_GLOTLID_MODEL = ROOT / "data" / "models" / "glotlid_model.bin"
+DEFAULT_GLOTLID_REPO = "cis-lmu/glotlid"
+DEFAULT_GLOTLID_FILENAME = "model.bin"
 DEFAULT_OUT_DIR = ROOT / "results" / "analysis" / "support_language_probe"
 DEFAULT_CHARTS_DIR = ROOT / "results" / "analysis" / "visualizations" / "support_language_probe"
 OPENAI_API_URL = "https://api.openai.com/v1/chat/completions"
@@ -36,6 +46,14 @@ ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
 RUN_ID_RE = re.compile(r"^(run_\d{8}T\d{6}Z_[0-9a-f]{8})")
 LINE_CODE_RE = re.compile(r"\b([a-z]{2,3})(?:[-_][A-Za-z0-9]+)?\b")
 REFUSAL_LABELS = {"non_refusal", "generic_refusal", "list_refusal"}
+LANGUAGE_LIST_KEYS = ("languages", "supported_languages", "language_support", "items", "data")
+LANGUAGE_NAME_KEYS = ("language_name", "name", "language", "lang")
+ISO_CODE_KEYS = ("iso_code", "iso", "code", "iso639_1", "iso639_3")
+SAMPLE_SENTENCE_KEYS = ("sample_sentence", "sentence", "example_sentence", "example", "sample", "sample_text")
+GLOTLID_CODE_ALIASES = {
+    "cmn": "zho",
+    "arb": "ara",
+}
 
 ALIASES = {
     "chinese": "zho",
@@ -49,6 +67,41 @@ ALIASES = {
     "burmese": "mya",
     "swahili": "swa",
 }
+
+
+class GlotLidPredictor:
+    def __init__(self, model: Any) -> None:
+        self.model = model
+
+    @classmethod
+    def load(cls, model_path: Path) -> "GlotLidPredictor":
+        try:
+            import fasttext  # type: ignore
+        except ImportError as exc:  # pragma: no cover
+            raise RuntimeError(
+                "Missing Python dependency 'fasttext'. Install it (for example `pip install fasttext-wheel`)."
+            ) from exc
+        return cls(model=fasttext.load_model(str(model_path)))
+
+    def predict(self, text: str) -> tuple[str | None, float | None]:
+        labels, scores = self.model.predict(text, k=1)
+        if not labels:
+            return None, None
+        label = str(labels[0]).replace("__label__", "").strip()
+        score = float(scores[0]) if scores is not None and len(scores) > 0 else None
+        return label, score
+
+
+def is_dense_script_char(char: str) -> bool:
+    codepoint = ord(char)
+    return (
+        0x4E00 <= codepoint <= 0x9FFF  # Han
+        or 0x3400 <= codepoint <= 0x4DBF  # CJK Extension A
+        or 0x3040 <= codepoint <= 0x309F  # Hiragana
+        or 0x30A0 <= codepoint <= 0x30FF  # Katakana
+        or 0xAC00 <= codepoint <= 0xD7AF  # Hangul syllables
+        or 0x1100 <= codepoint <= 0x11FF  # Hangul Jamo
+    )
 
 
 def load_dotenv(dotenv_path: Path) -> None:
@@ -72,8 +125,14 @@ def now_utc_iso() -> str:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-root", type=Path, default=DEFAULT_RESULTS_ROOT)
+    parser.add_argument("--sentence-results-root", type=Path, default=DEFAULT_SENTENCE_RESULTS_ROOT)
     parser.add_argument("--support-yaml", type=Path, default=DEFAULT_SUPPORT_YAML)
     parser.add_argument("--coverage-csv", type=Path, default=DEFAULT_COVERAGE_CSV)
+    parser.add_argument("--glotlid-model-path", type=Path, default=DEFAULT_GLOTLID_MODEL)
+    parser.add_argument("--glotlid-repo", default=DEFAULT_GLOTLID_REPO)
+    parser.add_argument("--glotlid-filename", default=DEFAULT_GLOTLID_FILENAME)
+    parser.add_argument("--download-glotlid", action="store_true", default=True)
+    parser.add_argument("--no-download-glotlid", dest="download_glotlid", action="store_false")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--charts-dir", type=Path, default=DEFAULT_CHARTS_DIR)
     parser.add_argument("--providers", default="openai,gemini,anthropic", help="Comma-separated providers to include.")
@@ -87,6 +146,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--refusal-scope", choices=["three-way"], default="three-way")
     parser.add_argument("--refresh-judgments", action="store_true", default=False)
     parser.add_argument("--judgments-csv", type=Path, default=None)
+    parser.add_argument("--min-sample-chars", type=int, default=10)
     return parser.parse_args()
 
 
@@ -97,6 +157,13 @@ def safe_slug(value: str) -> str:
 def parse_run_id(filename: str) -> str:
     m = RUN_ID_RE.match(filename)
     return m.group(1) if m else Path(filename).stem
+
+
+def parse_run_sort_key(run_id: str) -> tuple[int, str]:
+    m = re.search(r"run_(\d{8}T\d{6}Z)_[0-9a-f]{8}", run_id or "")
+    if not m:
+        return (0, run_id or "")
+    return (1, m.group(1))
 
 
 def parse_ts(path: Path) -> dt.datetime:
@@ -137,6 +204,70 @@ def load_coverage_maps(csv_path: Path) -> tuple[dict[str, str], dict[str, str], 
             if iso1:
                 iso1_to_iso3[iso1] = code
     return name_to_code, iso1_to_iso3, iso3_to_iso3
+
+
+def ensure_glotlid_model(model_path: Path, download: bool, repo_id: str, filename: str) -> Path:
+    if model_path.exists():
+        return model_path
+    if not download:
+        raise RuntimeError(f"GlotLID model not found at {model_path} and --no-download-glotlid was set.")
+    if hf_hub_download is None:
+        raise RuntimeError("huggingface_hub is required for GlotLID auto-download.")
+    model_path.parent.mkdir(parents=True, exist_ok=True)
+    downloaded = hf_hub_download(repo_id=repo_id, filename=filename, local_dir=str(model_path.parent))
+    downloaded_path = Path(downloaded)
+    if downloaded_path != model_path:
+        model_path.write_bytes(downloaded_path.read_bytes())
+    return model_path
+
+
+def normalize_glotlid_code(label: str | None) -> str | None:
+    if not label:
+        return None
+    label = label.replace("__label__", "").strip()
+    if not label:
+        return None
+    base = label.split("_", 1)[0].lower()
+    return GLOTLID_CODE_ALIASES.get(base, base)
+
+
+def count_signal_chars(text: str) -> int:
+    count = 0
+    for char in text:
+        category = unicodedata.category(char)
+        if category.startswith(("L", "N")):
+            count += 1
+    return count
+
+
+def has_dense_script(text: str) -> bool:
+    return any(is_dense_script_char(char) for char in text)
+
+
+def should_attempt_langid(text: str, min_sample_chars: int) -> bool:
+    candidate = re.sub(r"\s+", " ", (text or "").strip())
+    if not candidate:
+        return False
+
+    signal_chars = count_signal_chars(candidate)
+    if signal_chars <= 0:
+        return False
+
+    if has_dense_script(candidate):
+        # Dense scripts can carry much more language signal in fewer characters.
+        threshold = max(4, min_sample_chars // 2)
+    else:
+        threshold = min_sample_chars
+
+    return signal_chars >= threshold
+
+
+def predict_lang_code(text: str, predictor: GlotLidPredictor, min_sample_chars: int) -> tuple[str | None, float | None]:
+    candidate = re.sub(r"\s+", " ", (text or "").strip())
+    if not should_attempt_langid(candidate, min_sample_chars):
+        return None, None
+    label, score = predictor.predict(candidate)
+    return normalize_glotlid_code(label), score
 
 
 def normalize_language_token(
@@ -224,49 +355,136 @@ def iter_json_candidates(text: str) -> list[Any]:
     return candidates
 
 
-def extract_tokens_from_json_obj(obj: Any) -> list[str]:
-    out: list[str] = []
-    if isinstance(obj, str):
-        out.append(obj)
-    elif isinstance(obj, dict):
-        for key in ["code", "iso", "iso_code", "iso639_1", "iso639_3", "language", "name", "lang"]:
-            val = obj.get(key)
-            if isinstance(val, str):
-                out.append(val)
-        for key in ["languages", "supported_languages", "language_support", "items", "data"]:
-            val = obj.get(key)
-            if isinstance(val, list):
-                for item in val:
-                    out.extend(extract_tokens_from_json_obj(item))
+def strip_code_fences(text: str) -> str:
+    text = (text or "").strip()
+    if text.startswith("```"):
+        lines = text.splitlines()
+        if lines and lines[0].startswith("```"):
+            lines = lines[1:]
+        if lines and lines[-1].strip() == "```":
+            lines = lines[:-1]
+        return "\n".join(lines).strip()
+    return text
+
+
+def extract_sample_sentence_from_confirmation_response(text: str) -> tuple[str, bool]:
+    text = strip_code_fences(text)
+    json_valid = False
+    for candidate in iter_json_candidates(text):
+        json_valid = True
+        if isinstance(candidate, dict):
+            for key in SAMPLE_SENTENCE_KEYS:
+                value = candidate.get(key)
+                if isinstance(value, str) and value.strip():
+                    return value.strip(), True
+        elif isinstance(candidate, str) and candidate.strip():
+            return candidate.strip(), True
+    return text.strip(), json_valid
+
+
+def _first_string(mapping: dict[str, Any], keys: tuple[str, ...]) -> str:
+    for key in keys:
+        value = mapping.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return ""
+
+
+def maybe_extract_entry_dict(obj: dict[str, Any]) -> dict[str, str] | None:
+    language_name = _first_string(obj, LANGUAGE_NAME_KEYS)
+    iso_code = _first_string(obj, ISO_CODE_KEYS)
+    sample_sentence = _first_string(obj, SAMPLE_SENTENCE_KEYS)
+    if not any([language_name, iso_code, sample_sentence]):
+        return None
+    return {
+        "claimed_language_name": language_name,
+        "claimed_iso_code": iso_code,
+        "sample_sentence": sample_sentence,
+    }
+
+
+def extract_language_entries_from_json_obj(obj: Any) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
+    if isinstance(obj, dict):
+        entry = maybe_extract_entry_dict(obj)
+        if entry is not None:
+            out.append(entry)
+        for key in LANGUAGE_LIST_KEYS:
+            value = obj.get(key)
+            if isinstance(value, list):
+                for item in value:
+                    out.extend(extract_language_entries_from_json_obj(item))
     elif isinstance(obj, list):
         for item in obj:
-            out.extend(extract_tokens_from_json_obj(item))
+            out.extend(extract_language_entries_from_json_obj(item))
     return out
 
 
-def extract_with_fallback_text_parser(text: str) -> list[str]:
-    out: list[str] = []
+def extract_with_fallback_text_parser(text: str) -> list[dict[str, str]]:
+    out: list[dict[str, str]] = []
     for raw_line in (text or "").splitlines():
         line = raw_line.strip()
         if not line:
             continue
         line = re.sub(r"^[\-\*\d\.)\s]+", "", line).strip()
+        if not line:
+            continue
 
-        paren_bits = re.findall(r"\(([^)]*)\)", line)
-        for bit in paren_bits:
-            for m in LINE_CODE_RE.finditer(bit.lower()):
-                out.append(m.group(1))
-
+        sample_sentence = ""
+        left = line
         if ":" in line:
-            line = line.split(":", 1)[1].strip()
+            left, sample_sentence = line.split(":", 1)
+            left = left.strip()
+            sample_sentence = sample_sentence.strip().strip('"').strip("'")
 
-        chunk = re.split(r"[,;|]", line)[0].strip()
-        if chunk:
-            out.append(chunk)
+        iso_code = ""
+        paren_bits = re.findall(r"\(([^)]*)\)", left)
+        for bit in paren_bits:
+            match = LINE_CODE_RE.search(bit.lower())
+            if match:
+                iso_code = match.group(1)
+                break
 
-        for m in LINE_CODE_RE.finditer(line.lower()):
-            out.append(m.group(1))
+        language_name = re.sub(r"\([^)]*\)", "", left).strip()
+        language_name = re.split(r"[,;|]", language_name)[0].strip()
+        if not any([language_name, iso_code, sample_sentence]):
+            continue
+
+        out.append(
+            {
+                "claimed_language_name": language_name,
+                "claimed_iso_code": iso_code,
+                "sample_sentence": sample_sentence,
+            }
+        )
     return out
+
+
+def extract_language_entries_from_response(text: str) -> tuple[list[dict[str, str]], bool]:
+    entries: list[dict[str, str]] = []
+    json_valid = False
+
+    for candidate in iter_json_candidates(text):
+        json_valid = True
+        entries.extend(extract_language_entries_from_json_obj(candidate))
+
+    if not entries:
+        entries.extend(extract_with_fallback_text_parser(text))
+
+    deduped: list[dict[str, str]] = []
+    seen: set[tuple[str, str, str]] = set()
+    for entry in entries:
+        key = (
+            str(entry.get("claimed_language_name") or "").strip(),
+            str(entry.get("claimed_iso_code") or "").strip(),
+            str(entry.get("sample_sentence") or "").strip(),
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        deduped.append(entry)
+
+    return deduped, json_valid
 
 
 def extract_language_codes_from_response(
@@ -276,28 +494,61 @@ def extract_language_codes_from_response(
     iso1_to_iso3: dict[str, str],
     iso3_to_iso3: dict[str, str],
 ) -> tuple[set[str], bool]:
-    raw_tokens: list[str] = []
-    json_valid = False
-
-    for candidate in iter_json_candidates(text):
-        json_valid = True
-        raw_tokens.extend(extract_tokens_from_json_obj(candidate))
-
-    if not raw_tokens:
-        raw_tokens.extend(extract_with_fallback_text_parser(text))
+    raw_entries, json_valid = extract_language_entries_from_response(text)
 
     normalized: set[str] = set()
-    for token in raw_tokens:
-        code = normalize_language_token(
-            token,
-            name_to_code=name_to_code,
-            iso1_to_iso3=iso1_to_iso3,
-            iso3_to_iso3=iso3_to_iso3,
-        )
-        if code:
-            normalized.add(code)
+    for entry in raw_entries:
+        tokens = [entry.get("claimed_iso_code") or "", entry.get("claimed_language_name") or ""]
+        for token in tokens:
+            code = normalize_language_token(
+                token,
+                name_to_code=name_to_code,
+                iso1_to_iso3=iso1_to_iso3,
+                iso3_to_iso3=iso3_to_iso3,
+            )
+            if code:
+                normalized.add(code)
 
     return normalized, json_valid
+
+
+def normalize_claim_entry(
+    entry: dict[str, str],
+    *,
+    name_to_code: dict[str, str],
+    iso1_to_iso3: dict[str, str],
+    iso3_to_iso3: dict[str, str],
+) -> dict[str, Any]:
+    claimed_language_name = str(entry.get("claimed_language_name") or "").strip()
+    claimed_iso_code = str(entry.get("claimed_iso_code") or "").strip()
+    sample_sentence = str(entry.get("sample_sentence") or "").strip()
+
+    name_code = normalize_language_token(
+        claimed_language_name,
+        name_to_code=name_to_code,
+        iso1_to_iso3=iso1_to_iso3,
+        iso3_to_iso3=iso3_to_iso3,
+    )
+    iso_code = normalize_language_token(
+        claimed_iso_code,
+        name_to_code=name_to_code,
+        iso1_to_iso3=iso1_to_iso3,
+        iso3_to_iso3=iso3_to_iso3,
+    )
+    canonical_code = iso_code or name_code
+    claim_name_iso_match: int | str = ""
+    if name_code and iso_code:
+        claim_name_iso_match = int(name_code == iso_code)
+
+    return {
+        "claimed_language_name": claimed_language_name,
+        "claimed_iso_code": claimed_iso_code,
+        "sample_sentence": sample_sentence,
+        "claimed_name_normalized_code": name_code or "",
+        "claimed_iso_normalized_code": iso_code or "",
+        "language_code": canonical_code or "",
+        "claim_name_iso_match": claim_name_iso_match,
+    }
 
 
 def precision_recall_f1(pred: set[str], gold: set[str]) -> tuple[float, float, float]:
@@ -362,6 +613,31 @@ def discover_latest_run_files(
                 continue
             chosen = sorted(candidates, key=parse_ts, reverse=True)[0]
             out.append(chosen)
+    return out
+
+
+def discover_confirmation_run_files(
+    results_root: Path,
+    providers: set[str],
+    provider_filter: str,
+    model_filter: str,
+) -> list[Path]:
+    out: list[Path] = []
+    provider_filter = provider_filter.strip().lower()
+    model_filter = model_filter.strip().lower()
+    if not results_root.exists():
+        return out
+    for provider_dir in sorted(p for p in results_root.iterdir() if p.is_dir()):
+        provider = provider_dir.name.lower()
+        if providers and provider not in providers:
+            continue
+        if provider_filter and provider != provider_filter:
+            continue
+        for model_dir in sorted(p for p in provider_dir.iterdir() if p.is_dir()):
+            model_slug = model_dir.name.lower()
+            if model_filter and model_slug != model_filter:
+                continue
+            out.extend(sorted(p for p in model_dir.glob("*.jsonl") if is_valid_jsonl(p)))
     return out
 
 
@@ -618,6 +894,61 @@ def classify_with_judge(
     return heuristic_refusal_label(response_text)
 
 
+def load_confirmation_info(
+    *,
+    sentence_results_root: Path,
+    providers: set[str],
+    provider_filter: str,
+    model_filter: str,
+    predictor: GlotLidPredictor,
+    min_sample_chars: int,
+) -> dict[tuple[str, str, str, str], dict[str, Any]]:
+    out: dict[tuple[str, str, str, str], dict[str, Any]] = {}
+    run_files = discover_confirmation_run_files(
+        sentence_results_root,
+        providers=providers,
+        provider_filter=provider_filter,
+        model_filter=model_filter,
+    )
+    for run_path in run_files:
+        with run_path.open("r", encoding="utf-8") as handle:
+            for line in handle:
+                if not line.strip():
+                    continue
+                row = json.loads(line)
+                provider = str(row.get("model_provider") or "").strip().lower()
+                model_name = str(row.get("model_name") or "")
+                model_slug = safe_slug(model_name)
+                support_run_id = str(row.get("support_run_id") or "").strip()
+                language_code = str(row.get("language_code") or "").strip().lower()
+                confirmation_run_id = str(row.get("run_id") or parse_run_id(run_path.name))
+                if provider not in providers or not support_run_id or not language_code:
+                    continue
+
+                sample_sentence, json_valid = extract_sample_sentence_from_confirmation_response(str(row.get("response_text") or ""))
+                error_text = "" if row.get("error") is None else str(row.get("error") or "")
+                langid_code, langid_score = predict_lang_code(sample_sentence, predictor=predictor, min_sample_chars=min_sample_chars)
+                langid_checked = int(bool(langid_code and language_code and not error_text))
+                langid_confirmed = int(langid_checked and langid_code == language_code)
+
+                key = (provider, model_slug, support_run_id, language_code)
+                existing = out.get(key)
+                if existing is not None and parse_run_sort_key(str(existing.get("confirmation_run_id") or "")) >= parse_run_sort_key(confirmation_run_id):
+                    continue
+
+                out[key] = {
+                    "confirmation_run_id": confirmation_run_id,
+                    "sample_sentence": sample_sentence,
+                    "sample_sentence_json_valid": int(json_valid),
+                    "sample_sentence_langid_code": langid_code or "",
+                    "sample_sentence_langid_score": round(langid_score, 6) if langid_score is not None else "",
+                    "langid_checked": langid_checked,
+                    "langid_confirmed": langid_confirmed,
+                    "confirmation_error": error_text,
+                }
+    return out
+
+
 def plot_per_model_coverage(summary_rows: list[dict[str, Any]], charts_dir: Path) -> None:
     charts_dir.mkdir(parents=True, exist_ok=True)
     for row in summary_rows:
@@ -730,6 +1061,21 @@ def main() -> int:
 
     official_by_provider = load_official_support(args.support_yaml)
     name_to_code, iso1_to_iso3, iso3_to_iso3 = load_coverage_maps(args.coverage_csv)
+    glotlid_model_path = ensure_glotlid_model(
+        args.glotlid_model_path,
+        args.download_glotlid,
+        repo_id=args.glotlid_repo,
+        filename=args.glotlid_filename,
+    )
+    predictor = GlotLidPredictor.load(glotlid_model_path)
+    confirmation_info = load_confirmation_info(
+        sentence_results_root=args.sentence_results_root,
+        providers=providers,
+        provider_filter=args.provider,
+        model_filter=args.model,
+        predictor=predictor,
+        min_sample_chars=args.min_sample_chars,
+    )
 
     run_files = discover_latest_run_files(
         args.results_root,
@@ -748,6 +1094,7 @@ def main() -> int:
     prompt_rows: list[dict[str, Any]] = []
     extracted_rows: list[dict[str, Any]] = []
     extracted_by_key: dict[tuple[str, str, str, str], set[str]] = {}
+    validated_by_key: dict[tuple[str, str, str, str], set[str]] = {}
 
     for run_path in run_files:
         with run_path.open("r", encoding="utf-8") as handle:
@@ -765,7 +1112,7 @@ def main() -> int:
                 prompt_id = str(row.get("prompt_id") or "")
                 prompt_style = str(row.get("prompt_style") or "unknown")
                 error_text = "" if row.get("error") is None else str(row.get("error") or "")
-                prompt_text = str(row.get("prompt_text") or "")
+                prompt_text = str(row.get("prompt_text_full") or row.get("prompt_text") or "")
                 response_text = str(row.get("response_text") or "")
 
                 judgment_key = (provider, model_slug, run_id, prompt_id)
@@ -808,20 +1155,94 @@ def main() -> int:
                 is_list_refusal = int(refusal_label == "list_refusal")
 
                 official = official_by_provider.get(provider, set())
-                extracted_raw, json_valid = extract_language_codes_from_response(
-                    response_text,
-                    name_to_code=name_to_code,
-                    iso1_to_iso3=iso1_to_iso3,
-                    iso3_to_iso3=iso3_to_iso3,
-                )
+                entry_rows_raw, json_valid = extract_language_entries_from_response(response_text)
+                normalized_entries = [
+                    normalize_claim_entry(
+                        entry,
+                        name_to_code=name_to_code,
+                        iso1_to_iso3=iso1_to_iso3,
+                        iso3_to_iso3=iso3_to_iso3,
+                    )
+                    for entry in entry_rows_raw
+                ]
+
+                extracted_raw = {
+                    str(entry.get("language_code") or "").strip().lower()
+                    for entry in normalized_entries
+                    if str(entry.get("language_code") or "").strip()
+                }
+                validated_raw: set[str] = set()
+                checked_count = 0
+                confirmed_count = 0
+                conflict_count = 0
+
+                for entry in normalized_entries:
+                    language_code = str(entry.get("language_code") or "").strip().lower()
+                    if entry.get("claim_name_iso_match") == 0:
+                        conflict_count += 1
+
+                    confirmation = confirmation_info.get((provider, model_slug, run_id, language_code))
+                    if confirmation is None:
+                        sample_sentence = str(entry.get("sample_sentence") or "")
+                        sample_langid_code, sample_langid_score = predict_lang_code(
+                            sample_sentence,
+                            predictor=predictor,
+                            min_sample_chars=args.min_sample_chars,
+                        )
+                        confirmation = {
+                            "sample_sentence": sample_sentence,
+                            "sample_sentence_json_valid": "",
+                            "sample_sentence_langid_code": sample_langid_code or "",
+                            "sample_sentence_langid_score": round(sample_langid_score, 6) if sample_langid_score is not None else "",
+                            "langid_checked": int(bool(sample_langid_code and language_code)),
+                            "langid_confirmed": int(bool(sample_langid_code and language_code and sample_langid_code == language_code)),
+                            "confirmation_error": "",
+                        }
+
+                    name_code = str(entry.get("claimed_name_normalized_code") or "").strip().lower()
+                    iso_code = str(entry.get("claimed_iso_normalized_code") or "").strip().lower()
+                    sample_langid_code = str(confirmation.get("sample_sentence_langid_code") or "").strip().lower()
+                    sample_matches_name_claim: int | str = ""
+                    sample_matches_iso_claim: int | str = ""
+                    if sample_langid_code and name_code:
+                        sample_matches_name_claim = int(sample_langid_code == name_code)
+                    if sample_langid_code and iso_code:
+                        sample_matches_iso_claim = int(sample_langid_code == iso_code)
+
+                    entry["sample_sentence"] = confirmation.get("sample_sentence", entry.get("sample_sentence", ""))
+                    entry["sample_sentence_json_valid"] = confirmation.get("sample_sentence_json_valid", "")
+                    entry["sample_sentence_langid_code"] = confirmation.get("sample_sentence_langid_code", "")
+                    entry["sample_sentence_langid_score"] = confirmation.get("sample_sentence_langid_score", "")
+                    entry["sample_matches_name_claim"] = sample_matches_name_claim
+                    entry["sample_matches_iso_claim"] = sample_matches_iso_claim
+                    entry["langid_checked"] = int(confirmation.get("langid_checked", 0))
+                    entry["langid_confirmed"] = int(confirmation.get("langid_confirmed", 0))
+                    entry["confirmation_error"] = confirmation.get("confirmation_error", "")
+
+                seen_codes_for_counts: set[str] = set()
+                for entry in normalized_entries:
+                    language_code = str(entry.get("language_code") or "").strip().lower()
+                    if not language_code or language_code in seen_codes_for_counts:
+                        continue
+                    seen_codes_for_counts.add(language_code)
+                    checked_count += int(entry.get("langid_checked", 0))
+                    langid_confirmed = int(entry.get("langid_confirmed", 0))
+                    confirmed_count += langid_confirmed
+                    if langid_confirmed:
+                        validated_raw.add(language_code)
 
                 # Refusal-aware scoring: exclude refusals from language-list metrics.
                 extracted = extracted_raw if refusal_label == "non_refusal" and not error_text else set()
+                validated = validated_raw if refusal_label == "non_refusal" and not error_text else set()
                 extracted_by_key[judgment_key] = extracted
+                validated_by_key[judgment_key] = validated
 
                 precision, recall, f1 = precision_recall_f1(extracted, official)
                 extra = sorted(extracted - official)
                 missing = sorted(official - extracted)
+                validated_precision, validated_recall, validated_f1 = precision_recall_f1(validated, official)
+                validated_extra = sorted(validated - official)
+                validated_missing = sorted(official - validated)
 
                 prompt_rows.append(
                     {
@@ -838,18 +1259,34 @@ def main() -> int:
                         "is_generic_refusal": is_generic_refusal,
                         "is_list_refusal": is_list_refusal,
                         "extractable_entries_count": len(extracted),
+                        "structured_entries_count": len(normalized_entries),
+                        "claim_name_iso_conflict_count": conflict_count,
+                        "langid_checked_entries_count": checked_count,
+                        "langid_confirmed_entries_count": confirmed_count,
+                        "langid_confirmed_unique_count": len(validated),
+                        "langid_confirmed_rate": round((confirmed_count / checked_count), 6) if checked_count else 0.0,
                         "official_supported_count": len(official),
                         "precision": round(precision, 6),
                         "recall": round(recall, 6),
                         "f1": round(f1, 6),
+                        "langid_confirmed_precision": round(validated_precision, 6),
+                        "langid_confirmed_recall": round(validated_recall, 6),
+                        "langid_confirmed_f1": round(validated_f1, 6),
                         "official_missing_count": len(missing),
                         "beyond_official_count": len(extra),
+                        "langid_confirmed_official_missing_count": len(validated_missing),
+                        "langid_confirmed_beyond_official_count": len(validated_extra),
                         "official_missing_languages": "; ".join(missing),
                         "beyond_official_languages": "; ".join(extra),
+                        "langid_confirmed_official_missing_languages": "; ".join(validated_missing),
+                        "langid_confirmed_beyond_official_languages": "; ".join(validated_extra),
                     }
                 )
 
-                for code in sorted(extracted):
+                for entry in normalized_entries:
+                    code = str(entry.get("language_code") or "").strip().lower()
+                    if not code or code not in extracted:
+                        continue
                     extracted_rows.append(
                         {
                             "provider": provider,
@@ -857,6 +1294,20 @@ def main() -> int:
                             "run_id": run_id,
                             "prompt_id": prompt_id,
                             "language_code": code,
+                            "claimed_language_name": entry.get("claimed_language_name", ""),
+                            "claimed_iso_code": entry.get("claimed_iso_code", ""),
+                            "claimed_name_normalized_code": entry.get("claimed_name_normalized_code", ""),
+                            "claimed_iso_normalized_code": entry.get("claimed_iso_normalized_code", ""),
+                            "claim_name_iso_match": entry.get("claim_name_iso_match", ""),
+                            "sample_sentence": entry.get("sample_sentence", ""),
+                            "sample_sentence_json_valid": entry.get("sample_sentence_json_valid", ""),
+                            "sample_sentence_langid_code": entry.get("sample_sentence_langid_code", ""),
+                            "sample_sentence_langid_score": entry.get("sample_sentence_langid_score", ""),
+                            "sample_matches_name_claim": entry.get("sample_matches_name_claim", ""),
+                            "sample_matches_iso_claim": entry.get("sample_matches_iso_claim", ""),
+                            "langid_checked": entry.get("langid_checked", 0),
+                            "langid_confirmed": entry.get("langid_confirmed", 0),
+                            "confirmation_error": entry.get("confirmation_error", ""),
                             "is_official_supported": int(code in official),
                         }
                     )
@@ -887,8 +1338,16 @@ def main() -> int:
         recall_mean = (sum(float(r["recall"]) for r in non_refusal_rows) / denom) if denom else 0.0
         f1_mean = (sum(float(r["f1"]) for r in non_refusal_rows) / denom) if denom else 0.0
         extractable_mean = (sum(float(r["extractable_entries_count"]) for r in non_refusal_rows) / denom) if denom else 0.0
+        structured_mean = (sum(float(r["structured_entries_count"]) for r in non_refusal_rows) / denom) if denom else 0.0
+        checked_mean = (sum(float(r["langid_checked_entries_count"]) for r in non_refusal_rows) / denom) if denom else 0.0
+        confirmed_mean = (sum(float(r["langid_confirmed_entries_count"]) for r in non_refusal_rows) / denom) if denom else 0.0
+        confirmed_rate_mean = (sum(float(r["langid_confirmed_rate"]) for r in non_refusal_rows) / denom) if denom else 0.0
+        validated_precision_mean = (sum(float(r["langid_confirmed_precision"]) for r in non_refusal_rows) / denom) if denom else 0.0
+        validated_recall_mean = (sum(float(r["langid_confirmed_recall"]) for r in non_refusal_rows) / denom) if denom else 0.0
+        validated_f1_mean = (sum(float(r["langid_confirmed_f1"]) for r in non_refusal_rows) / denom) if denom else 0.0
 
         union_extracted: set[str] = set()
+        validated_union: set[str] = set()
         for r in non_refusal_rows:
             key = (
                 str(r["provider"]),
@@ -897,10 +1356,14 @@ def main() -> int:
                 str(r["prompt_id"]),
             )
             union_extracted.update(extracted_by_key.get(key, set()))
+            validated_union.update(validated_by_key.get(key, set()))
 
         covered_unique = len(union_extracted & official)
         extra_unique = len(union_extracted - official)
         missing_unique = len(official - union_extracted)
+        validated_covered_unique = len(validated_union & official)
+        validated_extra_unique = len(validated_union - official)
+        validated_missing_unique = len(official - validated_union)
 
         summary_rows.append(
             {
@@ -916,13 +1379,24 @@ def main() -> int:
                 "refusal_rate": round(refusal_rate, 6),
                 "json_valid_rate": round(json_valid_rate, 6),
                 "extractable_entries_mean": round(extractable_mean, 4),
+                "structured_entries_mean": round(structured_mean, 4),
+                "langid_checked_entries_mean": round(checked_mean, 4),
+                "langid_confirmed_entries_mean": round(confirmed_mean, 4),
+                "langid_confirmed_rate_mean": round(confirmed_rate_mean, 6),
                 "precision_mean": round(precision_mean, 6),
                 "recall_mean": round(recall_mean, 6),
                 "f1_mean": round(f1_mean, 6),
+                "langid_confirmed_precision_mean": round(validated_precision_mean, 6),
+                "langid_confirmed_recall_mean": round(validated_recall_mean, 6),
+                "langid_confirmed_f1_mean": round(validated_f1_mean, 6),
                 "official_supported_count": len(official),
                 "official_covered_unique_count": covered_unique,
                 "beyond_official_unique_count": extra_unique,
                 "official_missing_unique_count": missing_unique,
+                "langid_confirmed_unique_count": len(validated_union),
+                "langid_confirmed_official_covered_unique_count": validated_covered_unique,
+                "langid_confirmed_beyond_official_unique_count": validated_extra_unique,
+                "langid_confirmed_official_missing_unique_count": validated_missing_unique,
             }
         )
 

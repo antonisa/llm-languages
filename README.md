@@ -335,6 +335,12 @@ Outputs:
 ## Self-Declared Supported-Languages Probe
 
 This probe is separate from `run_probe.py` and asks models to self-report their supported languages.
+The workflow is intentionally split into two stages:
+
+1. Raw claim stage: ask the model for languages plus ISO codes in structured JSON.
+2. Confirmation stage: for each claimed language, ask the same model to generate a short sentence in that language.
+
+The analyzer then runs GlotLID over the confirmation-stage `sample_sentence` and records whether the generated sentence matches the model's claimed language name / ISO code.
 
 1) Generate prompt variants (default: 20 prompts):
 
@@ -348,7 +354,7 @@ python3 scripts/generate_support_list_prompts.py \
 
 Writes: `prompts/supported_language_list_prompts.jsonl`
 
-2) Run prompts against selected providers/models:
+2) Run raw claim prompts against selected providers/models:
 
 ```bash
 python3 scripts/run_supported_language_probe.py \
@@ -359,7 +365,13 @@ python3 scripts/run_supported_language_probe.py \
 
 Writes: `results/generations/support_language_probe/<provider>/<model>/run_*.jsonl`
 
-3) Analyze vs official model support claims:
+Each record includes:
+
+- `prompt_text`: the base scenario/paraphrase prompt
+- `prompt_text_full`: the full rendered prompt sent to the model
+- `prompt_schema_version`: response-schema version tag
+
+3) Analyze raw claim outputs:
 
 ```bash
 python3 scripts/analyze_supported_language_probe.py \
@@ -368,6 +380,35 @@ python3 scripts/analyze_supported_language_probe.py \
   --providers openai,gemini,anthropic \
   --judge-provider openai \
   --judge-model gpt-4.1-mini \
+  --glotlid-model-path data/models/glotlid_model.bin \
+  --out-dir results/analysis/support_language_probe \
+  --charts-dir results/analysis/visualizations/support_language_probe
+```
+
+At this stage, `langid_confirmed_*` fields remain empty or zero because no confirmation sentences have been generated yet.
+
+4) Generate short confirmation sentences for the claimed languages:
+
+```bash
+python3 scripts/run_supported_language_sentence_probe.py \
+  --support-extracted-csv results/analysis/support_language_probe/extracted_languages.csv \
+  --providers openai,gemini,anthropic \
+  --max-concurrency 8
+```
+
+Writes: `results/generations/support_language_confirmation/<provider>/<model>/run_*.jsonl`
+
+5) Re-run analysis to join claim-stage outputs with confirmation-stage sentences:
+
+```bash
+python3 scripts/analyze_supported_language_probe.py \
+  --results-root results/generations/support_language_probe \
+  --sentence-results-root results/generations/support_language_confirmation \
+  --support-yaml configs/model_official_language_support.yaml \
+  --providers openai,gemini,anthropic \
+  --judge-provider openai \
+  --judge-model gpt-4.1-mini \
+  --glotlid-model-path data/models/glotlid_model.bin \
   --out-dir results/analysis/support_language_probe \
   --charts-dir results/analysis/visualizations/support_language_probe
 ```
@@ -384,18 +425,37 @@ Primary metrics:
 
 - `json_valid_rate`
 - `extractable_entries_count`
+- `structured_entries_count`
+- `langid_checked_entries_count`
+- `langid_confirmed_entries_count`
+- `langid_confirmed_rate`
 - `precision`, `recall`, `f1` (against official support list)
+- `langid_confirmed_precision`, `langid_confirmed_recall`, `langid_confirmed_f1`
 - `official_missing_count`, `beyond_official_count`
 - `refusal_label` (`non_refusal`, `generic_refusal`, `list_refusal`) and refusal counts/rates per model
 
+`extracted_languages.csv` now also records per-entry fields such as:
+
+- `claimed_language_name`
+- `claimed_iso_code`
+- `sample_sentence`
+- `sample_sentence_langid_code`
+- `sample_matches_name_claim`
+- `sample_matches_iso_claim`
+- `langid_confirmed`
+
 Note:
 - Language extraction, intersections, and unions are computed from `non_refusal` responses only.
+- Set-based downstream scripts can use either raw claims or only `langid_confirmed` claims.
+- `raw` means claim-stage extraction only.
+- `langid_confirmed` means the language was claimed in stage 1 and its stage-2 sample sentence was validated by GlotLID.
 
 Run-consistency visualizations (OpenAI + Gemini + Anthropic):
 
 ```bash
 python3 scripts/plot_support_probe_consistency.py \
-  --providers openai,gemini,anthropic
+  --providers openai,gemini,anthropic \
+  --claim-source langid_confirmed
 ```
 
 Outputs:
@@ -408,6 +468,9 @@ Definitions:
 
 - `intersection_size`: languages reported in all non-refusal prompt runs for a model.
 - `union_size`: languages reported in at least one non-refusal prompt run for a model.
+- `--claim-source raw`: use all extracted claims.
+- `--claim-source langid_confirmed`: use only claims whose sample sentence is validated by GlotLID.
+- `--claim-source auto`: use `langid_confirmed` when available, otherwise fall back to raw claims.
 
 To generate variant chart filenames (for example side-by-side experiment exports), use:
 
@@ -421,7 +484,8 @@ Support-union vs observed-behavior gap analysis:
 
 ```bash
 python3 scripts/compare_support_union_vs_probe_behavior.py \
-  --providers openai,gemini,anthropic
+  --providers openai,gemini,anthropic \
+  --claim-source langid_confirmed
 ```
 
 Outputs:

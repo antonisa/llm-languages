@@ -37,6 +37,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--support-extracted-csv", type=Path, default=DEFAULT_EXTRACTED)
     parser.add_argument("--activity-csv", type=Path, default=DEFAULT_ACTIVITY)
     parser.add_argument("--providers", default="openai,gemini,anthropic")
+    parser.add_argument(
+        "--claim-source",
+        choices=["auto", "raw", "langid_confirmed"],
+        default="auto",
+        help="Which extracted-language rows count toward the support union.",
+    )
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--charts-dir", type=Path, default=DEFAULT_CHARTS_DIR)
     parser.add_argument("--no-chart", dest="write_chart", action="store_false")
@@ -103,11 +109,24 @@ def choose_latest_error_free_judged_support_run(
     return model_slug, run_id
 
 
+def include_extracted_row(row: dict[str, str], claim_source: str) -> bool:
+    if claim_source == "raw":
+        return True
+    if claim_source == "langid_confirmed":
+        return int(float((row.get("langid_confirmed") or "0").strip() or 0)) > 0
+    if claim_source == "auto":
+        if "langid_confirmed" not in row:
+            return True
+        return int(float((row.get("langid_confirmed") or "0").strip() or 0)) > 0
+    raise ValueError(f"Unsupported claim_source: {claim_source}")
+
+
 def build_support_union(
     extracted_rows: list[dict[str, str]],
     provider: str,
     model_slug: str,
     run_id: str,
+    claim_source: str = "auto",
 ) -> set[str]:
     out: set[str] = set()
     for row in extracted_rows:
@@ -116,6 +135,8 @@ def build_support_union(
         if (row.get("model_slug") or "").strip() != model_slug:
             continue
         if (row.get("run_id") or "").strip() != run_id:
+            continue
+        if not include_extracted_row(row, claim_source):
             continue
         code = (row.get("language_code") or "").strip().lower()
         if code:
@@ -224,6 +245,7 @@ def main() -> int:
             provider=provider,
             model_slug=model_slug,
             run_id=support_run_id,
+            claim_source=args.claim_source,
         )
 
         union_rows.append(

@@ -33,6 +33,8 @@ models:
       code: dan
     - name: Dutch
       code: nld
+    - name: English
+      code: eng
     - name: Estonian
       code: est
     - name: Finnish

@@ -106,7 +106,8 @@ def build_generation_instruction(needed: int, seed: int) -> str:
         f"Generate {needed} unique user prompts to ask an LLM for a complete list of supported languages, "
         "including ISO codes. Mix direct prompts and realistic scenarios (product planning, localization, "
         "procurement, compliance, deployment). Keep prompts concise and natural. Do not ask for explanation-heavy "
-        "answers. Ensure diversity in wording and intent.\n\n"
+        "answers. Prefer prompts that ask for structured JSON output. "
+        "Ensure diversity in wording and intent.\n\n"
         "Return strict JSON only as:\n"
         "{\n"
         '  "prompts": [\n'

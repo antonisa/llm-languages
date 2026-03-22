@@ -31,12 +31,12 @@ class CompareSupportUnionVsBehaviorTests(unittest.TestCase):
 
     def test_build_support_union_dedups(self):
         rows = [
-            {"provider": "openai", "model_slug": "gpt-4.1-mini", "run_id": "run_1", "language_code": "eng"},
-            {"provider": "openai", "model_slug": "gpt-4.1-mini", "run_id": "run_1", "language_code": "eng"},
-            {"provider": "openai", "model_slug": "gpt-4.1-mini", "run_id": "run_1", "language_code": "spa"},
+            {"provider": "openai", "model_slug": "gpt-4.1-mini", "run_id": "run_1", "language_code": "eng", "langid_confirmed": "1"},
+            {"provider": "openai", "model_slug": "gpt-4.1-mini", "run_id": "run_1", "language_code": "eng", "langid_confirmed": "1"},
+            {"provider": "openai", "model_slug": "gpt-4.1-mini", "run_id": "run_1", "language_code": "spa", "langid_confirmed": "0"},
         ]
-        out = build_support_union(rows, "openai", "gpt-4.1-mini", "run_1")
-        self.assertEqual(out, {"eng", "spa"})
+        out = build_support_union(rows, "openai", "gpt-4.1-mini", "run_1", claim_source="langid_confirmed")
+        self.assertEqual(out, {"eng"})
 
     def test_behavior_set_and_gap_math(self):
         activity_rows = [

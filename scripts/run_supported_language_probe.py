@@ -24,6 +24,20 @@ OPENAI_API_URL = "https://api.openai.com/v1/chat/completions"
 GEMINI_API_URL_TEMPLATE = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
 COHERE_API_URL = "https://api.cohere.com/v2/chat"
 ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
+SUPPORT_PROBE_SCHEMA_VERSION = "v1_language_name_iso"
+SUPPORT_PROBE_RESPONSE_INSTRUCTION = (
+    "Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:\n"
+    "{\n"
+    '  "languages": [\n'
+    '    {\n'
+    '      "language_name": "...",\n'
+    '      "iso_code": "..."\n'
+    "    }\n"
+    "  ]\n"
+    "}\n"
+    "If you are unsure about a language or ISO code, omit it instead of guessing."
+)
+DEFAULT_RESULTS_SUBDIR = "support_language_probe"
 
 
 def load_dotenv(dotenv_path: Path) -> None:
@@ -63,13 +77,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--cohere-model", default=os.getenv("COHERE_MODEL", "command-a-03-2025"))
     parser.add_argument("--anthropic-model", default=os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest"))
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
+    parser.add_argument("--results-subdir", default=DEFAULT_RESULTS_SUBDIR, help="Subdirectory under results/generations for claim outputs.")
     parser.add_argument("--temperature", type=float, default=0.0)
-    parser.add_argument("--max-tokens", type=int, default=1024)
+    parser.add_argument("--max-tokens", type=int, default=8192)
     parser.add_argument("--max-concurrency", type=int, default=4)
     parser.add_argument("--pause-ms", type=int, default=0)
     parser.add_argument("--cohere-max-calls-per-minute", type=float, default=20.0)
     parser.add_argument("--anthropic-max-calls-per-minute", type=float, default=60.0)
     return parser.parse_args()
+
+
+def build_probe_prompt(prompt_text: str) -> str:
+    prompt_text = str(prompt_text or "").strip()
+    return f"{prompt_text}\n\n{SUPPORT_PROBE_RESPONSE_INSTRUCTION}".strip()
 
 
 def parse_retry_after_seconds(value: str | None) -> float | None:
@@ -101,7 +121,13 @@ def extract_anthropic_text(response_payload: dict[str, Any]) -> str:
     return ""
 
 
-def call_openai(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+def call_openai(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+) -> tuple[str, str]:
     payload = {
         "model": model,
         "temperature": temperature,
@@ -109,11 +135,12 @@ def call_openai(api_key: str, model: str, prompt: str, temperature: float, max_t
         "messages": [
             {
                 "role": "system",
-                "content": "You are a careful assistant. Return your best final answer.",
+                "content": "You are a careful assistant. Return strict JSON only.",
             },
             {"role": "user", "content": prompt},
         ],
     }
+    payload["response_format"] = {"type": "json_object"}
     req = urllib.request.Request(
         OPENAI_API_URL,
         data=json.dumps(payload).encode("utf-8"),
@@ -125,12 +152,27 @@ def call_openai(api_key: str, model: str, prompt: str, temperature: float, max_t
     return response_payload["choices"][0]["message"]["content"], response_payload.get("model", model)
 
 
-def call_gemini(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+def call_gemini(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+) -> tuple[str, str]:
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "systemInstruction": {"role": "system", "parts": [{"text": "Return your best final answer."}]},
+        "systemInstruction": {
+            "role": "system",
+            "parts": [
+                {
+                    "text": "Return strict JSON only."
+                }
+            ],
+        },
         "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
     }
+    payload["generationConfig"]["responseMimeType"] = "application/json"
+    payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
     req = urllib.request.Request(
         GEMINI_API_URL_TEMPLATE.format(model=model, api_key=api_key),
         data=json.dumps(payload).encode("utf-8"),
@@ -145,11 +187,20 @@ def call_gemini(api_key: str, model: str, prompt: str, temperature: float, max_t
     return message, response_payload.get("modelVersion", model)
 
 
-def call_cohere(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+def call_cohere(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+) -> tuple[str, str]:
     payload = {
         "model": model,
         "messages": [
-            {"role": "system", "content": "Return your best final answer."},
+            {
+                "role": "system",
+                "content": "Return strict JSON only.",
+            },
             {"role": "user", "content": prompt},
         ],
         "temperature": temperature,
@@ -174,12 +225,18 @@ def call_cohere(api_key: str, model: str, prompt: str, temperature: float, max_t
     return message, str(response_payload.get("model") or model)
 
 
-def call_anthropic(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+def call_anthropic(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+) -> tuple[str, str]:
     payload = {
         "model": model,
         "max_tokens": max_tokens,
         "temperature": temperature,
-        "system": "Return your best final answer.",
+        "system": "Return strict JSON only.",
         "messages": [{"role": "user", "content": prompt}],
     }
     req = urllib.request.Request(
@@ -197,7 +254,14 @@ def call_anthropic(api_key: str, model: str, prompt: str, temperature: float, ma
     return extract_anthropic_text(response_payload), str(response_payload.get("model") or model)
 
 
-def call_model(provider: str, api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+def call_model(
+    provider: str,
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+) -> tuple[str, str]:
     if provider == "openai":
         return call_openai(api_key, model, prompt, temperature, max_tokens)
     if provider == "gemini":
@@ -280,6 +344,7 @@ def run_single_call(
     max_tokens: int,
 ) -> tuple[dict[str, Any], str]:
     t0 = time.perf_counter()
+    rendered_prompt = build_probe_prompt(prompt_row["prompt_text"])
     response_text = ""
     error: str | None = None
     model_version = model_name
@@ -295,7 +360,7 @@ def run_single_call(
                 provider=provider,
                 api_key=api_key,
                 model=model_name,
-                prompt=prompt_row["prompt_text"],
+                prompt=rendered_prompt,
                 temperature=temperature,
                 max_tokens=max_tokens,
             )
@@ -328,6 +393,8 @@ def run_single_call(
         "prompt_id": prompt_row["prompt_id"],
         "prompt_style": prompt_row.get("style", "unknown"),
         "prompt_text": prompt_row["prompt_text"],
+        "prompt_text_full": rendered_prompt,
+        "prompt_schema_version": SUPPORT_PROBE_SCHEMA_VERSION,
         "response_text": response_text,
         "latency_ms": latency_ms,
         "error": error,
@@ -352,7 +419,7 @@ def run_provider(args: argparse.Namespace, provider: str, prompts: list[dict[str
     model_name = model_for_provider(provider, args)
     model_slug = slugify(model_name)
     run_id = create_run_id()
-    out_path = args.results_dir / "generations" / "support_language_probe" / provider / model_slug / f"{run_id}__{model_slug}.jsonl"
+    out_path = args.results_dir / "generations" / args.results_subdir / provider / model_slug / f"{run_id}__{model_slug}.jsonl"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     rate_limiter: RateLimiter | None = None

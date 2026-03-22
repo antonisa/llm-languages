@@ -22,6 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PROMPT_METRICS = ROOT / "results" / "analysis" / "support_language_probe" / "prompt_level_metrics.csv"
 DEFAULT_EXTRACTED = ROOT / "results" / "analysis" / "support_language_probe" / "extracted_languages.csv"
 DEFAULT_OUT_SUMMARY = ROOT / "results" / "analysis" / "support_language_probe" / "three_models_consistency_summary.csv"
+DEFAULT_OUT_COMPARISON_SUMMARY = (
+    ROOT / "results" / "analysis" / "support_language_probe" / "three_models_consistency_summary_raw_vs_langid_confirmed.csv"
+)
 DEFAULT_CHARTS_DIR = ROOT / "results" / "analysis" / "visualizations" / "support_language_probe" / "three_models"
 
 RUN_TS_RE = re.compile(r"run_(\d{8}T\d{6}Z)_[0-9a-f]{8}")
@@ -33,9 +36,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--extracted-csv", type=Path, default=DEFAULT_EXTRACTED)
     parser.add_argument("--providers", default="openai,gemini,anthropic")
     parser.add_argument("--out-summary-csv", type=Path, default=DEFAULT_OUT_SUMMARY)
+    parser.add_argument("--out-comparison-summary-csv", type=Path, default=DEFAULT_OUT_COMPARISON_SUMMARY)
     parser.add_argument("--charts-dir", type=Path, default=DEFAULT_CHARTS_DIR)
     parser.add_argument("--expected-runs", type=int, default=20)
     parser.add_argument("--jitter-seed", type=int, default=42)
+    parser.add_argument(
+        "--claim-source",
+        choices=["auto", "raw", "langid_confirmed"],
+        default="auto",
+        help="Which extracted-language rows count toward intersection/union.",
+    )
     parser.add_argument("--filename-suffix", default="", help="Optional suffix appended before .png (e.g. _non_refusal).")
     return parser.parse_args()
 
@@ -94,10 +104,23 @@ def choose_latest_error_free_judged_run(prompt_rows: list[dict[str, str]], provi
     return model_slug, run_id
 
 
+def include_extracted_row(row: dict[str, str], claim_source: str) -> bool:
+    if claim_source == "raw":
+        return True
+    if claim_source == "langid_confirmed":
+        return int(float((row.get("langid_confirmed") or "0").strip() or 0)) > 0
+    if claim_source == "auto":
+        if "langid_confirmed" not in row:
+            return True
+        return int(float((row.get("langid_confirmed") or "0").strip() or 0)) > 0
+    raise ValueError(f"Unsupported claim_source: {claim_source}")
+
+
 def compute_consistency(
     extracted_rows: list[dict[str, str]],
     prompt_rows: list[dict[str, str]],
     selections: dict[str, tuple[str, str]],
+    claim_source: str = "auto",
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     per_prompt_rows: list[dict[str, Any]] = []
     summary_rows: list[dict[str, Any]] = []
@@ -130,6 +153,8 @@ def compute_consistency(
             if (row.get("model_slug") or "").strip() != model_slug:
                 continue
             if (row.get("run_id") or "").strip() != run_id:
+                continue
+            if not include_extracted_row(row, claim_source):
                 continue
             prompt_id = (row.get("prompt_id") or "").strip()
             if prompt_id not in by_prompt:
@@ -292,6 +317,110 @@ def plot_intersection_union(summary_rows: list[dict[str, Any]], charts_dir: Path
     return out
 
 
+def plot_claim_source_comparison(
+    *,
+    per_prompt_rows_raw: list[dict[str, Any]],
+    summary_rows_raw: list[dict[str, Any]],
+    per_prompt_rows_confirmed: list[dict[str, Any]],
+    summary_rows_confirmed: list[dict[str, Any]],
+    charts_dir: Path,
+    jitter_seed: int,
+    filename_suffix: str,
+) -> Path:
+    charts_dir.mkdir(parents=True, exist_ok=True)
+
+    grouped_raw: dict[str, list[int]] = defaultdict(list)
+    grouped_confirmed: dict[str, list[int]] = defaultdict(list)
+    for row in per_prompt_rows_raw:
+        grouped_raw[f"{row['provider']}/{row['model_slug']}"].append(int(row["reported_language_count"]))
+    for row in per_prompt_rows_confirmed:
+        grouped_confirmed[f"{row['provider']}/{row['model_slug']}"].append(int(row["reported_language_count"]))
+
+    labels = sorted(set(grouped_raw) | set(grouped_confirmed))
+    summary_raw_by_label = {f"{row['provider']}/{row['model_slug']}": row for row in summary_rows_raw}
+    summary_confirmed_by_label = {f"{row['provider']}/{row['model_slug']}": row for row in summary_rows_confirmed}
+
+    base_positions = list(range(1, len(labels) + 1))
+    raw_positions = [p - 0.18 for p in base_positions]
+    confirmed_positions = [p + 0.18 for p in base_positions]
+
+    fig, ax = plt.subplots(figsize=(max(8, len(labels) * 2.6), 5.6))
+
+    raw_data = [grouped_raw.get(label, []) for label in labels]
+    confirmed_data = [grouped_confirmed.get(label, []) for label in labels]
+
+    if any(raw_data):
+        raw_parts = ax.violinplot(raw_data, positions=raw_positions, showmeans=True, showextrema=True, widths=0.28)
+        for body in raw_parts["bodies"]:
+            body.set_facecolor("#94a3b8")
+            body.set_edgecolor("#475569")
+            body.set_alpha(0.45)
+        rng = random.Random(jitter_seed)
+        for pos, vals in zip(raw_positions, raw_data):
+            xs = [pos + (rng.random() - 0.5) * 0.08 for _ in vals]
+            ax.scatter(xs, vals, s=14, alpha=0.55, color="#475569")
+
+    if any(confirmed_data):
+        confirmed_parts = ax.violinplot(
+            confirmed_data, positions=confirmed_positions, showmeans=True, showextrema=True, widths=0.28
+        )
+        for body in confirmed_parts["bodies"]:
+            body.set_facecolor("#f59e0b")
+            body.set_edgecolor("#b45309")
+            body.set_alpha(0.4)
+        rng = random.Random(jitter_seed + 1)
+        for pos, vals in zip(confirmed_positions, confirmed_data):
+            xs = [pos + (rng.random() - 0.5) * 0.08 for _ in vals]
+            ax.scatter(xs, vals, s=14, alpha=0.55, color="#b45309")
+
+    for pos, label in zip(raw_positions, labels):
+        row = summary_raw_by_label.get(label)
+        if not row:
+            continue
+        inter = float(row.get("intersection_size") or 0)
+        union = float(row.get("union_size") or 0)
+        x0, x1 = pos - 0.11, pos + 0.11
+        ax.hlines(inter, x0, x1, colors="#2563eb", linewidth=1.8, zorder=5)
+        ax.hlines(union, x0, x1, colors="#16a34a", linewidth=1.8, zorder=5)
+        ax.text(x0, union + 0.35, f"R U={int(union)}", color="#16a34a", fontsize=8, ha="left", va="bottom")
+        ax.text(x0, inter + 0.35, f"R I={int(inter)}", color="#2563eb", fontsize=8, ha="left", va="bottom")
+
+    for pos, label in zip(confirmed_positions, labels):
+        row = summary_confirmed_by_label.get(label)
+        if not row:
+            continue
+        inter = float(row.get("intersection_size") or 0)
+        union = float(row.get("union_size") or 0)
+        x0, x1 = pos - 0.11, pos + 0.11
+        ax.hlines(inter, x0, x1, colors="#1d4ed8", linewidth=2.2, zorder=5)
+        ax.hlines(union, x0, x1, colors="#15803d", linewidth=2.2, zorder=5)
+        ax.text(x1, union + 0.35, f"C U={int(union)}", color="#15803d", fontsize=8, ha="right", va="bottom")
+        ax.text(x1, inter + 0.35, f"C I={int(inter)}", color="#1d4ed8", fontsize=8, ha="right", va="bottom")
+
+    ax.set_xticks(base_positions)
+    ax.set_xticklabels(labels, rotation=20, ha="right")
+    ax.set_ylabel("Reported supported-language count per prompt")
+    ax.set_title("Raw vs LangID-confirmed support claims")
+    ax.grid(axis="y", alpha=0.2)
+    ax.legend(
+        handles=[
+            Line2D([0], [0], color="#94a3b8", lw=8, alpha=0.6, label="Raw claim distribution"),
+            Line2D([0], [0], color="#f59e0b", lw=8, alpha=0.6, label="LangID-confirmed distribution"),
+            Line2D([0], [0], color="#2563eb", lw=2, label="Raw intersection"),
+            Line2D([0], [0], color="#16a34a", lw=2, label="Raw union"),
+            Line2D([0], [0], color="#1d4ed8", lw=2.2, label="Confirmed intersection"),
+            Line2D([0], [0], color="#15803d", lw=2.2, label="Confirmed union"),
+        ],
+        loc="upper left",
+    )
+    fig.tight_layout()
+
+    out = charts_dir / f"three_models_violin_raw_vs_langid_confirmed{filename_suffix}.png"
+    fig.savefig(out, dpi=170)
+    plt.close(fig)
+    return out
+
+
 def main() -> int:
     args = parse_args()
 
@@ -322,10 +451,15 @@ def main() -> int:
         print("No eligible providers with error-free + judged runs.")
         return 3
 
-    per_prompt_rows, summary_rows = compute_consistency(extracted_rows, prompt_rows, selections)
+    per_prompt_rows, summary_rows = compute_consistency(extracted_rows, prompt_rows, selections, claim_source=args.claim_source)
     if not summary_rows:
         print("No extracted language data found for selected runs.")
         return 4
+
+    per_prompt_rows_raw, summary_rows_raw = compute_consistency(extracted_rows, prompt_rows, selections, claim_source="raw")
+    per_prompt_rows_confirmed, summary_rows_confirmed = compute_consistency(
+        extracted_rows, prompt_rows, selections, claim_source="langid_confirmed"
+    )
 
     by_provider = {str(r["provider"]): r for r in summary_rows}
     for provider in selections:
@@ -339,13 +473,29 @@ def main() -> int:
             print(f"WARNING: intersection_size > union_size for provider '{provider}' (data issue).")
 
     write_csv(args.out_summary_csv, sorted(summary_rows, key=lambda r: (str(r["provider"]), str(r["model_slug"]))))
+    comparison_rows: list[dict[str, Any]] = []
+    for claim_source, rows in [("raw", summary_rows_raw), ("langid_confirmed", summary_rows_confirmed)]:
+        for row in rows:
+            comparison_rows.append({"claim_source": claim_source, **row})
+    write_csv(args.out_comparison_summary_csv, sorted(comparison_rows, key=lambda r: (str(r["provider"]), str(r["model_slug"]), str(r["claim_source"]))))
 
     violin_path = plot_violin(per_prompt_rows, summary_rows, args.charts_dir, args.jitter_seed, args.filename_suffix)
     inter_union_path = plot_intersection_union(summary_rows, args.charts_dir, args.filename_suffix)
+    comparison_path = plot_claim_source_comparison(
+        per_prompt_rows_raw=per_prompt_rows_raw,
+        summary_rows_raw=summary_rows_raw,
+        per_prompt_rows_confirmed=per_prompt_rows_confirmed,
+        summary_rows_confirmed=summary_rows_confirmed,
+        charts_dir=args.charts_dir,
+        jitter_seed=args.jitter_seed,
+        filename_suffix=args.filename_suffix,
+    )
 
     print(f"Wrote summary CSV: {args.out_summary_csv}")
+    print(f"Wrote comparison CSV: {args.out_comparison_summary_csv}")
     print(f"Wrote plot: {violin_path}")
     print(f"Wrote plot: {inter_union_path}")
+    print(f"Wrote plot: {comparison_path}")
     return 0
 
 
