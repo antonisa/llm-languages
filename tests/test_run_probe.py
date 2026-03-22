@@ -239,6 +239,9 @@ class RunProbeProviderTests(unittest.TestCase):
     def test_api_key_env_for_provider_anthropic(self):
         self.assertEqual(api_key_env_for_provider("anthropic"), "ANTHROPIC_API_KEY")
 
+    def test_api_key_env_for_provider_huggingface(self):
+        self.assertEqual(api_key_env_for_provider("huggingface"), "HF_TOKEN")
+
     def test_extract_anthropic_text_blocks(self):
         payload = {
             "content": [
@@ -264,6 +267,22 @@ class RunProbeProviderTests(unittest.TestCase):
         ):
             args = parse_args()
         self.assertEqual(args.provider, "anthropic")
+
+    def test_parse_args_accepts_huggingface_provider(self):
+        with patch(
+            "sys.argv",
+            [
+                "run_probe.py",
+                "--provider",
+                "huggingface",
+                "--model",
+                "meta-llama/Llama-3.2-1B-Instruct",
+                "--hf-load-in-8bit",
+            ],
+        ):
+            args = parse_args()
+        self.assertEqual(args.provider, "huggingface")
+        self.assertTrue(args.hf_load_in_8bit)
 
 
 if __name__ == "__main__":

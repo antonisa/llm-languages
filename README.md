@@ -111,6 +111,7 @@ Coverage CSV contract (`data/clean_samples/final_language_coverage.csv`):
   - Gemini
   - Cohere
   - Anthropic
+  - Hugging Face (`HF_TOKEN`) for gated/local HF models
 - Python dependencies in `requirements.txt`
 
 Install:
@@ -142,6 +143,11 @@ COHERE_MODEL=command-a-03-2025
 ANTHROPIC_API_KEY=...
 ANTHROPIC_MODEL=claude-haiku-4-5
 
+HF_TOKEN=...
+HUGGINGFACE_MODEL=meta-llama/Llama-3.2-1B-Instruct
+HF_CACHE_DIR=/scratch/$USER/.cache/huggingface
+HF_OFFLOAD_DIR=/scratch/$USER/.cache/huggingface/offload
+
 MODEL_PROVIDER=openai
 ```
 
@@ -150,6 +156,9 @@ Notes:
 - `.env` is auto-loaded by `run_probe.py`.
 - `--provider` overrides `MODEL_PROVIDER`.
 - `--model` overrides provider model env vars.
+- `provider=huggingface` uses local `transformers` inference, not a hosted HF Inference API.
+- Local HF runs require `torch`. Large models may also need `accelerate` and `bitsandbytes`.
+- On this cluster, do not use `~/.cache` for HF artifacts. Use scratch-backed paths such as `/scratch/$USER/.cache/huggingface`.
 
 ## Run Probes
 
@@ -185,6 +194,8 @@ python3 scripts/run_probe.py --provider openai --model gpt-4.1-mini --top-n 0 --
 python3 scripts/run_probe.py --provider gemini --model gemini-2.5-flash --top-n 0 --seed 42 --max-concurrency 16
 python3 scripts/run_probe.py --provider cohere --model command-a-03-2025 --top-n 0 --seed 42 --max-concurrency 16
 python3 scripts/run_probe.py --provider anthropic --model claude-3-5-haiku-latest --top-n 0 --seed 42 --max-concurrency 16
+python3 scripts/run_probe.py --provider huggingface --model meta-llama/Llama-3.2-1B-Instruct --top-n 10 --tasks lang_id,short_story --max-concurrency 1
+python3 scripts/run_probe.py --provider huggingface --model CohereLabs/aya-101 --top-n 1 --tasks lang_id --max-concurrency 1 --max-tokens 8 --hf-load-in-8bit --hf-enable-cpu-offload --hf-gpu-max-memory 8GiB --hf-cache-dir /scratch/$USER/.cache/huggingface --hf-offload-dir /scratch/$USER/.cache/huggingface/offload
 ```
 
 Cohere note:
@@ -194,6 +205,14 @@ Cohere note:
 Anthropic note:
 
 - `run_probe.py` applies built-in pacing for Anthropic requests (default `--anthropic-max-calls-per-minute 60`).
+
+Hugging Face note:
+
+- `run_probe.py` keeps HF local runs single-threaded (`--max-concurrency 1`) because model loading/generation is local.
+- `--hf-device-map auto` is the default.
+- `--hf-load-in-8bit` is the practical path for large checkpoint smoke tests such as `CohereLabs/aya-101`.
+- `--hf-enable-cpu-offload` plus a scratch-backed `--hf-cache-dir` / `--hf-offload-dir` is required for large models on the local A2 GPU.
+- `CohereLabs/aya-101` was validated on this machine with `--max-tokens 8` and `--hf-gpu-max-memory 8GiB`.
 
 ## Outputs
 

@@ -44,6 +44,21 @@ OPENAI_API_URL = "https://api.openai.com/v1/chat/completions"
 GEMINI_API_URL_TEMPLATE = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
 COHERE_API_URL = "https://api.cohere.com/v2/chat"
 ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
+HF_SYSTEM_PROMPT = "You are a careful multilingual assistant."
+
+
+def default_scratch_cache_root() -> Path:
+    user = os.getenv("USER", "").strip()
+    if user:
+        return Path("/scratch") / user / ".cache"
+    return ROOT / ".cache"
+
+
+DEFAULT_SCRATCH_CACHE_ROOT = default_scratch_cache_root()
+DEFAULT_HF_CACHE_DIR = DEFAULT_SCRATCH_CACHE_ROOT / "huggingface"
+DEFAULT_HF_OFFLOAD_DIR = DEFAULT_HF_CACHE_DIR / "offload"
+_HF_RUNNER_CACHE: dict[tuple[str, str, str, bool, bool, str, str], "HuggingFaceLocalRunner"] = {}
+_HF_RUNNER_LOCK = threading.Lock()
 
 
 def load_dotenv(dotenv_path: Path) -> None:
@@ -60,20 +75,55 @@ def load_dotenv(dotenv_path: Path) -> None:
             os.environ[key] = value
 
 
+def env_flag(name: str, default: bool = False) -> bool:
+    raw_value = os.getenv(name)
+    if raw_value is None:
+        return default
+    return raw_value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def hf_default_model() -> str:
+    return os.getenv("HUGGINGFACE_MODEL", os.getenv("HF_MODEL", "meta-llama/Llama-3.2-1B-Instruct"))
+
+
+def hf_cache_dir_default() -> str:
+    return os.getenv("HF_CACHE_DIR", str(DEFAULT_HF_CACHE_DIR))
+
+
+def hf_offload_dir_default() -> str:
+    return os.getenv("HF_OFFLOAD_DIR", str(DEFAULT_HF_OFFLOAD_DIR))
+
+
+def configure_huggingface_cache_dirs(cache_dir: str, offload_dir: str) -> tuple[Path, Path]:
+    cache_path = Path(cache_dir).expanduser()
+    offload_path = Path(offload_dir).expanduser()
+    cache_path.mkdir(parents=True, exist_ok=True)
+    offload_path.mkdir(parents=True, exist_ok=True)
+    os.environ["HF_HOME"] = str(cache_path)
+    os.environ["HUGGINGFACE_HUB_CACHE"] = str(cache_path / "hub")
+    os.environ["TRANSFORMERS_CACHE"] = str(cache_path / "transformers")
+    os.environ["HF_DATASETS_CACHE"] = str(cache_path / "datasets")
+    return cache_path, offload_path
+
+
 def parse_args() -> argparse.Namespace:
     default_provider = os.getenv("MODEL_PROVIDER", "openai").strip().lower()
-    default_provider = default_provider if default_provider in {"openai", "gemini", "cohere", "anthropic"} else "openai"
+    default_provider = (
+        default_provider if default_provider in {"openai", "gemini", "cohere", "anthropic", "huggingface"} else "openai"
+    )
     if default_provider == "gemini":
         default_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
     elif default_provider == "cohere":
         default_model = os.getenv("COHERE_MODEL", "command-a-03-2025")
     elif default_provider == "anthropic":
         default_model = os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest")
+    elif default_provider == "huggingface":
+        default_model = hf_default_model()
     else:
         default_model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--provider", choices=["openai", "gemini", "cohere", "anthropic"], default=default_provider)
+    parser.add_argument("--provider", choices=["openai", "gemini", "cohere", "anthropic", "huggingface"], default=default_provider)
     parser.add_argument("--model", default=default_model)
     parser.add_argument("--top-n", type=int, default=0, help="Top N languages from coverage CSV. 0 means all.")
     parser.add_argument(
@@ -97,6 +147,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--pause-ms", type=int, default=0)
     parser.add_argument("--cohere-max-calls-per-minute", type=float, default=20.0)
     parser.add_argument("--anthropic-max-calls-per-minute", type=float, default=60.0)
+    parser.add_argument("--hf-dtype", choices=["auto", "float16", "bfloat16", "float32"], default=os.getenv("HF_DTYPE", "auto"))
+    parser.add_argument("--hf-device-map", default=os.getenv("HF_DEVICE_MAP", "auto"))
+    parser.add_argument("--hf-load-in-8bit", action="store_true", default=env_flag("HF_LOAD_IN_8BIT", default=False))
+    parser.add_argument("--hf-enable-cpu-offload", action="store_true", default=env_flag("HF_ENABLE_CPU_OFFLOAD", default=False))
+    parser.add_argument("--hf-cache-dir", default=hf_cache_dir_default())
+    parser.add_argument("--hf-offload-dir", default=hf_offload_dir_default())
+    parser.add_argument("--hf-gpu-max-memory", default=os.getenv("HF_GPU_MAX_MEMORY", "10GiB"))
+    parser.add_argument("--hf-cpu-max-memory", default=os.getenv("HF_CPU_MAX_MEMORY", "64GiB"))
     parser.add_argument("--seed", type=int, default=42)
     return parser.parse_args()
 
@@ -405,7 +463,210 @@ def call_anthropic(api_key: str, model: str, prompt: str, temperature: float, ma
     return extract_anthropic_text(response_payload), str(response_payload.get("model") or model)
 
 
-def call_model(provider: str, api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+def load_huggingface_modules() -> tuple[Any, Any, Any, Any, Any]:
+    try:
+        import torch
+        from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForSeq2SeqLM, AutoTokenizer
+    except ImportError as exc:  # pragma: no cover
+        raise RuntimeError(
+            "Hugging Face local inference requires 'torch' and 'transformers'. "
+            "Install them in this environment before using provider=huggingface."
+        ) from exc
+    return torch, AutoConfig, AutoModelForCausalLM, AutoModelForSeq2SeqLM, AutoTokenizer
+
+
+def resolve_hf_dtype(torch_module: Any, dtype_name: str) -> Any | None:
+    mapping = {
+        "float16": torch_module.float16,
+        "bfloat16": torch_module.bfloat16,
+        "float32": torch_module.float32,
+    }
+    return mapping.get(dtype_name)
+
+
+def build_hf_fallback_prompt(prompt: str) -> str:
+    return f"System: {HF_SYSTEM_PROMPT}\nUser: {prompt}\nAssistant:"
+
+
+class HuggingFaceLocalRunner:
+    def __init__(
+        self,
+        *,
+        model_name: str,
+        token: str,
+        dtype_name: str,
+        device_map: str,
+        load_in_8bit: bool,
+        enable_cpu_offload: bool,
+        cache_dir: str,
+        offload_dir: str,
+        gpu_max_memory: str,
+        cpu_max_memory: str,
+    ) -> None:
+        torch, AutoConfig, AutoModelForCausalLM, AutoModelForSeq2SeqLM, AutoTokenizer = load_huggingface_modules()
+        self._torch = torch
+        self._model_name = model_name
+        self._model_version = model_name
+        token_value = token or None
+        cache_path, offload_path = configure_huggingface_cache_dirs(cache_dir, offload_dir)
+        self._offload_path = offload_path / slugify(model_name)
+        self._offload_path.mkdir(parents=True, exist_ok=True)
+        config = AutoConfig.from_pretrained(model_name, token=token_value, cache_dir=str(cache_path))
+        self._is_encoder_decoder = bool(getattr(config, "is_encoder_decoder", False))
+        model_cls = AutoModelForSeq2SeqLM if self._is_encoder_decoder else AutoModelForCausalLM
+        tokenizer = AutoTokenizer.from_pretrained(model_name, token=token_value, cache_dir=str(cache_path))
+        if tokenizer.pad_token_id is None and tokenizer.eos_token_id is not None:
+            tokenizer.pad_token = tokenizer.eos_token
+        model_kwargs: dict[str, Any] = {
+            "token": token_value,
+            "cache_dir": str(cache_path),
+            "offload_folder": str(self._offload_path),
+            "offload_state_dict": True,
+        }
+        torch_dtype = resolve_hf_dtype(torch, dtype_name)
+        if torch_dtype is not None:
+            model_kwargs["torch_dtype"] = torch_dtype
+        if device_map:
+            model_kwargs["device_map"] = device_map
+        if enable_cpu_offload:
+            model_kwargs["max_memory"] = {0: gpu_max_memory, "cpu": cpu_max_memory}
+        if load_in_8bit:
+            try:
+                from transformers import BitsAndBytesConfig
+            except ImportError as exc:  # pragma: no cover
+                raise RuntimeError(
+                    "HF 8-bit loading requires bitsandbytes support in transformers. "
+                    "Install 'bitsandbytes' and retry."
+                ) from exc
+            model_kwargs["quantization_config"] = BitsAndBytesConfig(
+                load_in_8bit=True,
+                llm_int8_enable_fp32_cpu_offload=enable_cpu_offload,
+            )
+        model = model_cls.from_pretrained(model_name, **model_kwargs)
+        self._tokenizer = tokenizer
+        self._model = model
+
+    def _move_inputs(self, model_inputs: dict[str, Any]) -> dict[str, Any]:
+        model_device = getattr(self._model, "device", None)
+        if model_device is None:
+            return model_inputs
+        moved: dict[str, Any] = {}
+        for key, value in model_inputs.items():
+            if hasattr(value, "to"):
+                moved[key] = value.to(model_device)
+            else:
+                moved[key] = value
+        return moved
+
+    def generate(self, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+        tokenizer = self._tokenizer
+        torch = self._torch
+        if self._is_encoder_decoder:
+            model_inputs = tokenizer(
+                f"{HF_SYSTEM_PROMPT}\n\n{prompt}",
+                return_tensors="pt",
+                truncation=True,
+            )
+        else:
+            messages = [
+                {"role": "system", "content": HF_SYSTEM_PROMPT},
+                {"role": "user", "content": prompt},
+            ]
+            if hasattr(tokenizer, "apply_chat_template"):
+                rendered = tokenizer.apply_chat_template(
+                    messages,
+                    tokenize=True,
+                    add_generation_prompt=True,
+                    return_tensors="pt",
+                )
+                model_inputs = {"input_ids": rendered}
+                if tokenizer.eos_token_id is not None:
+                    model_inputs["attention_mask"] = torch.ones_like(rendered)
+            else:
+                model_inputs = tokenizer(
+                    build_hf_fallback_prompt(prompt),
+                    return_tensors="pt",
+                    truncation=True,
+                )
+        model_inputs = self._move_inputs(model_inputs)
+
+        generate_kwargs: dict[str, Any] = {
+            "max_new_tokens": max_tokens,
+            "pad_token_id": tokenizer.pad_token_id,
+        }
+        if temperature > 0:
+            generate_kwargs["do_sample"] = True
+            generate_kwargs["temperature"] = temperature
+        else:
+            generate_kwargs["do_sample"] = False
+
+        with torch.inference_mode():
+            output_ids = self._model.generate(**model_inputs, **generate_kwargs)
+
+        if self._is_encoder_decoder:
+            response_ids = output_ids[0]
+        else:
+            input_ids = model_inputs["input_ids"]
+            prompt_length = input_ids.shape[-1]
+            response_ids = output_ids[0][prompt_length:]
+        response_text = tokenizer.decode(response_ids, skip_special_tokens=True).strip()
+        return response_text, self._model_version
+
+
+def get_huggingface_runner(api_key: str, model: str, hf_options: dict[str, Any] | None) -> HuggingFaceLocalRunner:
+    if hf_options is None:
+        raise ValueError("Missing hf_options for Hugging Face local runner.")
+    cache_key = (
+        model,
+        str(hf_options.get("dtype", "auto")),
+        str(hf_options.get("device_map", "auto")),
+        bool(hf_options.get("load_in_8bit", False)),
+        bool(hf_options.get("enable_cpu_offload", False)),
+        str(hf_options.get("cache_dir", hf_cache_dir_default())),
+        str(hf_options.get("offload_dir", hf_offload_dir_default())),
+        str(hf_options.get("gpu_max_memory", "10GiB")),
+        str(hf_options.get("cpu_max_memory", "64GiB")),
+    )
+    with _HF_RUNNER_LOCK:
+        runner = _HF_RUNNER_CACHE.get(cache_key)
+        if runner is None:
+            runner = HuggingFaceLocalRunner(
+                model_name=model,
+                token=api_key,
+                dtype_name=str(hf_options.get("dtype", "auto")),
+                device_map=str(hf_options.get("device_map", "auto")),
+                load_in_8bit=bool(hf_options.get("load_in_8bit", False)),
+                enable_cpu_offload=bool(hf_options.get("enable_cpu_offload", False)),
+                cache_dir=str(hf_options.get("cache_dir", hf_cache_dir_default())),
+                offload_dir=str(hf_options.get("offload_dir", hf_offload_dir_default())),
+                gpu_max_memory=str(hf_options.get("gpu_max_memory", "10GiB")),
+                cpu_max_memory=str(hf_options.get("cpu_max_memory", "64GiB")),
+            )
+            _HF_RUNNER_CACHE[cache_key] = runner
+    return runner
+
+
+def call_huggingface(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    hf_options: dict[str, Any] | None,
+) -> tuple[str, str]:
+    runner = get_huggingface_runner(api_key, model, hf_options)
+    return runner.generate(prompt, temperature, max_tokens)
+
+
+def call_model(
+    provider: str,
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    hf_options: dict[str, Any] | None = None,
+) -> tuple[str, str]:
     if provider == "openai":
         return call_openai(api_key, model, prompt, temperature, max_tokens)
     if provider == "gemini":
@@ -414,6 +675,8 @@ def call_model(provider: str, api_key: str, model: str, prompt: str, temperature
         return call_cohere(api_key, model, prompt, temperature, max_tokens)
     if provider == "anthropic":
         return call_anthropic(api_key, model, prompt, temperature, max_tokens)
+    if provider == "huggingface":
+        return call_huggingface(api_key, model, prompt, temperature, max_tokens, hf_options)
     raise ValueError(f"Unsupported provider: {provider}")
 
 
@@ -460,6 +723,8 @@ def api_key_env_for_provider(provider: str) -> str:
         return "COHERE_API_KEY"
     if provider == "anthropic":
         return "ANTHROPIC_API_KEY"
+    if provider == "huggingface":
+        return "HF_TOKEN"
     raise ValueError(f"Unsupported provider: {provider}")
 
 
@@ -475,6 +740,7 @@ def run_single_call(
     pause_ms: int,
     rate_limiter: RateLimiter | None,
     job: dict[str, Any],
+    hf_options: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any], str]:
     t0 = time.perf_counter()
     error: str | None = job.get("skip_error")
@@ -496,6 +762,7 @@ def run_single_call(
                     prompt=job["prompt_text"],
                     temperature=temperature,
                     max_tokens=max_tokens,
+                    hf_options=hf_options,
                 )
                 error = None
                 break
@@ -579,6 +846,9 @@ def main() -> int:
     if provider == "anthropic" and args.anthropic_max_calls_per_minute <= 0:
         print("--anthropic-max-calls-per-minute must be > 0.")
         return 5
+    if provider == "huggingface" and args.max_concurrency != 1:
+        print("--max-concurrency must be 1 for provider=huggingface.")
+        return 5
 
     api_key_env = api_key_env_for_provider(provider)
     api_key = os.getenv(api_key_env, "").strip()
@@ -595,6 +865,18 @@ def main() -> int:
         rate_limiter = RateLimiter(args.anthropic_max_calls_per_minute)
         interval = 60.0 / args.anthropic_max_calls_per_minute
         print(f"Anthropic rate limit pacing enabled: {args.anthropic_max_calls_per_minute:g} calls/min (~{interval:.2f}s between call starts).")
+    hf_options = None
+    if provider == "huggingface":
+        hf_options = {
+            "dtype": args.hf_dtype,
+            "device_map": args.hf_device_map,
+            "load_in_8bit": args.hf_load_in_8bit,
+            "enable_cpu_offload": args.hf_enable_cpu_offload,
+            "cache_dir": args.hf_cache_dir,
+            "offload_dir": args.hf_offload_dir,
+            "gpu_max_memory": args.hf_gpu_max_memory,
+            "cpu_max_memory": args.hf_cpu_max_memory,
+        }
 
     templates_document = load_templates_document(args.templates)
     templates_payload = templates_document.get("templates")
@@ -654,6 +936,7 @@ def main() -> int:
                     pause_ms=args.pause_ms,
                     rate_limiter=rate_limiter,
                     job=job,
+                    hf_options=hf_options,
                 )
                 gen_handle.write(json.dumps(generation_record, ensure_ascii=False) + "\n")
                 metrics_handle.write(json.dumps(metrics_record, ensure_ascii=False) + "\n")
@@ -675,6 +958,7 @@ def main() -> int:
                         pause_ms=args.pause_ms,
                         rate_limiter=rate_limiter,
                         job=job,
+                        hf_options=hf_options,
                     )
                     for job in jobs
                 ]
