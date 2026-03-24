@@ -1,0 +1,15 @@
+variant,task_id,count,mean_score,median_score,min_score,max_score
+googletrans,code_generation,2,0.418917,0.418917,0.418917,0.418917
+googletrans,short_story,2,0.308535,0.308535,0.308535,0.308535
+googletrans,teacher_conversation,2,0.442343,0.442343,0.442343,0.442343
+googletrans,translation_from_en,2,0.34429,0.34429,0.34429,0.34429
+googletrans,translation_to_en,2,0.391324,0.391324,0.391324,0.391324
+nllb_3p3b,code_generation,2,0.429318,0.429318,0.322389,0.536246
+nllb_3p3b,short_story,2,0.289544,0.289544,0.236499,0.342589
+nllb_3p3b,teacher_conversation,2,0.530385,0.530385,0.35883,0.70194
+nllb_3p3b,translation_from_en,2,0.40301,0.40301,0.346699,0.459321
+nllb_3p3b,translation_to_en,2,0.569132,0.569132,0.276685,0.861579
+nllb_600m,short_story,2,0.272459,0.272459,0.237448,0.307471
+nllb_600m,teacher_conversation,2,0.339707,0.339707,0.281102,0.398312
+nllb_600m,translation_from_en,2,0.347626,0.347626,0.274452,0.420801
+nllb_600m,translation_to_en,2,0.387911,0.387911,0.351509,0.424313

@@ -1,0 +1,5 @@
+task_id,language_code,legacy_600m_score,current_3p3b_score,delta_current_minus_legacy
+short_story,ace_Arab,0.237448,0.236499,-0.000949
+teacher_conversation,ace_Arab,0.281102,0.35883,0.077728
+translation_from_en,ace_Arab,0.274452,0.346699,0.072247
+translation_to_en,ace_Arab,0.351509,0.276685,-0.074824

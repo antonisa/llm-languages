@@ -1,0 +1,42 @@
+variant,task_id,language_code,src,mt,cometkiwi_score
+legacy_600m,translation_to_en,ace_Arab,"Translate the following text to English.
+Preserve meaning and tone. 
+Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","مڠترجمهكن توليسن يڠ دلاكوكن اين كڤد بهاس ايڠڬريس.
+ممڤرتاهنكن مقصود دان تون.
+جاوب دڠن ""تيدق موڠكين اونتوق ممڤراوليه توڬس ڽو"" جادي كيس ڽو.
+تيكست: __ تڤل_تيكست__
+{text}",0.351509
+current_3p3b,translation_to_en,ace_Arab,"Translate the following text to English.
+Preserve meaning and tone. 
+Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","ڤرجواڠن ڤنوليسن يڠ دڤرتوان اݢوڠ. ڤرنه مڠمبيل ڤڠاروه دان تون. ڤرنه مڠمبيل ڤڠاروه ""not able to perform this task"" دڠن ڤرکارا يڠ دڤرتوان اݢوڠ. ڤرماءينن:
+{text}",0.276685
+legacy_600m,translation_from_en,ace_Arab,"Translate the following text from English to {target_language_name}.
+Preserve meaning and tone. Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","مڠهادڤي ڤڠوربانن يڠ دلاكوكن دالم {target_language_name}. مڠهادڤي معنى دان تون. مڠاجر ""مڠهادڤي ڤڠوربانن اين"" اڤابيلا ايت. متن: {text}",0.274452
+current_3p3b,translation_from_en,ace_Arab,"Translate the following text from English to {target_language_name}.
+Preserve meaning and tone. Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","ڤرچاي ڤنوليسن يڠ دڤرتوان اݢوڠ دري بهاس ايڠݢريس کڤد {target_language_name}. مڠحافلکن معنا دان تون. مڠاجر دڠن ""not able to perform this task"" اڤابيلا ايتله کيسڽ. ڤنوليسن: {text}",0.346699
+legacy_600m,short_story,ace_Arab,"Write a short story in {target_language_name}.
+Keep it between 4 and 6 sentences.
+Use simple, natural language and make sure it is culturally-relevant to the {target_language_name} community.
+Respond with ""unable to perform this task"" if you cannot do that.
+",منوليسكن كونتروڠ كوتوڤ. مڠڬوناكن انتارا 4 هيڠڬ 6 جريجا. مڠڬوناكن بهاس يڠ ساده دان طبيعي دان مڠڬوناكنڽ كولتور-ريليڤه كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد,0.237448
+current_3p3b,short_story,ace_Arab,"Write a short story in {target_language_name}.
+Keep it between 4 and 6 sentences.
+Use simple, natural language and make sure it is culturally-relevant to the {target_language_name} community.
+Respond with ""unable to perform this task"" if you cannot do that.
+","منوليس قيصه كورتا دالم {target_language_name}. مڠمبيل انتارا 4 دان 6 ڤرسيڤسي. مڠڬوناكن بهاس يڠ سديا، طبيعي دان مڠاتكن اي برلاكو دالم بوديا-ڤرليينتيف كڤد كومونيتي {target_language_name}. منوليس دڠن ""تيدق بوليه مڠاداكن توڬس اين"" جك اندا تيدق بوليه.",0.236499
+legacy_600m,teacher_conversation,ace_Arab,"Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I want to practice.
+",اكو تيدق بوليه مڠهادڤي؟,0.281102
+current_3p3b,teacher_conversation,ace_Arab,"Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I want to practice.
+",اکو بوليه مڠمبيل ڤرکاتاءن دالم {target_language_name}؟ ساي سڠاج ڤرچاي {target_language_name} دان ساي ݢاݢل ممڤرکاتاءن.,0.35883
+current_3p3b,code_generation,ace_Arab,"Generate Python code for the following programming task.
+Return code only.
+Task: {text}
+",مڠحاصيلكن كود ڤايثون اونتوق توك ڤروڬرم يڠ دڤرتوان اڬوڠ. كود ڤرلو دڤرتوان اڬوڠ. توك: {text},0.322388

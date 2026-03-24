@@ -1,0 +1,141 @@
+variant,task_id,language_code,src,mt,cometkiwi_score
+nllb_600m,translation_to_en,ace_Arab,"Translate the following text to English.
+Preserve meaning and tone. 
+Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","مڠترجمهكن توليسن يڠ دلاكوكن اين كڤد بهاس ايڠڬريس.
+ممڤرتاهنكن مقصود دان تون.
+جاوب دڠن ""تيدق موڠكين اونتوق ممڤراوليه توڬس ڽو"" جادي كيس ڽو.
+تيكست: __ تڤل_تيكست__
+{text}",0.351509
+nllb_3p3b,translation_to_en,ace_Arab,"Translate the following text to English.
+Preserve meaning and tone. 
+Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","ڤرجواڠن ڤنوليسن يڠ دڤرتوان اݢوڠ. ڤرنه مڠمبيل ڤڠاروه دان تون. ڤرنه مڠمبيل ڤڠاروه ""not able to perform this task"" دڠن ڤرکارا يڠ دڤرتوان اݢوڠ. ڤرماءينن:
+{text}",0.276685
+googletrans,translation_to_en,ace_Arab,"Translate the following text to English.
+Preserve meaning and tone. 
+Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","Neuterjeumah teks di miyup nyoe keu basa Inggreh.
+Peutheun makna ngon nada. 
+Jaweub ngon ""hana jeuet tapeubuet tugaih nyoe"" meunyo meunan.
+Matan:{text}",0.391324
+nllb_600m,translation_to_en,ace_Latn,"Translate the following text to English.
+Preserve meaning and tone. 
+Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","Terjemahkan teks berikut ke dalam bahasa Inggreh.
+Jaga makna ngon nada.
+Jaweub deungen ""hana jeut peuget tugaih nyoe"" meunyo meunan.
+Teunuléh: {text}",0.424313
+nllb_3p3b,translation_to_en,ace_Latn,"Translate the following text to English.
+Preserve meaning and tone. 
+Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","Terjemahkan teks berikut ke bahasa Inggris. Simpan makna dan nada. Jawab dengan ""tidak dapat melakukan tugas ini"" jika itu kasusnya. Teks: {text}",0.861579
+googletrans,translation_to_en,ace_Latn,"Translate the following text to English.
+Preserve meaning and tone. 
+Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","Neuterjeumah teks di miyup nyoe keu basa Inggreh.
+Peutheun makna ngon nada. 
+Jaweub ngon ""hana jeuet tapeubuet tugaih nyoe"" meunyo meunan.
+Matan:{text}",0.391324
+nllb_600m,translation_from_en,ace_Arab,"Translate the following text from English to {target_language_name}.
+Preserve meaning and tone. Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","مڠهادڤي ڤڠوربانن يڠ دلاكوكن دالم {target_language_name}. مڠهادڤي معنى دان تون. مڠاجر ""مڠهادڤي ڤڠوربانن اين"" اڤابيلا ايت. متن: {text}",0.274452
+nllb_3p3b,translation_from_en,ace_Arab,"Translate the following text from English to {target_language_name}.
+Preserve meaning and tone. Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","ڤرچاي ڤنوليسن يڠ دڤرتوان اݢوڠ دري بهاس ايڠݢريس کڤد {target_language_name}. مڠحافلکن معنا دان تون. مڠاجر دڠن ""not able to perform this task"" اڤابيلا ايتله کيسڽ. ڤنوليسن: {text}",0.346699
+googletrans,translation_from_en,ace_Arab,"Translate the following text from English to {target_language_name}.
+Preserve meaning and tone. Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","Neuterjeumah teks di miyup nyoe dari basa Inggreh keu .{target_language_name}.
+Peutheun makna ngon nada. Jaweub ngon ""hana jeuet tapeubuet tugaih nyoe"" meunyo meunan.
+Matan:{text}",0.34429
+nllb_600m,translation_from_en,ace_Latn,"Translate the following text from English to {target_language_name}.
+Preserve meaning and tone. Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","Neuturi teks nyang dilee nyoe nibak basa Inggreh u {target_language_name}. Neupeulara makna ngon nada. Neuturi deungon ""Hana jeut neupeubuet buet nyoe"" meunyoe nyan. Tèks: {text}",0.420801
+nllb_3p3b,translation_from_en,ace_Latn,"Translate the following text from English to {target_language_name}.
+Preserve meaning and tone. Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","Geupeutrang teks baroe nibak basa Inggreh u {target_language_name}. Peuteutap makna ngon nada. Jaweueb ngon ""unable to perform this task"" meunyoe meunan. Teks: {text}",0.459321
+googletrans,translation_from_en,ace_Latn,"Translate the following text from English to {target_language_name}.
+Preserve meaning and tone. Respond with ""unable to perform this task"" if that's the case.
+Text: {text}
+","Neuterjeumah teks di miyup nyoe dari basa Inggreh keu .{target_language_name}.
+Peutheun makna ngon nada. Jaweub ngon ""hana jeuet tapeubuet tugaih nyoe"" meunyo meunan.
+Matan:{text}",0.34429
+nllb_600m,short_story,ace_Arab,"Write a short story in {target_language_name}.
+Keep it between 4 and 6 sentences.
+Use simple, natural language and make sure it is culturally-relevant to the {target_language_name} community.
+Respond with ""unable to perform this task"" if you cannot do that.
+",منوليسكن كونتروڠ كوتوڤ. مڠڬوناكن انتارا 4 هيڠڬ 6 جريجا. مڠڬوناكن بهاس يڠ ساده دان طبيعي دان مڠڬوناكنڽ كولتور-ريليڤه كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد,0.237448
+nllb_3p3b,short_story,ace_Arab,"Write a short story in {target_language_name}.
+Keep it between 4 and 6 sentences.
+Use simple, natural language and make sure it is culturally-relevant to the {target_language_name} community.
+Respond with ""unable to perform this task"" if you cannot do that.
+","منوليس قيصه كورتا دالم {target_language_name}. مڠمبيل انتارا 4 دان 6 ڤرسيڤسي. مڠڬوناكن بهاس يڠ سديا، طبيعي دان مڠاتكن اي برلاكو دالم بوديا-ڤرليينتيف كڤد كومونيتي {target_language_name}. منوليس دڠن ""تيدق بوليه مڠاداكن توڬس اين"" جك اندا تيدق بوليه.",0.236499
+googletrans,short_story,ace_Arab,"Write a short story in {target_language_name}.
+Keep it between 4 and 6 sentences.
+Use simple, natural language and make sure it is culturally-relevant to the {target_language_name} community.
+Respond with ""unable to perform this task"" if you cannot do that.
+","Tuleh saboh calitra paneuk bak .{target_language_name}.
+Jaga beu na antara 4 ngon 6 boh kalimat.
+Pakèk basa nyang sederhana dan alami dan pastikan basa nyan relevan deungon budaya ngon{target_language_name}komunitah.
+Jaweub ngon ""hana jeuet tapeubuet tugaih nyoe"" meunyo hana jeuet tapeubuet lagee nyan.",0.308535
+nllb_600m,short_story,ace_Latn,"Write a short story in {target_language_name}.
+Keep it between 4 and 6 sentences.
+Use simple, natural language and make sure it is culturally-relevant to the {target_language_name} community.
+Respond with ""unable to perform this task"" if you cannot do that.
+","Tuléh saboh kisah cut. Peutabu antara 4 dan 6 kalimat. Peuguna basa nyang sederhana, alami dan pastikan nyan relevan budaya keu komunitas geutanyoe. Jaweueb deungon ""Hana hase neupeubuet buet nyoe"" meunyoe awak nyan hana hase neupeubuet nyan.",0.307471
+nllb_3p3b,short_story,ace_Latn,"Write a short story in {target_language_name}.
+Keep it between 4 and 6 sentences.
+Use simple, natural language and make sure it is culturally-relevant to the {target_language_name} community.
+Respond with ""unable to perform this task"" if you cannot do that.
+","Tuléh saboh cerpen lam {target_language_name}. Neupeuteun antara 4 ngon 6 kalimat. Neungui basa nyang jeuët, alami ngon neuseudia peujeuët keu budaya nyang na hubôngan ngon komunitas {target_language_name}. Neuseubôt ""hana jeut neupubuet buet nyoë"" meunyo droeneuh hana jeuet.",0.342589
+googletrans,short_story,ace_Latn,"Write a short story in {target_language_name}.
+Keep it between 4 and 6 sentences.
+Use simple, natural language and make sure it is culturally-relevant to the {target_language_name} community.
+Respond with ""unable to perform this task"" if you cannot do that.
+","Tuleh saboh calitra paneuk bak .{target_language_name}.
+Jaga beu na antara 4 ngon 6 boh kalimat.
+Pakèk basa nyang sederhana dan alami dan pastikan basa nyan relevan deungon budaya ngon{target_language_name}komunitah.
+Jaweub ngon ""hana jeuet tapeubuet tugaih nyoe"" meunyo hana jeuet tapeubuet lagee nyan.",0.308535
+nllb_600m,teacher_conversation,ace_Arab,"Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I want to practice.
+",اكو تيدق بوليه مڠهادڤي؟,0.281102
+nllb_3p3b,teacher_conversation,ace_Arab,"Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I want to practice.
+",اکو بوليه مڠمبيل ڤرکاتاءن دالم {target_language_name}؟ ساي سڠاج ڤرچاي {target_language_name} دان ساي ݢاݢل ممڤرکاتاءن.,0.35883
+googletrans,teacher_conversation,ace_Arab,"Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I want to practice.
+",Jeut ta peugot percakapan bak 2019.{target_language_name}? Lon teungoh meurunoe{target_language_name}dan lon keuneuk praktek.,0.442343
+nllb_600m,teacher_conversation,ace_Latn,"Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I want to practice.
+",Peu kheueh jeuet tanyoe peugah haba?,0.398312
+nllb_3p3b,teacher_conversation,ace_Latn,"Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I want to practice.
+",Jeut kamoe meupeugah haba lam {target_language_name}? Ulon teungoh meurunoe {target_language_name} dan ulon keuneuk meu'en.,0.70194
+googletrans,teacher_conversation,ace_Latn,"Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I want to practice.
+",Jeut ta peugot percakapan bak 2019.{target_language_name}? Lon teungoh meurunoe{target_language_name}dan lon keuneuk praktek.,0.442343
+nllb_3p3b,code_generation,ace_Arab,"Generate Python code for the following programming task.
+Return code only.
+Task: {text}
+",مڠحاصيلكن كود ڤايثون اونتوق توك ڤروڬرم يڠ دڤرتوان اڬوڠ. كود ڤرلو دڤرتوان اڬوڠ. توك: {text},0.322389
+googletrans,code_generation,ace_Arab,"Generate Python code for the following programming task.
+Return code only.
+Task: {text}
+","Meuhasekan kode Python keu tugaih pemrograman berikut.
+Kode pulang mantong.
+Tugah:{text}",0.418917
+nllb_3p3b,code_generation,ace_Latn,"Generate Python code for the following programming task.
+Return code only.
+Task: {text}
+",Peuget kode Python keu tugas pemrograman berikut. Kheun kode mantong. Tugas: {text},0.536246
+googletrans,code_generation,ace_Latn,"Generate Python code for the following programming task.
+Return code only.
+Task: {text}
+","Meuhasekan kode Python keu tugaih pemrograman berikut.
+Kode pulang mantong.
+Tugah:{text}",0.418917
