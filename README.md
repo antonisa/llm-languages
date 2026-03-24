@@ -39,6 +39,7 @@ Current translated groups in `prompts/templates.yaml`:
 - `translation_from_en_translated` (202 entries)
 - `short_story_translated` (202 entries)
 - `teacher_conversation_translated` (202 entries)
+- `code_generation_translated` (202 entries)
 
 ## Prompt/Data Construction Rules
 
@@ -232,30 +233,77 @@ Metrics rows are currently placeholders plus error propagation.
 
 ## Template Translation Pipeline
 
-Generate translated templates from UNESCO mapping / backend:
+Generate translated templates locally with NLLB:
 
 ```bash
-python3 scripts/generate_translated_templates.py --templates-path prompts/templates.yaml
+python3 scripts/generate_translated_templates.py \
+  --templates-path prompts/templates.yaml \
+  --local-model facebook/nllb-200-3.3B \
+  --cache-dir /scratch/$USER/.cache/huggingface \
+  --allow-model-download
 ```
 
 Useful flags:
 
 ```bash
 python3 scripts/generate_translated_templates.py --limit-languages 3 --dry-run
-python3 scripts/generate_translated_templates.py --backend local --local-model facebook/nllb-200-distilled-600M --templates-path prompts/templates.yaml
+python3 scripts/generate_translated_templates.py --device cuda --batch-size 5 --save-every 10
 python3 scripts/generate_translated_templates.py --force
 ```
 
 Important current contract:
 
 - Generator translates only tasks listed in `TRANSLATABLE_TASK_IDS` inside `scripts/generate_translated_templates.py`.
-- If you add a new translated task group (for example `teacher_conversation_translated`) and want the generator to maintain it, add that task id to `TRANSLATABLE_TASK_IDS`.
+- Current maintained translated tasks are `translation_to_en`, `translation_from_en`, `short_story`, `teacher_conversation`, and `code_generation`.
+- `lang_id` and `language_self_report` intentionally remain English-only.
+- The local generator infers the 202 FLORES target codes from the existing translated groups already stored in `prompts/templates.yaml`.
+- Archive old template snapshots before force-regenerating the file. The current legacy snapshot is `prompts/archive/templates_nllb600m_legacy_20260323.yaml`.
 
 Validate language-code alignment against coverage CSV:
 
 ```bash
 python3 scripts/check_template_language_alignment.py --coverage-csv data/clean_samples/final_language_coverage.csv
 ```
+
+## Google Translate Template Variant
+
+The repo also supports a separate Google-backed template file:
+
+- [templates-google-translate.yaml](prompts/templates-google-translate.yaml)
+
+This file is intentionally separate from the NLLB-backed [templates.yaml](prompts/templates.yaml).
+It keeps the same English base templates but writes translated groups using googletrans / Google Translate.
+
+Initialize the file structure:
+
+```bash
+python3 scripts/generate_google_translate_templates.py \
+  --seed-templates prompts/templates.yaml \
+  --out-templates prompts/templates-google-translate.yaml \
+  --init-only
+```
+
+Populate it with `googletrans`:
+
+```bash
+python3 scripts/generate_google_translate_templates.py \
+  --seed-templates prompts/templates.yaml \
+  --out-templates prompts/templates-google-translate.yaml
+```
+
+Notes:
+
+- The Google generator uses `googletrans`, which wraps Google Translate's public web endpoint.
+- It preserves `{text}` and `{target_language_name}` using HTML placeholders, not free-form text sentinels.
+- It targets the same five translated tasks as the NLLB path:
+  - `translation_to_en`
+  - `translation_from_en`
+  - `short_story`
+  - `teacher_conversation`
+  - `code_generation`
+- `lang_id` and `language_self_report` remain English-only.
+- Coverage depends on what `googletrans` supports; unsupported FLORES codes are left unfilled and will fall back to English at runtime.
+- This path is convenient but unofficial and potentially less stable than a supported paid API.
 
 ## Analyze Runs
 

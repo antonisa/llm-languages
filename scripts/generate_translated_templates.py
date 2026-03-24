@@ -1,32 +1,28 @@
 #!/usr/bin/env python3
-"""Generate translated prompt templates for NLLB-200 languages."""
+"""Generate translated prompt templates locally with NLLB."""
 
 from __future__ import annotations
 
 import argparse
-import ast
 import os
-import urllib.request
 from pathlib import Path
 from typing import Any
 
 import yaml
-from gradio_client import Client
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_TEMPLATES_PATH = ROOT / "prompts" / "templates.yaml"
-UNESCO_SPACE_ID = "UNESCO/nllb"
-UNESCO_FLORES_URL = "https://huggingface.co/spaces/UNESCO/nllb/raw/main/flores.py"
 TRANSLATABLE_TASK_IDS = [
     "translation_to_en",
     "translation_from_en",
     "short_story",
-    "language_self_report",
+    "teacher_conversation",
+    "code_generation",
 ]
 TRANSLATED_SUFFIX = "_translated"
 PLACEHOLDER_SENTINELS = {
-    "{text}": "__TPL_TEXT__",
-    "{target_language_name}": "__TPL_TARGET_LANGUAGE_NAME__",
+    "{text}": "[[TPL_TEXT]]",
+    "{target_language_name}": "[[TPL_TARGET_LANGUAGE_NAME]]",
 }
 
 
@@ -52,18 +48,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Plan/write only, without calling the UNESCO Space API.",
-    )
-    parser.add_argument(
-        "--api-name",
-        default="/translate",
-        help="Gradio endpoint name on the UNESCO space (default: /translate).",
-    )
-    parser.add_argument(
-        "--backend",
-        choices=["unesco", "local"],
-        default="unesco",
-        help="Translation backend: UNESCO Space API or local NLLB model.",
+        help="Plan/write only, without calling the local translation model.",
     )
     parser.add_argument(
         "--source-code",
@@ -72,20 +57,38 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--local-model",
-        default="facebook/nllb-200-distilled-600M",
-        help="HF model id for local backend.",
+        default="facebook/nllb-200-3.3B",
+        help="HF model id for local translation.",
     )
     parser.add_argument(
         "--device",
         default="auto",
         choices=["auto", "cpu", "cuda", "mps"],
-        help="Device for local backend.",
+        help="Device for local translation.",
     )
     parser.add_argument(
         "--max-new-tokens",
         type=int,
         default=256,
-        help="Max generated tokens per translation for local backend.",
+        help="Max generated tokens per translation.",
+    )
+    parser.add_argument(
+        "--cache-dir",
+        type=Path,
+        default=None,
+        help="Optional Hugging Face cache directory. Prefer a scratch-backed path on the cluster.",
+    )
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=5,
+        help="Number of task templates to translate together for one target language.",
+    )
+    parser.add_argument(
+        "--attn-implementation",
+        choices=["auto", "sdpa", "eager"],
+        default="auto",
+        help="Optional transformers attention implementation override.",
     )
     parser.add_argument(
         "--allow-model-download",
@@ -99,29 +102,6 @@ def parse_args() -> argparse.Namespace:
         help="Persist templates after every N updates (default: 20).",
     )
     return parser.parse_args()
-
-
-def fetch_unesco_code_mapping(url: str = UNESCO_FLORES_URL) -> dict[str, str]:
-    with urllib.request.urlopen(url, timeout=60) as response:
-        source = response.read().decode("utf-8")
-    return extract_code_mapping_from_python(source)
-
-
-def extract_code_mapping_from_python(source: str) -> dict[str, str]:
-    tree = ast.parse(source)
-    for node in tree.body:
-        if isinstance(node, ast.Assign):
-            for target in node.targets:
-                if isinstance(target, ast.Name) and target.id == "code_mapping":
-                    value = ast.literal_eval(node.value)
-                    if not isinstance(value, dict):
-                        raise ValueError("UNESCO code_mapping is not a dictionary.")
-                    normalized: dict[str, str] = {}
-                    for language_name, code in value.items():
-                        if isinstance(code, str) and isinstance(language_name, str):
-                            normalized[code] = language_name
-                    return normalized
-    raise ValueError("Could not find code_mapping in UNESCO flores.py source.")
 
 
 def load_template_doc(path: Path) -> dict[str, Any]:
@@ -148,34 +128,6 @@ def restore_placeholders(text: str) -> str:
     return restored
 
 
-def normalize_translation_result(result: Any) -> str:
-    if isinstance(result, str):
-        return result.strip()
-    if isinstance(result, dict):
-        for key in ("text", "translation", "output", "result"):
-            value = result.get(key)
-            if isinstance(value, str) and value.strip():
-                return value.strip()
-        return str(result).strip()
-    if isinstance(result, (list, tuple)):
-        # Gradio often returns a one-item list for text outputs.
-        if result:
-            return normalize_translation_result(result[0])
-    return str(result).strip()
-
-
-def translate_text(
-    *,
-    client: Client,
-    text: str,
-    source_language_name: str,
-    target_language_name: str,
-    api_name: str,
-) -> str:
-    result = client.predict(text, source_language_name, target_language_name, api_name=api_name)
-    return normalize_translation_result(result)
-
-
 class LocalTranslator:
     def __init__(
         self,
@@ -184,6 +136,8 @@ class LocalTranslator:
         device_name: str,
         source_code: str,
         local_files_only: bool,
+        cache_dir: Path | None,
+        attn_implementation: str,
     ) -> None:
         try:
             import torch
@@ -195,10 +149,28 @@ class LocalTranslator:
             ) from exc
 
         self._torch = torch
-        self._tokenizer = AutoTokenizer.from_pretrained(model_id, local_files_only=local_files_only)
-        self._model = AutoModelForSeq2SeqLM.from_pretrained(model_id, local_files_only=local_files_only)
         self._device = self._resolve_device(device_name)
+        if self._device.type == "cuda":
+            torch.backends.cuda.matmul.allow_tf32 = True
+            if getattr(torch.backends, "cudnn", None) is not None:
+                torch.backends.cudnn.allow_tf32 = True
+        cache_dir_str = str(cache_dir) if cache_dir else None
+        tokenizer_kwargs: dict[str, Any] = {"local_files_only": local_files_only}
+        model_kwargs: dict[str, Any] = {
+            "local_files_only": local_files_only,
+            "low_cpu_mem_usage": True,
+        }
+        if cache_dir_str:
+            tokenizer_kwargs["cache_dir"] = cache_dir_str
+            model_kwargs["cache_dir"] = cache_dir_str
+        if attn_implementation != "auto":
+            model_kwargs["attn_implementation"] = attn_implementation
+        if self._device.type in {"cuda", "mps"}:
+            model_kwargs["torch_dtype"] = torch.float16
+        self._tokenizer = AutoTokenizer.from_pretrained(model_id, **tokenizer_kwargs)
+        self._model = AutoModelForSeq2SeqLM.from_pretrained(model_id, **model_kwargs)
         self._model.to(self._device)
+        self._model.eval()
         self._source_code = source_code
 
     def _resolve_device(self, device_name: str):
@@ -219,21 +191,25 @@ class LocalTranslator:
             return torch.device("mps")
         return torch.device("cpu")
 
-    def translate(self, *, text: str, target_code: str, max_new_tokens: int) -> str:
+    def translate_many(self, *, texts: list[str], target_code: str, max_new_tokens: int) -> list[str]:
+        if not texts:
+            return []
         tokenizer = self._tokenizer
         model = self._model
         device = self._device
         tokenizer.src_lang = self._source_code
-        encoded = tokenizer(text, return_tensors="pt")
+        encoded = tokenizer(texts, return_tensors="pt", padding=True)
         encoded = {k: v.to(device) for k, v in encoded.items()}
         forced_bos_token_id = self._resolve_lang_token_id(target_code)
-        with self._torch.no_grad():
+        with self._torch.inference_mode():
             generated = model.generate(
                 **encoded,
                 forced_bos_token_id=forced_bos_token_id,
                 max_new_tokens=max_new_tokens,
+                num_beams=1,
+                do_sample=False,
             )
-        return tokenizer.batch_decode(generated, skip_special_tokens=True)[0].strip()
+        return [text.strip() for text in tokenizer.batch_decode(generated, skip_special_tokens=True)]
 
     def _resolve_lang_token_id(self, target_code: str) -> int:
         tokenizer = self._tokenizer
@@ -261,6 +237,18 @@ def ensure_translated_groups(templates: dict[str, Any]) -> None:
             raise ValueError(f"Expected '{key}' to be a mapping if present.")
 
 
+def collect_target_codes(templates: dict[str, Any]) -> list[str]:
+    codes: set[str] = set()
+    for key, value in templates.items():
+        if not key.endswith(TRANSLATED_SUFFIX):
+            continue
+        if isinstance(value, dict):
+            codes.update(str(code).strip() for code in value.keys() if str(code).strip())
+    if not codes:
+        raise ValueError("Could not infer target language codes. Seed the templates file with at least one translated group.")
+    return sorted(codes)
+
+
 def write_templates(path: Path, payload: dict[str, Any]) -> None:
     path.write_text(
         yaml.safe_dump(
@@ -279,36 +267,35 @@ def main() -> int:
         print(f"Templates file not found: {args.templates_path}")
         return 1
 
-    mapping = fetch_unesco_code_mapping()
-    codes = sorted(mapping.keys())
-    if args.limit_languages and args.limit_languages > 0:
-        codes = codes[: args.limit_languages]
-    print(f"Loaded {len(mapping)} UNESCO languages; processing {len(codes)}.")
+    if args.cache_dir is not None:
+        cache_root = args.cache_dir.expanduser().resolve()
+        os.environ.setdefault("HF_HOME", str(cache_root))
+        os.environ.setdefault("HUGGINGFACE_HUB_CACHE", str(cache_root / "hub"))
+        os.environ.setdefault("TRANSFORMERS_CACHE", str(cache_root / "transformers"))
+        os.environ.setdefault("HF_DATASETS_CACHE", str(cache_root / "datasets"))
 
     template_doc = load_template_doc(args.templates_path)
     templates = template_doc["templates"]
     ensure_translated_groups(templates)
+    codes = collect_target_codes(templates)
+    if args.limit_languages and args.limit_languages > 0:
+        codes = codes[: args.limit_languages]
+    print(f"Loaded {len(codes)} target languages from existing translated groups.")
 
-    client: Client | None = None
     local_translator: LocalTranslator | None = None
-    if not args.dry_run and args.backend == "unesco":
-        hf_token = (os.getenv("HF_TOKEN") or os.getenv("HUGGINGFACEHUB_API_TOKEN") or "").strip()
-        client = Client(UNESCO_SPACE_ID, hf_token=hf_token or None)
-    if not args.dry_run and args.backend == "local":
+    if not args.dry_run:
         local_translator = LocalTranslator(
             model_id=args.local_model,
             device_name=args.device,
             source_code=args.source_code,
             local_files_only=not args.allow_model_download,
-        )
-    source_language_name = mapping.get(args.source_code)
-    if not source_language_name:
-        raise ValueError(
-            f"Source code '{args.source_code}' not found in UNESCO mapping."
+            cache_dir=args.cache_dir,
+            attn_implementation=args.attn_implementation,
         )
 
     updates = 0
     skips = 0
+    task_specs: list[tuple[str, str, str, dict[str, Any]]] = []
     for task_id in TRANSLATABLE_TASK_IDS:
         source_template = templates.get(task_id)
         if not isinstance(source_template, str):
@@ -317,43 +304,46 @@ def main() -> int:
         group = templates[group_key]
         if not isinstance(group, dict):
             raise ValueError(f"Translated group '{group_key}' must be a mapping.")
+        task_specs.append((task_id, source_template, protect_placeholders(source_template), group))
 
-        for code in codes:
+    for code in codes:
+        pending_indices: list[int] = []
+        batch_texts: list[str] = []
+        for idx, (_task_id, _source_template, protected, group) in enumerate(task_specs):
             if not args.force and code in group and isinstance(group[code], str) and group[code].strip():
                 skips += 1
                 continue
+            pending_indices.append(idx)
+            batch_texts.append(protected)
 
-            protected = protect_placeholders(source_template)
-            if args.dry_run:
-                translated = protected
-            else:
-                try:
-                    if args.backend == "unesco":
-                        if client is None:
-                            raise RuntimeError("UNESCO client is not initialized.")
-                        translated = translate_text(
-                            client=client,
-                            text=protected,
-                            source_language_name=source_language_name,
-                            target_language_name=mapping[code],
-                            api_name=args.api_name,
-                        )
-                    else:
-                        if local_translator is None:
-                            raise RuntimeError("Local translator is not initialized.")
-                        translated = local_translator.translate(
-                            text=protected,
+        if not pending_indices:
+            continue
+
+        if args.dry_run:
+            translated_batch = batch_texts
+        else:
+            if local_translator is None:
+                raise RuntimeError("Local translator is not initialized.")
+            translated_batch = []
+            try:
+                for start in range(0, len(batch_texts), max(1, args.batch_size)):
+                    chunk = batch_texts[start : start + max(1, args.batch_size)]
+                    translated_batch.extend(
+                        local_translator.translate_many(
+                            texts=chunk,
                             target_code=code,
                             max_new_tokens=args.max_new_tokens,
                         )
-                except Exception as exc:  # noqa: BLE001
-                    # Persist accumulated progress before failing.
-                    write_templates(args.templates_path, template_doc)
-                    print(f"Stopped at task={task_id}, code={code}: {exc}")
-                    print("Progress has been saved to disk; re-run to resume.")
-                    return 2
+                    )
+            except Exception as exc:  # noqa: BLE001
+                write_templates(args.templates_path, template_doc)
+                print(f"Stopped at code={code}: {exc}")
+                print("Progress has been saved to disk; re-run to resume.")
+                return 2
+
+        for offset, translated in zip(pending_indices, translated_batch):
+            task_id, source_template, _protected_template, group = task_specs[offset]
             restored = restore_placeholders(translated).strip()
-            # Guard against model accidentally dropping placeholders.
             for placeholder in PLACEHOLDER_SENTINELS:
                 if placeholder in source_template and placeholder not in restored:
                     restored += f"\n{placeholder}"

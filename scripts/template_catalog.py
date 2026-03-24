@@ -14,7 +14,8 @@ TRANSLATABLE_TASK_IDS = {
     "translation_to_en",
     "translation_from_en",
     "short_story",
-    "language_self_report",
+    "teacher_conversation",
+    "code_generation",
 }
 TRANSLATED_SUFFIX = "_translated"
 

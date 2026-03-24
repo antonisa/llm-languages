@@ -1,0 +1,10 @@
+variant,task_id,count,mean_score,median_score,min_score,max_score
+current_3p3b,code_generation,202,0.618534,0.632775,0.252307,0.882648
+current_3p3b,short_story,202,0.649287,0.766352,0.207091,0.90889
+current_3p3b,teacher_conversation,202,0.651115,0.727723,0.201347,0.900264
+current_3p3b,translation_from_en,202,0.634709,0.723677,0.21706,0.886922
+current_3p3b,translation_to_en,202,0.646789,0.748521,0.198004,0.903952
+legacy_600m,short_story,202,0.629436,0.736658,0.216715,0.899636
+legacy_600m,teacher_conversation,202,0.395733,0.397534,0.217029,0.556367
+legacy_600m,translation_from_en,202,0.640912,0.719633,0.239039,0.888564
+legacy_600m,translation_to_en,202,0.635369,0.716725,0.213422,0.888733

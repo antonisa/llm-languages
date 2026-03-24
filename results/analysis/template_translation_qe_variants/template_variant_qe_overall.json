@@ -1,0 +1,20 @@
+{
+  "model": "Unbabel/wmt22-cometkiwi-da",
+  "variants": [
+    {
+      "label": "nllb_600m",
+      "path": "prompts/archive/templates_nllb600m_legacy_20260323.yaml"
+    },
+    {
+      "label": "nllb_3p3b",
+      "path": "prompts/templates.yaml"
+    },
+    {
+      "label": "googletrans",
+      "path": "prompts/templates-google-translate.yaml"
+    }
+  ],
+  "num_scored_rows": 2583,
+  "num_pairwise_delta_rows": 2185,
+  "num_languages_considered": 202
+}

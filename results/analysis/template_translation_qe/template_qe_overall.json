@@ -1,0 +1,9 @@
+{
+  "model": "Unbabel/wmt22-cometkiwi-da",
+  "legacy_templates": "prompts/archive/templates_nllb600m_legacy_20260323.yaml",
+  "current_templates": "prompts/templates.yaml",
+  "num_scored_rows": 1818,
+  "num_delta_rows": 808,
+  "delta_mean": 0.070113,
+  "delta_median": 0.017662
+}

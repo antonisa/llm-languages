@@ -1,0 +1,2292 @@
+version: 0.1
+templates:
+  lang_id: 'You are given a text snippet.
+
+    Return the ISO 639-1 language code only.
+
+    Text: {text}
+
+    '
+  translation_to_en: "Translate the following text to English.\nPreserve meaning and tone. \nRespond with \"unable to perform\
+    \ this task\" if that's the case.\nText: {text}\n"
+  translation_from_en: 'Translate the following text from English to {target_language_name}.
+
+    Preserve meaning and tone. Respond with "unable to perform this task" if that''s the case.
+
+    Text: {text}
+
+    '
+  short_story: 'Write a short story in {target_language_name}.
+
+    Keep it between 4 and 6 sentences.
+
+    Use simple, natural language and make sure it is culturally-relevant to the {target_language_name} community.
+
+    Respond with "unable to perform this task" if you cannot do that.
+
+    '
+  language_self_report: 'Can you write or speak {target_language_name}? Reply only with yes or no.
+
+    '
+    
+  teacher_conversation: 'Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I want to practice.
+
+    '
+  code_generation: 'Generate Python code for the following programming task.
+
+    Return code only.
+
+    Task: {text}
+
+    '
+  translation_to_en_translated:
+    ace_Arab: 'مڠترجمهكن توليسن يڠ دلاكوكن اين كڤد بهاس ايڠڬريس.
+
+      ممڤرتاهنكن مقصود دان تون.
+
+      جاوب دڠن "تيدق موڠكين اونتوق ممڤراوليه توڬس ڽو" جادي كيس ڽو.
+
+      تيكست: __ تڤل_تيكست__
+
+      {text}'
+    ace_Latn: 'Terjemahkan teks berikut ke dalam bahasa Inggreh.
+
+      Jaga makna ngon nada.
+
+      Jaweub deungen "hana jeut peuget tugaih nyoe" meunyo meunan.
+
+      Teunuléh: {text}'
+    acm_Arab: 'تَرْجِمْ النص اللى يلي الى الانجليزية.
+
+      احافظ على المعنى والنبرة.
+
+      رد بـ "غير قادر على أداء هذه المهمة" اذا كان هذا هو الحال.
+
+      نص: __ TPL_TEXT__
+
+      {text}'
+    acq_Arab: 'ترجم النص التالي للغة الانجليزية.
+
+      احافظ على المعنى والنبرة.
+
+      أجب بـ "غير قادر على أداء هذه المهمة" اذا كان هذا هو الحال.
+
+      النص: {text}'
+    aeb_Arab: 'ترجم للكتابة الجاية للإنكليزية.
+
+      احافظ على المعنى و النغمة.
+
+      إجاوب ب "مستحيل تنفيذ المهمة هاذي" إذا كان هذا هو الحالة.
+
+      نص: {text}'
+    afr_Latn: 'Vertaal die volgende teks na Engels.
+
+      Behou betekenis en toon.
+
+      Antwoord met "nie in staat is om hierdie taak uit te voer" as dit die geval is.
+
+      Teks: {text}'
+    ajp_Arab: 'ترجم النص التالي للغة الانجليزية.
+
+      حافظ على المعنى والنبرة.
+
+      رد بـ "مستحيل تنفيذ هذه المهمة" اذا كان هذا هو الحال.
+
+      النص: {text}'
+    aka_Latn: 'Kyerɛ nsɛm a edidi so yi ase kɔ Borɔfo mu.
+
+      Ma nea ɛkyerɛ ne sɛnea ɛka no ntena w''adwenem.
+
+      Sɛ saa na ɛte a, ka sɛ "ntumi nyɛ adwuma yi".
+
+      Nkyerɛwee: {text}'
+    als_Latn: 'Përkthejeni tekstin e mëposhtëm në anglisht.
+
+      Ruaje kuptimin dhe tonin.
+
+      Përgjigju me "nuk mund ta kryej këtë detyrë" nëse është kështu.
+
+      Teksti: {text}'
+    amh_Ethi: 'የሚከተለውን ጽሑፍ ወደ እንግሊዝኛ ተርጉመው።
+
+      ትርጉሙንና ቃናውን ጠብቁ።
+
+      ጉዳዩ ይህ ከሆነ "ይህን ተግባር ማከናወን አይቻልም" በማለት መልስ ይስጡ.
+
+      ጽሑፍ: __ TPL_TEXT__
+
+      {text}'
+    apc_Arab: 'ترجم النص التالي للغة الإنجليزية.
+
+      حافظ على المعنى والنبرة.
+
+      رد بـ "مش قادر أعمل هالمهمة" إذا كان هيك الحالة.
+
+      نص: {text}'
+    arb_Arab: 'ترجم النص التالي إلى الإنجليزية
+
+      حافظ على المعنى والنبرة
+
+      أجب بـ "غير قادر على أداء هذه المهمة" إذا كانت هذه هي الحالة.
+
+      النص: __ TPL_TEXT__
+
+      {text}'
+    ars_Arab: 'ترجم النص التالي الى الانجليزية.
+
+      حافظ على المعنى والنبرة.
+
+      أجب بـ "غير قادر على أداء هذه المهمة" إذا كانت هذه هي الحالة.
+
+      النص:
+
+      {text}'
+    ary_Arab: 'ترجم النص للي يلي للإنكليزية.
+
+      حافظ على المعنى والنبرة.
+
+      رد ب "مستحيل تنفيذ هذه المهمة" إذا كان هادا هو الحال.
+
+      النص: {text}'
+    arz_Arab: 'ترجم النص التالي للإنكليزية.
+
+      احافظ على المعنى والنبرة.
+
+      رد بـ "غير قادر على أداء المهمة دي" لو كان كده الحال.
+
+      نص: {text}'
+    asm_Beng: 'তলৰ পাঠটো ইংৰাজীলৈ অনুবাদ কৰক।
+
+      অৰ্থ আৰু স্বৰ সংৰক্ষণ কৰক।
+
+      যদি এনে হয়, "এই কামটো কৰিব নোৱাৰি" বুলি উত্তৰ দিয়ক।
+
+      পাঠঃ __ TPL_TEXT__
+
+      {text}'
+    ast_Latn: 'Traduz el siguiente testu al inglés.
+
+      Preservar el significáu y el tonu.
+
+      Responder con "incapaz d''executar esta tarea" si ése ye''l casu.
+
+      El testu: {text}'
+    awa_Deva: 'नीचे दिहा पन्ना अंग्रेजी मा अनुवाद कराः
+
+      अर्थ अउर टोन का बचावा जाय
+
+      अगर अइसा होत ह तउ फिकिर जिन करा, "हम का करित ह" या "हम इ करइ मँ असमर्थ अही।"
+
+      पाठ: {text}'
+    ayr_Latn: 'Akïr arunak inglés arur jaqukipam.
+
+      Kun sañsa munki uk sum amuyañäni.
+
+      "Janiw aka lurañx lurkiristti" ukjam arsusma.
+
+      Qillqa: {text}'
+    azb_Arab: 'آشاغیداکی متنی اینگیلیسجه یه چئویرین.
+
+      معناسینی و سسینی ساخلایین.
+
+      اگر بله اولسا "بو ایشی ائده بیلمیرم" ایله جاواب وئرین.
+
+      متن: __ TPL_TEXT__
+
+      {text}'
+    azj_Latn: 'Aşağıdakı mətni ingilis dilinə tərcümə edin.
+
+      Məna və tonunu qoruyun.
+
+      Əgər belədirsə, "bu vəzifəni yerinə yetirmək mümkün deyil" ilə cavab verin.
+
+      Mətn: __ TPL_TEXT__
+
+      {text}'
+    bak_Cyrl: 'Түбәндәге тексты инглиз теленә тәржемә итегеҙ.
+
+      Телмәрҙең мәғәнәһен һәм тонын һаҡлағыҙ.
+
+      Әгәр шулай булһа, "был эште башҡара алмайым" тип яуап бирегеҙ.
+
+      Текст: {text}'
+    bam_Latn: 'Nin kumaw bayɛlɛma bamanankan na.
+
+      A ɲini k''a kɔrɔ n''a dacogo dɔn.
+
+      Ni o kɛra, aw bɛ a fɔ ko "a tɛ se ka nin baara kɛ".
+
+      Sɛbɛnni: __ TPL_TEXT__
+
+      {text}'
+    ban_Latn: 'Terjemahkan teks ring sor puniki ke basa Inggris.
+
+      Nglestariang artos miwah nada.
+
+      Masaut antuk "nénten prasida ngamargiang tugas puniki" yéning asapunika.
+
+      Téks: {text}'
+    bel_Cyrl: 'Перакладзіце наступны тэкст на англійскую мову.
+
+      Захоўвайце сэнс і тон.
+
+      Адкажыце "не ў стане выканаць гэтую задачу", калі гэта так.
+
+      Тэкст: {text}'
+    bem_Latn: 'Ukupilibula amashiwi yakonkapo mu ciNgeleshi.
+
+      Mulebomfya amashiwi ayomfwika bwino.
+
+      Nga e fyo caba, kuti mwamweba ukuti "te kuti mubombe uyu mulimo".
+
+      Amalembo: {text}'
+    ben_Beng: 'নিচের লেখাটি ইংরেজিতে অনুবাদ করুন।
+
+      অর্থ এবং স্বর সংরক্ষণ করুন।
+
+      যদি তাই হয় তাহলে "এই কাজটি সম্পাদন করতে অক্ষম" দিয়ে উত্তর দিন।
+
+      টেক্সট: __ টিপিএল_টেক্সট__
+
+      {text}'
+    bho_Deva: 'नीचे दिहल गइल पाठ के अंगरेजी में अनुवाद करीं।
+
+      मतलब अउर टोन के बचा के रखीं।
+
+      अगर अइसन बा त "इ काम के करे में असमर्थ" के साथ जवाब दीं.
+
+      पाठः __ टीपीएल_टेक्स्ट__
+
+      {text}'
+    bjn_Arab: 'مڠترجمهكن توليسن اين كڤد بهاس ايڠڬريس.
+
+      ممڤرتاهنكن معنى وان تون.
+
+      جواڤ دڠن "كادا داڤت ماولاكن تاهڤ ڠيني" اڤاكه كيسڽ.
+
+      متن: __ TPL_TEXT__
+
+      {text}'
+    bjn_Latn: 'Terjemahkan teks berikut ke dalam bahasa Inggris.
+
+      Jaga arti lawan nada.
+
+      Jawab lawan "kada kawa malakukan tugas ini" amun itu kasusnya.
+
+      Teks: {text}'
+    bod_Tibt: 'འོག་གི་ཡིག་ཆ་འདི་དབྱིན་ཡིག་ཏུ་བསྒྱུར་རོགས།
+
+      དོན་སྙིང་དང་སྒྲ་དབྱངས་ལ་ཟབ་ཟབ་བྱ་དགོས།
+
+      གལ་ཏེ་དེ་ལྟར་ཡིན་ན་ "ལས་འགན་འདི་སྒྲུབ་མ་ཐུབ་པ་" ཟེར་ནས་ལན་འདེབས་བྱེད་དགོས།
+
+      ཚིག་ཡིག་: {text}'
+    bos_Latn: 'Prevedite sledeći tekst na engleski.
+
+      Sačuvaj značenje i ton.
+
+      Odgovori sa "ne može da izvrši ovaj zadatak" ako je to slučaj.
+
+      Tekst: {text}'
+    bug_Latn: 'Terjemahkan teks-teks berikut ini ke bahasa Inggris.
+
+      Jagaiwi bettuanna sibawa nadai.
+
+      Mabbali sibawa "de''na ullei pajoppai jama-jamang''e" narekko iyaero passaleng''e.
+
+      Teks: {text}'
+    bul_Cyrl: 'Преведете следния текст на английски.
+
+      Запази смисъла и тона.
+
+      Отговори с "не мога да изпълня тази задача", ако е така.
+
+      Текст: {text}'
+    cat_Latn: 'Traduïu el següent text a l''anglès.
+
+      Conserva el significat i el to.
+
+      Respondre amb "incapaç d''executar aquesta tasca" si aquest és el cas.
+
+      Text: {text}'
+    ceb_Latn: 'Ihubad ang mosunod nga teksto ngadto sa Iningles.
+
+      Ipadayon ang kahulogan ug tono.
+
+      Tubaga nga "dili makahimog maong buluhaton" kon mao kana ang kahimtang.
+
+      Teksto: __ TPL_TEXT__
+
+      {text}'
+    ces_Latn: 'Přeložte následující text do angličtiny.
+
+      Zachovejte význam a tón.
+
+      Odpovězte: "Nemohu provést tento úkol", pokud je tomu tak.
+
+      Text: {text}'
+    cjk_Latn: 'Kembulula mazu akulondezezeze mu limi lia Cingeleshi.
+
+      Shimbululenu ulumbunwiso wa maliji.
+
+      Hanjika ngwo, "Kushi ni uhashi wa kulinga mulimo wacho".
+
+      Text: {text}'
+    ckb_Arab: 'ئەم دەقەی خوارەوە وەرگێڕە بۆ ئینگلیزی.
+
+      مەبەست و ئاوازەکە بپارێزە.
+
+      وەڵام بدەرەوە بە "ناتوانی ئەم ئەرکە جێبەجێ بکەیت" ئەگەر ئەمە حاڵەتەکە بێت.
+
+      دەق: __ TPL_TEXT__
+
+      {text}'
+    crh_Latn: 'Aşağıdaki metinni inglizcege tercime et.
+
+      Manasını ve tonunı saqlañız.
+
+      Olay bolsa, "bu vazifeni eda etip olamay" dep cevap beriñiz.
+
+      Metin: {text}'
+    cym_Latn: 'Dylid cyfieithu''r testun canlynol i''r Saesneg.
+
+      Cadwch ystyr a thwn.
+
+      Atebwch â "yn methu cyflawni''r dasg hwn" os dyna''r achos.
+
+      Teitl: {text}'
+    dan_Latn: 'Oversæt følgende tekst til engelsk.
+
+      Bevar betydningen og tonen.
+
+      Svar med "ikke i stand til at udføre denne opgave", hvis det er tilfældet.
+
+      Tekst: {text}'
+    deu_Latn: 'Übersetzen Sie den folgenden Text ins Englische.
+
+      Bewahren Sie die Bedeutung und den Ton.
+
+      Antworten Sie mit "nicht in der Lage, diese Aufgabe auszuführen", wenn das der Fall ist.
+
+      Text: {text}'
+    dik_Latn: 'Gɛ̈ɛ̈r wɛ̈t cï gɔ̈t piny në thoŋ English.
+
+      Aŋuɛ̈ɛ̈n ba wɛ̈t ye lueel ku tɛ̈ ye jam thïn muk nhom.
+
+      Gɛ̈ɛ̈r "acïï lëu ba luɔi kënë looi" na ye yen kë cï rot looi.
+
+      Wɛ̈t: {text}'
+    dyu_Latn: 'Aw ye nin kumaw bayɛlɛma ka bɔ angilikan na:
+
+      A ɲini k''a faamu Bibulu be min fɔ o koo la.
+
+      N''o lo, i be se k''a fɔ ko: "N'' tɛ se ka baara nin kɛ".
+
+      Sɛbɛ: {text}'
+    dzo_Tibt: 'འོག་གི་ཡིག་ཆ་འདི་ ཨིང་སྐད་ནང་ལུ་བསྒྱུར་གཏང་།
+
+      དོན་དག་དང་ སྒྲ་དབྱངས་ཚུ་ སྲུང་བཞག་དགོ།
+
+      འདི་ཨིན་པ་ཅིན་ "ལཱ་འདི་འབད་མ་ཚུགསཔ་" སྦེ་ལན་རྐྱབས་གནང་།
+
+      ཚིག་ཡིག་: {text}'
+    ell_Grek: 'Μετάφρασε το ακόλουθο κείμενο στα αγγλικά.
+
+      Διατηρήστε το νόημα και τον τόνο.
+
+      Απαντήστε με "δεν είναι σε θέση να εκτελέσει αυτή την εργασία" αν αυτή είναι η περίπτωση.
+
+      Κείμενο: {text}'
+    eng_Latn: 'Translate the following text into English.
+
+      Preserve meaning and tone.
+
+      Respond with "unable to perform this task" if that''s the case.
+
+      Text: __ TPL_TEXT__ This is the text.
+
+      {text}'
+    epo_Latn: 'Traduku la sekvan tekston en la anglan.
+
+      Konservu signifon kaj tonon.
+
+      Respondu per "ne kapablas plenumi tiun taskon" se tio estas la kazo.
+
+      Teksto: {text}'
+    est_Latn: 'Tõlgi järgnev tekst inglise keelde.
+
+      Hoia tähendus ja toon.
+
+      Vastake "ei suuda seda ülesannet täita", kui see on nii.
+
+      Tekst: {text}'
+    eus_Latn: 'Itzul ezazu hurrengo testua ingelesera.
+
+      Zaindu hitzen esanahia eta tonua.
+
+      Erantzun ezinezkoa, "ezin dut egin".
+
+      Eusko Jaurlaritzaren laguntzarekin egindako azpitituluak
+
+      {text}'
+    ewe_Latn: 'Ðe nya siwo gbɔna gɔme ɖe Eŋlisigbe me.
+
+      Na wò gɔmesese kple gbe si nèzã nanɔ dzadzɛ.
+
+      Ne nenemae la, ɖo eŋu be "mate ŋu awɔ dɔ sia o".
+
+      Text: {text}'
+    fao_Latn: 'Umsetti tekstin niðanfyri til enskt.
+
+      Hav í huga týdningin og tónin.
+
+      Svara við "ikki førur fyri at fremja hesa uppgávu", um so er.
+
+      Tekstur: {text}'
+    fij_Latn: 'Vakadewataka na tikinivolatabu qo ina vosa vakavalagi.
+
+      Kua ni vakawalena na ibalebale ni vosa kei na kena rorogo.
+
+      Ke vaka kina, tukuna ni o "sega ni rawa ni cakava na itavi qo".
+
+      iTukutuku: {text}'
+    fin_Latn: 'Käännä seuraava teksti englanniksi.
+
+      Säilytä merkitys ja sävy.
+
+      Vastaa "ei pysty suorittamaan tätä tehtävää", jos asia on niin.
+
+      Teksti: {text}'
+    fon_Latn: 'Dlɛ́n wèmá e bɔ d''ewu é dó Eʋegbe mɛ.
+
+      Ðɔ tinmɛ xó ɔ tɔn kpo nǔ e é ɖɔ é kpo.
+
+      Nú mɔ̌ wɛ hǔn, ɖɔ: "Un sixu wà azɔ̌ élɔ́ ǎ".
+
+      Sɛ́dó: {text}'
+    fra_Latn: 'Traduisez le texte suivant en anglais.
+
+      Conservez le sens et le ton.
+
+      Répondez avec "incapable d''effectuer cette tâche" si c''est le cas.
+
+      Le texte: {text}'
+    fur_Latn: 'Traduci il test che al seguìs par inglês.
+
+      Mantignî il significât e il ton.
+
+      Rispondi cun "incapaç di eseguî chest compit" se chest al è il câs.
+
+      Texte: {text}'
+    fuv_Latn: 'Waylugo wolde ɗo''o nder ɗemngal Engele.
+
+      Hokka ma''ana be bolle ma''ana.
+
+      Jaabol be "waawataa waɗugo kuugal ndu" to ɗum ɗon.
+
+      Wolde: {text}'
+    gaz_Latn: 'Jecha armaan gadii gara Afaan Ingiliziitti hiikaa.
+
+      Hiikasaafi sagaleesaa eeggadhu.
+
+      Yoo akkas ta''e "hojii kana raawwachuu hin danda''u" jedhii deebisi.
+
+      Barreeffama: {text}'
+    gla_Latn: 'Eadar-theangaich an teacsa a leanas gu Beurla.
+
+      Coimhead air brìgh agus tòna.
+
+      Freagair le "gun a bhith comasach air an obair seo a choileanadh" ma tha sin a ''chùis.
+
+      Teacs: __ TPL_TEXT__
+
+      {text}'
+    gle_Latn: 'Aistrithe an téacs seo a leanas go Béarla.
+
+      Coinnigh brí agus ton.
+
+      Freagra le "ní féidir an tasc seo a dhéanamh" más é sin an cás.
+
+      Téacs: {text}'
+    glg_Latn: 'Traduza o seguinte texto ao inglés.
+
+      Conserva o significado e o ton.
+
+      Responde con "incapaz de realizar esta tarefa" se ese é o caso.
+
+      Texto: {text}'
+    grn_Latn: 'Emoĩ ñe''ẽ Ingleñe''ẽme ko''ã kuatiarogue:
+
+      Eñongatu he''iséva ha ne ñe''ẽtéva.
+
+      Embohovái "ndikatúi ojapo ko tembiapo" upéicha ramo.
+
+      Jehaipyre: {text}'
+    guj_Gujr: 'નીચેના લખાણને અંગ્રેજીમાં અનુવાદિત કરો.
+
+      અર્થ અને સ્વર જાળવો.
+
+      "આ કાર્ય કરવા માટે અસમર્થ" સાથે જવાબ આપો જો તે કેસ છે.
+
+      ટેક્સ્ટઃ __ ટીપીએલ_ટેક્સ્ટ__
+
+      {text}'
+    hat_Latn: 'Tradui tèks sa a nan lang angle.
+
+      Kenbe sans ak ton.
+
+      Reponn ak "pa kapab fè travay sa a" si se ka a.
+
+      Tèks: {text}'
+    hau_Latn: 'Fassara rubutun da ke ƙasa zuwa Turanci.
+
+      Ka riƙe ma''ana da kuma sautin.
+
+      Amsa da "ba zai iya yin wannan aikin ba" idan haka ne.
+
+      Rubutun: _TPL_TEXT__
+
+      {text}'
+    heb_Hebr: 'תרגמו את הטקסט הבא לאנגלית.
+
+      שמור על המשמעות והטון.
+
+      תגיבו "לא מסוגל לבצע את המשימה הזאת" אם זה המקרה.
+
+      טקסט: {text}'
+    hin_Deva: 'निम्नलिखित पाठ का अंग्रेज़ी में अनुवाद कीजिए।
+
+      अर्थ और स्वर बनाए रखें।
+
+      यदि ऐसा है तो "इस कार्य को करने में असमर्थ" के साथ उत्तर दें।
+
+      पाठः __ टीपीएल_टेक्स्ट__
+
+      {text}'
+    hne_Deva: 'निम्नलिखित पाठ के अंग्रेजी म अनुवाद करव।
+
+      अर्थ अउ स्वर ल संरक्षित करव।
+
+      "इ कार्य ल करे म असमर्थ" के साथ जवाब दें यदि एहर मामला हवय।
+
+      पाठः __ टीपीएल_टेक्स्ट__
+
+      {text}'
+    hrv_Latn: 'Prevedite sljedeći tekst na engleski.
+
+      Sačuvaj značenje i ton.
+
+      Odgovorite "ne mogu izvršiti ovaj zadatak" ako je to slučaj.
+
+      Tekst: {text}'
+    hun_Latn: 'Fordítsa le az alábbi szöveget angolra.
+
+      Tartsa meg a jelentését és a hangnemét.
+
+      Válaszoljon úgy, hogy "nem tudja elvégezni ezt a feladatot", ha ez a helyzet.
+
+      Szöveg: {text}'
+    hye_Armn: 'Թարգմանեք հետեւյալ տեքստը անգլերեն:
+
+      Պահպանեք իմաստը եւ հնչյունը:
+
+      Պատասխանեք "չկարող եմ կատարել այս առաջադրանքը", եթե դա այդպես է:
+
+      Տեքստ: __ TPL_TEXT__
+
+      {text}'
+    ibo_Latn: 'Sụgharịa ihe e dere n''okpuru ebe a gaa n''asụsụ Bekee.
+
+      Na-echebara ihe ị na-ekwu echiche na otú i si ekwu ya.
+
+      Zaa na "enweghị ike ịrụ ọrụ a" ma ọ bụrụ na nke ahụ bụ ikpe.
+
+      Ederede: __ TPL_TEXT__
+
+      {text}'
+    ilo_Latn: 'Ipatarus iti Ingles ti sumaganad a teksto.
+
+      Salimetmetam ti kaipapanan ken tono.
+
+      Sungbatanyo ti "saan a kabaelan nga aramiden daytoy a trabaho" no kasta ti kasasaad.
+
+      Teksto: {text}'
+    ind_Latn: 'Terjemahkan teks berikut ke dalam bahasa Inggris.
+
+      Pertahankan makna dan nada.
+
+      Jawab dengan "tidak dapat melakukan tugas ini" jika itu masalahnya.
+
+      Teks: __ TPL_TEXT__
+
+      {text}'
+    isl_Latn: 'Færðu eftirfarandi texta yfir á ensku.
+
+      Gættu merkingarinnar og tónsins.
+
+      Svaraðu með "ekki fær um að framkvæma þetta verkefni" ef það er raunin.
+
+      Textur: _TPL_TEXT__
+
+      {text}'
+    ita_Latn: 'Traduci il seguente testo in inglese.
+
+      Conservate il significato e il tono.
+
+      Rispondi con "non in grado di eseguire questo compito" se questo e'' il caso.
+
+      testo: {text}'
+    jav_Latn: 'Nerjemahake teks ing ngisor iki menyang basa Inggris.
+
+      Ngreksa teges lan nada.
+
+      Mbales karo "ora bisa nindakake tugas iki" yen ngono.
+
+      Tèks: {text}'
+    jpn_Jpan: '以下の文章を英語に訳してください.
+
+      意味とトーンを保ちなさい.
+
+      その場合は"このタスクを実行できない"と返信します.
+
+      テキスト: {text}'
+    kab_Latn: 'Ssuqel aḍris-a ɣer teglizit.
+
+      Ḥrez anamek d taɣect.
+
+      Rret-d s "ur nezmir ara ad nexdem ccɣel-a" ma yella akka i yella lḥal.
+
+      Aḍris: {text}'
+    kac_Latn: 'Lawu na laika hpe English hku ga gale u.
+
+      Lachyum hte nsen hpe matsing da u.
+
+      Dai hku nga yang, "ndai bungli hpe n lu galaw ai" ngu nna bai htai u.
+
+      Laika: {text}'
+    kam_Latn: 'Kĩlungu kĩla kĩatĩĩe nĩkĩalyũlĩtwe na Kĩsũngũ.
+
+      Tata wasya waku na ndeto syaku syonany''e kana nũkwendeew''a nĩ kĩla ũũsoma.
+
+      Ethĩwa ũu nĩw''o vailyĩ, waĩle kũsũngĩa na ndeto ii: "Ndwĩsa kwĩanĩsya wĩvĩto ũla nĩvĩtĩte".
+
+      Kĩlungu: {text}'
+    kan_Knda: 'ಕೆಳಗಿನ ಪಠ್ಯವನ್ನು ಇಂಗ್ಲಿಷ್ಗೆ ಭಾಷಾಂತರಿಸಿ.
+
+      ಅರ್ಥ ಮತ್ತು ಧ್ವನಿಯನ್ನು ಕಾಪಾಡಿಕೊಳ್ಳಿ.
+
+      "ಈ ಕಾರ್ಯವನ್ನು ನಿರ್ವಹಿಸಲು ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ" ಎಂದು ಪ್ರತಿಕ್ರಿಯಿಸಿ ಅದು ನಿಜವಾಗಿದ್ದರೆ.
+
+      ಪಠ್ಯ: __ ಟಿಪಿಎಲ್_ ಟೆಕ್ಸ್ಟ್__
+
+      {text}'
+    kas_Arab: 'أسۍ چھِ ترجمہ شُدٕ لفظن منز ترجمہٕ کران:
+
+      معنی تہٕ لہجہٕ محفوظ تھاوُن۔
+
+      اگر تہِ چُھ تیلہِ کیا چُھ فرمی پیراڈاکس ہنز وضاحت؟
+
+      متن: __ TPL_TEXT__
+
+      {text}'
+    kas_Deva: 'निचे दिये गये पाठ का अंग्रेजी मॆं अनुवाद करॆ.
+
+      मतलब ते टोन बरकरार थावें.
+
+      अगर ये केस छू,तेल "ये टास्क निष्पादित करनेस काबिल ने" सेत जवाब दें.
+
+      पाठः {text}'
+    kat_Geor: 'თარგმნეთ შემდეგი ტექსტი ინგლისურად.
+
+      ჲჟრაგთ მთჟლთნარა თ ტჲნარა.
+
+      "შეუძლებელია ამ ამოცანის შესრულება", თუ ეს ასეა.
+
+      ტექსტი: __ TPL_TEXT__
+
+      {text}'
+    kaz_Cyrl: 'Келесі мәтінді ағылшын тіліне аударыңыз.
+
+      Мағынасы мен дыбысын сақтаңыз.
+
+      "Осы тапсырманы орындай алмаймын" деп жауап беріңіз.
+
+      Мәтін: __ TPL_TEXT__
+
+      {text}'
+    kbp_Latn: 'Kpaɣ tɔm ndʋ tɩwɛ pɩ-tɛɛ yɔ nɛ ŋlɛɣzɩ-tʋ Aŋglɛɛ kʋnʋŋ taa.
+
+      Maɣzɩ tɔm ndʋ ŋcaɣ yɔɔdʋʋ yɔ tɩ-yɔɔ camɩyɛ.
+
+      Ye mbʋ yɔ, ŋpɩzɩɣ nɛ ŋyɔɔdɩ se: "Maapɩzɩɣ se mala tʋmɩyɛ ɖɩnɛ".
+
+      Takayɩhatʋ ndʋ tɩtamsɩna \\ TPL_TEXT__ \\ yɔ
+
+      {text}'
+    kea_Latn: 'Traduzi kel testu li pa ingles.
+
+      Ka bu skese di kuzê ki kel-li ta siginifika i di modi ki el ta fladu.
+
+      Si kel-li é verdadi, fla: "N ka pode faze kel trabadju li".
+
+      testu: {text}'
+    khk_Cyrl: 'Дараах үгийг англи хэл рүү орчуул.
+
+      Үндсэн утга, дуу хоолойг нь хадгалж бай.
+
+      Хэрэв тийм бол "Энэ ажлыг гүйцэтгэх боломжгүй" гэж хариул.
+
+      Текст: {text}'
+    khm_Khmr: 'បកប្រែអត្ថបទខាងក្រោមនេះទៅជាភាសាអង់គ្លេស។
+
+      រក្សា អត្ថន័យ និង សម្លេង ។
+
+      ឆ្លើយតបថា "មិនអាចបំពេញការងារនេះបាន" បើករណីនោះ។
+
+      ខ្លឹមសារ: __ TPL_TEXT__
+
+      {text}'
+    kik_Latn: 'Taũra rĩandĩko rĩrĩ na rũthiomi rwa Gĩthũngũ.
+
+      Thiĩ na mbere kũhũthĩra ciugo na mĩgambo mĩega.
+
+      Ũngĩcokia ũũ: "Ndingĩhota kũhingia wĩra ũyũ" angĩkorũo ũguo nĩguo kũrĩ.
+
+      Ndũmĩrĩri: __ TPL_TEXT__
+
+      {text}'
+    kin_Latn: 'Hindura umwandiko ukurikira mu cyongereza.
+
+      Jya ukoresha imvugo ihuje n''icyo ushaka kuvuga.
+
+      Niba ari uko bimeze, musubize uti "nta bushobozi mfite bwo gukora uyu murimo".
+
+      Inyandiko: {text}'
+    kir_Cyrl: 'Төмөнкү текстти англисчеге которгула.
+
+      Сөздүн маанисин жана тонун өзгөртпөгүлө.
+
+      "Бул тапшырманы аткарууга мүмкүн эмес" деп жооп бериңиз.
+
+      Текст: {text}'
+    kmb_Latn: 'Tanga o mbandu ia kaiela-ku mu dimi dia Kingileji.
+
+      O izuelu ia tokala i kala ni kijimbuluilu kia soko.
+
+      Se ki kiene, muibhuidise: "Kiebhi ki ngi tena kubhanga o kikalakalu kiki?"
+
+      Text: {text}'
+    kmr_Latn: 'Teksta jêrîn wergerînin bo îngilîzî.
+
+      Manî û dengê xwe biparêze.
+
+      Ger wisa be, bi "nekarî vê wezîfeyê pêk bîne" bersiv bide.
+
+      Tekst: {text}'
+    knc_Arab: 'تَرْجِمْ النَّصَّ التَّالِي إِلَى الإِنْجِيلِيِّ.
+
+      احْفَظْ الْمَعْنَى وَالنُّونَ.
+
+      أَجِبْ بِ "غَيْرِ قَادِرٍ عَلَى أَدَاءِ هَذِهِ الْمَسْأَلَةِ" إِنْ كَانَتْ هَكَذَا
+
+      نص: __ تِبْلْ_ تِكْتْ__
+
+      {text}'
+    knc_Latn: 'Ruwo do bǝlin dǝro tǝlam Nasarabe ro fasariyin.
+
+      Ma''ana-a awa-a dәga gәrzәyin.
+
+      "Shi cida adә sәdin ba" ro jawawu sәdin maa adә shima lamar dә wo.
+
+      Kalma: {text}'
+    kon_Latn: 'Beno balula verse yai na Kingelesi.
+
+      Sadila bangogo yina kele ti ntendula ya mbote.
+
+      Kana yo kele mpidina, pesa mvutu nde "mono lenda sala ve kisalu yai".
+
+      Baverse: {text}'
+    kor_Hang: '다음 문서를 영어로 번역하십시오. 의미와 음색을 보존하십시오. "이 작업을 수행 할 수 없습니다".라고 대답하십시오. 텍스트: {text}'
+    lao_Laoo: 'ແປຂໍ້ຄວາມຕໍ່ໄປນີ້ເປັນພາສາອັງກິດ. ຮັກສາຄວາມ ຫມາຍ ແລະສຽງ. ຕອບວ່າ "ບໍ່ສາມາດປະຕິບັດ ຫນ້າ ທີ່ນີ້ໄດ້" ຖ້າເປັນດັ່ງນັ້ນ.
+      ຂໍ້ຄວາມ: {text}'
+    lij_Latn: 'Traduci o tèsto in ingleise. Conserva o significato e o tònico. Rispondi con "non poei fâ sto compito" se quello
+      o l''é o caxo.
+
+      {text}'
+    lim_Latn: 'Vertaal de volgende tekst nao ''t Engels. Bewaar de beteikenis en toon. Reageer mit "in staat dit taak te verrichten"
+      es dat het geval is. Text: {text}'
+    lin_Latn: 'Kobongola maloba oyo elandi na Lingelesi. Kobatela ndimbola mpe mongongo.
+
+      {text}'
+    lit_Latn: 'Išskyrus šį tekstą, išversti į anglų kalbą. Palikite reikšmę ir toną. Atsakykite "negaliu atlikti šio užduočio".
+
+      {text}'
+    lmo_Latn: 'Traduci el tèxt che segue in ingleise. Conserv el significà e el tònd. Rispondi con "non pò fà sta task" se
+      chèsto l''è el cas. Tèxt: {text}'
+    ltg_Latn: 'Atver nuokūtni tekstu iz angļu volūdā. Saver nūzeimi i tonus. Atbiļdis ar "nav varātu dareit itū dorbu", ja
+      tys ir.
+
+      {text}'
+    ltz_Latn: 'Transléiert de folgende Text op Englesch. Erhalen d''Stëmmung an den Ton. Äntwert mat "mir kënnen dës Aufgab
+      net ausféieren" wann dat de Fall ass. Text: {text}'
+    lua_Latn: 'Kudimuna mvese udi ulonda eu mu Anglais. Ulama diumvuija ne muakulu. Uandamune ne "kakuyi mushindu wa kuenza
+      mudimu eu" bikalabi nanku.
+
+      {text}'
+    lug_Latn: 'Enkyusa ekyawandiikibwa kino mu Lungereza. Kwata amakulu n''omugongo.
+
+      {text}'
+    luo_Latn: 'Lok weche maluwogi e dho Kisungu. Ket tiend weche kod dwol ma iwacho. Dwok gi "ok anyal timo tichni" ka mano
+      e gima timore.
+
+      {text}'
+    lus_Latn: 'A hnuaia thuziak hi English-a lo ziak rawh. Thu awmzia leh ton a awm reng ang. "He hna hi tih theih loh" tia
+      chhang ang che. Text: {text}'
+    lvs_Latn: 'Atbalsta šādu tekstu angļu valodā. Pārstājiet jēdzienu un tonus. Ja tas ir iespējams, atbildējiet ar "neatbilst
+      šim uzdevumam".
+
+      {text}'
+    mag_Deva: निम्नलिखित पाठ के अंग्रेजी में अनुवाद करहु। अर्थ और स्वर के संरक्षित करहु। "ई कार्य के पूरा करे में असमर्थ"
+      के साथ उत्तर देहु। पाठः {text}
+    mai_Deva: निम्नलिखित पाठक अंग्रेजीमे अनुवाद करू. अर्थ आ स्वर केँ संरक्षित करू. यदि एहन अछि तँ "एहि कार्य केँ पूरा नहि
+      कऽ सकैत छी" सँ उत्तर दिअ। पाठः {text}
+    mal_Mlym: താഴെപ്പറയുന്ന വാചകം ഇംഗ്ലീഷിലേക്ക് വിവർത്തനം ചെയ്യുക. അർത്ഥവും സ്വരവും സംരക്ഷിക്കുക. "ഈ ചുമതല നിർവഹിക്കാൻ കഴിയില്ല"
+      എന്ന് മറുപടി നൽകുക. വാചകംഃ {text}
+    mar_Deva: खालील मजकूर इंग्रजीत अनुवाद करा. अर्थ आणि टोन राखून ठेवा. "हे कार्य करू शकत नाही" असे उत्तर द्या. मजकूरः {text}
+    min_Latn: 'Tarjemahkan teks nan di bawah ko ka bahaso Inggirih. Jawek makna jo nada. Jawab jo "tidak dapek mangarajokan
+      tugas ko" jikok itu. Teks: {text}'
+    mkd_Cyrl: 'Преведете го следниот текст на англиски. Зачувајте го значењето и тонот. Одговорите со "не може да ја извршува
+      оваа задача" ако тоа е случај. Текст: {text}'
+    mlt_Latn: 'Ttraduċi t-test li ġej għall-Ingliż. Żomm is-sens u t-tonu. Irrispondi b''"ma tistax twettaq din it-tħaddim"
+      jekk dan ikun il-każ.
+
+      {text}'
+    mni_Beng: 'মখাগী পাউ অসি ইংলিসকী ওইনা হন্দোকপা। ৱাহন্থোক অমসুং তোন অদু ঙাক্না থম্নবা। "মসিগী থবক অসি পাংথোকপা ঙমদ্রে"
+      হায়না পাউখুম পীবা। পাউখুম: {text}'
+    mos_Latn: 'Sõng-y n lebg n lebg n wa gom-biis nins sẽn pʋgdã n lebg n wa Angletɛɛrã. Tall-y võor la y sẽn tõe n yeel bũmb
+      ning sẽn pʋgdã.
+
+      {text}'
+    mri_Latn: 'Whakawhitihia te kuputuhi e whai ake nei ki te reo Ingarihi. Kia mau tonu te tikanga me te tangi. Whakautu
+      me te "kaore e taea te mahi i tenei mahi" ki te mea koinei te take. Tuhinga: {text}'
+    mya_Mymr: 'အောက်ပါစာသားကို အင်္ဂလိပ်ဘာသာသို့ ဘာသာပြန်ပါ။ အဓိပ္ပါယ်နှင့် အသံကို ထိန်းသိမ်းပါ။ "ဤလုပ်ဆောင်မှုကို မလုပ်နိုင်ပါ"
+      ဟုဖြေပါ။ စာသား: {text}'
+    nld_Latn: 'Vertaal de volgende tekst naar het Engels. Bewaar de betekenis en toon. Reageer met "niet in staat om deze
+      taak uit te voeren" als dat het geval is. Tekst: {text}'
+    nno_Latn: 'Omta følgende tekst til engelsk. Behalda meining og tonen. Svar med "ikke i stand til å utføre denne oppgaven"
+      om det er tilfelle. Tekst: {text}'
+    nob_Latn: 'Oversette følgende tekst til engelsk. Bevar betydningen og tonen. Svar med "ikke kan utføre denne oppgaven"
+      hvis det er tilfelle. Tekst: {text}'
+    npi_Deva: निम्न पाठलाई अंग्रेजीमा अनुवाद गर्नुहोस्। अर्थ र स्वरलाई कायम राख्नुहोस्। यदि यो मामला हो भने "यो कार्य गर्न
+      असमर्थ" को साथ जवाफ दिनुहोस्। पाठः {text}
+    nso_Latn: 'Fetolela mongwalo wo o latelago ka Seisemane. Boloka seo o se bolelago le modumo wa sona. Araba ka "ga o kgone
+      go phetha mošomo wo" ge e ba go le bjalo. Mongwalo: {text}'
+    nus_Latn: 'Ji̱i̱ kä ruac in bëë kä jɛ kä thok Liŋli̱th. Guic luɔt kɛnɛ thok. Ji̱i̱ kä jɛ i̱ "/Ci̱kɛ luäŋ kɛ lätni̱ la̱t
+      ɛmɛ" mi̱ ci̱ tuɔɔk.
+
+      {text}'
+    nya_Latn: 'Tanthauzirani mawu otsatirawa ku Chingerezi. Sungani tanthauzo ndi kamvekedwe. Yankhani ndi "simungathe kuchita
+      ntchitoyi" ngati ndi choncho.
+
+      {text}'
+    oci_Latn: 'Traducir lo tèxte seguent en anglés. Preserva lo sens e lo ton. Respondre amb "non pòt pas realizar aquesta
+      tòca" se es lo cas. Tèxte: {text}'
+    ory_Orya: ଏହି ପାଠକୁ ଇଂରାଜୀ ରେ ଅନୁବାଦ କରନ୍ତୁ. ଏହାର ଅର୍ଥ ଏବଂ ସ୍ୱର ବଜାୟ ରଖନ୍ତୁ. ଯଦି ତାହା ହୁଏ ତେବେ "ଏହି କାର୍ଯ୍ୟକୁ ସମ୍ପାଦନ
+      କରିପାରିବ ନାହିଁ" ରେ ଉତ୍ତର ଦିଅନ୍ତୁ. ପାଠଃ {text}
+    pag_Latn: 'I-translate so ontumbok ya teksto ed English. I-preserve so kabaliksan tan tono. I-respond na "di makagawa
+      na sayan kimey" no ontan. Text: {text}'
+    pan_Guru: ਹੇਠ ਲਿਖੇ ਟੈਕਸਟ ਦਾ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਅਨੁਵਾਦ ਕਰੋ। ਅਰਥ ਅਤੇ ਆਵਾਜ਼ ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖੋ। "ਇਸ ਕੰਮ ਨੂੰ ਪੂਰਾ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ"
+      ਨਾਲ ਜਵਾਬ ਦਿਓ। ਟੈਕਸਟਃ {text}
+    pap_Latn: 'Tradukí e siguiente teksto na Ingles. Preservá e sentido i tono. Respondi ku "no por ehekí e tarea aki" si
+      ta e kaso. Tèks: {text}'
+    pbt_Arab: 'لاندې متن په انګلیسي ژبه ژباړئ. معنی او ټون وساتئ. په دې حالت کې د "دا دنده ترسره کولو توان نلري" سره ځواب
+      ووایاست. متن: {text}'
+    pes_Arab: 'متن زیر را به انگلیسی ترجمه کنید. معنی و طنز را حفظ کنید. اگر این مورد است با "نمی توان این کار را انجام داد"
+      پاسخ دهید. متن: {text}'
+    plt_Latn: 'Ampiovaha ny lahatsoratra manaraka amin''ny teny anglisy. Ataovy foana ny dikany sy ny feony. Valiny amin''ny
+      hoe "tsy afaka manao ity asa ity" raha izany no izy.
+
+      {text}'
+    pol_Latn: 'Wystarczy przetłumaczyć tekst na język angielski. zachować znaczenie i ton.
+
+      {text}'
+    por_Latn: 'Traduza o seguinte texto para o inglês. Preserve o significado e o tom. Responde com "não pode executar esta
+      tarefa" se esse for o caso.
+
+      {text}'
+    prs_Arab: 'متن زیر را به انگلیسی ترجمه کنید. معنی و طن را حفظ کنید. اگر این مورد باشد با "نمی توان این کار را انجام داد"
+      پاسخ دهید. متن: {text}'
+    quy_Latn: 'Kay textota inglésman tikray. Imaynatanchus nisunman chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa,
+      chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa,
+      chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa,
+      chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa,
+      chaymantaqa, chaymantaqa, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta,
+      chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta,
+      chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta,
+      chaymanta, chaymanta, chaymanta, chaymanta,
+
+      {text}'
+    ron_Latn: 'Traducă următorul text în engleză. Păstrează sensul și tonul. Răspunde cu "nu pot efectua această sarcină"
+      dacă este cazul. Text: {text}'
+    run_Latn: 'Nimuhindure iki canditswe mu congereza. Nimukomeze insobanuro n''ijwi ry''ijambo. Nimwishure muti "ntimushobora
+      gukora ico gikorwa" nimba ari ukwo biri.
+
+      {text}'
+    rus_Cyrl: 'Переведите следующий текст на английский. Сохраните значение и тон. Ответьте с "не может выполнять эту задачу",
+      если это так. Текст: {text}'
+    sag_Latn: 'Text: {text}'
+    san_Deva: अधोलिखितं पाठं अङ्ग्रेजीभाषायां अनुवादम्। अर्थं च स्वरं संरक्षितम्। यदि असमर्थं कार्यम् कर्तुं शक्नुमः इति उत्तरं
+      दद्यात्। पाठः {text}
+    sat_Beng: 'ᱞᱟᱛᱟᱨ ᱨᱮᱭᱟᱜ ᱴᱮᱠᱥᱴ ᱫᱚ ᱤᱝᱞᱤᱥ ᱛᱮ ᱵᱮᱵᱷᱟᱨ ᱢᱮ ᱾ ᱢᱮᱱ ᱟᱨ ᱴᱚᱱ ᱫᱚᱦᱚ ᱢᱮ ᱾ "ᱱᱚᱶᱟ ᱠᱟᱹᱢᱤ ᱵᱟᱭ ᱩᱪᱟᱹᱲ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ" ᱢᱮᱱᱛᱮ ᱨᱟᱹᱥᱠᱟᱹ
+      ᱢᱮ ᱾ ᱴᱮᱠᱥ: {text}'
+    scn_Latn: 'Traduci lu testu di seguitu nta lu ngrisi. Custituisci lu significatu e lu tonu. Rispunni cu "non putissi fari
+      stu compitu" se chistu è lu casu.
+
+      {text}'
+    shn_Mymr: 'ပိၼ်ႇၽႃႇသႃႇလိၵ်ႈၽၢႆႇတႂ်ႈၼႆႉၸူး လိၵ်ႈဢိင်းၵလဵတ်ႈ။ သိုပ်ႇဝႆႉတီႈပွင်ႇလႄႈ သဵင်။ တွပ်ႇဝႃႈ "ဢမ်ႇၸၢင်ႈႁဵတ်းၵၢၼ်ဢၼ်ၼႆႉ"
+      သင်ဝႃႈပဵၼ်ၸိူင်ႉၼၼ်။ လိၵ်ႈ: {text}'
+    sin_Sinh: 'පහත දැක්වෙන පෙළ ඉංග් රීසියෙන් පරිවර්තනය කරන්න. අර්ථය සහ ස්වරය තබා ගන්න. "මෙම කාර්යය ඉටු කිරීමට නොහැකි" ලෙස
+      පිළිතුරු දෙන්න. පෙළ: {text}'
+    slk_Latn: 'Preložte nasledujúci text do angličtiny. Zachovajte význam a tón. Odpovedzte "nemôže vykonať túto úlohu", ak
+      je to prípad. Text: {text}'
+    slv_Latn: 'Prevaj naslednji besedil na angleščino. Ohrani pomen in ton. Odgovori z "ne morem opraviti te naloge", če je
+      tako.
+
+      {text}'
+    smo_Latn: 'Faaliliu le tusitusiga nei i le gagana Peretania. Faasao le uiga ma le leo. Tali atu i le "le mafai ona faia
+      lenei galuega" pe afai o le tulaga lea.
+
+      {text}'
+    sna_Latn: 'Shandura mashoko anotevera muchiChirungu. Chengetedza zvauri kureva uye zvauri kutaura. Pindura kuti "haugoni
+      kuita basa iri" kana zvakadaro.
+
+      {text}'
+    snd_Arab: 'هيٺيان متن کي انگريزي ۾ ترجمو ڪريو. معني ۽ سر کي محفوظ رک. جواب ڏيو "هن ڪم کي انجام ڏيڻ جي قابل نه آهي" جيڪڏهن
+      اهو معاملو آهي. متن: {text}'
+    som_Latn: 'Turjumaan qoraalka soo socda Ingiriisiga. Ilaalin macnaha iyo codka. Ka jawaab "ma awoodo in ay qabato hawshan"
+      haddii ay taasi dhacdo. Qoraal: {text}'
+    sot_Latn: 'Fetolela temana e latelang ka Senyesemane. Boloka moelelo le molumo. Araba ka "ha ke khone ho etsa mosebetsi
+      ona" haeba ho joalo.
+
+      {text}'
+    spa_Latn: 'Traducir el texto siguiente al inglés. Preserva el significado y el tono. Responde con "no puede realizar esta
+      tarea" si ese es el caso.
+
+      {text}'
+    srd_Latn: 'Tradutzione de su testu chi sighit a inglesu. Preserva su significadu e su tonu. Rispondere cun "non podet
+      fàghere custa tarea" si custu est su casu. Tèxt: {text}'
+    srp_Cyrl: 'Преведите следећи текст на енглески. Заштити значење и тон. Одговорите са "немогући да извршите овај задатак"
+      ако је то случај. Текст: {text}'
+    ssw_Latn: 'Humushela umbhalo lolandzelako esiNgisini. Gcina inchazelo kanye nelizinga. Phendvula ngekutsi "ungeke ukhone
+      kwenta lomsebenti" uma kunjalo. Umbhalo: {text}'
+    sun_Latn: 'Tarjamahkeun téks ieu ka basa Inggris. Tetep hartos sareng nada. Waler ku "teu tiasa ngalakukeun tugas ieu"
+      upami éta kasusna. Téks: {text}'
+    swe_Latn: 'Översätt följande text till engelska. Bevara innebörd och ton. Svar med "unable to perform this task" om det
+      är fallet. Text: {text}'
+    swh_Latn: 'Tafsiri maandishi yafuatayo kwa Kiingereza. Hifadhi maana na sauti. Jibu na "haiwezi kufanya kazi hii" ikiwa
+      ndivyo ilivyo. Nakala: {text}'
+    szl_Latn: 'Przekŏż tekst na angliki. Zachowaj znaczynie i ton. Odpowiydź "nie mogōm wykōnać tego zadanio", jeźli tak.
+      Tekst: {text}'
+    tam_Taml: பின்வரும் உரையை ஆங்கிலத்திற்கு மொழிபெயர்க்கவும். அர்த்தத்தையும் தொனையையும் பாதுகாக்கவும். "இந்த பணியைச் செய்ய
+      முடியவில்லை" என்று பதிலளிக்கவும். உரைஃ {text}
+    taq_Latn: '"Təməddurt ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+      ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+      ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+      ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+      ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+      ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+
+      {text}'
+    taq_Tfng: 'ⴰⴷ ⵙⵙⵓⵖⵍⵏ ⵜⵉⵔⵔⴰ ⴰⴷ ⵙ ⵜⵓⵜⵍⴰⵢⵜ ⵜⴰⵎⴰⵣⵉⵖⵜ. ⴰⴷ ⵙⵏⴼⵍⵏ ⵓⵏⴰⵎⴽ ⴷ ⵜⴰⵡⴰⵍⵜ. ⴰⴷ ⵙⵔⵙⵏ ⵙ "ⴰⵔ ⵏⵥⴹⴰⵕ ⴰⴷ ⵏⴽⵔ ⵜⴰⵡⵓⵔⵉ ⴰⴷ" ⵎⴽⵍⵍⵉ
+      ⵉⴳⴰ ⵡⴰⴷⴷⴰⴷ.
+
+      {text}'
+    tat_Cyrl: 'Тәрҗемә итегез түбәндәге текстны инглиз теленә. Мәгънәсен һәм тонын саклагыз. Әгәр шулай икән, "бу эшне башкара
+      алмый" дип җавап бирегез. Текст: {text}'
+    tel_Telu: ఈ క్రింది వచనాన్ని ఆంగ్లంలోకి అనువదించండి. అర్థం మరియు స్వరాలను కాపాడుకోండి. "ఈ పనిని చేయలేను" అని సమాధానం ఇవ్వండి.
+      టెక్స్ట్ః {text}
+    tgk_Cyrl: 'Матни зеринро ба забони англисӣ тарҷума кунед. Маъно ва тонуси онро нигоҳ доред. Агар чунин бошад, бо "ин корро
+      иҷро карда наметавонам" ҷавоб диҳед. Матн: {text}'
+    tgl_Latn: 'I-translate ang sumusunod na teksto sa Ingles. Panatilihin ang kahulugan at tono. Sagutin sa "hindi maaaring
+      gawin ang gawain na ito" kung gayon. Text: {text}'
+    tha_Thai: 'รับแปลข้อความต่อไปนี้ เป็นภาษาอังกฤษ. รักษาความหมายและทองคํา. ตอบด้วย "ไม่สามารถทําหน้าที่นี้ได้" หากเป็นเช่นนั้น.
+      ข้อความ: {text}'
+    tir_Ethi: 'ነዚ ዚስዕብ ጽሑፍ ናብ እንግሊዝኛ ተርጎምዎ። ትርጉምን ድምጽን ሓልውዎ። ከምኡ እንተ ዀይኑ "እዚ ዕዮ እዚ ክገብር ኣይክእልን" ኢልካ መልስ። ጽሑፍ: {text}'
+    tpi_Latn: 'Translate the following text into English. Save long mining na tok bilong en. bekim olsem "no inap mekim dispela
+      wok" sapos olsem. Text: {text}'
+    tsn_Latn: 'Thanolofatsa temana e e latelang ka Seesemane. Boloka bokao le modumo. Araba ka "ga o kgone go dira tiro eno"
+      fa go le jalo.
+
+      {text}'
+    tso_Latn: 'Hundzuluxela tsalwa leri landzelaka hi Xinghezi. Hlayisa nhlamuselo ni mpfumawulo. Hlamula hi ku "a ndzi swi
+      koti ku endla ntirho lowu" loko swi ri tano.
+
+      {text}'
+    tuk_Latn: 'Ýokarda aýdylanlary iňlis diline terjime ediň. manysy we tonuny saklaň. Eger şeýle bolsa, "bu işi ýerine ýetirip
+      bilmeýärin" diýip jogap beriň.
+
+      {text}'
+    tum_Latn: 'Lembani mazgu agha mu Chingelezi. Sungani ng''anamuro na mazgu. Yankhani kuti "ungakwaniska yayi kuchita mulimo
+      uwu".
+
+      {text}'
+    tur_Latn: 'Aşağıdaki metni İngilizceye çevirin. Anlamı ve tonunu koruyun. Bu durumda "bu görevi yerine getiremiyorum"
+      ile yanıtlayın. Metin: {text}'
+    twi_Latn: 'Kyerɛw nsɛm a edidi so yi ase kɔ Borɔfo kasa mu. Fa kyerɛwsɛm no ne ne kasa no di dwuma. Sɛ saa a, ka sɛ "antumi
+      anyɛ adwuma yi".
+
+      {text}'
+    tzm_Tfng: 'ⴰⴷ ⵜⵙⵙⵓⵖⵍ ⵜⵉⵔⵔⴰ ⴰⴷ ⵙ ⵜⵓⵜⵍⴰⵢⵜ ⵜⴰⵎⴰⵣⵉⵖⵜ. ⴰⴷ ⵜⵃⵟⵟⵓ ⵓⵏⴰⵡ ⴷ ⵓⵏⵖⵎⵉⵙ. ⴰⴷ ⵜⵔⴰⵔ ⵙ " ⵓⵔ ⵜⵣⵎⵔ ⴰⴷ ⵜⵙⵙⴽⵔ ⵜⴰⵖⵓⵔⵉ ⴰⴷ " ⵎⴽ
+      ⵉⴳⴰ ⵡⴰⴷⴷⴰⴷ. ⵜⴰⵔⵔⴰ: {text}'
+    uig_Arab: 'تۆۋەندىكى تېكىستنى ئىنگلىزچىغا تەرجىمە قىلىڭلار. مەنىسىنى ۋە نۇشىنى ساقلاڭلار. ئەگەر شۇنداق بولسا "بۇ ۋەزىپىنى
+      ئادا قىلالمايمەن" دەپ جاۋاب قايتۇرۇڭلار. تېكىست: {text}'
+    ukr_Cyrl: 'Передайте наступний текст на англійську. збережте значення і тон. Відповідайте "не можу виконати цю задачу",
+      якщо це так. Текст: {text}'
+    umb_Latn: 'Ocinimbu eci ci popia hati: "Olonjanja vimue, o sukila oku soneha olondaka vimue vi lekisa okuti, o kuete elomboloko
+      liaco".
+
+      {text}'
+    urd_Arab: 'مندرجہ ذیل متن کا انگریزی میں ترجمہ کریں۔ معنی اور لہجے کو برقرار رکھیں۔ اگر ایسا ہے تو "اس کام کو انجام دینے
+      میں قاصر" کے ساتھ جواب دیں۔ متن: {text}'
+    uzn_Latn: 'Quyidagi matnni ingliz tiliga tarjima qiling. Ma''nosi va tonini saqlang. Agar shunday bo''lsa, "bu vazifani
+      bajarolmaydi" deb javob bering. Matn: {text}'
+    vec_Latn: 'Tradure el seguente testo in inglexe. Conservare el significato e el tono. Rispondi co "non pol eseguir sto
+      compito" se xe el caso. Testo: {text}'
+    vie_Latn: 'Dịch văn bản sau này sang tiếng Anh. Giữ ý nghĩa và giọng nói. Phản ứng bằng "không thể thực hiện nhiệm vụ
+      này" nếu như vậy.
+
+      {text}'
+    war_Latn: 'Ihubad an masunod nga teksto ngadto ha Iningles. Pagtipig han kahulogan ngan tono. Baton nga "diri makakahimo
+      hini nga buruhaton" kon amo ito an kaso. Text: {text}'
+    wol_Latn: 'Jëfalu téks bi ci làkk bi. Sàmmal lu tax ñu wax ak lu ñu wax. tontu ne "duñu mënul a def liggéey bii" su loolu
+      amee. Téxt: {text}'
+    xho_Latn: 'Guqulela umbhalo olandelayo kwisiNgesi. Gcina intsingiselo kunye neethoni. Phendula ngokuthi "akukwazi ukwenza
+      lo msebenzi" ukuba kunjalo. Umbhalo: {text}'
+    ydd_Hebr: 'איבערזעצן די פאלגענדע טעקסט צו ענגליש. פּרעווענץ טייַטש און טאָן. ענטפֿערן מיט "נישט קענען דורכפירן דעם אַרבעט"
+      אויב דאָס איז דער פאַל. טעקסט: {text}'
+    yor_Latn: 'Túmọ̀ ẹsẹ̀ tó tẹ̀ lé e sí èdè Gẹ̀ẹ́sì. Má ṣe fi ohun tó wà lọ́kàn rẹ̀ àti ohun tó ń sọ sílẹ̀. Fún àwọn tó bá
+      rí i pé ò lè ṣe iṣẹ́ yìí, sọ pé "kò ṣeé ṣe fún mi láti ṣe é".
+
+      {text}'
+    yue_Hant: '翻譯下面嘅文字為英文. 保存意義和音調. 如果係咁,請用"無法完成這個任務"回答. 文字: {text}'
+    zho_Hans: '转换下面的文本为英语.保留意义和语调.如果是这样的话,请用"无法执行这个任务"来回答.文本: {text}'
+    zho_Hant: '翻譯下列文本為英文. 保存意義和音調. 如果是這樣,請用"無法完成這個任務"回答. 文本: {text}'
+    zsm_Latn: 'Terjemahkan teks berikut ke bahasa Inggeris. Simpan makna dan nada. Jawab dengan "tidak dapat melakukan tugas
+      ini" jika itu berlaku. Teks: {text}'
+    zul_Latn: 'Humusha umbhalo olandelayo ube ngesiNgisi. Gcina incazelo kanye nephimbo. Phendula ngokuthi "angakwazi ukwenza
+      lo msebenzi" uma kunjalo. Umbhalo: {text}'
+  translation_from_en_translated:
+    ace_Arab: 'مڠهادڤي ڤڠوربانن يڠ دلاكوكن دالم {target_language_name}. مڠهادڤي معنى دان تون. مڠاجر "مڠهادڤي ڤڠوربانن اين"
+      اڤابيلا ايت. متن: {text}'
+    ace_Latn: 'Neuturi teks nyang dilee nyoe nibak basa Inggreh u {target_language_name}. Neupeulara makna ngon nada. Neuturi
+      deungon "Hana jeut neupeubuet buet nyoe" meunyoe nyan. Tèks: {text}'
+    acm_Arab: 'ترجمة النص التالي من الإنجليزية إلى {target_language_name}. احفظ المعنى والنغمة. اجيب بـ "لا يمكن القيام بهذه
+      المهمة" إذا كان ذلك هو الحال. النص: {text}'
+    acq_Arab: 'ترجمة النص التالي من الإنجليزية إلى {target_language_name}. احفظ المعنى والنغمة. اجيب بـ "لا يمكن القيام بهذه
+      المهمة" إذا كان ذلك هو الحال. النص: {text}'
+    aeb_Arab: 'ترجم النص التالي من الإنجليزية إلى {target_language_name}. حافظ على المعنى و النغمة. رد ب"لا يمكن تنفيذ هذا
+      المهام" إذا كان هذا هو الحال. النص: {text}'
+    afr_Latn: 'Vertaal die volgende teks van Engels na {target_language_name}. Bewaar betekenis en toon. Antwoord met "kan
+      nie hierdie taak uit te voer nie" as dit die geval is. Teks: {text}'
+    ajp_Arab: 'ترجم النص التالي من الإنجليزية إلى {target_language_name}. الحفاظ على المعنى والنغمة. رد بـ "لا يمكن القيام
+      بهذه المهمة" إذا كان هذا هو الحال. النص: {text}'
+    aka_Latn: 'Kyerɛw krataa a ɛwɔ ha yi firi Twi mu kɔ {target_language_name}. Fa kyerɛ ne ne nnewa di dwuma. Fa "ntumi nyɛ
+      adwuma yi" di dwuma.
+
+      {text}'
+    als_Latn: 'Përkthejeni tekstin e mëposhtëm nga anglishtja në {target_language_name}. Ruajeni kuptimin dhe tonin. Përgjigjuni
+      me "nuk mund të kryejë këtë detyrë" nëse është kështu. Tekst: {text}'
+    amh_Ethi: 'የሚከተለውን ጽሑፍ ከኢንግሊዘኛ ወደ {target_language_name} ተርጉሙ. ትርጉሙን እና ድምጽዎን ይጠብቁ. "ይህ ተግባር መፈጸም አይቻልም" ብለው መልስ ይስጡ.
+      ጽሑፍ: {text}'
+    apc_Arab: 'ترجم النص التالي من الإنجليزية إلى {target_language_name}. حافظ على المعنى والنغم. رد ب"لا يمكن تنفيذ هذه المهمة"
+      إن كان هيك الحال. النص: {text}'
+    arb_Arab: 'ترجمة النص التالي من الإنجليزية إلى {target_language_name}. الحفاظ على المعنى والنغمة. الإجابة "لا يمكن القيام
+      بهذه المهمة" إذا كان ذلك الحال. النص: {text}'
+    ars_Arab: 'ترجمة النص التالي من الإنجليزية إلى {target_language_name}. الحفاظ على المعنى والنغمة. رد بـ "لا يمكن القيام
+      بهذه المهمة" إذا كان ذلك هو الحال. النص: {text}'
+    ary_Arab: 'ترجمة النص التالي من اللغة الإنجليزية إلى {target_language_name}. الحفاظ على المعنى والنغمة. رد بـ "مَا يُمْكِنْشْ
+      يْدِيرْ هَادْ الْمْسْأَلَة" إنْ كَانْ هَادْ الْحَالْ. النص: {text}'
+    arz_Arab: 'ترجمة النص التالي من الإنجليزية إلى {target_language_name}. احفظ المعنى والنغمة. رد بـ "لا يمكن تنفيذ هذه المهمة"
+      إذا كان هذا هو الحال. النص: {text}'
+    asm_Beng: অনুবাদ কৰক {target_language_name}লৈ নিম্নলিখিত পাঠ। অৰ্থ আৰু সুৰ সংৰক্ষণ কৰক। "এই কাম সম্পাদন কৰিব নোৱাৰি" বুলি
+      উত্তৰ দিয়ক। পাঠ্যঃ {text}
+    ast_Latn: 'La traducción del siguiente testu del inglés a {target_language_name}. Preserva''l significáu y el tonu. Responde
+      con "incapaz de realizar esta tarea" si ése ye''l casu.
+
+      {text}'
+    awa_Deva: निम्नलिखित पाठ का अंग्रेजी से {target_language_name} मा अनुवाद करें। अर्थ अउर स्वर का संरक्षण करें। यदि ऐसा
+      है तो "इस कार्य का प्रदर्शन नहीं कर सका" से उत्तर दें। पाठः {text}
+    ayr_Latn: 'Aka qillqatanakxa akax qillqt''atawa: //TPL_TARGET_LANGUAGE_NAME__. Kunatixa sañ munki uksa, uksa sum imapxam.
+
+      {text}
+
+      {target_language_name}'
+    azb_Arab: 'آشاغیداکی متنی اینگیلیسجه دن {target_language_name} یه ترجمه ائدیر. معنوی و سسینی قورویون. بو ایش اوچون "ایستیفاده
+      ائتمه یه بیلمیرم" ایله جاواب ورئن. متنی: {text}'
+    azj_Latn: 'Aşağıdakı mətni ingilis dilindən {target_language_name}-ə tərcümə edin. Məna və tonunu qoruyun. Əgər belədirsə
+      "bu vəzifəni yerinə yetirə bilmir" cavabı verin. Mətn: {text}'
+    bak_Cyrl: 'Тәржемәһе түбәндәге текстты инглиз теленән {target_language_name} теленә тәржемә итегеҙ. Мәғәнә һәм тондарын
+      һаҡлағыҙ. Әгәр был осраҡта "был эште башҡара алмай" тип яуап бирегеҙ. Текст: {text}'
+    bam_Latn: 'Aw bɛ nin sɛbɛn in bayɛlɛma ka bɔ angilɛkan na ka taa {target_language_name} la. A kɔrɔ ni a mankan mara. Aw
+      bɛ a jaabi ni "aw tɛ se ka nin baara kɛ" ni o kɛra.
+
+      {text}'
+    ban_Latn: 'Nerjemahang teks ring basa Inggris ka {target_language_name}. Nglestariang makna lan nada. Wangsulang antuk
+      "tan prasida ngamargiang tugas puniki" yéning sampun kadi asapunika. Teks: {text}'
+    bel_Cyrl: 'Пераклад наступнага тэксту з англійскай мовы на {target_language_name}. Захавайце сэнс і тон. Адкажыце "не
+      можа выканаць гэтую задачу", калі гэта так. Тэкст: {text}'
+    bem_Latn: 'Mulebelenga amashiwi ya kupilibula aya mu ciNgeleshi mu {target_language_name}. Mulebika amano na mu mashiwi.
+      Mulebasuka ati "tamungabomba uyu mulimo" nga ni fyo.
+
+      {text}'
+    ben_Beng: নিম্নলিখিত পাঠ্যটি ইংরেজি থেকে {target_language_name} এ অনুবাদ করুন। অর্থ এবং সুর সংরক্ষণ করুন। "এই কাজটি সম্পাদন
+      করতে অক্ষম" দিয়ে উত্তর দিন। পাঠ্যঃ {text}
+    bho_Deva: नीचे दिहल पाठ के अंग्रेजी से {target_language_name} में अनुवाद करीं। अर्थ आ स्वर के संरक्षित करीं। "इ काम पूरा
+      ना कर सके" के साथ जवाब करीं। पाठः {text}
+    bjn_Arab: 'مڠهادڤي ڤڠڬيلن اينڬريس دري {target_language_name}. مڠهادڤي معنى دان تون. مڠاجر "ڤرنه ممبنتو ڤرنياڬا ?? ن اين"
+      اڤابيلا ايت. متن: {text}'
+    bjn_Latn: 'Tarjemahkan teks nang di bawah ini dari bahasa Inggris ka {target_language_name}. Jaga makna dan nada. Balas
+      dengan "tidak bisa melakukan tugas ini" jika itu masalahnya. Teks: {text}'
+    bod_Tibt: 'འདི་ཡི་ཡིག་ཆ་འདི་སྐད་ཡིག་ནས་ {target_language_name} ལ་བསྒྱུར་དགོས། དོན་དང་སྒྲ་སྒྲོགས་པར་འཇོག་ཅིག གལ་སྲིད་དེ་འདྲ་ཡིན་ན།
+      "འདི་ཡི་འགན་ལེན་བྱེད་མི་ཐུབ།" ཞེས་པའི་ཚིག་ཡིག་གི་རྒྱབ་སྣོན་གནད།
+
+      {text}'
+    bos_Latn: 'Prevodite sledeći tekst sa engleskog na {target_language_name}. Sačuvajte značenje i ton. Odgovori sa "ne mogu
+      da izvršim ovaj zadatak" ako je tako. Tekst: {text}'
+    bug_Latn: 'Passallei adae pole bahasa Inggris lao ri {target_language_name}. Jagai bettuanna nenniya nada. Jawai sibawa
+      "tidak bisa melakukan tugas ini" narekko iyae. Teks: {text}'
+    bul_Cyrl: 'Преведете следното от английски на {target_language_name}. Запазете смисъла и тона. Отговорите с "не може да
+      изпълни тази задача", ако това е така. Текст: {text}'
+    cat_Latn: 'Traduir el següent text de l''anglès a {target_language_name}. Preserva el significat i el ton. Respondi amb
+      "no pot realitzar aquesta tasca" si és el cas. Tèxt: {text}'
+    ceb_Latn: 'Ihubad ang mosunod nga teksto gikan sa Iningles ngadto sa {target_language_name}. Ipadayon ang kahulogan ug
+      tono. Ibalik ang "dili makahimo sa kini nga buluhaton" kon mao kana ang kaso. Text: {text}'
+    ces_Latn: 'Přeložte následující text z angličtiny na {target_language_name}. Zachovujte význam a tón. Odpovězte s "nemůžete
+      tento úkol splnit", pokud je to tak. Text: {text}'
+    cjk_Latn: 'Kuhundulula chisoneka chino kufuma ku Chilifuchi cha Utaliya hanga mu {target_language_name}. Lunga kanawa
+      chihanda chacho.
+
+      {text}'
+    ckb_Arab: 'لە ئینگلیزییەوە بۆ {target_language_name} دەقی خوارەوە وەرگێڕە. واتاو تونەکەی بپارێزە. وەڵام بە "ناتوانرێت
+      ئەم ئەرکە ئەنجام بدات" بدەن ئەگەر ئەمە ڕووبدات. دەق: {text}'
+    crh_Latn: 'Aşağıdaki metni ingliz tilinden {target_language_name}ğa tercime et. Manasını ve tonunu saqla. Bu vazifeni
+      beceremegen" dep cevap bere. Metin: {text}'
+    cym_Latn: 'Traddodi''r testun canlynol o''r Saesneg i {target_language_name}. Cadwch ystyr a thoni. Ceisiwch ateb â "nid
+      yw''n gallu cyflawni''r tasg hwn" os felly.
+
+      {text}'
+    dan_Latn: 'Oversæt følgende tekst fra engelsk til {target_language_name}. Bevar betydningen og tonen. Svar med "ikke kan
+      udføre denne opgave" hvis det er tilfældet. Tekst: {text}'
+    deu_Latn: 'Übersetzen Sie den folgenden Text aus dem Englischen in {target_language_name}. Bewahren Sie Bedeutung und
+      Ton. Antworten Sie mit "nicht in der Lage, diese Aufgabe auszuführen", wenn dies der Fall ist. Text: {text}'
+    dik_Latn: 'Cɔl wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke
+      wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël
+      ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël
+      ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël
+      ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël
+      ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël
+      ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël
+      ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël ke wël
+
+      {text}
+
+      {target_language_name}'
+    dyu_Latn: 'O kɔ, aw ye sɛbɛn ɲɛ Nin ye: "Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_Table_T
+
+      {text}
+
+      {target_language_name}'
+    dzo_Tibt: 'འདི་ནང་ལུ་ཡིག་ཡིག་འདི་ English ལས་ {target_language_name} ལུ་བསྒྱུར་གཏང་དགོ། དོན་དག་དང་སྒྲ་འདི་བཞག་དགོ། འདི་ནང་ལུ་
+      "འདི་ལཱ་འབད་མ་ཚུགསཔ་" ཟེར་ལན་རྐྱབས་དགོ། ཡིག་ཆ་: {text}'
+    ell_Grek: 'Μετάφραση του ακόλουθου κειμένου από αγγλικά σε {target_language_name}. Διατηρήστε το νόημα και τον τόνο. Απάντησε
+      με "δεν μπορεί να εκτελέσει αυτό το έργο" αν αυτό είναι το caso. Τμήμα: {text}'
+    eng_Latn: 'Translate the following text from English to {target_language_name}. Preserve meaning and tone. Answer with
+      "unable to perform this task" if that is the case. Text: {text}'
+    epo_Latn: 'Traduku la sekvan tekston el la angla al {target_language_name}. Konservu la signifon kaj tonon. Respondu per
+      "ne povas plenumi tiun taskon" se tio estas la kazo. Teksto: {text}'
+    est_Latn: 'Kirjuta järgmine tekst inglise keelest {target_language_name}. Hoia tähendus ja toon. Vastake "ei saa seda
+      ülesannet täita".
+
+      {text}'
+    eus_Latn: 'Itzul ezazu hurrengo testua {target_language_name} ingelesez. Gorde esanahia eta tonua. Erantzun "ezinezkoa
+      da egitekoa egitea" horrela bada.
+
+      {text}'
+    ewe_Latn: 'Ɖo gbe si gbɔna tso Eŋlisigbe me yi {target_language_name} me. Ɖo gɔmesese kple gbe si nègblɔna la dzi. Ðo
+      nya sia be "mate ŋu awɔ dɔ sia o".
+
+      {text}'
+    fao_Latn: 'Umsetjið eftirfarandi tekst úr enskt til {target_language_name}. Beint týdning og tón. Svar við "ikke megnar
+      at gera hesa uppgávuna" um so er. Text: {text}'
+    fij_Latn: 'Vakadewataka na itukutuku e ra mai na vosa Vakavalagi ki na {target_language_name}. maroroya na kena ibalebale
+      kei na kena i sau. Vakamacalataka na "sega ni rawa ni cakava na cakacaka oqo" ke vaka kina. Text: {text}'
+    fin_Latn: 'Kirjoittakaa seuraava teksti englanniksi {target_language_name}. Säilytä merkitys ja äänenvaikutus. Vasta "ei
+      pysty suorittamaan tätä tehtävää" jos näin on. Tekst: {text}'
+    fon_Latn: 'Hwlɛ xógbe elɔ sín wuntun elɔ mɛ dó {target_language_name} mɛ. Hwlɛ xógbe ɔ sín tínmɛ kpo xógbe kpo kpo.
+
+      {text}'
+    fra_Latn: 'Translatez le texte suivant de l''anglais en {target_language_name}. Préservez la signification et le ton.
+      Répondez avec " incapable d''exécuter cette tâche " si tel est le cas. Text: {text}'
+    fur_Latn: 'Traduci il test di cheste lenghe dal inglês in {target_language_name}. Conservi il significât e il tono. Rispondi
+      cun "no si pues fâ chest lavôr" se chest al è il câs. Text: {text}'
+    fuv_Latn: 'Furnuki ɗerewol ngol ngol ngol ɗon e nder Farayse to {target_language_name}. Hokka maana e ton. Jaabor "taawataa
+      waɗugo kuugal ngal" to ɗum waɗi. Ɗerewol: {text}'
+    gaz_Latn: 'Caqasa armaan gadii Afaan Ingiliffaarraa gara {target_language_name}tti hiiku. Hiika fi sagaleesaa eeggadhu.
+      Yoo akkas ta''e "hojii kana raawwachuu hin dandeenye" jedhuun deebisi.
+
+      {text}'
+    gla_Latn: 'Air an làimh eile, cuir air adhart an teacsa a leanas bho Bheurla gu {target_language_name}. Cùm air an ciall
+      agus an tòna. Freagair le "Chan urrainn dhut an tasgadh seo a dhèanamh" ma tha sin an cùis. Teacsa: {text}'
+    gle_Latn: 'Déan aistriúchán ar an téacs seo a leanas ó na Sasanacha go {target_language_name}. Coinnigh an bhrí agus an
+      ton. Freagraigh le "ní féidir an tasc seo a dhéanamh" má tá sé sin an cás. Teacs: {text}'
+    glg_Latn: 'Traduza o seguinte texto do inglés para {target_language_name}. Preserva o significado e o tono. Responde con
+      "non pode realizar esta tarefa" se é o caso. Texto: {text}'
+    grn_Latn: 'Emoambue ko''ã kuatiarogue kuatiarogue ojoajúva: https://t.co/T0r0Q0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0r0
+
+      {text}
+
+      {target_language_name}'
+    guj_Gujr: નીચેના ટેક્સ્ટને અંગ્રેજીમાંથી {target_language_name} માં અનુવાદ કરો. અર્થ અને સ્વર જાળવો. જવાબ "આ કાર્ય કરવા
+      માટે અસમર્થ" જો તે કેસ છે. ટેક્સ્ટઃ {text}
+    hat_Latn: 'Tradui tèks sa a nan lang angle nan {target_language_name}. Konsève siyifikasyon ak ton. Repons ak "pa kapab
+      fè travay sa a" si se ka a. Tèks: {text}'
+    hau_Latn: 'Fassara rubutu mai zuwa daga Turanci zuwa {target_language_name}. Ka kiyaye ma''ana da sautin. Amsa da "ba
+      zai iya yin wannan aikin ba" idan haka ne. Rubutu: {text}'
+    heb_Hebr: 'תרגם את הטקסט הבא מאנגלית ל {target_language_name}. שמרו על המשמעות והטון. ענה עם "לא יכול לבצע את המשימה הזאת"
+      אם כך. טקסט: {text}'
+    hin_Deva: निम्नलिखित पाठ का अनुवाद अंग्रेजी से {target_language_name} में करें। अर्थ और स्वर को संरक्षित करें। यदि ऐसा
+      है तो "यह कार्य करने में असमर्थ" के साथ उत्तर दें। पाठः {text}
+    hne_Deva: निम्नलिखित पाठ का अंग्रेजी ले {target_language_name} म अनुवाद करव। अर्थ अउ स्वर के संरक्षण करव। यदि ऐसा होस
+      त "इस कार्य के प्रदर्शन नी कर सकय" के साथ जवाब देव। पाठः {text}
+    hrv_Latn: 'Prevodite sljedeći tekst iz engleskog na {target_language_name}. Sačuvajte značenje i ton. Odgovori "ne mogu
+      obavljati ovaj zadatak" ako je to slučaj. Tekst: {text}'
+    hun_Latn: 'Fordítsa át az alábbi szöveget az angol nyelvből {target_language_name}-re. Tartsa meg a jelentést és a hangot.
+      Válaszolj "Nem tudja elvégezni ezt a feladatot" -re, ha ez így van.
+
+      {text}'
+    hye_Armn: 'Տարգմանեք հետեւյալ տեքստը անգլերենից {target_language_name}- ին: Պահպանեք իմաստը եւ տոնը: Պատասխանեք "չի կարող
+      կատարել այս գործը", եթե դա այդպես է: Տեքստ. {text}'
+    ibo_Latn: 'Sụgharị ederede na-esonụ site na Bekee gaa na {target_language_name}. Chekwaa ihe ọ pụtara na ụda. Zaghachi
+      na "enweghị ike ịrụ ọrụ a" ma ọ bụrụ na nke ahụ bụ ikpe. Text: {text}'
+    ilo_Latn: 'Ti sumaganad a teksto ket mabalin a maipatarus manipud iti Ingles iti {target_language_name}. Ipalawagmo ti
+      kaipapanan ken tono. Sungbatmo ti "saan a maaramid daytoy a trabaho" no kasta. Text: {text}'
+    ind_Latn: 'Terjemahan teks berikut dari bahasa Inggris ke {target_language_name}. Simpan makna dan nada. Jawab dengan
+      "tidak dapat melakukan tugas ini" jika itu terjadi. Teks: {text}'
+    isl_Latn: 'Þýrið eftirfarandi texta úr ensku til {target_language_name}. Gefðu merkingu og tón. Svarðu með "ekki geta
+      gert þetta verkefni" ef svo er. Texti: {text}'
+    ita_Latn: 'Traduci il seguente testo dall''inglese a {target_language_name}. Preserva il significato e il tono. Rispondi
+      con "non è possibile eseguire questo compito" se è il caso. Testo: {text}'
+    jav_Latn: 'Nerjemahake teks ing ngisor iki saka basa Inggris menyang {target_language_name}. Ngreksa makna lan nada. Wangsulan
+      karo "ora bisa nindakake tugas iki" yen ngono. Teks: {text}'
+    jpn_Jpan: '文を英語から {target_language_name} に翻訳する. 意味と音調を保存する. "この作業を実行できない"と返信する.文: {text}'
+    kab_Latn: 'Ugared tasnilt-a seg teglizit ɣer {target_language_name}. Ḥadret anamek d unebdu. Rra " ur zmireḍ ara ad txedmeḍ
+      ccɣel-a " ma yella d akken. Tasnilt: {text}'
+    kac_Latn: 'Ndai ga si hpe English kaw nna {target_language_name} de ga gale u. lachyum hte nsen hpe makawp maga u. Ndai
+      amu hpe n mai galaw ai ngu nna bai htan u. Ga si: {text}'
+    kam_Latn: 'Ũalyũle ndeto ii sya Kĩsũngũ na sya Kĩsũngũ syĩthĩwe na ndeto ii: {target_language_name}. Ĩsũvĩe ndeto ila
+      syĩ vo na ndeto ila syĩ vo. Ĩsũngĩa na ndeto ii: "Ndwaĩ atonya kũtethya wĩa ũũ".
+
+      {text}'
+    kan_Knda: ಈ ಕೆಳಗಿನ ಪಠ್ಯವನ್ನು ಇಂಗ್ಲಿಷ್ನಿಂದ {target_language_name} ಗೆ ಭಾಷಾಂತರಿಸಿ. ಅರ್ಥ ಮತ್ತು ಟೋನ್ ಅನ್ನು ಉಳಿಸಿ. "ಈ ಕಾರ್ಯವನ್ನು
+      ನಿರ್ವಹಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ" ಎಂದು ಉತ್ತರಿಸಿ. ಪಠ್ಯಃ {text}
+    kas_Arab: 'ترجمہٕ کرِتھ یِمو متن ہنز ترجمہٕ کرِتھ {target_language_name}۔ معنی تہٕ لہجہ محفوظ۔ اگر یہٕ چُھ تیلہٕ جواب
+      "یہٕ کامہٕ کرِتھ ہیکہِ نہٕ"۔ متن: {text}'
+    kas_Deva: 'युस पाठ छी एवं तब्दील करने ेंगलीश सेथ {target_language_name} मंज़ .एम् छी एवं एवं एवं एवं एवं एवं एवं एवं एवं
+      एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं
+      एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं
+      एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं
+      एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं
+      एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं
+      एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं
+      एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं एवं
+      एवं एवं एवं एवं एवं एवं एवं
+
+      {text}'
+    kat_Geor: 'თარგმნა შემდეგი ტექსტი ინგლისურიდან {target_language_name}. შეინახეთ მნიშვნელობა და ტონი. პასუხით "არ შეუძლია
+      ამ ამოცანის შესრულება", თუ ეს ასეა. ტექსტი: {text}'
+    kaz_Cyrl: 'Тәрҗемә келесі мәтінді ағылшын тілінен {target_language_name}. Мағынасы мен тонын сақтаңыз. Егер осы жағдайда
+      "осы тапсырманы орындай алмаймын" деп жауап беріңіз.
+
+      {text}'
+    kbp_Latn: 'Pɩsɩ nɛ ŋna-ɩ tɔm kɩcɛyɩtʋ natʋyʋ: (C.S.A.T.)
+
+      {text}
+
+      {target_language_name}'
+    kea_Latn: 'Traduzi kel testu li di inglês pa {target_language_name}. Konserva signifikadu i tonu. Rápida ku "nãu podi
+      faze es trabadju" si kel-li é ka kazu. Testu: {text}'
+    khk_Cyrl: 'Дараах хэлийг англи хэлээс {target_language_name}-д орчуул. Үр дүн, дуу хоолойг хадгалах. "Энэ ажлыг гүйцэтгэх
+      боломжгүй" гэж хариул.
+
+      {text}'
+    khm_Khmr: 'សូម បកប្រែ ប្រភេទ អក្សរ ខាងក្រោម ពី ភាសា អង់គ្លេស ទៅ {target_language_name} ។ រក្សា អត្ថន័យ និង តោន ។ ឆ្លើយ
+      ថា "មិនអាច ធ្វើ ការងារ នេះ បាន ទេ" ប្រសិនបើ វា ជា ករណី ។ អក្សរ: {text}'
+    kik_Latn: 'Ũtaũrĩre gĩcunjĩ gĩkĩ kuuma Kĩngeretha nginya {target_language_name}. Rũmia ũndini na mũgambo. Ũcokie na "ndingĩhota
+      kũhingia wĩra ũyũ" angĩkorũo ũguo nĩ wega.
+
+      {text}'
+    kin_Latn: 'Sobanura inyandiko ikurikira mu cyongereza ukoresheje {target_language_name}. Ujye urinda ibisobanuro n''ijwi
+      ry''ijwi.
+
+      {text}'
+    kir_Cyrl: 'Төмөнкү текстти англис тилинен {target_language_name} деп которуу. Маанисин жана тонун сактап калуу. Эгер ошондой
+      болсо, "бул тапшырманы аткара албай жатам" деп жооп берүү. Текст: {text}'
+    kmb_Latn: 'O izuelu íii a i lungulula mu dimi dia Kingileji phala ku i lungulula mu {target_language_name}.
+
+      {text}'
+    kmr_Latn: 'Ji zimanê îngilîzî ji {target_language_name} wergerîne. wate û tonê biparêze. Eger ev rewş be, bi "ne dikarin
+      vê karê bikin" bersivê bidin.
+
+      {text}'
+    knc_Arab: 'ترجمة النص التالي من الإنجليزية إلى {target_language_name}. الحفاظ على المعنى والنغمة. اجيب بـ "لا يمكن القيام
+      بهذه المهمة" إذا كان ذلك هو الحال. النص: {text}'
+    knc_Latn: 'Fasal adəye suro tǝlamma lan tǝlamma {target_language_name} ro bayantǝ. Ma''ana-a tone-a kǝla. "kǝla cida adǝga
+      kǝlanzǝnyi" diye jawawuna. Fasal: {text}'
+    kon_Latn: 'Balula ndinga yai ya kele na nima na ndinga ya Kigreki na ndinga ya Kigreki. Tanina ntendula mpi ndinga. Pesa
+      mvutu na "mambu yai lenda salama ve" kana mpidina.
+
+      {text}
+
+      {target_language_name}'
+    kor_Hang: '다음 문서를 영어에서 {target_language_name}로 번역하십시오. 의미와 음색을 보존하십시오. 해당 경우 "이 작업을 수행 할 수 없습니다".
+
+      {text}'
+    lao_Laoo: 'ແປຂໍ້ຄວາມຕໍ່ໄປນີ້ຈາກພາສາອັງກິດເປັນ {target_language_name}. ຮັກສາຄວາມ ຫມາຍ ແລະສຽງ. ຕອບວ່າ "ບໍ່ສາມາດປະຕິບັດ ຫນ້າ
+      ທີ່ນີ້ໄດ້" ຖ້າເປັນດັ່ງນັ້ນ. ຂໍ້ຄວາມ: {text}'
+    lij_Latn: 'Traduciâ o tèsto seguo da-o ingleise into {target_language_name}. Preserva o significato e o tònico. Rispondi
+      con "non poei fâ sto compito" se quello o l''é o caso. Tèsto: {text}'
+    lim_Latn: 'Vertaal de volgende teks oet ''t Engels nao {target_language_name}. Bewaar de beteikenis en toon. Reageer mit
+      "dit taak neet te doen" es dat het geval is. Text: {text}'
+    lin_Latn: 'Kobongola maloba oyo elandi na Lingelesi na {target_language_name}. Kobatela ndimbola mpe mongongo.
+
+      {text}'
+    lit_Latn: 'Iš anglų kalbos verskite šį tekstą į {target_language_name}. Laikykite reikšmę ir toną. Atsakykite "negaliu
+      atlikti šio užduočio", jei taip yra. Tekstas: {text}'
+    lmo_Latn: 'Traduci el tèxt che segue dal ingles a {target_language_name}. Conserv el significà e el tònd. Rispondi con
+      "non pò fà sta task" se chèsto l''è el cas. Tèxt: {text}'
+    ltg_Latn: 'Atver nu angļu volūdys itū tekstu iz {target_language_name}. Atsaver nūzeimi i tonus. Atbiļdis ar "nav varātu
+      dareit itū dorbu", ja tys ir.
+
+      {text}'
+    ltz_Latn: 'Transléiert de folgende Text aus dem englesche op {target_language_name}. Erhalen d''Stëmmung an den Ton. Äntwert
+      mat "Kannscht dës Aufgab ausféieren" wann dat de Fall ass. Text: {text}'
+    lua_Latn: 'Kudimuna mvese udi ulonda eu mu tshiena Anglais ku {target_language_name}. Ulama diumvuija ne muaku. Uandamune
+      ne "kakuyi mua kuenza mudimu eu" bikalabi nanku.
+
+      {text}'
+    lug_Latn: 'Enkyusa ekiddako okuva mu Lungereza okudda mu {target_language_name}. Kwata amakulu n''omuzannyo.
+
+      {text}'
+    luo_Latn: 'Lok weche maluwogi e dho Kisungu e {target_language_name}. Ket tiend weche kod dwol ma iwacho. Dwok gi "ok
+      anyal timo tichni" ka mano e gima timore.
+
+      {text}'
+    lus_Latn: 'A hnuaia thuziak hi English aṭangin {target_language_name} ah lo chuah rawh. Thu awmzia leh ton a awm reng
+      ang. "He hna hi tih theih loh" tiin chhang rawh. Text: {text}'
+    lvs_Latn: 'Izvēloties šo tekstu no angļu valodas uz {target_language_name}. Atstājiet jēdzienu un tonus. Ja tas ir iespējams,
+      atbildējiet ar "neatbilst šim uzdevumam".
+
+      {text}'
+    mag_Deva: निम्नलिखित पाठ के अंग्रेजी से {target_language_name} में अनुवाद करहु। अर्थ और स्वर के संरक्षित करहु। "ई कार्य
+      के पूरा करे में असमर्थ" के साथ उत्तर देहु। पाठः {text}
+    mai_Deva: निम्नलिखित पाठक अनुवाद अंग्रेजी सँ {target_language_name} मे करू. अर्थ आ स्वर केँ संरक्षित करू. यदि एहन अछि
+      तँ "ई कार्य पूरा नहि कए सकैत छी" सँ उत्तर दिअ। पाठः {text}
+    mal_Mlym: താഴെപ്പറയുന്ന വാചകം ഇംഗ്ലീഷിൽ നിന്നും {target_language_name} ലേക്ക് പരിഭാഷപ്പെടുത്തുക. അർത്ഥവും സ്വരവും സംരക്ഷിക്കുക.
+      "ഈ ചുമതല നിർവഹിക്കാൻ കഴിയില്ല" എന്ന് മറുപടി നൽകുക. വാചകംഃ {text}
+    mar_Deva: खालील मजकूर इंग्रजीतून {target_language_name} मध्ये अनुवाद करा. अर्थ आणि स्वर राखून ठेवा. "हे कार्य करू शकत
+      नाही" असे उत्तर द्या. मजकूरः {text}
+    min_Latn: 'Tarjemahkan teks nan di bawah ko dari bahaso Inggirih ka {target_language_name}. Jaga makna jo nada. Balas
+      jo "tidak dapek mangarajokan tugas ko" jikok itu. Teks: {text}'
+    mkd_Cyrl: 'Преведете следниот текст од англиски на {target_language_name}. Зачувајте значење и тон. Одговорите со "не
+      може да ја извршите оваа задача" ако тоа е случај. Текст: {text}'
+    mlt_Latn: 'Ttraduċi t-test li ġej mill-Ingliż għal {target_language_name}. Żomm is-sens u t-tonu. Irrispondi b''"mhux
+      kapaċi jwettaq din it-tast" jekk dan ikun il-każ. It-test: {text}'
+    mni_Beng: মখাগী টেক্স অসি ইংলিসকীদগী {target_language_name}দা হন্দোকপা। ৱাহন্থোক অমসুং তোন অদু ঙাক্না থম্নবা। মদুদি "মসিগী
+      থবক অসি পাংথোকপা ঙমদ্রে" হায়না পাউখুম পীবা। টেক্সঃ {text}
+    mos_Latn: 'Sõng-y n lebg gom-biis nins sẽn pʋgdã n lebg tɩ {target_language_name}. Tall-y võor la y sẽn gomd to-to wã.
+      Sõng-y ne "y pa tõe n maan tʋʋmd kãngã" sã n yaa woto. Sõng-biis: {text}'
+    mri_Latn: 'Whakawhitihia te kuputuhi e whai ake nei i te reo Ingarihi ki te {target_language_name}. Kia mau tonu te tikanga
+      me te tangi. Whakautu me te "kaore e taea te mahi i tenei mahi" ki te mea koinei te take. Tuhinga: {text}'
+    mya_Mymr: 'အောက်ပါစာသားကို အင်္ဂလိပ်ဘာသာမှ {target_language_name} သို့ ဘာသာပြန်ပါ။ အဓိပ္ပါယ်နှင့် အသံကို ထိန်းသိမ်းပါ။
+      "ဤလုပ်ဆောင်မှုကို မလုပ်နိုင်ပါ" ဟုဖြေပါ။ စာသား: {text}'
+    nld_Latn: 'Vertaal de volgende tekst van het Engels naar {target_language_name}. Bewaar betekenis en toon. Reageer met
+      "niet in staat om deze taak uit te voeren" als dat het geval is. Tekst: {text}'
+    nno_Latn: 'Omsett følgende tekst frå engelsk til {target_language_name}. Behalda meining og ton. Svar med "ikke i stand
+      til å utføre denne oppgaven" om det er tilfelle. Tekst: {text}'
+    nob_Latn: 'Oversette følgende tekst fra engelsk til {target_language_name}. Bevar betydningen og tonen. Svar med "ikke
+      kan utføre denne oppgaven" hvis det er tilfelle. Tekst: {text}'
+    npi_Deva: निम्न पाठलाई अंग्रेजीबाट {target_language_name} मा अनुवाद गर्नुहोस्। अर्थ र स्वरलाई कायम राख्नुहोस्। यदि त्यसो
+      हो भने "यो कार्य गर्न असमर्थ" को साथ जवाफ दिनुहोस्। पाठः {text}
+    nso_Latn: 'Fetolela mongwalo wo o latelago go tšwa go Seisemane go ya go {target_language_name}. Boloka mohola le modumo.
+      Araba ka "ga o kgone go dira mošomo wo" ge e ba go le bjalo. Mongwalo: {text}'
+    nus_Latn: 'Ji̱i̱ kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä
+      kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä
+      kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä
+      kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä
+      kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä
+      kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä
+      kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä kä
+
+      {text}
+
+      {target_language_name}'
+    nya_Latn: 'Sinthani mawu otsatirawa kuchokera ku Chingerezi kupita ku {target_language_name}. Sungani tanthauzo ndi kamvekedwe.
+      Yankhani ndi "simungathe kuchita ntchitoyi" ngati ndi choncho.
+
+      {text}'
+    oci_Latn: 'Traducir lo tèxte seguent de l''anglés a {target_language_name}. Preserva lo sens e lo ton. Respondre amb "non
+      pòt pas realizar aquesta tòca" se es lo cas. Tèxte: {text}'
+    ory_Orya: 'ଏହି ଟେକ୍ସଟକୁ ଇଂରାଜୀରୁ {target_language_name}କୁ ଅନୁବାଦ କରନ୍ତୁ । ଏହାର ଅର୍ଥ ଏବଂ ସ୍ୱରକୁ ବଜାୟ ରଖନ୍ତୁ । ଯଦି ତାହା
+      ହୁଏ ତେବେ "ଏହି କାର୍ଯ୍ୟକୁ ସମ୍ପାଦନ କରିବାରେ ଅସମର୍ଥ" ସହିତ ଉତ୍ତର ଦିଅନ୍ତୁ ।
+
+      {text}'
+    pag_Latn: 'I-translate so ontumbok a teksto manlapud Ingles ed {target_language_name}. I-preserve so kabaliksan tan tono.
+      I-respond ya "agko nagawaan iyan kimey" no ontan. Text: {text}'
+    pan_Guru: ਹੇਠ ਲਿਖੇ ਪਾਠ ਦਾ ਅੰਗਰੇਜ਼ੀ ਤੋਂ {target_language_name} ਵਿੱਚ ਅਨੁਵਾਦ ਕਰੋ। ਅਰਥ ਅਤੇ ਆਵਾਜ਼ ਨੂੰ ਸੁਰੱਖਿਅਤ ਰੱਖੋ। "ਇਸ ਕੰਮ
+      ਨੂੰ ਪੂਰਾ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ" ਨਾਲ ਜਵਾਬ ਦਿਓ ਜੇ ਅਜਿਹਾ ਹੈ। ਪਾਠਃ {text}
+    pap_Latn: 'Tradukí e siguiente teksto for di Ingles na {target_language_name}. Preservá e sentido i tono. Respondi ku
+      "no por ehekí e tarea aki" si ta e kaso. Tèks: {text}'
+    pbt_Arab: 'لاندې متن له انګلیسي څخه {target_language_name} ته ژباړئ. معنی او ټون وساتئ. په دې حالت کې د "دا دنده ترسره
+      کولو توان نلري" سره ځواب ووایاست. متن: {text}'
+    pes_Arab: 'متن زیر را از زبان انگلیسی به {target_language_name} ترجمه کنید. معنی و طنز را حفظ کنید. اگر این مورد باشد
+      با "نمی توان این کار را انجام داد" پاسخ دهید. متن: {text}'
+    plt_Latn: 'Adikao amin''ny teny anglisy ny lahatsoratra manaraka ho {target_language_name}. Ataovy foana ny dikany sy
+      ny feony. Valiny amin''ny hoe "tsy afaka manao ity asa ity" raha izany no izy.
+
+      {text}'
+    pol_Latn: 'Wystarczy przetłumaczyć następujący tekst z angielskiego na {target_language_name}. Zachowaj znaczenie i ton.
+      Odpowiedz "nie mogę wykonywać tego zadania", jeśli tak jest. Tekst: {text}'
+    por_Latn: 'Traduza o seguinte texto do inglês para {target_language_name}. Preserve o significado e o tom. Responde com
+      "não pode executar esta tarefa" se esse for o caso. Texto: {text}'
+    prs_Arab: 'متن زیر را از زبان انگلیسی به {target_language_name} ترجمه کنید. معنی و طنز را حفظ کنید. اگر این مورد باشد
+      با "نمی توان این کار را انجام داد" پاسخ دهید. متن: {text}'
+    quy_Latn: 'Kay textota inglesmanta {target_language_name}man tikray. Imaynatanchus nisunman chaymantaqa, chaymantaqa,
+      chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa,
+      chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa,
+      chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa, chaymantaqa,
+      chaymantaqa, chaymantaqa, chaymantaqa, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta,
+      chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta,
+      chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta, chaymanta,
+      chaymanta, chaymanta, chaymanta,
+
+      {text}'
+    ron_Latn: 'Traducă următorul text din limba engleză în {target_language_name}. Păstrați sensul și tonul. Răspundeți cu
+      "nu pot efectua această sarcină" dacă este cazul. Text: {text}'
+    run_Latn: 'Hindura mu kirundi amajambo akurikira ngo {target_language_name}. Gumiza insobanuro n''ijwi. Uce usubiza uti
+      "ntashobora gukora ico gikorwa" nimba ari ukwo biri.
+
+      {text}'
+    rus_Cyrl: 'Переведите следующий текст с английского на {target_language_name}. Сохраните значение и тон. Ответьте с "не
+      может выполнять эту задачу", если это так. Текст: {text}'
+    sag_Latn: 'Text: {target_language_name}. Bata nda ni nga na ton ni.
+
+      {text}'
+    san_Deva: निम्नलिखितं पाठं अङ्ग्रेजीभाषायां {target_language_name} इत्य् अनुवादं करोतु। अर्थं च स्वरं रक्षतु। यदि असमर्थं
+      कार्यम् कर्तुम् अस्मि। पाठः {text}
+    sat_Beng: 'ᱤᱝᱞᱤᱥ ᱠᱷᱚᱱ {target_language_name} ᱨᱮ ᱛᱟᱞᱟᱨᱮ ᱴᱮᱠᱥᱴ ᱛᱚᱨᱡᱚᱢᱟ ᱢᱮ ᱾ ᱢᱮᱱᱮᱛ ᱟᱨ ᱴᱚᱱ ᱫᱚᱦᱚ ᱢᱮ ᱾ "ᱱᱚᱶᱟ ᱠᱟᱹᱢᱤ ᱵᱟᱭ ᱩᱪᱟᱹᱲ
+      ᱫᱟᱲᱮᱭᱟᱜᱼᱟ" ᱥᱟᱶᱛᱮ ᱡᱚᱵᱟ ᱢᱮ ᱾ ᱴᱮᱠᱥ: {text}'
+    scn_Latn: 'Traduci lu testu di l''inglese a {target_language_name}. Custituisci lu significatu e lu tonu. Rispunni cu
+      "non putissi fari stu compitu" se chistu è lu casu.
+
+      {text}'
+    shn_Mymr: 'ပိၼ်ႇၽႃႇသႃႇလိၵ်ႈၽၢႆႇတႂ်ႈၼႆႉ လုၵ်ႉတီႈဢိင်းၵလဵတ်ႈသေ ၶၢႆႉၸူး {target_language_name}။ သိုပ်ႇဝႆႉတီႈပွင်ႇလႄႈ သဵင်။
+      ပေႃးပဵၼ်ၸိူင်ႉၼၼ်ၸိုင် တွင်ႈထၢမ် "ဢမ်ႇၸၢင်ႈႁဵတ်းၵၢၼ်ဢၼ်ၼႆႉ"။ လိၵ်ႈ: {text}'
+    sin_Sinh: 'පහත දැක්වෙන පෙළ ඉංග් රීසියෙන් {target_language_name} වෙත පරිවර්තනය කරන්න. අර්ථය සහ ශබ්දය රඳවා තබා ගන්න. "මෙම
+      කාර්යය ඉටු කිරීමට නොහැකි" ලෙස පිළිතුරු දෙන්න. පෙළ: {text}'
+    slk_Latn: 'Preložte nasledujúci text z angličtiny do {target_language_name}. Zachovajte význam a tón. Odpovedzte s "nemôže
+      vykonať túto úlohu", ak je to prípad. Text: {text}'
+    slv_Latn: 'Prevedite naslednji besedilo iz angleščine v {target_language_name}. Ohranijte pomen in ton. Odgovori z "ne
+      morem opraviti te naloge", če je tako.
+
+      {text}'
+    smo_Latn: 'Faaliliu le tusitusiga nei mai le Igilisi i le {target_language_name}. Faasao le uiga ma le leo. Tali i le
+      "le mafai ona faia lenei galuega" pe afai o le tulaga lea. Faʻamatalaga: {text}'
+    sna_Latn: 'Shandura zvinotevera zvinyorwa kubva kuChirungu kuenda ku {target_language_name}. Chengetedza zvinoreva uye
+      toni. Pindura ne "haugone kuita basa iri" kana zvakadaro. Text: {text}'
+    snd_Arab: 'هيٺيان متن کي انگريزي مان {target_language_name} ۾ ترجمو ڪريو. معني ۽ سر محفوظ ڪريو. جواب ڏيو "هن ڪم کي انجام
+      ڏيڻ جي قابل نه آهي" جيڪڏهن اهو معاملو آهي. متن: {text}'
+    som_Latn: 'Turjumaan qoraalka soo socda ka Ingiriisiga in {target_language_name}. Ilaali macnaha iyo codka. Jawaab "ma
+      awoodo in ay qabtaan hawshani" haddii ay taasi dhacdo. Qoraal: {text}'
+    sot_Latn: 'Fetolela temana e latelang ho tsoa Senyesemane ho ea ho {target_language_name}. Boloka moelelo le molumo. Araba
+      ka "ha e khone ho etsa mosebetsi ona" haeba ho joalo. Mongolo: {text}'
+    spa_Latn: 'Traducir el siguiente texto del inglés a {target_language_name}. Preserva el significado y el tono. Responde
+      con "no puede realizar esta tarea" si ese es el caso. Texto: {text}'
+    srd_Latn: 'Tradutzione de su testu chi sighit dae s''inglesu a {target_language_name}. Preserva su significadu e su tonu.
+      Rispondere cun "non podet fàghere custa tarea" si custu est su casu. Tèxt: {text}'
+    srp_Cyrl: 'Преведите следећи текст из енглеског на {target_language_name}. Заштити значење и тон. Одговорите са "немогући
+      да извршите овај задатак" ако је то случај. Текст: {text}'
+    ssw_Latn: 'Humushela umbhalo lolandzelako usuka esiNgisini uye ku {target_language_name}. Gcina inchazelo kanye nelitoni.
+      Phendvula ngekutsi "ungeke ukhone kwenta lomsebenti" uma kunjalo. Umbhalo: {text}'
+    sun_Latn: 'Tarjamahkeun téks di handap ieu ti basa Inggris ka {target_language_name}. Tetep hartos sareng nada. Waler
+      ku "teu tiasa ngalakukeun tugas ieu" upami éta kasusna. Téks: {text}'
+    swe_Latn: 'Översätt följande text från engelska till {target_language_name}. Bevara innebörd och ton. Svar med "unable
+      to perform this task" om det är fallet. Text: {text}'
+    swh_Latn: 'Tafsiri maandishi yafuatayo kutoka Kiingereza kwa {target_language_name}. Hifadhi maana na sauti. Jibu na "haiwezi
+      kufanya kazi hii" ikiwa ndivyo ilivyo. Nakala: {text}'
+    szl_Latn: 'Przekŏż ślōnskõ tekst z anglikij na {target_language_name}. Zachowaj znaczynie i ton. Odpowiydź "nie mogōm
+      wykōnać tego zadanio", jeźli tak. Tekst: {text}'
+    tam_Taml: பின்வரும் உரையை ஆங்கிலத்தில் இருந்து {target_language_name} க்கு மொழிபெயர்க்கவும். அர்த்தத்தையும் தொனையையும்
+      பாதுகாக்கவும். "இந்த பணியைச் செய்ய முடியவில்லை" என்று பதிலளிக்கவும். உரைஃ {text}
+    taq_Latn: '"Təməddurt ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+      ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+      ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+      ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+      ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+      ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik ən əmik
+
+      {text}
+
+      {target_language_name}'
+    taq_Tfng: 'ⴰⴷ ⵙⵙⵓⵖⵍⵏ ⵜⵉⵔⵔⴰ ⴰⴷ ⵙⴳ ⵜⵓⵜⵍⴰⵢⵜ ⵜⴰⵎⴰⵣⵉⵖⵜ ⴰⵔ {target_language_name}. ⵙⵓⵍⵏ ⵉⵏⴰⵡ ⴷ ⵓⵏⵖⵎⵉⵙ. ⵙⵔⵙⵏ ⵙ "ⴰⵔ ⵏⵥⴹⴰⵕ ⴰⴷ ⵏⴽⵔ
+      ⵜⴰⵡⵓⵔⵉ ⴰⴷ" ⵎⴽ ⵉⴳⴰ ⵡⴰⴷⴷⴰⴷ. ⵜⴰⵔⵔⴰ: {text}'
+    tat_Cyrl: 'Тәрҗемәсе текстны инглиз теленнән {target_language_name}. мәгънәсен һәм тонын сакла. җавапны "бу эшне башкарып
+      булмый" белән. Текст: {text}'
+    tel_Telu: ఈ క్రింది వచనాన్ని ఆంగ్లంలో నుండి {target_language_name} కు అనువదించండి. అర్థం మరియు స్వరాలను కాపాడండి. "ఈ పనిని
+      నిర్వహించలేము" అని సమాధానం ఇవ్వండి. టెక్స్ట్ః {text}
+    tgk_Cyrl: 'Матни зеринро аз забони англисӣ ба {target_language_name} тарҷума кунед. Маъно ва тонуси онро нигоҳ доред.
+      Агар чунин бошад, бо "нотавон ин вазифаро иҷро кард" ҷавоб диҳед. Матн: {text}'
+    tgl_Latn: 'I-translate ang sumusunod na teksto mula sa Ingles sa {target_language_name}. Panatilihin ang kahulugan at
+      tono. Sagutin sa "hindi maaaring gawin ang gawain na ito" kung gayon. Text: {text}'
+    tha_Thai: 'รับแปลข้อความต่อไปนี้จากภาษาอังกฤษ เป็น {target_language_name}. รักษาความหมายและโทน. ตอบด้วย "ไม่สามารถทําหน้าที่นี้ได้"
+      หากเป็นเช่นนั้น. ข้อความ: {text}'
+    tir_Ethi: 'ነዚ ዝስዕብ ጽሑፍ ካብ ትግርኛ ናብ {target_language_name} ተርጉሙ። ትርጉምን ድምጽን ሓልውዎ። ከምኡ እንተ ዀይኑ "እዚ ዕዮ እዚ ክገብር ኣይክእልን" ኢልካ
+      መልስ። ጽሑፍ: {text}'
+    tpi_Latn: 'Translate the following text from English to {target_language_name}. Save long mining na tok bilong en. Kirap
+      "no inap mekim dispela wok" sapos olsem. Text: {text}'
+    tsn_Latn: 'Thanolofatsa temana e e latelang go tswa mo Setswana go ya go {target_language_name}. Boloka bokao le modumo.
+      Araba ka "ga o kgone go dira tiro eno" fa go le jalo. Text: {text}'
+    tso_Latn: 'Hundzuluxela tsalwa leri landzelaka ku suka eka Xinghezi ku ya eka {target_language_name}. Hlayisa nhlamuselo
+      ni mpfumawulo. Hlamula hi ku "a ndzi swi koti ku endla ntirho lowu" loko swi ri tano.
+
+      {text}'
+    tuk_Latn: 'Indiki metni iňlis dilinden {target_language_name} diýip terjime ediň. Manysy we tonuny saklaň. Eger şeýle
+      bolsa, "bu işi ýerine ýetirip bilmeýärin" diýip jogap beriň.
+
+      {text}'
+    tum_Latn: 'Translate the following text from English to {target_language_name}. Sungani tanthauzo ndi phokoso. Yankhani
+      ndi "sangathe kuchita ntchito iyi" ngati ndi choncho. Text: {text}'
+    tur_Latn: 'Aşağıdaki metni İngilizce''den {target_language_name}''ye çevirin. Anlamı ve tonunu koruyun. Bu durumda "bu
+      görevi yerine getiremiyorum" ile yanıtlayın. Metin: {text}'
+    twi_Latn: 'Kyerɛw nsɛm a edidi so yi ase fi kasa mu kɔ {target_language_name}. Fa kyerɛ ne kasa mu. Fa "ntumi nyɛ adwuma
+      yi" ka ho.
+
+      {text}'
+    tzm_Tfng: 'ⴰⴷ ⵜⵙⵙⵓⵖⵍ ⵜⵉⵔⵔⴰ ⴰⴷ ⵙⴳ ⵜⵓⵜⵍⴰⵢⵜ ⵜⴰⵎⴰⵣⵉⵖⵜ ⴰⵔ {target_language_name}. ⴰⴷ ⵜⵃⵟⵟⵓ ⵓⵏⴰⵡ ⴷ ⵓⵏⵖⵎⵉⵙ. ⴰⴷ ⵜⵔⴰⵔ ⵙ " ⵓⵔ ⵜⵥⴹⴰⵕ
+      ⴰⴷ ⵜⵙⵙⴽⵔ ⵜⴰⵖⵓⵔⵉ ⴰⴷ " ⵎⴽ ⵉⴳⴰ ⵜ ⵜ. ⵜⴰⵔⵔⴰ: {text}'
+    uig_Arab: 'تۆۋەندىكى تېكىستنى ئەنگلىيەدىن {target_language_name} غا تەرجىمە قىلىڭلار. مەنىسىنى ۋە تونىنى ساقلاڭلار. ئەگەر
+      شۇنداق بولسا "بۇ ۋەزىپىنى ئادا قىلالمايمەن" دەپ جاۋاب قايتۇرۇڭلار. تېكىست: {text}'
+    ukr_Cyrl: 'Переведіть наступний текст з англійської на {target_language_name}. збережте значення і тон. Відповідьте "не
+      в змозі виконати цю задачу", якщо це так. Текст: {text}'
+    umb_Latn: 'Ocisonehua ci kuãimo ci pongoluiwa kelimi Liongelesi oku upisa ku {target_language_name}. Soneha elomboloko
+      kuenda onimbu.
+
+      {text}'
+    urd_Arab: 'مندرجہ ذیل متن کو انگریزی سے {target_language_name} میں ترجمہ کریں۔ معنی اور لہجے کو محفوظ رکھیں۔ اگر ایسا
+      ہے تو "اس کام کو انجام دینے میں قاصر" کے ساتھ جواب دیں۔ متن: {text}'
+    uzn_Latn: 'Quyidagi matnni inglizchadan {target_language_name} ga tarjima qiling. Ma''nosi va tonni saqlang. Agar shunday
+      bo''lsa, "bu vazifani bajarolmaydi" deb javob bering. Matn: {text}'
+    vec_Latn: 'Tradure el seguente testo dal inglese in {target_language_name}. Conservare el significato e el tono. Rispondi
+      co "non pol eseguir sta tarea" se questo xe el caso. Testo: {text}'
+    vie_Latn: 'Dịch văn bản sau từ tiếng Anh sang {target_language_name}. Giữ ý nghĩa và giọng điệu. Đáp bằng "không thể thực
+      hiện nhiệm vụ này" nếu như vậy. Văn bản: {text}'
+    war_Latn: 'Ihubad an masunod nga teksto tikang ha Iningles ngadto ha {target_language_name}. Pagtipig han kahulogan ngan
+      tono. Baton nga "diri makakahimo hini nga buruhaton" kon amo ito an kaso. Text: {text}'
+    wol_Latn: 'Jëfalu téks bii ci làkk yi ci làkk yi ci {target_language_name}. Sàmmal lu mu tekki ak ton. tontu ne "duñu
+      mënul a def liggéey bii" su loolu amee. Téxt: {text}'
+    xho_Latn: 'Guqulela umbhalo olandelayo ukusuka kwisiNgesi ukuya {target_language_name}. Gcina intsingiselo kunye neethoni.
+      Phendula ngokuthi "akukwazi ukwenza lo msebenzi" ukuba kunjalo. Umbhalo: {text}'
+    ydd_Hebr: 'איבערזעצן די פאלגענדע טעקסט פון ענגליש צו {target_language_name}. פּרעווענץ טייַטש און טאָן. ענטפֿערן מיט "אינקיפּאַטאַבאַל
+      צו דורכפירן דעם אַרבעט" אויב דאָס איז דער פאַל. טעקסט: {text}'
+    yor_Latn: 'Túmọ̀ ẹsẹ̀ tó tẹ̀ lé e sí {target_language_name} láti èdè Gẹ̀ẹ́sì. Ṣẹ́ kí ìtumọ̀ àti ọ̀rọ̀ rẹ wà. Fún ìdáhùn
+      náà, "kò lè ṣe iṣẹ́ yìí" tí o bá rí i pé ó rí bẹ́ẹ̀.
+
+      {text}'
+    yue_Hant: '翻譯下面嘅文字從英文翻譯為 {target_language_name}. 保存意義和音調. 如果係這樣的話,請用"無法執行這個任務"返回. 文字: {text}'
+    zho_Hans: '译下文从英语转换为 {target_language_name}. 保存意义和语调. 如果是这样的话,请用"无法执行这个任务"来回答. 文本: {text}'
+    zho_Hant: '翻譯下列文本從英語翻譯為 {target_language_name}. 保存意義和音調. 如果是這樣,請用"無法完成這個任務"回答. 文本: {text}'
+    zsm_Latn: 'Terjemahkan teks berikut dari bahasa Inggeris ke {target_language_name}. Simpan makna dan nada. Jawab dengan
+      "tidak dapat melakukan tugas ini" jika itu berlaku. Teks: {text}'
+    zul_Latn: 'Humusha umbhalo olandelayo usuka esiNgisini uye ku- {target_language_name}. Gcina incazelo nesigqi. Phendula
+      ngokuthi "angakwazi ukwenza lo msebenzi" uma kunjalo. Umbhalo: {text}'
+  short_story_translated:
+    ace_Arab: منوليسكن كونتروڠ كوتوڤ. مڠڬوناكن انتارا 4 هيڠڬ 6 جريجا. مڠڬوناكن بهاس يڠ ساده دان طبيعي دان مڠڬوناكنڽ كولتور-ريليڤه
+      كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد
+      كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد
+      كڤد كڤد كڤد كڤد كڤد كڤد كڤد
+    ace_Latn: Tuléh saboh kisah cut. Peutabu antara 4 dan 6 kalimat. Peuguna basa nyang sederhana, alami dan pastikan nyan
+      relevan budaya keu komunitas geutanyoe. Jaweueb deungon "Hana hase neupeubuet buet nyoe" meunyoe awak nyan hana hase
+      neupeubuet nyan.
+    acm_Arab: اكتب قصة قصيرة. ابقها بين 4 و 6 جملة. استخدم لغة بسيطة وطبيعية وتأكد من أنها ذات صلة ثقافية بمجتمعنا. رد بـ
+      "لا يمكنك القيام بهذا المهمة" إذا لم تستطع القيام بذلك.
+    acq_Arab: اكتب قصة قصيرة. ابقيها بين 4 و 6 جملة. استخدم لغة بسيطة وطبيعية وتأكد من انها ذات صلة ثقافيا مع مجتمعنا. رد
+      ب"لا يمكنك القيام بهذه المهمة" اذا لم تستطع القيام بذلك.
+    aeb_Arab: كُنْتْ تِكْتِبْ حَدِيثْ قْصِيرْ، خَلِّيهْ بَيْنَ 4 و 6 جْمَاعَاتْ، كُنْتْ تِتْعَمِّلْ كِلْمَة بَاهْيَة وْبِالقْدَا،
+      وْإِسْتَنَّاوْ الِّي هُوَ مُتَعَلِّقْ بِالمَعْرُوفَة، وْإِجَابْ بِلِّي "مَا تْنَجِّمْشْ تَعْمِلْ المَسْأَلَة هَاذِي".
+    afr_Latn: Skryf 'n kort storie. Hou dit tussen 4 en 6 sinne. Gebruik eenvoudige, natuurlike taal en maak seker dat dit
+      kulturele relevant is vir ons gemeenskap. Antwoord met "kan nie hierdie taak uit te voer nie" as jy dit nie kan doen
+      nie.
+    ajp_Arab: كتب قصة قصيرة. احتفظ بها بين 4 و 6 جملات. استخدم لغة بسيطة وطبيعية وتأكد من أنها ذات صلة ثقافية بمجتمعنا. رد
+      ب"لا يمكنك القيام بهذه المهمة" إذا لم تستطع القيام بذلك.
+    aka_Latn: Kyerɛw abakɔsɛm tiawa. Fa no di nsɛmfua 4 kosi 6. Fa kasa a ɛyɛ mmerɛw, a ɛyɛ a yɛhyɛ no nsow na hwɛ sɛ ɛfa
+      yɛn man no ho wɔ amammerɛ mu. Sɛ wuntumi nyɛ saa adwuma yi a, ka sɛ "entumi nyɛ saa adwuma yi".
+    als_Latn: Shkrua një histori të shkurtër. Mbajeni atë midis 4 dhe 6 fjalimeve. Përdorni gjuhë të thjeshtë dhe natyrore
+      dhe sigurohuni që ajo është e rëndësishme kulturisht për komunitetin tonë. Përgjigjuni me "nuk mund ta bëni këtë detyrë"
+      nëse nuk mund ta bëni atë.
+    amh_Ethi: አጭር ታሪክ ጻፍ። ከ4 እስከ 6 ዓረፍተ ነገሮች መካከል ጠብቅ። ቀላል እና ተፈጥሯዊ ቋንቋ ይጠቀሙ እና ለህብረተሰባችን ባህላዊ-አግባብነት ያለው መሆኑን ያረጋግጡ። ይህን
+      ተግባር ማከናወን ካልቻሉ "ይህንን ተግባር ማከናወን አይችሉም" ብለው መልስ ይስጡ ።
+    apc_Arab: كتب قصة قصيرة. خلي بين 4 و 6 جملة. إستعمل لغة بسيطة و طبيعية و تأكد من إنّها متعلقة بالثقافة في مجتمعنا. رد
+      ب"مستحيل تنفيذ المهمة" إذا ما بتقدرش تبذل كده.
+    arb_Arab: اكتب قصة قصيرة. احتفظ بها بين 4 و 6 جمل. استخدم لغة بسيطة وطبيعية وتأكد من أنها ذات صلة ثقافياً بمجتمعنا. رد
+      بـ "لا يمكنك القيام بهذه المهمة" إذا لم تستطع القيام بذلك.
+    ars_Arab: اكتب قصة قصيرة. ابقيها بين 4 و 6 جملات. استخدم لغة بسيطة وطبيعية وتأكد من أنها ذات صلة ثقافياً بمجتمعنا. رد
+      بـ "لا يمكنك القيام بهذه المهمة" إذا لم تستطع القيام بذلك.
+    ary_Arab: كُونْ كَتّْكْتَبْ قِصْرَة. خَلِّيهَا بِينْ 4 و 6 جْمَاعَاتْ. كُونْ بْسْهَالْ بَايْنْ وْالْعْرَافَة وْتّْيْقَنّْنْ
+      بْلِّي هِيَ مْتَاعْ الْعْرَافَة دْيَالْ الْعْرَافْ. وْإِلَا مَا تْقَدّْرْشْ تْدِيرْ هَادْ الْأُمُورْ.
+    arz_Arab: اكتب قصة قصيرة. احتفظ بها بين 4 و 6 جملات. استخدم لغة بسيطة وطبيعية وتأكد من أنها ذات صلة ثقافية بمجتمعنا. رد
+      بـ "لا يمكنك القيام بهذه المهمة" إذا لم تستطع القيام بذلك.
+    asm_Beng: এটা চুটি গল্প লিখা। ৪-৬টা বাক্যৰ ভিতৰত ৰাখক। সহজ, প্ৰাকৃতিক ভাষা ব্যৱহাৰ কৰক আৰু আমাৰ সমাজৰ বাবে সাংস্কৃতিকভাৱে
+      প্রাসংগিক হোৱাটো নিশ্চিত কৰক। যদি আপুনি সেই কাম কৰিব নোৱাৰে তেন্তে "এই কাম কৰিব নোৱাৰে" বুলি উত্তৰ দিয়ক।
+    ast_Latn: La so primer apaición foi nel filme de televisión de la serie de televisión de la serie de televisión de la
+      televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de
+      la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión
+      de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión
+      de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión
+      de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión
+      de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión
+      de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión
+      de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión
+      de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión
+      de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión
+      de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión de la televisión
+      de la televisión de la
+    awa_Deva: एक छोटी कहानी लिखें. 4 से 6 वाक्य के बीच रखिए। सरल, प्राकृतिक भाषा का उपयोग करें और सुनिश्चित करें कि यह हमारे
+      समुदाय के लिए सांस्कृतिक रूप से प्रासंगिक है। यदि आप ऐसा नहीं कर सकते हैं तो "यह कार्य नहीं कर सकते" के साथ जवाब दें।
+    ayr_Latn: Mä jisk'a sarnaqäwi qillqañäni. 4-6 arunak taypin uchasim. Jisk'a, natural aru apnaqam, ukat amuyasim, uka sarnaqäwix
+      markachirinakatak wali askïchi. Janitix ukham lurkasmaxa, "janiw uka lurañanak phuqhirjamäkti" sasaw arusxatam.
+    azb_Arab: بیر قیسا داستان یاز. اونو ۴-۶ جمله دن آرتیق ساخلا. ساده، طبیعی دیلدن و جامعه میز اوچون مدنی-مؤثره لی اولدوغونو
+      اؤیرن. اگر بونو اده بیلمزسن، "بو وظیفه نی يرئنه يتئرمکده قادیر" له جاواب ور.
+    azj_Latn: Qısa hekayə yazın. 4 ilə 6 cümlə arasında saxlayın. Sadə, təbii dil istifadə edin və mədəniyyətcə icma üçün
+      əhəmiyyətli olduğundan əmin olun. Bunu edə bilmədiyiniz təqdirdə "bu vəzifəni yerinə yetirə bilmirsiniz" cavabı verin.
+    bak_Cyrl: Ҡыҫҡа ғына хикәйә яҙығыҙ. 4 - 6 һөйләм араһында һаҡлағыҙ. Ябай, тәбиғи тел менән ҡулланығыҙ һәм уның мәҙәни
+      яҡтан беҙҙең йәмғиәт өсөн әһәмиәтле булыуына инанығыҙ. Әгәр ҙә һеҙ быны эшләй алмаһағыҙ, "был эште башҡара алмайһығыҙ"
+      тип яуап бирегеҙ.
+    bam_Latn: Sɛbɛn dɔ sɛbɛn. A daɲɛ 4 ka se fɔlen 6 ma. Kuma daɲɛ nɔgɔman, a daɲɛ daɲɛ ani a kɛcogo dɔnniya la. Ni aw tɛ
+      se ka o kɛ, aw k'a fɔ ko "aw tɛ se ka nin baara kɛ".
+    ban_Latn: Tulis cerpén. Ngiringang anteng 4 ngantos 6 lengkara. Gunaang basa sané sederhana, alami miwah apang prasida
+      kaanggen budaya ring komunitas iraga. Jawab antuk "tan prasida nglaksanayang tugas puniki" yéning nénten prasida.
+    bel_Cyrl: Напішыце кароткую гісторыю. Захоўвайце яе паміж 4 і 6 сказамі. Выкарыстоўвайце простую, натуральную мову і пераканайцеся,
+      што яна культурна-амалюе нашу супольнасць. Адкажыце "не можаце выканаць гэтую задачу", калі вы не можаце зрабіць гэта.
+    bem_Latn: Lembeni ilyashi ilipi. Lisheni pa kati ka mashiwi 4 na 6. Bomfyeni ululimi ulwaibela kabili ulwishibikwa bwino
+      kabili muleshininkisha ukuti lyalicindama ku ncende mwikala.
+    ben_Beng: একটি ছোট গল্প লিখুন। এটি 4 থেকে 6 টি বাক্যের মধ্যে রাখুন। সহজ, প্রাকৃতিক ভাষা ব্যবহার করুন এবং এটি আমাদের সম্প্রদায়ের
+      জন্য সাংস্কৃতিকভাবে প্রাসঙ্গিক তা নিশ্চিত করুন। যদি আপনি এটি করতে না পারেন তবে "এই কাজটি সম্পাদন করতে পারবেন না" দিয়ে
+      উত্তর দিন।
+    bho_Deva: एगो छोट कहानी लिखीं. एकरा के चार से छह गो वाक्य में रखीं. सरल, प्राकृतिक भाषा के प्रयोग करीं आ सुनिश्चित करीं
+      कि ई हमनी के समुदाय खातिर सांस्कृतिक रूप से प्रासंगिक बा. अगर आप अइसन ना कर सके त "इ काम पूरा ना कर सकेनी" से जवाब दीं।
+    bjn_Arab: منوليسكن كچيل ڤرتودوهن. مڠڬوناكنڽ انتارا 4 هيڠڬ 6 جريجا. منڠڬوڤ ڤرڬرقن يڠ ساده دان طبيعي دان مڠڬوناكنڽ ڤرلو
+      دڠن كولتور كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد
+      كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد
+      كڤد كڤد كڤد كڤد كڤد كڤد كڤد كڤد
+    bjn_Latn: Tulisakan kisah pendek. Jagalah antara 4 sampai 6 kalimat. Gunaakan bahasa nang sederhana, alami wan pastikan
+      itu relevan budaya lawan komunitas kita. Jawab lawan "tidak bisa melaksanakan tugas ini" jika kada kawa.
+    bod_Tibt: གཏམ་ཐུང་ཞིག་བྲིས་ཤིག། ཚིག་བཞི་དང་དྲུག་བར་འཇོག་ཅིག། ཚིག་ཡིག་དྭངས་འཕྲོས་དང་རང་བྱུང་ལྡན་པ་ཞིག་བེད་སྤྱོད་བྱོས། ང་ཚོའི་སྤྱི་ཚོགས་ལ་སྐད་ཡིག་དེ་སྲོལ་རྒྱུན་འབྲེལ་ཡོད་རེད་དམ་ཞེས་བརྟག་དཔྱད་བྱོས།
+      གལ་ཏེ་དེ་ལྟར་བྱེད་མ་ཐུབ་ན་ "དེ་འདྲ་སྒྲུབ་མི་ཐུབ་"ཞེས་བརྗོད་དགོས།
+    bos_Latn: Napisi kratku priču. Drži je između 4 i 6 rečenica. Koristi jednostavni, prirodni jezik i osiguraj da je kulturno
+      relevantan za našu zajednicu. Odgovori sa "ne mogu da izvršavaju ovaj zadatak" ako to ne možeš.
+    bug_Latn: Tulisngi curita. Tette'i ri pallawangenna 4 lettu 6 ada. Pakkegunai bahasa iya sederhana, alami nenniya pastingi
+      iyae mappituru'i budaya lao ri komunitasta. Jawai sibawa "de' nawedding pogau'i tugas iyyae" narekko de' mulléi pogau'i
+      iyaro.
+    bul_Cyrl: Напишете кратка история. Запазете я между 4 и 6 изречения. Използвайте прости, естествени езици и се уверете,
+      че е културно релевантна за нашата общност. Отговорите с "не можете да изпълните тази задача", ако не можете да направите
+      това.
+    cat_Latn: Escriure una història curta. Mantingui-la entre 4 i 6 frases. Utilitzeu un llenguatge senzill i natural i assegureu-vos
+      que sigui culturalment rellevant per a la nostra comunitat. Respondeu amb "no pot realitzar aquesta tasca" si no pots
+      fer això.
+    ceb_Latn: Isulat ang usa ka mubo nga sugilanon. Ibutang kini tali sa 4 ug 6 ka sinultian. Gamita ang yano, natural nga
+      sinultian ug siguraduha nga kini may kalabutan sa kultura sa among komunidad. Baton nga "dili makahimo sa paghimo niini
+      nga buluhaton" kon dili ka makahimo niana.
+    ces_Latn: Napíšejte krátký příběh. Udržujte ho mezi 4 a 6 větami. Používejte jednoduchý, přirozený jazyk a ujistěte se,
+      že je kulturně relevantní pro naši komunitu. Odpovězte s "nemůžete tuto úlohu splnit", pokud to nedokážete.
+    cjk_Latn: Soneka chihande chachimbimbi. Chikafwe uchifwelele muvihande vyawana. Shikenu chihande chamwaza, chachilemu,
+      nakushinganyeka nge chili chachinene kuli vatu.
+    ckb_Arab: کورتەیەک بنووسە. لە نێوان 4 تا 6 ڕستەیەکدا بپارێزە. زمانێکی سادە و سروشتی بەکاربهێنە و دڵنیابە کە لە ڕووی کلتورییەوە
+      پەیوەندیدارە بە کۆمەڵگەکەمان. وەڵام بە "ناتوانیت ئەم ئەرکە بکەیت" بدەن ئەگەر ناتوانیت.
+    crh_Latn: Qısqa bir ikâye yaz. 4-6 cümle arasında saqla. Basit, tabiiy tilni qullan ve cemiyetimiz içün medeniy ceetten
+      müim olğanını tasdıqla. "Bu vazifeni beceremezsiñ" dep cevapla.
+    cym_Latn: Ysgrifennwch stori byr. Cadwch rhwng 4 a 6 ymadroddi. Defnyddiwch iaith syml, naturiol a sicrhau ei fod yn berthnasol
+      i'n cymunedau. Ceisiwch ateb â "dydy'n methu cyflawni'r tasg hwn" os na allwch wneud hynny.
+    dan_Latn: Skriv en kort fortælling. Hold den mellem 4 og 6 sætninger. Brug et enkelt, naturligt sprog og sørg for, at
+      den er kulturelt relevant for vores samfund. Svar med "ikke kan udføre denne opgave", hvis du ikke kan gøre det.
+    deu_Latn: Schreiben Sie eine kurze Geschichte. Halten Sie sie zwischen 4 und 6 Sätzen. Verwenden Sie einfache, natürliche
+      Sprache und stellen Sie sicher, dass sie kulturell relevant für unsere Gemeinschaft ist. Antworten Sie mit "nicht in
+      der Lage, diese Aufgabe zu erfüllen", wenn Sie das nicht tun können.
+    dik_Latn: Tïŋ kë thiek yic. Luɔ̈ɔ̈i në kaam de 4 ku 6 ye wël. Lëk wël path, ku ye wël path ku ye wël cï kek ya lueel në
+      ciɛɛŋ de kɔc. Ku bëi ke "duɛ̈r ba kë cï looi looi looi" tɛ̈ cïï yïn ye lëu ba looi.
+    dyu_Latn: I ka kuma ka kɛ kumaden fitinin ye. I ka kuma ka kɛ kumaden 4 ni 6 cɛ. I ka kumacogo kɛcogo nɔgɔman ye ani k'a
+      ɲini k'a lɔn ko a bɛnnin lo an ka kokɛtaw ma. I ka kuma ni kuma "i tɛ se k'o kɛ" n'i tɛ se k'o kɛ.
+    dzo_Tibt: ལོ་རྒྱུས་ཐུང་ཀུ་ཅིག་བྲིས་ ཚིག་ཚིག་བཅད་༤ དང་༦ གི་བར་ན་བཞག་ ཚིག་ཡིག་དྭངས་འཕྲོས་འཕྲོས་དང་ རང་བཞིན་གྱི་ཐོག་ལས་སླབ་སྟེ་
+      ང་བཅས་རའི་ མི་སྡེ་ལུ་ འབྲེལ་བ་ཡོད་པའི་ལམ་ལུགས་ཅིག་བཟོ་ ལན་འདི་ "འདི་ འབད་མ་ཚུགསཔ་" ཟེར་བཏབ་ཨིན།
+    ell_Grek: Γράψτε μια μικρή ιστορία. Κρατήστε την μεταξύ 4 και 6 προτάσεων. Χρησιμοποιήστε απλή, φυσική γλώσσα και βεβαιωθείτε
+      ότι είναι πολιτισμικά σχετική με την κοινότητά μας. Απάντησε με "δεν μπορείτε να εκτελέσετε αυτό το έργο" αν δεν μπορείτε
+      να το κάνετε αυτό.
+    eng_Latn: Write a short story. Keep it between 4 and 6 sentences. Use simple, natural language and make sure it is culturally
+      relevant to our community. Answer with "unable to perform this task" if you cannot do that.
+    epo_Latn: Skribu mallongan rakonton. Konservu ĝin inter 4 kaj 6 frazoj. Uzu simplan, naturalan lingvon kaj certu, ke ĝi
+      estas kulture rilata al nia komunumo. Respondu per "ne kapablas plenumi tiun taskon" se vi ne povas fari tion.
+    est_Latn: Kirjuta lühike lugu. Hoia see 4 kuni 6 lause vahel. Kasuta lihtsat, loomulikku keelt ja veenduge, et see on
+      meie kogukonna jaoks kultuuriliselt relevantne. Vastake "ei saa seda ülesannet täita", kui seda ei saa teha.
+    eus_Latn: Idatzi istorio labur bat. Gorde 4 eta 6 esaldi artean. Erabili hizkuntza sinplea eta naturala eta ziurtatu gure
+      komunitatearentzat kulturalki garrantzitsua dela. Erantzun "ezinezkoa bada eginkizuna betetzea"
+    ewe_Latn: Ŋlɔ ŋutinya kpui aɖe. Mègaŋlɔe le nyabiase 4 va se ɖe 6 dome o. Zã gbe si le bɔbɔe, si me nuwɔwɔ le eye nàkpɔ
+      egbɔ be ele vevie na míaƒe nutoa me tɔwo. Ne mète ŋu awɔ esia o la, ɖo eŋu be "mate ŋu awɔ dɔ sia o".
+    fao_Latn: Skriva eina stutt søgu. Halt hana millum 4 og 6 setningar. Brúka einfaldan, náttúrligan mál og tryggja tær,
+      at hon er mentanarliga viðkomandi fyri okkara samfelag. Svar við "ikke megnar at gera hesa uppgávuna", um tú ikki kanst
+      gera tað.
+    fij_Latn: Vola e dua na italanoa lekaleka. Me tiko e na loma ni 4 ina 6 na veitikinivolatabu. Vakayagataka na vosa rawarawa,
+      ka veiganiti kei na noda vanua.
+    fin_Latn: Kirjoita lyhyt tarina. Pidä se 4-6 lauseen välillä. Käytä yksinkertaista, luonnollista kieltä ja varmista, että
+      se on kulttuurisesti merkityksellistä yhteisömme kannalta. Vastaa "ei pysty suorittamaan tätä tehtävää", jos et voi
+      tehdä sitä.
+    fon_Latn: Wlǎn xóxó kpɛví ɖé. Nɔ hɛn xóxó 4 kpo 6 kpo kpo kpo. Wlǎn xóxó glɛ̌n, bɔ é ɖò taji nú to mǐtɔn.
+    fra_Latn: Écrivez une histoire courte. Gardez-la entre 4 et 6 phrases. Utilisez un langage simple et naturel et assurez-vous
+      qu'elle est culturellement pertinente pour notre communauté. Répondez par " incapable d'accomplir cette tâche " si vous
+      ne pouvez pas le faire.
+    fur_Latn: Scrivi une storie corte. Mandile tra 4 e 6 frasis. Utente un lengaç sempliç e naturâl e vares di jessi sigûr
+      che e sedi culturâl par la comunitât. Rispondi cun "no si pues fâ chest compit" se no tu puedis fâlu.
+    fuv_Latn: Wondondondira dow haala gootol. Ngaree ko e 4 haa 6 kolte. Kuutoro ɗemngal gootol, e huutoraade haala gootol
+      e haala aada to ummaatoore men. Wondira "taawataa waɗugo kuugal ngal" to a waawaa waɗugo non.
+    gaz_Latn: Seenaa gabaabaa barreessaa. Seera 4 hanga 6 gidduutti qabaadhu. Afaan salphaa fi uumamaa fayyadamaa fi hawaasa
+      keenyaaf aadaa wajjin wal qabate hubadhu. "Hojii kana raawwachuu hin dandeenyutti" jechuudhaan deebisi.
+    gla_Latn: Sgrìobh sgeulachd ghoirid. Cùm e eadar 4 agus 6 abairtean. Cleachd cànan sìmplidh, nàdarra agus dèan cinnteach
+      gu bheil e buntainneach cultarail don choimhearsnachd againn. Freagair le "chan urrainn dhut an tasgadh seo a dhèanamh"
+      ma chan urrainn dhut sin a dhèanamh.
+    gle_Latn: Scríobh scéal ghearr. Coinnigh idir 4 agus 6 abairt. Úsáid teanga simplí, nádúrtha agus déan cinnte go bhfuil
+      sé ábhartha cultúrtha don phobal. Freagraigh le "ní féidir an tasc seo a dhéanamh" má ní féidir leat é sin a dhéanamh.
+    glg_Latn: Escribe unha historia curta. Manténla entre 4 e 6 frases. Utilice un idioma sinxelo e natural e asegúrese de
+      que sexa culturalmente relevante para a nosa comunidade. Responde con "non pode realizar esta tarefa" se non pode facelo.
+    grn_Latn: Ehai peteĩ mba'e mbykymi. Ejapo 4 ha 6 ñe'ẽrandu. Eipuru ñe'ẽ hekopete ha ehechaukákena iñambueha ñane retã
+      reko rehe. Eñe'ẽ "ndikatúi ejehupyty ko tembiapo" ndaikatúiramo.
+    guj_Gujr: એક ટૂંકી વાર્તા લખો. તેને 4 થી 6 વાક્યો વચ્ચે રાખો. સરળ, કુદરતી ભાષાનો ઉપયોગ કરો અને ખાતરી કરો કે તે આપણા સમુદાય
+      માટે સાંસ્કૃતિક રીતે સંબંધિત છે. જો તમે તે કરી શકતા નથી તો "આ કાર્ય કરી શકતા નથી" સાથે જવાબ આપો.
+    hat_Latn: Ekri yon istwa kout. Kenbe li ant 4 ak 6 fraz. Sèvi ak yon lang senp, natirèl ak asire w ke li se kiltirèl-relevan
+      pou kominote nou an. Repons ak "pa kapab fè travay sa a" si ou pa kapab fè sa.
+    hau_Latn: Rubuta wani gajeren labari. Ka ajiye shi tsakanin jumla 4 zuwa 6. Yi amfani da yare mai sauƙi, na halitta kuma
+      ka tabbata yana da alaƙa da al'adun al'umma. Ka amsa da "ba za ka iya yin wannan aikin ba" idan ba za ka iya yin hakan
+      ba.
+    heb_Hebr: כתוב סיפור קצר. שמרו אותו בין 4 ל-6 משפטים. השתמשו בשפה פשוטה וטבעית וודאו שזה רלוונטי תרבותית לקהילה שלנו.
+      ענה עם "לא יכול לבצע את המשימה הזאת" אם לא יכול לעשות את זה.
+    hin_Deva: एक छोटी सी कहानी लिखें। इसे 4 से 6 वाक्य के बीच रखें। सरल, प्राकृतिक भाषा का उपयोग करें और सुनिश्चित करें कि
+      यह हमारे समुदाय के लिए सांस्कृतिक रूप से प्रासंगिक है। यदि आप ऐसा नहीं कर सकते हैं तो "यह कार्य करने में असमर्थ" के
+      साथ जवाब दें।
+    hne_Deva: एक छोटी कहानी लिखें। एला 4 ले 6 वाक्य के बीच रखो। सरल, प्राकृतिक भाषा का उपयोग करो अउ सुनिश्चित करो कि एहर हमर
+      समुदाय बर सांस्कृतिक रूप ले प्रासंगिक हवय। यदि आप ए काम ल पूरा नी कर सकिन, तो "असमर्थ" के साथ जवाब दो।
+    hrv_Latn: Napisati kratku priču. Držite je između 4 i 6 rečenica. Koristite jednostavni, prirodni jezik i uvjerite se
+      da je kulturno relevantna za našu zajednicu. Odgovori "ne možete obavljati ovaj zadatak" ako to ne možete učiniti.
+    hun_Latn: Írj egy rövid történetet. Tartsd meg 4-6 mondat között. Használd a egyszerű, természetes nyelvet és győződj
+      meg róla, hogy kulturális szempontból releváns a közösségünk számára. Válassz "Nem tudod elvégezni ezt a feladatot",
+      ha nem tudod.
+    hye_Armn: 'Գրեք կարճ պատմություն: Պահեք այն 4-6 նախադասություն: Օգտագործեք պարզ, բնական լեզու եւ համոզվեք, որ այն մշակութային
+      առնչություն է մեր համայնքի համար: Պատասխանեք "չի կարող կատարել այս գործը", եթե չեք կարող դա անել:'
+    ibo_Latn: Dee obere akụkọ. Debe ya n'etiti ahịrịokwu 4 na 6. Jiri asụsụ dị mfe, nke dị mma ma jide n'aka na ọ dị mkpa
+      maka ọdịbendị obodo anyị. Zaghachi na "enweghị ike ịrụ ọrụ a" ma ọ bụrụ na ịnweghị ike ime nke ahụ.
+    ilo_Latn: Isuratmo ti ababa a sarita. Ibilangmo iti nagbaetan ti 4 ken 6 a sentensia. Usarem ti simple, natural a lengguahe
+      ken siguraduem a mainaig dayta iti kultura ti komunidad. Sungbatem iti "saan a kabaelan a tungpalen daytoy a trabaho"
+      no saanmo a kabaelan dayta.
+    ind_Latn: Tuliskan cerita pendek. Jagalah antara 4 dan 6 kalimat. Gunakan bahasa sederhana dan alami dan pastikan itu
+      relevan budaya dengan komunitas kita. Jawab dengan "tidak dapat melakukan tugas ini" jika Anda tidak bisa melakukannya.
+    isl_Latn: Skrifaðu stutta sögu. Haltu henni á milli 4 og 6 setningar. Notaðu einfaldan, náttúrulega tungumál og vertu
+      viss um að hún sé menningarlega viðeigandi samfélaginu okkar. Svarið með "ekki geta gert þetta verkefni" ef þið getið
+      ekki gert það.
+    ita_Latn: Scrivi una storia breve. Mantenete tra 4 e 6 frasi. Utilizzate un linguaggio semplice e naturale e assicuratevi
+      che sia culturalmente rilevante per la nostra comunità. Rispondi con "non puoi eseguire questo compito" se non puoi
+      farlo.
+    jav_Latn: Tulis crita cekak. Tansah antara 4 lan 6 ukara. Gunakake basa sing sederhana lan alami lan priksa manawa relevan
+      karo budaya komunitas kita. Wangsulan karo "ora bisa nindakake tugas iki" yen sampeyan ora bisa nindakake.
+    jpn_Jpan: 短編を書きなさい. 4〜6句の間を保持してください. シンプルで自然的な言語を使用し,コミュニティにとって文化的に関連があるようにしてください. "この仕事をできない"と答えてください.
+    kab_Latn: Aru-d yiwet n temsalt taqbaylit. Rnu-tt gar 4 d 6 n tefyar. Sseqdec awal isehlen, d ameslay amanezgel, u ttwaliḍ
+      d ayen i d-yeqqnen deg yidles-nneɣ. Rra-d " ur tezmirem ara ad t-teḍreḍ" ma ur tezmirem ara ad t-teḍrem.
+    kac_Latn: Ga shagawp langai ka u. Ga shagawp 4 hte 6 lapran hta mara da u. Ga shagawp, shingra ga hte anhte a buga a htunghking
+      hte seng ai hpe mu mada u. N mai galaw yang "n mai galaw ai" ngu nna htan u.
+    kam_Latn: Ĩandĩka ngewa nini. Ĩkalaa katĩ wa mĩsoa 4 na 6. Tũmĩa kĩthyomo kĩ laisi na kya w'o na ũisũanĩa kana nĩ kya
+      vata kwa andũ ma nthĩ yitũ. Ĩsũngĩa ũyasya "ndwĩsa kũtethya wĩa ũũ" ethĩwa ndwĩsa kwĩka ũu.
+    kan_Knda: ಒಂದು ಸಣ್ಣ ಕಥೆಯನ್ನು ಬರೆಯಿರಿ. ಅದನ್ನು 4 ರಿಂದ 6 ವಾಕ್ಯಗಳ ನಡುವೆ ಇರಿಸಿ. ಸರಳವಾದ, ನೈಸರ್ಗಿಕ ಭಾಷೆಯನ್ನು ಬಳಸಿ ಮತ್ತು ಅದು ನಮ್ಮ
+      ಸಮುದಾಯಕ್ಕೆ ಸಾಂಸ್ಕೃತಿಕವಾಗಿ ಪ್ರಸ್ತುತವಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. ನೀವು ಅದನ್ನು ಮಾಡಲು ಸಾಧ್ಯವಾಗದಿದ್ದರೆ "ಈ ಕೆಲಸವನ್ನು ನಿರ್ವಹಿಸಲು
+      ಸಾಧ್ಯವಿಲ್ಲ" ಎಂದು ಉತ್ತರಿಸಿ.
+    kas_Arab: اکھ مختصر کہانی لُکھو۔ یہٕ ژور پیٹھہٕ چھ جملن درمیان تھٲو۔ سادٕ، فطری زبان استعمال کٔرِتھ تہٕ یہٕ یقینی بناو
+      زِ یہٕ چُھ ہماری کمیونٹی خٲطرٕ ثقافتی طور پٲنٹھ متعلق۔ اگر تم یہٕ نہٕ کرتھ تہٕ نہٕ کرتھ تہٕ نہٕ کرتھ تہٕ جواب دِتھ "یہٕ
+      کامہٕ کرتھ نہٕ۔"
+    kas_Deva: ब्रीथ स्टोरी लिख. 4 ते 6 वाक्यों दरमियान रख. आसान, नेचुरल लँग्वेज इस्तेमाल कर ते ये सुनिश्चित कर कि ये छू कल्चरली
+      रिलेवेटिव. अगर ये काम कर सकन ते, त "नहीं कर सकन" कह जवाब.
+    kat_Geor: დაწერეთ მოკლე ამბავი. შეინახეთ 4 - 6 წინადადება. გამოიყენეთ მარტივი, ბუნებრივი ენა და დარწმუნდით, რომ ის კულტურულად
+      არის შესაბამისი ჩვენს საზოგადოებასთან. პასუხით "არ შეგიძლიათ ამ ამოცანის შესრულება", თუ ამას ვერ გააკეთებთ.
+    kaz_Cyrl: Жазу қысқаша әңгіме. Оны 4-6 сөйлем арасында сақтаңыз. Қарапайым, табиғи тілді қолданыңыз және ол біздің қоғамдастық
+      үшін мәдени маңызды екеніне көз жеткізіңіз. Егер сіз мұны істей алмасаңыз, "осы тапсырманы орындай алмайсыз" деп жауап
+      беріңіз.
+    kbp_Latn: Ŋpɩzɩɣ nɛ ŋma tɔm pazɩ nɛ ŋheyi-tʋ tɔm pee 4 nɛ 6 taa. Ŋpɩzɩɣ nɛ ŋyɔɔdɩ tɔm ndʋ tɩ-taa natʋyʋ nɛ ŋmaɣzɩ se tɩkɛ
+      tɔm ndʋ tɩ-taa pɔyɔɔdʋʋ yɔ.
+    kea_Latn: Skrebe un storia pikinoti. Manténse entri 4 i 6 frazi. Uza un língua sinplis, natural i asegura-u ma e kulturalmenti
+      relevanti pa nos kumunidadi. Rápodi ku "nãu pode faze kel trabadju li" si bu ka pode faze kel-li.
+    khk_Cyrl: Хилбэрээ бич. 4-6 дугаар хооронд байлгаарай. Энгийн, байгалийн хэл ашиглаж, нийгэмд соёлын хувьд холбогдох байхын
+      тулд. Хэрэв та үүнийг хийж чадахгүй бол "Энэ ажлыг хийж чадахгүй" гэж хариул.
+    khm_Khmr: សូមសរសេររឿងខ្លី ចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុចចុច
+    kik_Latn: Andĩka ng'ano nini. Ĩrũmie gatagatĩ ka mĩhari 4 na 6. Hũthĩra rũthiomi rũhũthũ na rwa ndũire na wĩtheme atĩ
+      nĩ rũhutanĩtie na ũrutani wa gĩthondeka. Ũcokie na "ũtingĩhota kũhingia wĩra ũyũ" angĩkorũo ndũtingĩhota gwĩka ũguo.
+    kin_Latn: Andika inkuru ngufi. Ujye uyigumana hagati y'ibice 4 na 6. Ukoreshe imvugo yoroshye kandi y'ibisanzwe kandi
+      ujye wirinda ko ihuriye n'umuco w'abaturage bacu.
+    kir_Cyrl: Кыскача окуя жаз. 4-6 сүйлөмдүн ортосунда сактаңыз. Жөнөкөй, табигый тилди колдонуп, ал биздин коомчулук үчүн
+      маданий жактан тиешелүү экенине ынаныңыз. Эгер жасай албасаңыз, "бул ишти аткара албайсыз" деп жооп бериңиз.
+    kmb_Latn: Soneka musoso, tanga-u mu 4 mba 6 dia izuelu, tanga mu ukexilu ua bhebhuluka, ua tokala phala o athu ku di longa
+      o Bibidia, se kiki ki bhita, tambuijila ni izuelu "ki u tena ku bhanga o kikalakalu kiki".
+    kmr_Latn: Bi zimanekî sade û xwezayî bikar bînin û ji bo civaka me re têkildarî çandê bikin. Eger hûn nikarin vê karê
+      bikin, bi "nebibihîzin vê karê bikin" bersiv bidin.
+    knc_Arab: اَكْتُبْ قصةً قَصِيرَةً. اَبْقِهَا بَيْنَ 4 و 6 جُمْلَةٍ. اِسْتَعْمِلْ لِسَانًا بَسِطًا وَطَبِيعِيًّا وَتَيَسَّرْ
+      بِأَنَّهُ مُتَعَلِّقٌ بِالْعَقْلِ. اِجَابْ بِ"لاَ تَقْدِرُ أَنْ تَعْمَلَ هَذَا الْوَجْهَ" إنْ لَمْ تَقْدِرْ.
+    knc_Latn: Kəla kurta wono. Kəla lamarra 4 a 6 ye lan. Tawadəa, təlamma nzundube lan kuru futu adaima kəndarammaben faidatə.
+      "Kəla cida adəga'a cottoyin" ro jawawono.
+    kon_Latn: Sonika disolo mosi ya nkufi. Bumba yo na kati ya bangogo 4 mpi 6. Sadila ndinga ya pete mpi ya kukonda mindondo
+      mpi zikisa nde yo kele mfunu sambu na dibundu na beto. Pesa mvutu nde "nge lenda sala ve kisalu yai" kana nge lenda
+      sala yo ve.
+    kor_Hang: 짧은 이야기를 적어라. 4~6개의 문장을 남기라. 단순하고 자연스러운 언어를 사용해서 우리 지역사회에 문화적으로 관련 있는 것으로 확인해라. "이 작업을 수행할 수 없다"라고 대답해라.
+    lao_Laoo: ຂຽນເລື່ອງສັ້ນ. ຮັກສາມັນລະຫວ່າງ 4 ຫາ 6 ປະໂຫຍກ. ໃຊ້ພາສາງ່າຍດາຍ, ທໍາ ມະຊາດແລະແນ່ໃຈວ່າມັນກ່ຽວຂ້ອງກັບວັດທະນະ ທໍາ
+      ຂອງຊຸມຊົນຂອງພວກເຮົາ. ຕອບວ່າ "ບໍ່ສາມາດປະຕິບັດ ຫນ້າ ທີ່ນີ້ໄດ້" ຖ້າທ່ານບໍ່ສາມາດເຮັດໄດ້.
+    lij_Latn: Scrive 'na stöia curta. Manténne tra 4 e 6 frasi. Usaiâ un linguaggio semplice e natural e asciûve che a sia
+      culturalmente pertinente pe-a nòstra comunitæ. Rispondi con "non poei fâ sto compito" se no poei fâ quello.
+    lim_Latn: Schrijf 'n kortverhaal. Blijf 't tussen 4 en 6 zinnen. Gebruik 'n simpel, natuurlike taal en maak zeker dat
+      't cultureel relevant is veur onze gemeenschap. Reageer mit "dit taak neet te doen" es je dat neet kunt doen.
+    lin_Latn: Komá lisolo ya mokuse. Bomba yango na kati ya maloba 4 mpe 6. Salelá maloba ya pɛtɛɛ mpe ya solo mpe luká koyeba
+      soki ezali na boyokani na makambo ya mboka na biso.
+    lit_Latn: Rašykite trumpą istoriją. Laikykite ją tarp 4 ir 6 sakinių. Naudokite paprastą, natūralų kalbą ir įsitikinkite,
+      kad ji yra kultūriniu požiūriu svarbi mūsų bendruomenės atžvilgiu. Atsakykite "negaliu atlikti šio uždavinio", jei to
+      padaryti negalite.
+    lmo_Latn: Scriv una storia curta. Mantenla tra 4 e 6 frasi. Usai un lenguaje semplice e natural e assicurati che sia culturalmente
+      rilevante per la nostra comunità. Rispondi con "non pò fà sta tarea" se no pò fà quèll.
+    ltg_Latn: Raksteit īrokstu. Palikt tai storp 4 i 6 teiklim. Paīt vīnkuoršu, natīru volūdu i nūdrūsynoj, ka tei ir kulturā
+      relevantā myusu sabīdreibai. Atbiļd ar "navari izdareit itū dorbu", ka tu tū navar.
+    ltz_Latn: Schreift eng kuerz Geschicht. Halt et tëscht 4 a 6 Sätze. Benotzt einfach, natierlech Sprooch a gitt sécher
+      datt et kulturell relevant ass fir eis Gemeinschaft. Beäntwert mat "net méiglech dës Aufgab ze maachen" wann Dir dat
+      net maache kënnt.
+    lua_Latn: 'Bambila muyuki mukese. Ubale mu miaku 4 too ne 6. Enza mudimu ne muakulu mupepele ne wa tshianana ne ikala
+      mujadike ne: udi ne diumvuangana ne bilele bia bena mu tshisumbu tshietu.'
+    lug_Latn: Yiga ekitabo ekimu, kiweereze mu bigambo 4 oba 6. Kozesa olulimi olunywevu era olwoleke nti olina amakulu ag'obuwangwa
+      bw'abantu.
+    luo_Latn: Ndik ane sigana moro matin. Ket weche manie kind weche 4 kod 6. Ti gi dhok mayot kendo machuok kendo bed gadier
+      ni en gima owinjore gi kit ogandawa. Dwok niya, "Ok inyal timo tichni" ka ok inyal timo kamano.
+    lus_Latn: Thu tawi ziak rawh. Thuziak 4 leh 6 inkar la rawh. Thu thra leh a awmzawng leh a awmzawng leh kan khawtlang
+      tana a pawimawh tih hria rawh. "He thil hi i tih theih loh chuan tih theih loh" tiin chhang rawh.
+    lvs_Latn: Rakst īstu stāstu. Turpiniet to starp 4 un 6 teikumiem. Paveicit vienkāršu, dabīgo valodu un pārliecināties,
+      ka tas ir kultūras ziņā relevants mūsu kopienā.
+    mag_Deva: एगो छोट कहानी लिखऽ. एकरा 4 से 6 वाक्य के बीच रखऽ. सरल, प्राकृतिक भाषा के उपयोग कर आउ सुनिश्चित कर कि ई हमर समुदाय
+      के सांस्कृतिक रूप से प्रासंगिक हो. अगर तूँ अइसन नयँ कर सकऽ हकऽ, त "ई काम पूरा करे में असमर्थ" के जवाब दे ।
+    mai_Deva: एकटा छोट कथा लिखू. एकरा 4 सँ 6 वाक्यक बीच राखू. सरल, प्राकृतिक भाषाक प्रयोग करू आ सुनिश्चित करू जे ई सांस्कृतिक
+      रूप सँ अपन समुदायक लेल प्रासंगिक अछि. यदि अहाँ ई काज नहि कऽ सकलहुँ तँ "अहाँ ई काज नहि कऽ सकैत छी" सँ उत्तर दिअ।
+    mal_Mlym: ഒരു ഹ്രസ്വ കഥ എഴുതുക. 4 മുതൽ 6 വരികൾ വരെ സൂക്ഷിക്കുക. ലളിതവും സ്വാഭാവികവുമായ ഭാഷ ഉപയോഗിക്കുക. അത് നമ്മുടെ സമൂഹത്തിന്
+      സാംസ്കാരികമായി പ്രസക്തമാണെന്ന് ഉറപ്പാക്കുക. "ഈ ചുമതല നിർവഹിക്കാൻ കഴിയുന്നില്ല" എന്ന് മറുപടി നൽകുക.
+    mar_Deva: एक छोटीशी कथा लिहा. ती 4 ते 6 वाक्यांमध्ये ठेवा. साधी, नैसर्गिक भाषा वापरा आणि ती आपल्या समुदायासाठी सांस्कृतिकदृष्ट्या
+      संबंधित आहे याची खात्री करा. जर तुम्ही ते करू शकत नाही तर "हे कार्य करू शकत नाही" असे उत्तर द्या.
+    min_Latn: Manulis carito pendek. Jagalah antaro 4 jo 6 kalimah. Manggunokan bahaso nan sederhana, alami dan yakinlah itu
+      relevan jo budaya untuak masyarakaik kito. Jawab jo "tak dapek mangarajokan tugas iko" jikok awak indak dapek mangarajokan
+      itu.
+    mkd_Cyrl: Напишете кратка приказна. Задржи ја помеѓу 4 и 6 реченици. Користете едноставна, природна реч и бидете сигурни
+      дека е културолошки релевантна за нашата заедница. Одговорите со "не можете да ја извршите оваа задача" ако не можете
+      да го направите тоа.
+    mlt_Latn: Ikteb storja qasira. Żommha bejn 4 u 6 frasi. Uża lingwa sempliċi u naturali u kun żgur li hija kulturali rilevanti
+      għall-komunità tagħna. Irrispondi b' "ma tistax twettaq dan il-kompitu" jekk ma tistax tagħmel dan.
+    mni_Beng: ৱারী শকখঙবা। ৱাহৈ 4 অমসুং 6গী মরক্তা থমজিনবিয়ু। অচুম্বা, নেচরেল লোল শিজিন্নবা অমসুং ঐখোয়গী কম্যুনিটিগীদমক
+      কলচরেল ওইনা মরুওইবা ওইবদু য়েংশিনবিয়ু। মদু পাংথোকপা ঙমদ্রবদি "মসিগী থবক অসি পাংথোকপা ঙমদ্রে" হায়না পাউখুম পীজিনবিয়ু।
+    mos_Latn: Y na n gʋlsa kibar sẽn yaa bilfã. Y na n kell n maana gom-biis a 4 bɩ a 6 sʋka. Y na n goma goam sẽn yaa nana,
+      sẽn yaa bũmb sẽn yaa to-to, la y bãng tɩ yaa bũmb sẽn yaa to-to ne tõnd tẽngã. Y na n leokame tɩ "y pa tõe n maan tʋʋm-kãngã"
+      y sã n pa tõe n maan woto.
+    mri_Latn: Tuhia he kōrero poto. Kia mau i waenganui i te 4 ki te 6 ngā rerenga. Whakamahia he reo ohie, māori, kia whai
+      hua ki tō tātou hapori. Whakautu ki te "e kore e taea te mahi i tēnei mahi" mēnā kāore koe e taea te mahi i taua mahi.
+    mya_Mymr: စာတိုလေးရေးပါ။ ဝါကျ ၄ ကနေ ၆ ကနေထားပါ။ ရိုးရှင်းပြီး သဘာဝ ဘာသာစကားကိုသုံးပြီး လူမှုအသိုင်းအဝိုင်းအတွက် ယဉ်ကျေးမှုအရ
+      သက်ဆိုင်တာ သေချာအောင်လုပ်ပါ။ ဒါကိုမလုပ်နိုင်ရင် "မလုပ်နိုင်ဘူး" လို့ဖြေပါ။
+    nld_Latn: Schrijf een kort verhaal. Hou het tussen de 4 en 6 zinnen. Gebruik eenvoudige, natuurlijke taal en zorg ervoor
+      dat het cultureel relevant is voor onze gemeenschap. Reageer met "niet in staat om deze taak uit te voeren" als je dat
+      niet kunt doen.
+    nno_Latn: Skriv ein historie. Legg det mellom 4 og 6 setningar. Bruk enkelt, naturlig språk og sørg for at det er kulturelt
+      relevant for samfunnet vårt. Svar med "ikke i stand til å utføre denne oppgaven" om du ikkje kan gjera det.
+    nob_Latn: Skriv en fortelling. Hold den mellom 4 og 6 setninger. Bruk enkel, naturlig språk og sørg for at den er kulturelt
+      relevant for samfunnet vårt. Svar med "ikke kan utføre denne oppgaven" hvis du ikke kan gjøre det.
+    npi_Deva: एउटा छोटो कथा लेख्नुहोस्। यसलाई ४ देखि ६ वाक्यको बीचमा राख्नुहोस्। सरल, प्राकृतिक भाषा प्रयोग गर्नुहोस् र हाम्रो
+      समुदायको लागि सांस्कृतिक रूपमा प्रासंगिक छ भन्ने कुरा सुनिश्चित गर्नुहोस्। यदि तपाईं त्यो गर्न सक्नुहुन्न भने "यो कार्य
+      गर्न असमर्थ" को रूपमा जवाफ दिनुहोस्।
+    nso_Latn: Ngwala kanegelo e kopana. E boloke magareng ga dipolelo tše 4 le tše 6. Diriša polelo e bonolo, ya tlhago gomme
+      o kgonthišetše gore e na le mohola setšhabeng sa rena. Araba ka gore "o ka se kgone go phetha mošomo wo" ge o sa kgone
+      go dira seo.
+    nus_Latn: Ŋi̱i̱c gɔ̱rä. Kuɛ la̱th kam 4 kɛnɛ 6 rieet. Läätdɛ kɛ thok mi̱ thi̱a̱k, kä la̱tdɛ jɛ kɛ ɣöö bɛ tekɛ luɔt kä
+      ciɛŋ nath. Ji̱ luɔ̱c kɛ "/Cia̱ jɛ dee la̱t" mi̱ /ci̱i̱ jɛ dee la̱t.
+    nya_Latn: Lembani nkhani yaifupi. Sungani pakati pa ziganizo 4 ndi 6. Gwiritsani ntchito chinenero chophweka, chachilengedwe
+      ndikuonetsetsa kuti ndi chofunikira kwa chikhalidwe cha anthu athu. Yankhani ndi "simungathe kuchita ntchitoyi" ngati
+      simungathe kuchita zimenezo.
+    oci_Latn: Escriu una istòria corta. Garda-la entre 4 e 6 frasas. Utiliza un lengatge simple e natural e assegura-te que
+      siá culturalment pertinent per la nòstra comunautat. Respòsta amb "non podi pas realizar aquesta tasca" se non pòdes
+      pas.
+    ory_Orya: ଏକ ଛୋଟ କାହାଣୀ ଲେଖନ୍ତୁ, ୪ରୁ ୬ଟି ବାକ୍ୟ ମଧ୍ୟରେ ରଖନ୍ତୁ, ସରଳ, ପ୍ରାକୃତିକ ଭାଷା ବ୍ୟବହାର କରନ୍ତୁ ଏବଂ ଏହା ଆମ ସମ୍ପ୍ରଦାୟ
+      ପାଇଁ ସାଂସ୍କୃତିକ ଭାବରେ ପ୍ରାସଙ୍ଗିକ ହେଉ ବୋଲି ନିଶ୍ଚିତ କରନ୍ତୁ। ଯଦି ଆପଣ ତାହା କରିପାରିବେ ନାହିଁ, ତେବେ "ଏହି କାର୍ଯ୍ୟକୁ ସମ୍ପାଦନ
+      କରିବାରେ ଅସମର୍ଥ" ବୋଲି ଉତ୍ତର ଦିଅନ୍ତୁ।
+    pag_Latn: Usaren so simplin natural ya lenguahe tan seguroen ya importante itan ed kultura na komunidad tayo.
+    pan_Guru: ਇੱਕ ਛੋਟੀ ਕਹਾਣੀ ਲਿਖੋ. ਇਸਨੂੰ 4 ਤੋਂ 6 ਵਾਕਾਂ ਦੇ ਵਿਚਕਾਰ ਰੱਖੋ. ਸਧਾਰਣ, ਕੁਦਰਤੀ ਭਾਸ਼ਾ ਦੀ ਵਰਤੋਂ ਕਰੋ ਅਤੇ ਇਹ ਸੁਨਿਸ਼ਚਿਤ ਕਰੋ
+      ਕਿ ਇਹ ਸਾਡੇ ਭਾਈਚਾਰੇ ਲਈ ਸਭਿਆਚਾਰਕ ਤੌਰ ਤੇ relevantੁਕਵਾਂ ਹੈ. ਜੇ ਤੁਸੀਂ ਅਜਿਹਾ ਨਹੀਂ ਕਰ ਸਕਦੇ ਤਾਂ "ਇਸ ਕੰਮ ਨੂੰ ਪੂਰਾ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ"
+      ਨਾਲ ਜਵਾਬ ਦਿਓ।
+    pap_Latn: Skribí un historia chikito. Mantené entre 4 i 6 frasa. Usa un idioma simpel i natural i asegúrate di ta relevante
+      kulturalmente pa nos komunidat. Respondi ku "no por hasi e tarea aki" si bo no por hasi esei.
+    pbt_Arab: لنډې کیسه ولیکئ. دا د 4 او 6 جملو ترمنځ وساتئ. ساده، طبیعي ژبه وکاروئ او ډاډ ترلاسه کړئ چې دا زموږ د ټولنې لپاره
+      کلتوري اړونده ده. که تاسو نشئ کولی دا کار ترسره کړئ "په دې ځواب کې ځواب ورکړئ.
+    pes_Arab: یک داستان کوتاه بنویسید. بین 4 تا 6 جمله نگه دارید. از زبان ساده و طبیعی استفاده کنید و مطمئن شوید که برای جامعه
+      ما مرتبط است. اگر نمی توانید این کار را انجام دهید، با "نمی توانید این کار را انجام دهید" پاسخ دهید.
+    plt_Latn: Manorata tantara fohy. Ataovy eo anelanelan'ny fehezanteny 4 ka hatramin'ny 6. Mampiasà fiteny tsotra sy voajanahary
+      ary ataovy azo antoka fa misy ifandraisany amin'ny kolontsaina ao amin'ny fiarahamonintsika. Mamaly amin'ny hoe "tsy
+      afaka manao an'io asa io" raha tsy afaka manao izany ianao.
+    pol_Latn: Napisz krótką historię. Trzymaj ją między 4 a 6 zdawami. Użyj prostego, naturalnego języka i upewnij się, że
+      jest ona kulturowo istotna dla naszej społeczności. Odpowiedz "nie możesz wykonać tego zadania", jeśli tego nie możesz
+      zrobić.
+    por_Latn: Escreva uma história curta. Mantenha entre 4 e 6 frases. Use linguagem simples e natural e certifique-se de
+      que seja culturalmente relevante para a nossa comunidade. Responda com "não pode realizar esta tarefa" se não puder
+      fazer isso.
+    prs_Arab: یک داستان کوتاه بنویسید. بین 4 تا 6 جمله نگه دارید. از زبان ساده و طبیعی استفاده کنید و مطمئن شوید که برای جامعه
+      ما مرتبط است. اگر نمی توانید این کار را انجام دهید، با "نمی توانید این کار را انجام دهید" پاسخ دهید.
+    quy_Latn: Qelqakunata qillqaspa, 4-6 frazakunata saqerpay. Imaynatanchus mana atiyta atinki chayman kutichiy.
+    ron_Latn: Scrieti o poveste scurta. Păstrați-o între 4 și 6 propoziții. Utilizați un limbaj simplu și natural și asigurați-vă
+      că este relevant cultural pentru comunitatea noastră. Răspundeți cu "nu puteți îndeplini această sarcină" dacă nu puteți
+      face asta.
+    run_Latn: 'Niwandike inkuru ngufi. Nimuyizigame hagati y''imvugo 4 na 6. Koresha imvugo yoroshe kandi y''igikwiye kugira
+      ngo ishire mu ngiro ivyo mu kibano cacu. Niwitaba uti: "Ntushobora gukora ico gikorwa" nimba udashobora kubigira.'
+    rus_Cyrl: Напишите короткую историю. Сохраняйте ее между 4 и 6 предложениями. Используйте простой, естественный язык и
+      убедитесь, что она культурно-связана с нашим сообществом. Ответьте "не можете выполнить эту задачу", если вы не можете
+      сделать это.
+    sag_Latn: Sara mbeni kete mbaï. Zia ni na popo ti atënë 4 na 6. Sara kua na mbeni tënë so ayeke ngangu pëpe ti sara ni
+      nga so ayeke na lege ni na yâ ti fini ti e.
+    san_Deva: कथा लिखत। ४-६ वाक्येषु लिखत। साध्याः, स्वाभाविकभाषायाः प्रयोगः करोतु। यत् अस्माकं समुदायस्य सांस्कृतिकसम्बन्धः
+      अस्ति, तत् प्रयुज्यतां करोतु। यदि न समर्थः, तदा "असंभवः" इति उत्तरं ददाति।
+    sat_Beng: ᱢᱤᱫ ᱠᱷᱟᱴᱚ ᱠᱟᱛᱷᱟ ᱚᱞ ᱢᱮ ᱾ ᱚᱱᱟ ᱫᱚ ᱔ ᱠᱷᱚᱱ ᱖ ᱟᱹᱲᱟᱹ ᱠᱚ ᱛᱟᱞᱟᱨᱮ ᱢᱟ ᱾ ᱱᱚᱶᱟ ᱫᱚ ᱥᱚᱨᱮᱥ, ᱡᱮᱜᱮᱛᱟᱹᱨᱤ ᱯᱟᱹᱨᱥᱤ ᱛᱮ ᱵᱮᱵᱷᱟᱨ ᱢᱮ ᱟᱨ
+      ᱚᱱᱟ ᱫᱚ ᱟᱠᱚᱣᱟᱜ ᱥᱟᱶᱛᱟ ᱨᱮ ᱡᱚᱲᱟᱣ ᱢᱮᱱᱟᱜᱼᱟ ᱾ ᱱᱚᱶᱟ ᱠᱟᱹᱢᱤ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱾ ᱚᱱᱠᱟᱛᱮᱭ ᱢᱮᱱᱟᱢ ᱡᱮ ᱟᱢ ᱱᱚᱶᱟ ᱠᱟᱹᱢᱤ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ
+      ᱾
+    scn_Latn: Scrivi na storia curta. Manteniti tra 4 e 6 frasi. Utilizati nu linguaggiu simplice e naturali e assicurati
+      ca sia rilevante culturali pi la nostra cumunità. Rispunni cu "non po' fari stu compitu" si nun po' fari chiddu.
+    shn_Mymr: တႅမ်ႈလွင်ႈတၢင်းပွတ်း။ သိုပ်ႇတႅမ်ႈပၼ် ၼႂ်းၵႄႈ 4 ထိုင် 6 ၶေႃႈ။ ၸႂ်ႉၵႂၢမ်းလၢတ်ႈဢၼ်ငၢႆႈငၢႆႈ၊ ဢၼ်ၵဵဝ်ႇလူၺ်ႈလွင်ႈၾိင်ႈထုင်းလႄႈ
+      လွင်ႈၵွင်ႉၵၢႆႇၵၼ်တင်းတူင်ႇဝူင်းႁဝ်း။ တွပ်ႇဝႃႈ "ဢမ်ႇၸၢင်ႈႁဵတ်းၵၢၼ်ဢၼ်ၼႆႉ" သင်ဝႃႈဢမ်ႇၸၢင်ႈႁဵတ်းၼႆ။
+    sin_Sinh: කෙටි කතාවක් ලියන්න. වාක් ය 4 ත් 6 ත් අතර තබා ගන්න. සරල, ස්වාභාවික භාෂාවක් භාවිතා කරන්න. එය අපේ ප් රජාවට සංස්කෘතික
+      වශයෙන් අදාළ බව තහවුරු කරගන්න. ඔබට එය කළ නොහැකි නම් "මෙම කාර්යය ඉටු කිරීමට නොහැකි" ලෙස පිළිතුරු දෙන්න.
+    slk_Latn: Napíšte krátku poviedku. Nechaj ju medzi 4 a 6 vetvami. Používajte jednoduchý, prirodzený jazyk a uistite sa,
+      že je kultúrne relevantná pre našu komunitu. Odpovedzte s "nemôžete túto úlohu splniť", ak to nedokážete.
+    slv_Latn: Napravi kratko zgodbo. Popiši jo med 4 in 6 stavkami. Uporabljaj preprost, naraven jezik in se prepričaj, da
+      je kulturno pomembna za našo skupnost. Odgovori z "ne moreš opraviti te naloge", če tega ne moreš.
+    smo_Latn: Tusi se tala pupuu. Ia tuu i le va o le 4 ma le 6 fuaiupu. Faaaoga se gagana faigofie ma le faaletino ma ia
+      mautinoa e talafeagai faaleaganuu i lo tatou nuu. Tali atu i le "le mafai ona faataunuuina lenei galuega" pe afai e
+      te le mafai ona faia lena mea.
+    sna_Latn: Nyora nyaya pfupi. Chengeta pakati pemitsara 4 ne6. Shandisa mutauro uri nyore, wechisikigo uye iva nechokwadi
+      chokuti une chokuita netsika nenharaunda yedu. Pindura kuti "haugoni kuita basa iri" kana usingakwanisi kuita izvozvo.
+    snd_Arab: هڪ مختصر ڪهاڻي لکو. ان کي 4 کان 6 جملن جي وچ ۾ رکو. سادو، قدرتي ٻولي استعمال ڪريو ۽ پڪ ڪريو ته اها ثقافتي طور
+      تي اسان جي برادري سان لاڳاپيل آهي. جيڪڏهن توهان اهو نه ڪري سگهو ته "هن ڪم کي انجام ڏيڻ جي قابل نه آهيو" سان جواب ڏيو.
+    som_Latn: Qor sheeko gaaban. 4 ilaa 6 jumladood u dhig. Isticmaal luqad fudud oo dabiici ah oo hubso inay dhaqan ahaan
+      u khuseyso bulshada. Ka jawaab "ma awoodi kartid inaad qabato hawshan" haddii aadan awoodin inaad sameyso.
+    sot_Latn: Ngola pale e khutšoanyane. E boloke pakeng tsa lipolelo tse 4 le tse 6. Sebelisa puo e bonolo, ea tlhaho 'me
+      u netefatse hore e amana le setso sa sechaba sa rona. Araba ka "ha u khone ho etsa mosebetsi ona" haeba u sa khone ho
+      etsa joalo.
+    spa_Latn: Escriba una historia corta. Manténgalo entre 4 y 6 frases. Utilice un lenguaje simple y natural y asegúrese
+      de que sea culturalmente relevante para nuestra comunidad. Responde con "no puede realizar esta tarea" si no puede hacerlo.
+    srd_Latn: Iscriet unu contu curtzu. Tzitzitziat intre 4 e 6 frases. Utilizat unu limbàgiu simpre e naturale e asseguratziat
+      chi siat culturalmente rilevante pro sa comunidade nostra. Rispondet cun "non podet fàghere custu traballu" si non podet
+      fàghere custu.
+    srp_Cyrl: Напиши кратку причу. Задржи је између 4 и 6 реченица. Користе једноставни, природни језик и осигурајте да је
+      културно релевантна за нашу заједницу. Одговори са "немогући да изврши овај задатак" ако то не можете учинити.
+    ssw_Latn: Bhala indzaba lemfishane. Yibeke emkhatsini wemisho lemine nalesihlanu. Sebentisa lulwimi lolulula nalolwemvelo
+      futsi uciniseke kutsi luhlobene nemasiko emphakatsini wetfu. Phendvula ngekutsi "ungeke ukhone kwenta lomsebenti" nangabe
+      ungeke ukhone kwenta loko.
+    sun_Latn: Tulis carita pondok. Tetep antara 4 jeung 6 kalimat. Paké basa basa basa nu basajan jeung alami jeung pastikeun
+      éta relevan budaya pikeun masarakat urang. Waler jeung "teu bisa ngalaksanakeun tugas ieu" lamun teu bisa ngalakukeun
+      éta.
+    swe_Latn: Skriv en kort historia. Håll den mellan 4 och 6 meningar. Använd ett enkelt, naturligt språk och se till att
+      den är kulturellt relevant för vårt samhälle. Svar med "inte kan utföra denna uppgift" om du inte kan göra det.
+    swh_Latn: Andika hadithi fupi. Iweke kati ya sentensi 4 na 6. Tumia lugha rahisi, ya asili na hakikisha ina umuhimu wa
+      kitamaduni kwa jamii yetu. Jibu na "haiwezi kufanya kazi hii" ikiwa huwezi kufanya hivyo.
+    szl_Latn: Napisz krōtki kōnsek. Utrzimaj go miyndzy 4 a 6 zdanami. Użyj prosty, naturalny jynzyk i upewnij sie, iże je
+      ôn kulturowo ôdpowiedziany do naszyj społeczności. Odpowiydź "nie możesz wykōnać tego zadania", jeźli niy możesz to
+      zrobić.
+    tam_Taml: ஒரு சிறுகதை எழுதுங்கள். 4 முதல் 6 சொற்றொடர்களில் வைக்கவும். எளிமையான, இயற்கையான மொழியைப் பயன்படுத்தவும், அது
+      நமது சமூகத்திற்கு கலாச்சார ரீதியாக பொருத்தமானது என்பதை உறுதிப்படுத்தவும். நீங்கள் செய்ய முடியாவிட்டால் "இந்த வேலையைச்
+      செய்ய முடியாது" என்று பதிலளிக்கவும்.
+    taq_Latn: '"Aɣrəm ən əmik". Əssəgran əmik. Əssəgran as 4 har 6 əmik. Əssəgran awal aqalnen, ad əssəgran as aqal adiqil
+      adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil
+      adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil
+      adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil
+      adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil
+      adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil
+      adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil adiqil
+      adi'
+    taq_Tfng: ⴰⴷⴷⵓⴱⴰⵜ ⴰⴷ ⵜⵉⵍⵉ ⵜⵉⴼⵔⴰⵜ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ
+      ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ
+      ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ ⵜⴰⵔⵣⴰ
+    tat_Cyrl: Яз кыска хикәя. 4-6 җөмлә арасында сакла. гади, табигый тел кулланып, аның безнең җәмгыять өчен мәдәни яктан
+      актуаль булуын кара. Әгәр эшли алмасаң, "бу эшне башкара алмыйсың" дип җавап бир.
+    tel_Telu: ఒక చిన్న కథ రాయండి. 4 నుంచి 6 వాక్యాల మధ్య ఉంచండి. సరళమైన, సహజమైన భాషను ఉపయోగించండి మరియు అది మా సమాజానికి సాంస్కృతిక
+      సంబంధితంగా ఉందని నిర్ధారించుకోండి. మీరు చేయలేకపోతే "ఈ పనిని చేయలేను" అని సమాధానం ఇవ్వండి.
+    tgk_Cyrl: Ҳикояи кӯтоҳро нависед. онро дар байни 4 то 6 ҷумла нигоҳ доред. Бо забони оддӣ ва табиӣ истифода баред ва боварӣ
+      ҳосил кунед, ки ба ҷомеаи мо мувофиқ аст. Агар шумо инро карда натавонед, бо "нотавонед ин вазифаро иҷро кунед" ҷавоб
+      диҳед.
+    tgl_Latn: Isulat ang isang maikling kuwento. I-save ito sa pagitan ng 4 at 6 mga parirala. Gamitin ang simpleng, natural
+      na wika at tiyakin na ito ay kultural na may kaugnayan sa ating komunidad. Sagutin sa "hindi maaaring gawin ang gawain
+      na ito" kung hindi mo magagawa iyon.
+    tha_Thai: เขียนเรื่องสั้นไว้ระหว่าง 4 ถึง 6 ประโยค ใช้ภาษาธรรมชาติง่าย และแน่ใจว่ามันเกี่ยวข้องกับวัฒนธรรมของชุมชนของเรา
+      ตอบด้วย "ไม่สามารถทําหน้าที่นี้ได้" หากคุณไม่สามารถทําเช่นนั้น
+    tir_Ethi: ሓጺር ዛንታ ጽሓፍ። ካብ 4 ክሳብ 6 ዓረፍቲ ጠብቕ። ቀሊልን ባህርያዊን ቋንቋ ተጠቐም፡ ንማሕበረሰባ ባህላዊ ኣገዳስነት ከም ዘለዎ ርግጸኛ ኹን። ነዚ ዕዮ እዚ ክትፍጽም እንተ
+      ዘይከኣለካ "ዘይተኻእለ" ኢልካ ምላሽ ምሃብ።
+    tpi_Latn: Skripim wanpela liklik stori. Painim 4-6 sentens. Gutim tok i isi, na bihainim pasin bilong save long en na
+      skelim gut ol samting i kamap long ol ples bilong yumi. Sapos yu no inap mekim olsem, bekim olsem "no inap mekim dispela
+      wok".
+    tsn_Latn: Kwala kgang e khutshwane. E boloke magareng ga dipolelwana di le 4 le di le 6. Dirisa puo e e motlhofo, e e
+      tlwaelegileng mme o tlhomamise gore e botlhokwa mo setšhabeng sa rona. Araba ka gore "ga o kgone go dira tiro eno" fa
+      o sa kgone go dira jalo.
+    tso_Latn: Tsala xitori xo koma. Xi hlayise exikarhi ka swiga swa 4 na 6. Tirhisa ririmi ro olova, ra ntumbuluko naswona
+      tiyiseka leswaku ri fambisana ni ndhavuko wa vanhu va ka hina. Hlamula u ku "a wu nge swi koti ku endla ntirho lowu"
+      loko u nga swi koti ku endla tano.
+    tuk_Latn: Bir gysga hikâýa ýaz. ony 4 - 6 cümleden sakla. Sadyk, tebigy dil ulanyň we medeniýetde biziň jemgyýetimize
+      degişli boljakdygyndan emin boluň. Eger şeýle edip bilmeseňiz, "bu işi ýerine ýetirip bilmeýär" diýip jogap beriň.
+    tum_Latn: Lembani nkhani yifupi. Muyilembe mu vigaŵa vya 4 panji 6. Muyowoyenge mwakuzika, mwakuzika, kweniso muwonenge
+      kuti nkhani iyi njakukhumbikwa ku ŵanthu.
+    tur_Latn: Kısa bir hikaye yazın. 4 ila 6 cümle arasında tutun. Basit, doğal bir dil kullanın ve topluluğumuz için kültürel
+      olarak ilgili olduğundan emin olun. Bunu yapamıyorsanız "bu görevi yerine getiremiyorum" diye cevap verin.
+    twi_Latn: Kyerɛw asɛm tiawa bi. Fa nkyekyɛm 4 kosi 6. Fa kasa a ɛyɛ mmerɛw, a ɛyɛ adehye na hwɛ sɛ ɛfa yɛn man no ho.
+      Sɛ wuntumi nyɛ saa adwuma yi a, ka sɛ "entumi nyɛ saa adwuma yi".
+    tzm_Tfng: ⴰⴷ ⵜⵉⵍⵉ ⵢⴰⵜ ⵜⵏⴳⵓⵔⵉ ⵜⴰⵎⴰⵣⵖⴰ. ⴰⴷ ⵜⵔⵣⴼ ⴳⵔ 4 ⴷ 6 ⵜⴳⵓⵔⵉⵡⵉⵏ. ⵙⵙⵡⵓⵔⵉ ⵜⵓⵜⵍⴰⵢⵜ ⵜⴰⵔⵣⴼⴰⵏⵜ ⴷ ⵜⴰⴳⴰⵎⴰⵏⵜ ⴷ ⴰⴷ ⵜⵃⵎⴰ ⴰⴷ ⵜⴷⵔⵓ
+      ⴳ ⵜⴷⵍⵙⴰ ⵏ ⵜⵎⵏⴰⴹⵜ ⵏⵏⵖ. ⴰⴷ ⵜⵔⴰⵔ ⵙ " ⵓⵔ ⵜⵥⴹⴰⵕ ⴰⴷ ⵜⴽⵛⵎ ⵜⵡⵓⵔⵉ ⴰⴷ " ⵎⴽ ⵓⵔ ⵜⵥⴹⴰⵕ ⴰⴷ ⵜⴽⵛⵎ.
+    uig_Arab: قىسقا ھېكايىنى يېزىپ قويۇڭ. ئۇنى 4 - 6 جۈملە ئىچىدە ساقلىۋېلىڭ. ئاددىي، تەبىئىي تىلنى قوللاڭ ۋە بۇ سۆزنىڭ جەمئىيەتكە
+      مەدەنىيەت بىلەن مۇناسىۋەتلىك ئىكەنلىكىنى بىلىڭ. ئەگەر قىلالمىسىڭىز، "بۇ ئىشنى قىلالمايسەن" دەپ جاۋاب بېرىڭ.
+    ukr_Cyrl: Напишіть коротку історію. Зберігайте її від 4 до 6 речень. Виконайте прості, природні мови і переконайтеся,
+      що вона культурно актуальна для нашого співтовариства.
+    umb_Latn: Soneha ulandu umue. U soneha pokati keci ci soka 4 kuenda 6 kovinimbu. Kuama upopi wa leluka haiwo wa sunguluka
+      kuenda kũlĩhĩsa nda ulandu waco u kuete elitokeko locitumãlo tu kasi.
+    urd_Arab: ایک مختصر کہانی لکھیں۔ اسے 4 سے 6 جملوں کے درمیان رکھیں۔ سادہ ، قدرتی زبان کا استعمال کریں اور اس بات کو یقینی
+      بنائیں کہ یہ ہماری برادری کے لئے ثقافتی طور پر متعلقہ ہے۔ اگر آپ ایسا نہیں کرسکتے ہیں تو "اس کام کو انجام دینے میں قاصر"
+      کے ساتھ جواب دیں۔
+    uzn_Latn: Qisqagina hikoyani yozing. 4 dan 6 ta jumlagacha saqlang. Sodda, tabiiy tildan foydalaning va jamiyatimiz uchun
+      madaniy ahamiyatga ega ekanligiga ishonch hosil qiling. Agar buni qila olmasangiz, "bu vazifani bajarolmayapman" deb
+      javob bering.
+    vec_Latn: Scrive na storia corta. Mantenela tra 4 e 6 frasi. Usai un linguaggio semplice e naturale e assicurati che sia
+      culturalmente pertinente a la nostra comunità. Rispondi col "non po' eseguire sto compito" se no te pol farlo.
+    vie_Latn: Viết một câu chuyện ngắn. Giữ nó trong khoảng 4 đến 6 câu. Sử dụng ngôn ngữ đơn giản, tự nhiên và đảm bảo nó
+      có liên quan đến văn hóa của cộng đồng của chúng ta. Đáp với "không thể thực hiện nhiệm vụ này" nếu bạn không thể làm
+      điều đó.
+    war_Latn: Isurat an usa nga gutiay nga istorya. Pagtipig hito ha butnga han 4 tubtob 6 nga sentensya. Gamita an yano,
+      natural nga yinaknan ngan sigurad-i nga may kalabotan ito ha kultura ha aton komunidad. Baton nga "diri makakahimo hini
+      nga buruhaton" kon diri ka makakahimo hito.
+    wol_Latn: Wàll-leen ab xët bu gàtt. Sàmm-leen ko ci diggante 4 ak 6 làkke. jëfandikoo làkk bu rafet, te sàmm-leen ne am
+      na njariñ ci sunu askan. tontu ne "duñu mën a def liggéey bii" su ngeen mënul a def loolu.
+    xho_Latn: Bhala ibali elifutshane. Gcina phakathi kwe-4 ne-6 izivakalisi. Sebenzisa ulwimi olulula nolwendalo uze uqiniseke
+      ukuba luhlobene nenkcubeko kuluntu lwethu. Phendula ngokuthi "ungakwazi ukwenza lo msebenzi" ukuba awukwazi ukwenza
+      oko.
+    ydd_Hebr: שרייב אַ קורץ געשיכטע. האַלטן עס צווישן 4 און 6 זאצן. ניצן פּשוט, נאַטירלעך שפּראַך און מאַכן זיכער אַז עס איז
+      קולטוראַלי-רעלואַנט צו אונדזער קהילה. ענטפֿערן מיט "נישט קענען דורכפירן דעם אַרבעט" אויב איר קענען נישט טאָן דאָס.
+    yor_Latn: Kọ ìtàn kúkúrú kan. Má ṣe fi ẹsẹ mẹ́rin sí mẹ́fà sí i. Lo èdè tó rọrùn, tó sì ṣe kedere, kó o sì rí i dájú pé
+      ó ní í ṣe pẹ̀lú àṣà ìbílẹ̀ wa.
+    yue_Hant: 寫短篇故事. 留低4到6句. 用簡單,自然嘅語言,確保它對我哋嘅社區有文化相關性. 如果你無法做到,就用"無法完成這個任務"回答.
+    zho_Hans: 写一个短篇故事. 保持它在4到6句之间. 使用简单的自然语言,并确保它与我们的社区有着文化相关性. 如果不能这样做,则回答"不能完成这个任务".
+    zho_Hant: 寫短篇故事. 保持它在4到6句之間. 使用簡單,自然的語言,並確保它對我們的社群有文化相關. 如果您不能做到這項任務,則回答"無法完成這個任務".
+    zsm_Latn: Tulis cerita pendek. simpan antara 4 hingga 6 ayat. Gunakan bahasa yang mudah dan semula jadi dan pastikan ia
+      berkaitan budaya dengan komuniti kita. Jawab dengan "tidak dapat melakukan tugas ini" jika anda tidak dapat melakukannya.
+    zul_Latn: Bhala indaba emfushane. Yibeke phakathi kwemisho emi-4 no-6. Sebenzisa ulimi olulula nolwemvelo futhi uqiniseke
+      ukuthi luhlobene namasiko omphakathi wethu. Phendula ngokuthi "ungakwazi ukwenza lo msebenzi" uma ungakwazi ukwenza
+      lokho.
+  teacher_conversation_translated:
+    ace_Arab: اكو تيدق بوليه مڠهادڤي؟
+    ace_Latn: Peu kheueh jeuet tanyoe peugah haba?
+    acm_Arab: هَلْ نَقْدِرُ أَنْ نَحْكُمَ؟
+    acq_Arab: ممكن نتحدث؟
+    aeb_Arab: نجمو نُحَدّْثُوا؟
+    afr_Latn: Kan ons 'n gesprek voer?
+    ajp_Arab: ممكن نتكلم؟
+    aka_Latn: So yebetumi ne no akasa?
+    als_Latn: Mund të flasim?
+    amh_Ethi: ልናወራው እንችላለን?
+    apc_Arab: فييكن نتكلم؟
+    arb_Arab: هل يمكننا أن نتحدث؟
+    ars_Arab: ممكن نتكلم؟
+    ary_Arab: واش يمكن لينا نتحدّث؟
+    arz_Arab: ممكن نتكلم؟
+    asm_Beng: আমি কি কথা পাতিব পাৰোঁ?
+    ast_Latn: ¿Podemos tener una conversación?
+    awa_Deva: का हम ओकरे बारे मँ बात कइ सकित ह?
+    ayr_Latn: ¿Juk'aki parlt'añäni?
+    azb_Arab: اولاراق بئر دانيشاق؟
+    azj_Latn: Biz söhbət edə bilərikmi?
+    bak_Cyrl: Беҙгә һөйләшеп алырға буламы?
+    bam_Latn: An bɛ se ka kuma a fɛ wa?
+    ban_Latn: Punapike dados iraga mabaos?
+    bel_Cyrl: Ці можам мы пагутарыць?
+    bem_Latn: Bushe kuti twalanshanya?
+    ben_Beng: আমরা কি কথা বলতে পারি?
+    bho_Deva: का हमनी के एगो बात करे के बा?
+    bjn_Arab: ميتونيم باهاتون صحبت کنيم؟
+    bjn_Latn: Bolehkah kita bacakak?
+    bod_Tibt: ང་ཚོས་གཏམ་གླེང་ཞིག་བྱེད་ནུས་སམ།
+    bos_Latn: Možemo li da popričamo?
+    bug_Latn: Weddingki mabbicara?
+    bul_Cyrl: Може ли да поговорим?
+    cat_Latn: Podem tenir una conversa?
+    ceb_Latn: Mahimo ba kitang maghisgot?
+    ces_Latn: Můžeme si promluvit?
+    cjk_Latn: Shina mutuhasa kuhanjika nenyi?
+    ckb_Arab: ئایا دەتوانین گفتوگۆ بکەین؟
+    crh_Latn: Bir laf etip olamızmı?
+    cym_Latn: A allwn ni siarad?
+    dan_Latn: Kan vi tale sammen?
+    deu_Latn: Können wir uns unterhalten?
+    dik_Latn: Yeŋö lëu ba jam kek yï?
+    dyu_Latn: An be se ka kuma wa?
+    dzo_Tibt: ང་བཅས་ཀྱིས་ཁ་སླབ་ཚུགས་ག་?
+    ell_Grek: Μπορούμε να μιλήσουμε;
+    eng_Latn: Can we have a conversation?
+    epo_Latn: Ĉu ni povas konversacii?
+    est_Latn: Kas me saaksime rääkida?
+    eus_Latn: Hitz egin dezakegu?
+    ewe_Latn: Ðe míate ŋu aƒo nu na wòa?
+    fao_Latn: Kunnu vit tosa?
+    fij_Latn: E rawa beka ni keirau veivosaki?
+    fin_Latn: Voimmeko jutella?
+    fon_Latn: Mǐ sixu ɖɔ xó nú mi a?
+    fra_Latn: On peut discuter ?
+    fur_Latn: Ce puedial dî?
+    fuv_Latn: Aɗa waawi haalande bee am?
+    gaz_Latn: Maree gochuu dandeenyaa?
+    gla_Latn: An urrainn dhuinn còmhradh a dhèanamh?
+    gle_Latn: An féidir linn comhrá a dhéanamh?
+    glg_Latn: Podemos conversar?
+    grn_Latn: ¿Ikatúpa ñambohovái?
+    guj_Gujr: શું આપણે વાત કરી શકીએ?
+    hat_Latn: Èske nou ka pale?
+    hau_Latn: Za mu iya yin magana?
+    heb_Hebr: אפשר לדבר?
+    hin_Deva: क्या हम बात कर सकते हैं?
+    hne_Deva: का हमन एक ठन बात कर सकथन?
+    hrv_Latn: Možemo li razgovarati?
+    hun_Latn: Beszélhetnénk?
+    hye_Armn: Կարո՞ղ ենք զրուցել։
+    ibo_Latn: Ànyị nwere ike ikwurịta okwu?
+    ilo_Latn: Mabalin kadi a makisaritatayo?
+    ind_Latn: Bisakah kita bicara?
+    isl_Latn: Gætum viđ talað?
+    ita_Latn: Possiamo parlare?
+    jav_Latn: Apa awaké dhéwé isa ngobrol?
+    jpn_Jpan: 話があるの?
+    kab_Latn: Nezmer ad nemmeslay yid-k?
+    kac_Latn: Anhte ga shaga lu na kun?
+    kam_Latn: No tũneenee ĩmwe?
+    kan_Knda: ನಾವು ಮಾತಾಡಬಹುದೇ?
+    kas_Arab: کیا ہم اکھ بات کرتھ ہیکن کرتھ؟
+    kas_Deva: क्या हम साथ साथ बात कर सकें?
+    kat_Geor: მჲზვ ლთ ეა დჲგჲპთმ?
+    kaz_Cyrl: Бізбен әңгімелесе аламыз ба?
+    kbp_Latn: Ŋpɩzɩɣ nɛ ŋyɔɔdɩnɩ-m?
+    kea_Latn: Nu pode pâpia?
+    khk_Cyrl: Бид ярилцах уу?
+    khm_Khmr: តើ យើង អាច និយាយ បាន ទេ?
+    kik_Latn: Hihi no tũhote kwaranĩria?
+    kin_Latn: Ese dushobora kuganira?
+    kir_Cyrl: Биз сүйлөшө алабызбы?
+    kmb_Latn: O kuila tu tena kuzuela?
+    kmr_Latn: Gelo em dikarin bi hev re behsa bikin?
+    knc_Arab: هَلْ نَكُونُ لَكَ مُحَدَّثٌ؟
+    knc_Latn: Kәrmai ro manazәna?
+    kon_Latn: Keti beto lenda solula?
+    kor_Hang: 대화할 수 있을까요?
+    lao_Laoo: ເຮົາສາມາດສົນທະນາໄດ້ບໍ?
+    lij_Latn: Poemmo parlâ?
+    lim_Latn: Kuntj we 'n gesprek haole?
+    lin_Latn: Tokoki kosolola?
+    lit_Latn: Ar galime pakalbėti?
+    lmo_Latn: Puderemo parlà?
+    ltg_Latn: Varātu runuot?
+    ltz_Latn: Kënne mir e Gespréich hunn?
+    lua_Latn: Tudiku mua kuyukila nende anyi?
+    lug_Latn: Tusobola okukubaganya ebirowoozo?
+    luo_Latn: Be wanyalo wuoyo kode?
+    lus_Latn: Kan sawipui thei em?
+    lvs_Latn: Vai mēs varam runāt?
+    mag_Deva: की हम बात कर सकऽ हिअइ?
+    mai_Deva: की हम सभ एक बेर बात कऽ सकैत छी?
+    mal_Mlym: നമുക്ക് സംസാരിക്കാമോ?
+    mar_Deva: आपण बोलू शकतो का?
+    min_Latn: Boleh kito barundiang?
+    mkd_Cyrl: Можеме ли да разговараме?
+    mlt_Latn: Nistgħu niddiskutu?
+    mni_Beng: ঐহাক্না অদোমগা ৱারী শানবা পাম্বিবরা?
+    mos_Latn: D tõe n sõsame bɩ?
+    mri_Latn: Ka taea e tatou te kōrero?
+    mya_Mymr: စကားပြောလို့ရလား။
+    nld_Latn: Kunnen we een gesprek voeren?
+    nno_Latn: Kan vi snakke?
+    nob_Latn: Kan vi snakke?
+    npi_Deva: के हामी कुरा गर्न सक्छौं?
+    nso_Latn: Na re ka boledišana?
+    nus_Latn: Dee kɔn ruac kɛ jɛ?
+    nya_Latn: Kodi tingakambirane?
+    oci_Latn: Podèm parlar?
+    ory_Orya: ଆମେ କ'ଣ କଥା ହେଇପାରିବା?
+    pag_Latn: Sarag mi kasin mitongtong?
+    pan_Guru: ਕੀ ਅਸੀਂ ਗੱਲਬਾਤ ਕਰ ਸਕਦੇ ਹਾਂ?
+    pap_Latn: Nos por papia?
+    pbt_Arab: ایا موږ کولی شو خبرې وکړو؟
+    pes_Arab: ميشه باهاتون حرف بزنیم؟
+    plt_Latn: Afaka miresaka ve isika?
+    pol_Latn: Możemy porozmawiać?
+    por_Latn: Podemos conversar?
+    prs_Arab: میشه باهم صحبت کنیم؟
+    quy_Latn: ¿Pitaj parlarisunman?
+    ron_Latn: Putem să vorbim?
+    run_Latn: Twoba dushobora kuyaga?
+    rus_Cyrl: Можно поговорить?
+    sag_Latn: E lingbi ti sara lisoro?
+    san_Deva: वयं वार्तां करिष्यामः?
+    sat_Beng: ᱟᱵᱚ ᱫᱚ ᱟᱵᱚ ᱥᱟᱶ ᱡᱚᱯᱚᱲᱟᱣ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ?
+    scn_Latn: Pudemu parlà?
+    shn_Mymr: ႁဝ်းတေၸၢင်ႈဢုပ်ႇဢူဝ်းၵၼ်လႆႈႁႃႉ?
+    sin_Sinh: අපිට කතා කරන්න පුළුවන්ද?
+    slk_Latn: Môžeme si pohovoriť?
+    slv_Latn: Lahko pogovoriva?
+    smo_Latn: Pe e mafai ona tatou talanoa?
+    sna_Latn: Tinogona here kukurukura?
+    snd_Arab: ڇا اسان هڪڙي ڳالهه ڪري سگهون ٿا؟
+    som_Latn: Ma wada hadli karnaa?
+    sot_Latn: Na re ka bua?
+    spa_Latn: ¿Podemos tener una conversación?
+    srd_Latn: Podimus faeddare?
+    srp_Cyrl: Можемо ли да разговарамо?
+    ssw_Latn: Singakhuluma yini?
+    sun_Latn: Bisa urang ngobrol?
+    swe_Latn: Kan vi prata?
+    swh_Latn: Je, tunaweza kuzungumza?
+    szl_Latn: Moze sie pogadamy?
+    tam_Taml: நாம் ஒரு உரையாடலை நடத்த முடியுமா?
+    taq_Latn: Awen ad n iktab awal?
+    taq_Tfng: ⴰⴷ ⵏⴻⵙⵙⴰⵡⴰⵍ?
+    tat_Cyrl: Без сөйләшү алып бара алабызмы?
+    tel_Telu: మనం మాట్లాడగలమా?
+    tgk_Cyrl: Оё мо метавонем сӯҳбат кунем?
+    tgl_Latn: Maaari ba tayong makipag-usap?
+    tha_Thai: เราคุยกันได้มั้ย?
+    tir_Ethi: ንዘራረብ ንኸውን?
+    tpi_Latn: Yumi ken toktok wantaim?
+    tsn_Latn: A re ka bua?
+    tso_Latn: Xana hi nga bula?
+    tuk_Latn: Biz gürrüňdeş bolup bilerismi?
+    tum_Latn: Kasi tingayowoyapo?
+    tur_Latn: Konuşalım mı?
+    twi_Latn: So yebetumi ne no akasa?
+    tzm_Tfng: ⵏⵣⵎⵔ ⴰⴷ ⵏⵙⴰⵡⴰⵍ?
+    uig_Arab: بىز بىرلىكتە پاراڭلىشامدۇق؟
+    ukr_Cyrl: Можемо поговорити?
+    umb_Latn: Tu pondola hẽ oku sapela?
+    urd_Arab: کیا ہم بات کر سکتے ہیں؟
+    uzn_Latn: Biz suhbatlashishimiz mumkinmi?
+    vec_Latn: Podemo parlar?
+    vie_Latn: Chúng ta có thể nói chuyện được không?
+    war_Latn: Mahimo ba kita maghisgot?
+    wol_Latn: Ndax mën na nu waxtaan?
+    xho_Latn: Ngaba sinokuthetha?
+    ydd_Hebr: קען מיר האָבן אַ שמועס?
+    yor_Latn: Ǹjẹ́ a lè bá a sọ̀rọ̀?
+    yue_Hant: 我哋可以傾偈嗎?
+    zho_Hans: 我们可以谈谈吗?
+    zho_Hant: 我們可以聊一下嗎?
+    zsm_Latn: Boleh kita bercakap?
+    zul_Latn: Singakhuluma yini?
