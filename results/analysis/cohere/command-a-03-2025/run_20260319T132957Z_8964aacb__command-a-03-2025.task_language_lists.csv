@@ -1,0 +1,6 @@
+provider,model_slug,run_id,task_id,base_task_id,is_base_rollup,performed_languages,refused_languages,performed_language_count,refused_language_count
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,False,,,0,0
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,False,,,0,0
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,False,,,0,0
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,True,,,0,0
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,True,,,0,0

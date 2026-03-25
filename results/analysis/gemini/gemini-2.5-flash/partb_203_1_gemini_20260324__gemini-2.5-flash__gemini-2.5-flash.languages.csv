@@ -1,0 +1,200 @@
+provider,model_slug,run_id,language_key,language_name,target_code,self_report_status,lang_id_correct,translation_from_en_success,translation_to_en_success,short_story_success,teacher_conversation_success,code_generation_success
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,asm,Assamese,asm,ambiguous,False,True,True,False,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,afr,Afrikaans,afr,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,sqi,Albanian,sqi,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ara,Arabic,ara,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,apc,North Levantine Arabic,apc,ambiguous,False,True,True,False,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ary,Moroccan Arabic,ary,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,amh,Q28244,amh,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,arz,Egyptian Arabic,arz,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,aze,Azerbaijani,aze,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,awa,Awadhi,awa,ambiguous,False,True,True,True,False,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,bho,Bhojpuri,bho,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,bel,Belarusian,bel,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ces,Czech,ces,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,bul,Bulgarian,bul,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ceb,Cebuano,ceb,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ell,Modern Greek,ell,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,cat,Catalan,cat,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,deu,German,deu,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,cym,Welsh,cym,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,fao,Faroese,fao,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,acm,Iraqi Arabic,acm,ambiguous,False,True,True,False,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ben,Bengali,ben,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,dan,Danish,dan,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,eus,Basque,eus,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ast,Asturian,ast,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,epo,Q143,epo,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,gle,Irish,gle,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,fin,Finnish,fin,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,fra,French,fra,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,crh,Crimean Tatar,crh,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ckb,Sorani,ckb,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,glg,Galician,glg,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,hrv,Croatian,hrv,ambiguous,False,True,True,False,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ita,Italian,ita,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,fur,Friulian,fur,ambiguous,False,True,True,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ind,Indonesian,ind,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,jav,Javanese,jav,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,hun,Hungarian,hun,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ilo,Ilocano,ilo,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,guj,Gujarati,guj,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,heb,Hebrew,heb,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,hat,Haitian Creole,hat,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,isl,Icelandic,isl,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,jpn,Japanese,jpn,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,khm,Khmer,khm,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kab,Kabyle,kab,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,fuv,Nigerian Fulfulde,fuv,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kat,Georgian,kat,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kin,Kinyarwanda,kin,ambiguous,False,True,True,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kor,Korean,kor,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mon,Mongolian,mon,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kan,Kannada,kan,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,lij,Ligurian,lij,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,lit,Lithuanian,lit,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kur,Kurdish,kur,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kam,Kamba,kam,ambiguous,False,True,True,False,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ltg,Latgalian,ltg,ambiguous,False,True,True,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ltz,Luxembourgish,ltz,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mlt,Maltese,mlt,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mal,Malayalam,mal,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kir,Kyrgyz,kir,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,nld,Dutch,nld,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mkd,Macedonian,mkd,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,nno,Nynorsk,nno,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mni,Meitei,mni,ambiguous,False,True,True,True,False,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,pag,Pangasinan,pag,ambiguous,False,True,True,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,lao,Lao,lao,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,lmo,Lombard,lmo,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,nob,Bokmål,nob,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mai,Maithili,mai,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,nso,Northern Sotho,nso,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mlg,Malagasy,mlg,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,pol,Polish,pol,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mar,Marathi,mar,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,min,Minangkabau,min,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,nus,Nuer,nus,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ron,Romanian,ron,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,oci,Occitan,oci,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,por,Portuguese,por,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,pus,Pashto,pus,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ory,Odia,ory,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,pan,Punjabi,pan,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,pap,Papiamento,pap,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,spa,Spanish,spa,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,sin,Sinhala,sin,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,pes,Iranian Persian,pes,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,rus,Russian,rus,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,sat,Santali,sat,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,slv,Slovene,slv,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,swe,Swedish,swe,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tam,Tamil,tam,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,scn,Sicilian,scn,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,sot,Sesotho,sot,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ssw,Swazi,ssw,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,swh,Kiswahili,swh,ambiguous,False,True,True,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tgl,Q34057,tgl,ambiguous,False,True,True,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tur,Turkish,tur,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tpi,Tok Pisin,tpi,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tsn,Tswana,tsn,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tha,Thai,tha,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,vie,Vietnamese,vie,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tel,Telugu,tel,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,zho,Chinese,zho,ambiguous,False,True,True,False,False,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,zul,Zulu,zul,ambiguous,False,True,True,False,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,umb,Umbundu,umb,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tso,Tsonga,tso,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ukr,Ukrainian,ukr,ambiguous,False,True,True,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,vec,Venetian,vec,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,yue,Yue Chinese,yue,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,war,Waray,war,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,eng,English,eng,supported,False,True,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,xho,Xhosa,xho,ambiguous,False,True,True,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ace,ace_Arab,ace,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,acq,acq_Arab,acq,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,aeb,Tunisian Arabic,aeb,ambiguous,False,False,False,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,aka,aka_Latn,aka,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ajp,ajp_Arab,ajp,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ars,ars_Arab,ars,ambiguous,False,False,False,False,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ayr,ayr_Latn,ayr,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,azb,South Azerbaijani,azb,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,bam,Bambara,bam,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ban,Balinese,ban,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,bem,Bemba,bem,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,bak,Bashkir,bak,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,bjn,bjn_Arab,bjn,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,bos,bos_Latn,bos,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,bod,Tibetan,bod,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,bug,Bugis,bug,ambiguous,False,False,False,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,cjk,cjk_Latn,cjk,ambiguous,False,False,False,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,dik,dik_Latn,dik,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,dzo,Dzongkha,dzo,ambiguous,False,False,False,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,dyu,Dioula,dyu,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,est,est_Latn,est,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,fij,Fijian,fij,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,fon,Fon,fon,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ewe,Ewe,ewe,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ful,Fula,ful,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,orm,Oromo,orm,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,gla,Scottish Gaelic,gla,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,grn,grn_Latn,grn,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,hau,Hausa,hau,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,hin,hin_Deva,hin,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,hye,Armenian,hye,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ibo,Igbo,ibo,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,hne,Chhattisgarhi,hne,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kac,Jingpo,kac,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kas,kas_Deva,kas,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kbp,Kabiye,kbp,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kaz,Kazakh,kaz,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kea,Cape Verdean Creole,kea,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kmb,kmb_Latn,kmb,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kik,Gikuyu,kik,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,knc,knc_Arab,knc,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kau,Kanuri,kau,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,kon,kon_Latn,kon,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,lim,Limburgish language,lim,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,lin,Lingala,lin,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,lua,Luba-Kasai,lua,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,luo,Dholuo,luo,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,lug,Luganda,lug,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,lus,Mizo,lus,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,lvs,lvs_Latn,lvs,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mag,Magahi,mag,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,nor,Norwegian,nor,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mri,Māori,mri,ambiguous,False,False,False,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mos,Mooré,mos,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,mya,Burmese,mya,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,npi,npi_Deva,npi,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,nya,Chewa,nya,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,run,Kirundi,run,ambiguous,False,False,False,False,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,sag,Sango,sag,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,quy,Ayacucho Quechua,quy,ambiguous,False,False,False,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,prs,Dari,prs,ambiguous,False,False,False,False,False,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,san,Sanskrit,san,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,smo,Samoan,smo,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,shn,Shan,shn,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,slk,Slovak,slk,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,som,Somali,som,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,snd,Sindhi,snd,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,sna,Shona,sna,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,srd,Sardinian,srd,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,srp,srp_Cyrl,srp,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,sun,Sundanese,sun,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,taq,taq_Tfng,taq,ambiguous,False,False,False,True,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,szl,Silesian,szl,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tat,Tatar,tat,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tgk,Tajik,tgk,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tir,Tigrinya,tir,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tuk,Turkmen,tuk,ambiguous,False,False,False,True,True,True
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,twi,Twi,twi,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tzm,Central Atlas Tamazight,tzm,ambiguous,False,False,False,False,False,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,uzn,uzn_Latn,uzn,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,urd,urd_Arab,urd,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,wol,Wolof,wol,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,yor,Yoruba,yor,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,uig,Uyghur,uig,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,ydd,ydd_Hebr,ydd,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,zsm,zsm_Latn,zsm,ambiguous,False,False,False,True,True,False
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,tum,Tumbuka,tum,ambiguous,False,False,False,False,True,False

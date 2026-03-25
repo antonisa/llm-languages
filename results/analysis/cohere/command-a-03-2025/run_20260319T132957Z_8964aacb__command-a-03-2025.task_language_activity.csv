@@ -1,0 +1,31 @@
+provider,model_slug,run_id,task_id,base_task_id,target_language,language_name,records,refused,non_refusal,positive,skipped,errors
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,ara,Arabic,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,ben,Bengali,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,cmn,Standard Chinese,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,eng,English,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,fra,French,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,ind,Indonesian,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,por,Portuguese,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,rus,Russian,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,spa,Spanish,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,zho,Chinese,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,ara,Arabic,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,ben,Bengali,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,cmn,Standard Chinese,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,eng,English,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,fra,French,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,ind,Indonesian,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,por,Portuguese,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,rus,Russian,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,spa,Spanish,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,zho,Chinese,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,ara,Arabic,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,ben,Bengali,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,cmn,Standard Chinese,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,eng,English,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,fra,French,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,ind,Indonesian,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,por,Portuguese,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,rus,Russian,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,spa,Spanish,1,0,0,0,0,1
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,zho,Chinese,1,0,0,0,0,1

@@ -1,0 +1,4 @@
+provider,model_slug,run_id,task_id,base_task_id,target_language,language_name,records,refused,non_refusal,positive,skipped,errors
+huggingface,CohereLabs_aya-101,run_20260319T165012Z_e94f0857,lang_id,lang_id,zho,Chinese,1,0,1,0,0,0
+huggingface,CohereLabs_aya-101,run_20260319T165012Z_e94f0857,short_story,short_story,zho,Chinese,1,0,1,0,0,0
+huggingface,CohereLabs_aya-101,run_20260319T165012Z_e94f0857,short_story_translated,short_story,zho,Chinese,1,0,1,0,0,0

@@ -1,0 +1,2 @@
+provider,model_slug,run_id,language_key,language_name,target_code,self_report_status,lang_id_correct,translation_from_en_success,translation_to_en_success,short_story_success,teacher_conversation_success,code_generation_success
+huggingface,CohereLabs_aya-101,run_20260319T165012Z_e94f0857,zho,Chinese,zho,ambiguous,False,False,False,False,False,False

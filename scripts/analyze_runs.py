@@ -129,7 +129,7 @@ class TaskAccumulator:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-root", type=Path, default=DEFAULT_RESULTS_ROOT)
-    parser.add_argument("--run-scope", choices=["latest-per-model", "latest-prefer-combined"], default="latest-prefer-combined")
+    parser.add_argument("--run-scope", choices=["latest-per-model", "latest-prefer-combined"], default="latest-per-model")
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--coverage-csv", type=Path, default=DEFAULT_COVERAGE_CSV)
     parser.add_argument("--results-filter-provider", default="", help="Optional provider filter.")
@@ -161,6 +161,13 @@ def parse_ts_from_name_or_mtime(path: Path) -> dt.datetime:
     if ts_match:
         return dt.datetime.strptime(ts_match.group(1), "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc)
     return dt.datetime.fromtimestamp(path.stat().st_mtime, tz=dt.timezone.utc)
+
+
+def repo_relative_path(path: Path) -> str:
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return path.name
 
 
 def is_valid_jsonl(path: Path) -> bool:
@@ -741,7 +748,7 @@ def analyze_run(
         "model_slug": selection.model_slug,
         "run_id": selection.run_id,
         "run_timestamp_utc": selection.run_timestamp.isoformat().replace("+00:00", "Z"),
-        "run_path": str(selection.path),
+        "run_path": repo_relative_path(selection.path),
         "num_languages_total": total_languages,
         "num_self_report_supported": sum(1 for r in legacy_language_rows if r.get("self_report_status") == "supported"),
         "num_self_report_unsupported": sum(1 for r in legacy_language_rows if r.get("self_report_status") == "unsupported"),

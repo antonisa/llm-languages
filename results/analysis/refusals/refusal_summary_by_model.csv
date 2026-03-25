@@ -1,4 +1,4 @@
 provider,model_slug,run_id,total_refusals,explicit_template_refusals,unique_refused_languages_all,unique_refused_languages_explicit
-anthropic,claude-haiku-4-5,run_20260312T190404Z_36ccd58f,582,518,407,404
-gemini,gemini-2.5-flash,run_20260312T174526Z_2e889166,154,148,143,142
-openai,gpt-4.1-mini,run_20260312T174001Z_5140ace3,238,238,223,223
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,28,24,22,21
+gemini,gemini-2.5-flash,partb_203_1_gemini_20260324__gemini-2.5-flash,3,3,2,2
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,11,11,10,10

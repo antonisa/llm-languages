@@ -1,0 +1,6 @@
+provider,model_slug,run_id,task_id,base_task_id,is_base_rollup,total_records,skipped_records,error_records,evaluated_records,refusal_records,non_refusal_records,positive_records,positive_rate_evaluated,performed_language_count,refused_language_count,lang_id_correct,lang_id_denom,lang_id_accuracy,lid_match_records,lid_match_denom,lid_match_rate,self_report_yes,self_report_no,self_report_ambiguous,python_like_count,python_like_denom,python_like_rate,translation_ref_count,translation_chrf_sentence_mean,translation_chrf_corpus
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,False,10,0,10,0,0,0,0,0.0,0,0,0,0,0.0,0,0,0.0,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,False,10,0,10,0,0,0,0,0.0,0,0,0,0,0.0,0,0,0.0,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story_translated,short_story,False,10,0,10,0,0,0,0,0.0,0,0,0,0,0.0,0,0,0.0,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,lang_id,lang_id,True,10,0,10,0,0,0,0,0.0,0,0,0,0,0.0,0,0,0.0,0,0,0,0,0,0.0,0,0.0,0.0
+cohere,command-a-03-2025,run_20260319T132957Z_8964aacb,short_story,short_story,True,20,0,20,0,0,0,0,0.0,0,0,0,0,0.0,0,0,0.0,0,0,0,0,0,0.0,0,0.0,0.0

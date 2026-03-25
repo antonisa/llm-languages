@@ -21,6 +21,10 @@ There are two complementary pipelines in this repo:
 - Runs all base English templates for every language.
 - Adds translated variants (task id suffix `_translated`) when a matching translated template exists for that language.
 - Samples clean data with deterministic RNG (`--seed`, default `42`) and reuses the same sampled text for English and translated variants of the same task/language pair.
+- Also supports `--language-mode translated_inventory`, which builds the explicit `203/1` setup:
+  - translated-template tasks: `202` translated prompt languages + `English`
+  - English-only tasks: one English row only
+- Supports resumable shard files with `--run-id`, `--shard-count`, `--shard-index`, and `--resume`.
 - Keeps `--probe-spec` as a compatibility CLI flag, but execution is template-driven.
 
 Current base tasks in `prompts/templates.yaml`:
@@ -187,6 +191,41 @@ python3 scripts/run_probe.py --top-n 100 --tasks lang_id,short_story,code_genera
 
 `--tasks` accepts comma-separated base task IDs from `prompts/templates.yaml` (non-`_translated` keys).
 When selected tasks have translated groups, translated variants are still added automatically.
+
+Run the explicit `203/1` translated-inventory setup:
+
+```bash
+python3 scripts/run_probe.py \
+  --provider openai \
+  --model gpt-4.1-mini \
+  --language-mode translated_inventory \
+  --tasks translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,lang_id,language_self_report \
+  --run-id partb_203_1_openai \
+  --max-concurrency 16
+```
+
+Shard and resume a long run:
+
+```bash
+python3 scripts/run_probe.py \
+  --provider gemini \
+  --model gemini-2.5-flash \
+  --language-mode translated_inventory \
+  --tasks translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,lang_id,language_self_report \
+  --run-id partb_203_1_gemini \
+  --shard-count 8 \
+  --shard-index 0 \
+  --resume \
+  --max-concurrency 16
+```
+
+Notes on `translated_inventory` mode:
+
+- `translation_to_en`, `translation_from_en`, `short_story`, `teacher_conversation`, and `code_generation` get:
+  - one English baseline row each
+  - plus one row for every translated template in `prompts/templates.yaml`
+- `lang_id` and `language_self_report` remain English-only.
+- Some translated inventory languages do not have matching clean parallel/code data. Those rows are still materialized and recorded as `skipped`, so reruns do not repeat work and coverage gaps stay explicit.
 
 Run specific providers/models:
 

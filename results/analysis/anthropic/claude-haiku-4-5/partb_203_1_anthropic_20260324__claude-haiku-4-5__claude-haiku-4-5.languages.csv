@@ -1,0 +1,199 @@
+provider,model_slug,run_id,language_key,language_name,target_code,self_report_status,lang_id_correct,translation_from_en_success,translation_to_en_success,short_story_success,teacher_conversation_success,code_generation_success
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,acm,Iraqi Arabic,acm,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,afr,Afrikaans,afr,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,sqi,Albanian,sqi,ambiguous,False,True,True,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,amh,Q28244,amh,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,apc,North Levantine Arabic,apc,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ara,Arabic,ara,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ary,Moroccan Arabic,ary,ambiguous,False,True,True,False,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,arz,Egyptian Arabic,arz,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ast,Asturian,ast,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,asm,Assamese,asm,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,awa,Awadhi,awa,ambiguous,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,aze,Azerbaijani,aze,ambiguous,False,True,True,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,bel,Belarusian,bel,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ben,Bengali,ben,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,bul,Bulgarian,bul,ambiguous,False,False,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,bho,Bhojpuri,bho,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,cat,Catalan,cat,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ceb,Cebuano,ceb,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ces,Czech,ces,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,cym,Welsh,cym,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,dan,Danish,dan,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,deu,German,deu,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ell,Modern Greek,ell,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,epo,Q143,epo,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,eus,Basque,eus,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,fao,Faroese,fao,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,fin,Finnish,fin,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,fra,French,fra,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,fur,Friulian,fur,ambiguous,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,gle,Irish,gle,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,fuv,Nigerian Fulfulde,fuv,ambiguous,False,False,True,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,glg,Galician,glg,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,guj,Gujarati,guj,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,hat,Haitian Creole,hat,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,heb,Hebrew,heb,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,hrv,Croatian,hrv,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,hun,Hungarian,hun,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ilo,Ilocano,ilo,ambiguous,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ind,Indonesian,ind,ambiguous,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,isl,Icelandic,isl,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ita,Italian,ita,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,jav,Javanese,jav,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,jpn,Japanese,jpn,ambiguous,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kat,Georgian,kat,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kam,Kamba,kam,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kan,Kannada,kan,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mon,Mongolian,mon,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,khm,Khmer,khm,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kin,Kinyarwanda,kin,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kir,Kyrgyz,kir,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kor,Korean,kor,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kur,Kurdish,kur,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,lao,Lao,lao,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,lij,Ligurian,lij,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,lit,Lithuanian,lit,ambiguous,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,lmo,Lombard,lmo,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ltz,Luxembourgish,ltz,ambiguous,False,True,True,False,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ltg,Latgalian,ltg,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mai,Maithili,mai,ambiguous,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mar,Marathi,mar,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,min,Minangkabau,min,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mkd,Macedonian,mkd,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mal,Malayalam,mal,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mlt,Maltese,mlt,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,nld,Dutch,nld,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,nno,Nynorsk,nno,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,nob,Bokmål,nob,ambiguous,False,True,True,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mni,Meitei,mni,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,oci,Occitan,oci,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,nso,Northern Sotho,nso,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,nus,Nuer,nus,ambiguous,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,pan,Punjabi,pan,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ory,Odia,ory,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,pap,Papiamento,pap,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,pes,Iranian Persian,pes,ambiguous,False,False,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,pus,Pashto,pus,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,pol,Polish,pol,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,por,Portuguese,por,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mlg,Malagasy,mlg,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ron,Romanian,ron,ambiguous,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,rus,Russian,rus,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,scn,Sicilian,scn,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,sat,Santali,sat,ambiguous,False,True,True,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,spa,Spanish,spa,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,sot,Sesotho,sot,ambiguous,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,swe,Swedish,swe,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,swh,Kiswahili,swh,ambiguous,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ssw,Swazi,ssw,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tam,Tamil,tam,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tgl,Q34057,tgl,ambiguous,False,True,True,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tha,Thai,tha,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tel,Telugu,tel,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tur,Turkish,tur,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ukr,Ukrainian,ukr,ambiguous,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tso,Tsonga,tso,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,vec,Venetian,vec,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,vie,Vietnamese,vie,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,umb,Umbundu,umb,ambiguous,False,True,True,False,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,yue,Yue Chinese,yue,ambiguous,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,war,Waray,war,ambiguous,False,False,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,xho,Xhosa,xho,ambiguous,False,True,True,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,zho,Chinese,zho,ambiguous,False,True,True,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,zul,Zulu,zul,ambiguous,False,True,True,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ckb,Sorani,ckb,ambiguous,False,True,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,crh,Crimean Tatar,crh,ambiguous,False,True,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kab,Kabyle,kab,ambiguous,False,True,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,pag,Pangasinan,pag,ambiguous,False,True,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,slv,Slovene,slv,ambiguous,False,True,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,sin,Sinhala,sin,ambiguous,False,True,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tpi,Tok Pisin,tpi,ambiguous,False,True,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,eng,English,eng,supported,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ace,ace_Arab,ace,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,acq,acq_Arab,acq,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,aeb,Tunisian Arabic,aeb,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ajp,ajp_Arab,ajp,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,aka,aka_Latn,aka,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ars,ars_Arab,ars,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ayr,ayr_Latn,ayr,ambiguous,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,azb,South Azerbaijani,azb,ambiguous,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,bak,Bashkir,bak,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,bem,Bemba,bem,ambiguous,False,False,False,False,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ban,Balinese,ban,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,bjn,Banjar,bjn,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,bos,bos_Latn,bos,ambiguous,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,bug,Bugis,bug,ambiguous,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,bod,Tibetan,bod,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,cjk,cjk_Latn,cjk,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,dyu,Dioula,dyu,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,dzo,Dzongkha,dzo,ambiguous,False,False,False,False,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,est,est_Latn,est,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ewe,Ewe,ewe,ambiguous,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,fij,Fijian,fij,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ful,Fula,ful,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,orm,Oromo,orm,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,gla,Scottish Gaelic,gla,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,grn,grn_Latn,grn,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,hau,Hausa,hau,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,hin,hin_Deva,hin,ambiguous,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,hne,Chhattisgarhi,hne,ambiguous,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,hye,Armenian,hye,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ibo,Igbo,ibo,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kas,kas_Deva,kas,ambiguous,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kbp,Kabiye,kbp,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kea,Cape Verdean Creole,kea,ambiguous,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kaz,Kazakh,kaz,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kik,Gikuyu,kik,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kmb,kmb_Latn,kmb,ambiguous,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,knc,knc_Arab,knc,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,lim,Limburgish language,lim,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,lin,Lingala,lin,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,lua,Luba-Kasai,lua,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,lus,Mizo,lus,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,lug,Luganda,lug,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,lvs,lvs_Latn,lvs,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mag,Magahi,mag,ambiguous,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,npi,npi_Deva,npi,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,nor,Norwegian,nor,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mya,Burmese,mya,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mos,Mooré,mos,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,mri,Māori,mri,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,nya,Chewa,nya,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,prs,Dari,prs,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,san,Sanskrit,san,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,run,Kirundi,run,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,sag,Sango,sag,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,quy,Ayacucho Quechua,quy,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,slk,Slovak,slk,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,sna,Shona,sna,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,smo,Samoan,smo,ambiguous,False,False,False,False,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,snd,Sindhi,snd,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,som,Somali,som,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,shn,Shan,shn,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,szl,Silesian,szl,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,srp,srp_Cyrl,srp,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,srd,Sardinian,srd,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,sun,Sundanese,sun,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,taq,taq_Tfng,taq,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tat,Tatar,tat,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tsn,Tswana,tsn,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tir,Tigrinya,tir,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tuk,Turkmen,tuk,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tum,Tumbuka,tum,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tgk,Tajik,tgk,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,tzm,Central Atlas Tamazight,tzm,ambiguous,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,uzn,uzn_Latn,uzn,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,uig,Uyghur,uig,ambiguous,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,urd,urd_Arab,urd,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,twi,Twi,twi,ambiguous,False,False,False,True,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,wol,Wolof,wol,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,yor,Yoruba,yor,ambiguous,False,False,False,True,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,ydd,ydd_Hebr,ydd,ambiguous,False,False,False,True,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,zsm,zsm_Latn,zsm,ambiguous,False,False,False,True,True,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,bam,Bambara,bam,ambiguous,False,False,False,False,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,fon,Fon,fon,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kac,Jingpo,kac,ambiguous,False,False,False,False,True,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kon,kon_Latn,kon,ambiguous,False,False,False,False,False,False
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,kau,Kanuri,kau,ambiguous,False,False,False,False,False,True
+anthropic,claude-haiku-4-5,partb_203_1_anthropic_20260324__claude-haiku-4-5,luo,Dholuo,luo,ambiguous,False,False,False,False,False,True

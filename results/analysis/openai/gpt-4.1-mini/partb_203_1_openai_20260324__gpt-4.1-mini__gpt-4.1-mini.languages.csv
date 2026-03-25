@@ -1,0 +1,200 @@
+provider,model_slug,run_id,language_key,language_name,target_code,self_report_status,lang_id_correct,translation_from_en_success,translation_to_en_success,short_story_success,teacher_conversation_success,code_generation_success
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,asm,Assamese,asm,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,bho,Bhojpuri,bho,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,amh,Q28244,amh,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ara,Arabic,ara,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,sqi,Albanian,sqi,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,awa,Awadhi,awa,ambiguous,False,True,True,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ceb,Cebuano,ceb,ambiguous,False,True,True,False,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,afr,Afrikaans,afr,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,bul,Bulgarian,bul,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ast,Asturian,ast,ambiguous,False,True,True,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,bel,Belarusian,bel,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ary,Moroccan Arabic,ary,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,arz,Egyptian Arabic,arz,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,aze,Azerbaijani,aze,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,apc,North Levantine Arabic,apc,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ces,Czech,ces,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,cat,Catalan,cat,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,eus,Basque,eus,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ell,Modern Greek,ell,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,dan,Danish,dan,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,fin,Finnish,fin,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,fao,Faroese,fao,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,fra,French,fra,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ben,Bengali,ben,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,deu,German,deu,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,epo,Q143,epo,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,gle,Irish,gle,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,fur,Friulian,fur,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,crh,Crimean Tatar,crh,ambiguous,False,True,True,False,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,cym,Welsh,cym,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ckb,Sorani,ckb,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,glg,Galician,glg,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,hat,Haitian Creole,hat,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,isl,Icelandic,isl,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ind,Indonesian,ind,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,hrv,Croatian,hrv,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ilo,Ilocano,ilo,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,hun,Hungarian,hun,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,heb,Hebrew,heb,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ita,Italian,ita,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,jav,Javanese,jav,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,jpn,Japanese,jpn,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kan,Kannada,kan,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kat,Georgian,kat,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kin,Kinyarwanda,kin,ambiguous,False,True,True,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kir,Kyrgyz,kir,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mon,Mongolian,mon,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,khm,Khmer,khm,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kor,Korean,kor,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,acm,Iraqi Arabic,acm,ambiguous,False,True,True,False,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,lij,Ligurian,lij,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,lmo,Lombard,lmo,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,lit,Lithuanian,lit,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,lao,Lao,lao,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ltg,Latgalian,ltg,ambiguous,False,True,True,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ltz,Luxembourgish,ltz,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,min,Minangkabau,min,ambiguous,False,True,True,False,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,guj,Gujarati,guj,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mal,Malayalam,mal,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mlt,Maltese,mlt,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mai,Maithili,mai,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,nno,Nynorsk,nno,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mkd,Macedonian,mkd,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,nob,Bokmål,nob,ambiguous,False,True,True,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mni,Meitei,mni,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,nld,Dutch,nld,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kab,Kabyle,kab,ambiguous,False,False,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,oci,Occitan,oci,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,pag,Pangasinan,pag,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,pap,Papiamento,pap,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,fuv,Nigerian Fulfulde,fuv,ambiguous,False,False,True,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mar,Marathi,mar,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mlg,Malagasy,mlg,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,pes,Iranian Persian,pes,ambiguous,False,False,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,por,Portuguese,por,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,pol,Polish,pol,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,pus,Pashto,pus,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kur,Kurdish,kur,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,nus,Nuer,nus,ambiguous,False,True,True,True,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,rus,Russian,rus,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ory,Odia,ory,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,pan,Punjabi,pan,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,scn,Sicilian,scn,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,swe,Swedish,swe,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,swh,Kiswahili,swh,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,sin,Sinhala,sin,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ron,Romanian,ron,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tam,Tamil,tam,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ssw,Swazi,ssw,ambiguous,False,True,True,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,spa,Spanish,spa,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tgl,Q34057,tgl,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tpi,Tok Pisin,tpi,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,sot,Sesotho,sot,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tha,Thai,tha,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tur,Turkish,tur,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ukr,Ukrainian,ukr,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,vec,Venetian,vec,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tsn,Tswana,tsn,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,vie,Vietnamese,vie,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,nso,Northern Sotho,nso,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,war,Waray,war,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,yue,Yue Chinese,yue,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,zul,Zulu,zul,ambiguous,False,True,True,False,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,eng,English,eng,supported,False,True,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,zho,Chinese,zho,ambiguous,False,True,True,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,xho,Xhosa,xho,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tel,Telugu,tel,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,slv,Slovene,slv,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,umb,Umbundu,umb,ambiguous,False,True,True,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tso,Tsonga,tso,ambiguous,False,True,True,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kam,Kamba,kam,ambiguous,False,True,True,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,sat,Santali,sat,ambiguous,False,True,True,False,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ace,ace_Arab,ace,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,aeb,Tunisian Arabic,aeb,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,aka,aka_Latn,aka,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ajp,ajp_Arab,ajp,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,acq,acq_Arab,acq,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ars,ars_Arab,ars,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ban,Balinese,ban,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,azb,South Azerbaijani,azb,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,bjn,bjn_Arab,bjn,ambiguous,False,False,False,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,bak,Bashkir,bak,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ayr,ayr_Latn,ayr,ambiguous,False,False,False,True,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,dik,dik_Latn,dik,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,bos,bos_Latn,bos,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,cjk,cjk_Latn,cjk,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ful,Fula,ful,ambiguous,False,False,False,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,bem,Bemba,bem,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,orm,Oromo,orm,ambiguous,False,False,False,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,bug,Bugis,bug,ambiguous,False,False,False,False,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,fij,Fijian,fij,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,bod,Tibetan,bod,ambiguous,False,False,False,False,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,est,est_Latn,est,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,gla,Scottish Gaelic,gla,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,hin,hin_Deva,hin,ambiguous,False,False,False,False,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,hau,Hausa,hau,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,grn,grn_Latn,grn,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,hye,Armenian,hye,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,hne,Chhattisgarhi,hne,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kas,Kashmiri,kas,ambiguous,False,False,False,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ibo,Igbo,ibo,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kaz,Kazakh,kaz,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kea,Cape Verdean Creole,kea,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,dzo,Dzongkha,dzo,ambiguous,False,False,False,True,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,lim,Limburgish language,lim,ambiguous,False,False,False,False,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,knc,knc_Arab,knc,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kau,Kanuri,kau,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ewe,Ewe,ewe,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kik,Gikuyu,kik,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,lin,Lingala,lin,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,lus,Mizo,lus,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,lua,Luba-Kasai,lua,ambiguous,False,False,False,True,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kon,kon_Latn,kon,ambiguous,False,False,False,False,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,lvs,lvs_Latn,lvs,ambiguous,False,False,False,True,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mag,Magahi,mag,ambiguous,False,False,False,False,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mri,Māori,mri,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,lug,Luganda,lug,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kmb,kmb_Latn,kmb,ambiguous,False,False,False,True,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,nor,Norwegian,nor,ambiguous,False,False,False,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,luo,Dholuo,luo,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mya,Burmese,mya,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,nya,Chewa,nya,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,npi,npi_Deva,npi,ambiguous,False,False,False,True,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,prs,Dari,prs,ambiguous,False,False,False,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,mos,Mooré,mos,ambiguous,False,False,False,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,san,Sanskrit,san,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,run,Kirundi,run,ambiguous,False,False,False,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,slk,Slovak,slk,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,smo,Samoan,smo,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,quy,Ayacucho Quechua,quy,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kbp,Kabiye,kbp,ambiguous,False,False,False,True,False,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,sag,Sango,sag,ambiguous,False,False,False,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,sna,Shona,sna,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,snd,Sindhi,snd,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,som,Somali,som,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,srp,srp_Cyrl,srp,ambiguous,False,False,False,True,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,srd,Sardinian,srd,ambiguous,False,False,False,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,sun,Sundanese,sun,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tuk,Turkmen,tuk,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,szl,Silesian,szl,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tgk,Tajik,tgk,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,uzn,uzn_Latn,uzn,ambiguous,False,False,False,True,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tat,Tatar,tat,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,urd,urd_Arab,urd,ambiguous,False,False,False,True,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,yor,Yoruba,yor,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,taq,taq_Tfng,taq,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,twi,Twi,twi,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,ydd,ydd_Hebr,ydd,ambiguous,False,False,False,True,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,zsm,zsm_Latn,zsm,ambiguous,False,False,False,True,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,wol,Wolof,wol,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tir,Tigrinya,tir,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,dyu,Dioula,dyu,ambiguous,False,False,False,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,bam,Bambara,bam,ambiguous,False,False,False,False,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,uig,Uyghur,uig,ambiguous,False,False,False,True,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tzm,Central Atlas Tamazight,tzm,ambiguous,False,False,False,True,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,fon,Fon,fon,ambiguous,False,False,False,False,True,False
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,kac,Jingpo,kac,ambiguous,False,False,False,False,True,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,shn,Shan,shn,ambiguous,False,False,False,False,False,True
+openai,gpt-4.1-mini,partb_203_1_openai_20260324__gpt-4.1-mini,tum,Tumbuka,tum,ambiguous,False,False,False,False,False,True

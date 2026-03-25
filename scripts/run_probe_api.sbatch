@@ -1,0 +1,58 @@
+#!/bin/bash
+# Submit with account at invocation time, for example:
+# sbatch --account=aanastasopoulos scripts/run_probe_api.sbatch
+
+#SBATCH --job-name=babel_probe_api
+#SBATCH --partition=normal
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=24G
+#SBATCH --time=12:00:00
+#SBATCH --output=slurm/%x-%j.out
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_ROOT="${REPO_ROOT:-${SLURM_SUBMIT_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}}"
+
+cd "$REPO_ROOT"
+
+if [[ -f .env ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source .env
+  set +a
+fi
+
+PROVIDER="${PROVIDER:-openai}"
+MODEL="${MODEL:-gpt-4.1-mini}"
+RUN_ID="${RUN_ID:-translated_inventory_run}"
+LANGUAGE_MODE="${LANGUAGE_MODE:-translated_inventory}"
+TASKS="${TASKS:-translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,lang_id,language_self_report}"
+MAX_CONCURRENCY="${MAX_CONCURRENCY:-16}"
+MAX_TOKENS="${MAX_TOKENS:-512}"
+TEMPERATURE="${TEMPERATURE:-0}"
+SHARD_COUNT="${SHARD_COUNT:-1}"
+SHARD_INDEX="${SHARD_INDEX:-0}"
+RESUME="${RESUME:-1}"
+PYTHON_BIN="${PYTHON_BIN:-$REPO_ROOT/.venv/bin/python}"
+
+cmd=(
+  "$PYTHON_BIN" scripts/run_probe.py
+  --provider "$PROVIDER"
+  --model "$MODEL"
+  --language-mode "$LANGUAGE_MODE"
+  --tasks "$TASKS"
+  --run-id "$RUN_ID"
+  --max-concurrency "$MAX_CONCURRENCY"
+  --max-tokens "$MAX_TOKENS"
+  --temperature "$TEMPERATURE"
+  --shard-count "$SHARD_COUNT"
+  --shard-index "$SHARD_INDEX"
+)
+
+if [[ "$RESUME" == "1" ]]; then
+  cmd+=(--resume)
+fi
+
+printf 'Running command:\n%s\n' "${cmd[*]}"
+"${cmd[@]}"

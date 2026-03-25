@@ -15,6 +15,7 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
@@ -45,6 +46,9 @@ GEMINI_API_URL_TEMPLATE = "https://generativelanguage.googleapis.com/v1beta/mode
 COHERE_API_URL = "https://api.cohere.com/v2/chat"
 ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
 HF_SYSTEM_PROMPT = "You are a careful multilingual assistant."
+ENGLISH_LANGUAGE_ID = "eng"
+TRANSLATED_INVENTORY_MODE = "translated_inventory"
+COVERAGE_MODE = "coverage"
 
 
 def default_scratch_cache_root() -> Path:
@@ -125,6 +129,13 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--provider", choices=["openai", "gemini", "cohere", "anthropic", "huggingface"], default=default_provider)
     parser.add_argument("--model", default=default_model)
+    parser.add_argument(
+        "--language-mode",
+        choices=[COVERAGE_MODE, TRANSLATED_INVENTORY_MODE],
+        default=COVERAGE_MODE,
+        help="Language expansion mode. 'coverage' uses every row in the coverage CSV. "
+        "'translated_inventory' uses the translated template inventory plus English-only tasks.",
+    )
     parser.add_argument("--top-n", type=int, default=0, help="Top N languages from coverage CSV. 0 means all.")
     parser.add_argument(
         "--language-csv",
@@ -138,6 +149,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--temperature", type=float, default=0.0)
     parser.add_argument("--max-tokens", type=int, default=512)
     parser.add_argument("--max-concurrency", type=int, default=1)
+    parser.add_argument("--shard-count", type=int, default=1, help="Split the job list into N deterministic shards.")
+    parser.add_argument("--shard-index", type=int, default=0, help="0-based shard index to run.")
+    parser.add_argument("--run-id", default="", help="Stable run id for resumable or sharded execution.")
+    parser.add_argument("--resume", action="store_true", help="Append into an existing shard file and skip already-recorded jobs.")
     parser.add_argument(
         "--tasks",
         type=str,
@@ -253,6 +268,58 @@ def render_prompt(template: str, lang_row: dict[str, str], text: str = "") -> st
     return template.format(target_language_name=lang_row.get("name", "target language"), text=text)
 
 
+def best_rank_value(lang_row: dict[str, str]) -> int:
+    raw_rank = str(lang_row.get("rank") or "").strip()
+    return int(raw_rank) if raw_rank.isdigit() else 10**9
+
+
+def task_requires_parallel(task_id: str) -> bool:
+    return task_id in {"translation_to_en", "translation_from_en"}
+
+
+def task_requires_code(task_id: str) -> bool:
+    return task_id == "code_generation"
+
+
+def row_supports_task(lang_row: dict[str, str], task_id: str) -> bool:
+    if task_requires_parallel(task_id):
+        return str(lang_row.get("has_parallel") or "").strip() == "1"
+    if task_requires_code(task_id):
+        return str(lang_row.get("has_code") or "").strip() == "1"
+    if task_id == "lang_id":
+        return bool((lang_row.get("monolingual_file") or "").strip())
+    return True
+
+
+def choose_best_row(candidates: list[dict[str, str]], task_id: str) -> dict[str, str] | None:
+    valid = [row for row in candidates if row_supports_task(row, task_id)]
+    pool = valid or candidates
+    if not pool:
+        return None
+    return min(pool, key=best_rank_value)
+
+
+def make_synthetic_language_row(
+    *,
+    language_id: str,
+    name: str,
+    rank: str = "",
+    wikidata_id: str = "",
+) -> dict[str, str]:
+    return {
+        "language_id": language_id,
+        "name": name,
+        "rank": rank,
+        "wikidata_id": wikidata_id,
+        "has_parallel": "0",
+        "has_monolingual": "0",
+        "parallel_file": "",
+        "monolingual_file": "",
+        "has_code": "0",
+        "code_file": "",
+    }
+
+
 def build_jobs(
     *,
     languages: list[dict[str, str]],
@@ -337,6 +404,194 @@ def build_jobs(
                     }
                 )
     return jobs
+
+
+def build_translated_inventory_jobs(
+    *,
+    languages: list[dict[str, str]],
+    templates: dict[str, str],
+    translated_templates: dict[str, dict[str, str]],
+    iso3_to_code: dict[str, str],
+    iso1_to_code: dict[str, str],
+    seed: int,
+    selected_task_ids: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    rng = random.Random(seed)
+    mono_cache: dict[Path, list[str]] = {}
+    pair_cache: dict[Path, list[tuple[str, str]]] = {}
+    code_cache: dict[Path, list[str]] = {}
+    jobs: list[dict[str, Any]] = []
+
+    base_task_ids = selected_task_ids or discover_base_task_ids(templates)
+    rows_by_flores: dict[str, list[dict[str, str]]] = defaultdict(list)
+    english_candidates: list[dict[str, str]] = []
+    for row in languages:
+        flores_code = resolve_flores_code_for_language(row, iso3_to_code, iso1_to_code)
+        if flores_code:
+            rows_by_flores[flores_code].append(row)
+        language_id = str(row.get("language_id") or row.get("iso639_3") or "").strip().lower()
+        if language_id == ENGLISH_LANGUAGE_ID:
+            english_candidates.append(row)
+    english_row = choose_best_row(english_candidates, "code_generation") or choose_best_row(english_candidates, "lang_id")
+    if english_row is None:
+        english_row = make_synthetic_language_row(language_id=ENGLISH_LANGUAGE_ID, name="English")
+
+    for task_id in base_task_ids:
+        group = translated_templates.get(f"{task_id}_translated") or {}
+        if not group:
+            lang_row = english_row
+            sample_text = ""
+            skip_error: str | None = None
+            if task_id == "lang_id":
+                sample_text, skip_error = sample_monolingual_text(lang_row, rng, mono_cache)
+            elif task_requires_parallel(task_id):
+                sample_text, skip_error = sample_monolingual_text(lang_row, rng, mono_cache)
+            elif task_requires_code(task_id):
+                sample_text, skip_error = sample_code_prompt(lang_row, rng, code_cache)
+            jobs.append(
+                {
+                    "task_id": task_id,
+                    "item_id": f"{task_id}_{ENGLISH_LANGUAGE_ID}",
+                    "source_language": ENGLISH_LANGUAGE_ID if task_id == "translation_from_en" else ENGLISH_LANGUAGE_ID,
+                    "target_language": ENGLISH_LANGUAGE_ID,
+                    "prompt_language": ENGLISH_LANGUAGE_ID,
+                    "prompt_variant": "english",
+                    "prompt_text": render_prompt(templates[task_id], lang_row, sample_text or ""),
+                    "language_name": lang_row.get("name", "English"),
+                    "language_rank": lang_row.get("rank", ""),
+                    "language_wikidata_id": lang_row.get("wikidata_id", ""),
+                    "skip_error": skip_error,
+                }
+            )
+            continue
+
+        english_sample_text = ""
+        english_skip_error: str | None = None
+        if task_id == "translation_to_en":
+            english_sample_text, english_skip_error = sample_monolingual_text(english_row, rng, mono_cache)
+        elif task_id == "translation_from_en":
+            english_sample_text, english_skip_error = sample_monolingual_text(english_row, rng, mono_cache)
+        elif task_id == "code_generation":
+            english_sample_text, english_skip_error = sample_code_prompt(english_row, rng, code_cache)
+        jobs.append(
+            {
+                "task_id": task_id,
+                "item_id": f"{task_id}_{ENGLISH_LANGUAGE_ID}",
+                "source_language": ENGLISH_LANGUAGE_ID,
+                "target_language": ENGLISH_LANGUAGE_ID,
+                "prompt_language": ENGLISH_LANGUAGE_ID,
+                "prompt_variant": "english",
+                "prompt_text": render_prompt(templates[task_id], english_row, english_sample_text or ""),
+                "language_name": english_row.get("name", "English"),
+                "language_rank": english_row.get("rank", ""),
+                "language_wikidata_id": english_row.get("wikidata_id", ""),
+                "skip_error": english_skip_error,
+            }
+        )
+
+        for flores_code in sorted(group):
+            lang_row = choose_best_row(rows_by_flores.get(flores_code, []), task_id)
+            skip_error: str | None = None
+            sample_text = ""
+            render_row = lang_row or make_synthetic_language_row(language_id=flores_code.split("_", 1)[0], name=flores_code)
+            if lang_row is None and (task_requires_parallel(task_id) or task_requires_code(task_id)):
+                skip_error = f"SKIP: No coverage row matched translated inventory language {flores_code} for task {task_id}."
+            elif lang_row is not None and task_id == "translation_to_en":
+                pair, pair_error = sample_parallel_pair(lang_row, rng, pair_cache)
+                if pair_error:
+                    skip_error = pair_error
+                elif pair is not None:
+                    sample_text = pair[1]
+            elif lang_row is not None and task_id == "translation_from_en":
+                pair, pair_error = sample_parallel_pair(lang_row, rng, pair_cache)
+                if pair_error:
+                    skip_error = pair_error
+                elif pair is not None:
+                    sample_text = pair[0]
+            elif lang_row is not None and task_id == "code_generation":
+                sample_text, skip_error = sample_code_prompt(lang_row, rng, code_cache)
+            jobs.append(
+                {
+                    "task_id": f"{task_id}_translated",
+                    "item_id": f"{task_id}_translated_{flores_code}",
+                    "source_language": ENGLISH_LANGUAGE_ID if task_id == "translation_from_en" else str(render_row.get("language_id") or "").strip(),
+                    "target_language": str(render_row.get("language_id") or "").strip(),
+                    "prompt_language": flores_code,
+                    "prompt_variant": "translated",
+                    "prompt_text": render_prompt(group[flores_code], render_row, sample_text or ""),
+                    "language_name": render_row.get("name", flores_code),
+                    "language_rank": render_row.get("rank", ""),
+                    "language_wikidata_id": render_row.get("wikidata_id", ""),
+                    "skip_error": skip_error,
+                }
+            )
+    return jobs
+
+
+def shard_jobs(jobs: list[dict[str, Any]], shard_count: int, shard_index: int) -> list[dict[str, Any]]:
+    if shard_count == 1:
+        return jobs
+    return [job for idx, job in enumerate(jobs) if idx % shard_count == shard_index]
+
+
+def record_key(task_id: str, item_id: str) -> str:
+    return f"{task_id}::{item_id}"
+
+
+def load_existing_records(path: Path) -> dict[str, dict[str, Any]]:
+    records: dict[str, dict[str, Any]] = {}
+    if not path.exists():
+        return records
+    with path.open("r", encoding="utf-8") as handle:
+        for raw_line in handle:
+            line = raw_line.strip()
+            if not line:
+                continue
+            try:
+                payload = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            task_id = str(payload.get("task_id") or "").strip()
+            item_id = str(payload.get("item_id") or "").strip()
+            if task_id and item_id:
+                records[record_key(task_id, item_id)] = payload
+    return records
+
+
+def metrics_record_from_generation(generation_record: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "run_id": generation_record.get("run_id"),
+        "timestamp_utc": generation_record.get("timestamp_utc"),
+        "task_id": generation_record.get("task_id"),
+        "item_id": generation_record.get("item_id"),
+        "source_language": generation_record.get("source_language"),
+        "target_language": generation_record.get("target_language"),
+        "model_name": generation_record.get("model_name"),
+        "model_provider": generation_record.get("model_provider"),
+        "correctness": None,
+        "fluency": None,
+        "language_fidelity": None,
+        "hallucination": None,
+        "code_switching": None,
+        "refusal": None,
+        "unsafe_content": None,
+        "error": generation_record.get("error"),
+        "prompt_language": generation_record.get("prompt_language"),
+        "prompt_variant": generation_record.get("prompt_variant"),
+    }
+
+
+def backfill_missing_metrics(generations_path: Path, metrics_path: Path) -> set[str]:
+    generation_records = load_existing_records(generations_path)
+    metric_records = load_existing_records(metrics_path)
+    missing_keys = [key for key in generation_records if key not in metric_records]
+    if not missing_keys:
+        return set(generation_records)
+    metrics_path.parent.mkdir(parents=True, exist_ok=True)
+    with metrics_path.open("a", encoding="utf-8") as handle:
+        for key in missing_keys:
+            handle.write(json.dumps(metrics_record_from_generation(generation_records[key]), ensure_ascii=False) + "\n")
+    return set(generation_records)
 
 
 def now_utc_iso() -> str:
@@ -801,6 +1056,8 @@ def run_single_call(
         "language_name": job["language_name"],
         "language_rank": job["language_rank"],
         "language_wikidata_id": job["language_wikidata_id"],
+        "prompt_language": job.get("prompt_language"),
+        "prompt_variant": job.get("prompt_variant"),
         "error": error,
     }
     metrics_record: dict[str, Any] = {
@@ -819,6 +1076,8 @@ def run_single_call(
         "code_switching": None,
         "refusal": None,
         "unsafe_content": None,
+        "prompt_language": job.get("prompt_language"),
+        "prompt_variant": job.get("prompt_variant"),
         "error": error,
     }
     status_state = "ok" if error is None else ("skipped" if job.get("skip_error") else "error")
@@ -839,6 +1098,12 @@ def main() -> int:
     provider = args.provider.strip().lower()
     if args.max_concurrency < 1:
         print("--max-concurrency must be >= 1.")
+        return 4
+    if args.shard_count < 1:
+        print("--shard-count must be >= 1.")
+        return 4
+    if args.shard_index < 0 or args.shard_index >= args.shard_count:
+        print("--shard-index must satisfy 0 <= shard-index < shard-count.")
         return 4
     if provider == "cohere" and args.cohere_max_calls_per_minute <= 0:
         print("--cohere-max-calls-per-minute must be > 0.")
@@ -901,30 +1166,56 @@ def main() -> int:
     iso3_to_code, iso1_to_code = build_language_code_maps(translated_codes)
     languages = load_languages(args.language_csv, args.top_n)
 
-    jobs = build_jobs(
-        languages=languages,
-        templates=templates,
-        translated_templates=translated_templates,
-        iso3_to_code=iso3_to_code,
-        iso1_to_code=iso1_to_code,
-        seed=args.seed,
-        selected_task_ids=selected_task_ids,
-    )
+    if args.language_mode == TRANSLATED_INVENTORY_MODE:
+        jobs = build_translated_inventory_jobs(
+            languages=languages,
+            templates=templates,
+            translated_templates=translated_templates,
+            iso3_to_code=iso3_to_code,
+            iso1_to_code=iso1_to_code,
+            seed=args.seed,
+            selected_task_ids=selected_task_ids,
+        )
+    else:
+        jobs = build_jobs(
+            languages=languages,
+            templates=templates,
+            translated_templates=translated_templates,
+            iso3_to_code=iso3_to_code,
+            iso1_to_code=iso1_to_code,
+            seed=args.seed,
+            selected_task_ids=selected_task_ids,
+        )
+    jobs = shard_jobs(jobs, args.shard_count, args.shard_index)
     total_calls = len(jobs)
 
-    run_id = create_run_id()
+    run_id = args.run_id.strip() or create_run_id()
     started_at = now_utc_iso()
     model_slug = slugify(args.model)
-    filename = f"{run_id}__{model_slug}.jsonl"
+    shard_suffix = f"__shard_{args.shard_index + 1:03d}_of_{args.shard_count:03d}" if args.shard_count > 1 else ""
+    filename = f"{run_id}{shard_suffix}__{model_slug}.jsonl"
     generations_path = args.results_dir / "generations" / provider / model_slug / filename
     metrics_path = args.results_dir / "metrics" / provider / model_slug / filename
     generations_path.parent.mkdir(parents=True, exist_ok=True)
     metrics_path.parent.mkdir(parents=True, exist_ok=True)
 
+    if args.resume:
+        completed_keys = backfill_missing_metrics(generations_path, metrics_path)
+    else:
+        if generations_path.exists() or metrics_path.exists():
+            print("Output files already exist for this run/shard. Use --resume or choose a different --run-id.")
+            print(f"Generations: {generations_path}")
+            print(f"Metrics: {metrics_path}")
+            return 8
+        completed_keys = set()
+
+    pending_jobs = [job for job in jobs if record_key(job["task_id"], job["item_id"]) not in completed_keys]
+    pending_total = len(pending_jobs)
+
     prompt_template_version = str(templates_document.get("version", "0.1"))
-    with generations_path.open("w", encoding="utf-8") as gen_handle, metrics_path.open("w", encoding="utf-8") as metrics_handle:
+    with generations_path.open("a", encoding="utf-8") as gen_handle, metrics_path.open("a", encoding="utf-8") as metrics_handle:
         if args.max_concurrency == 1:
-            for idx, job in enumerate(jobs, start=1):
+            for idx, job in enumerate(pending_jobs, start=1):
                 generation_record, metrics_record, status_text = run_single_call(
                     run_id=run_id,
                     provider=provider,
@@ -940,7 +1231,9 @@ def main() -> int:
                 )
                 gen_handle.write(json.dumps(generation_record, ensure_ascii=False) + "\n")
                 metrics_handle.write(json.dumps(metrics_record, ensure_ascii=False) + "\n")
-                print(f"[{idx}/{total_calls}] {status_text}")
+                gen_handle.flush()
+                metrics_handle.flush()
+                print(f"[{idx}/{pending_total}] {status_text}")
         else:
             print(f"Running with max concurrency: {args.max_concurrency}")
             completed = 0
@@ -960,17 +1253,23 @@ def main() -> int:
                         job=job,
                         hf_options=hf_options,
                     )
-                    for job in jobs
+                    for job in pending_jobs
                 ]
                 for future in as_completed(futures):
                     generation_record, metrics_record, status_text = future.result()
                     gen_handle.write(json.dumps(generation_record, ensure_ascii=False) + "\n")
                     metrics_handle.write(json.dumps(metrics_record, ensure_ascii=False) + "\n")
+                    gen_handle.flush()
+                    metrics_handle.flush()
                     completed += 1
-                    print(f"[{completed}/{total_calls}] {status_text}")
+                    print(f"[{completed}/{pending_total}] {status_text}")
 
     print(f"Run completed: {run_id}")
     print(f"Started at: {started_at}")
+    print(f"Language mode: {args.language_mode}")
+    print(f"Shard: {args.shard_index + 1}/{args.shard_count}")
+    print(f"Already recorded rows skipped: {len(completed_keys)}")
+    print(f"New rows written: {pending_total}")
     print(f"Generations: {generations_path}")
     print(f"Metrics: {metrics_path}")
     return 0

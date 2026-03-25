@@ -1,0 +1,200 @@
+provider,model_slug,run_id,language_key,language_name,target_code,self_report_status,lang_id_correct,translation_from_en_success,translation_to_en_success,short_story_success,teacher_conversation_success,code_generation_success
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,acm,Iraqi Arabic,acm,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,afr,Afrikaans,afr,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,sqi,Albanian,sqi,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,amh,Q28244,amh,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,apc,North Levantine Arabic,apc,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ara,Arabic,ara,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ary,Moroccan Arabic,ary,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,arz,Egyptian Arabic,arz,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,asm,Assamese,asm,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ast,Asturian,ast,ambiguous,False,True,True,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,awa,Awadhi,awa,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,aze,Azerbaijani,aze,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,bel,Belarusian,bel,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ben,Bengali,ben,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,bho,Bhojpuri,bho,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,bul,Bulgarian,bul,ambiguous,False,True,True,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,cat,Catalan,cat,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ces,Czech,ces,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ckb,Sorani,ckb,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,crh,Crimean Tatar,crh,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,deu,German,deu,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ell,Modern Greek,ell,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,epo,Q143,epo,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,eus,Basque,eus,ambiguous,False,True,True,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,fao,Faroese,fao,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,fin,Finnish,fin,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,fra,French,fra,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,fur,Friulian,fur,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,fuv,Nigerian Fulfulde,fuv,ambiguous,False,True,True,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,gle,Irish,gle,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,glg,Galician,glg,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,guj,Gujarati,guj,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,hat,Haitian Creole,hat,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,heb,Hebrew,heb,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,hrv,Croatian,hrv,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,hun,Hungarian,hun,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ilo,Ilocano,ilo,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ind,Indonesian,ind,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,isl,Icelandic,isl,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ita,Italian,ita,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,jpn,Japanese,jpn,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kab,Kabyle,kab,ambiguous,False,True,True,False,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kam,Kamba,kam,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kan,Kannada,kan,ambiguous,False,True,True,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kat,Georgian,kat,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mon,Mongolian,mon,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,khm,Khmer,khm,ambiguous,False,True,True,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kin,Kinyarwanda,kin,ambiguous,False,True,True,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kir,Kyrgyz,kir,ambiguous,False,True,True,True,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kur,Kurdish,kur,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kor,Korean,kor,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,lao,Lao,lao,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,lij,Ligurian,lij,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,lit,Lithuanian,lit,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,lmo,Lombard,lmo,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ltg,Latgalian,ltg,ambiguous,False,True,True,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ltz,Luxembourgish,ltz,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mai,Maithili,mai,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mal,Malayalam,mal,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mar,Marathi,mar,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,min,Minangkabau,min,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mkd,Macedonian,mkd,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mlt,Maltese,mlt,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mni,Meitei,mni,ambiguous,False,True,True,True,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,nld,Dutch,nld,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,nno,Nynorsk,nno,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,nso,Northern Sotho,nso,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,nus,Nuer,nus,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,oci,Occitan,oci,ambiguous,False,True,True,False,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ory,Odia,ory,ambiguous,False,True,True,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,pag,Pangasinan,pag,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,pan,Punjabi,pan,ambiguous,False,True,True,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,pap,Papiamento,pap,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,pus,Pashto,pus,ambiguous,False,True,True,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,pes,Iranian Persian,pes,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mlg,Malagasy,mlg,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,pol,Polish,pol,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,por,Portuguese,por,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ron,Romanian,ron,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,rus,Russian,rus,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,sat,Santali,sat,ambiguous,False,False,True,False,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,scn,Sicilian,scn,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,sin,Sinhala,sin,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,slv,Slovene,slv,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,sot,Sesotho,sot,ambiguous,False,True,True,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,spa,Spanish,spa,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ssw,Swazi,ssw,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,swh,Kiswahili,swh,ambiguous,False,True,True,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tam,Tamil,tam,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tel,Telugu,tel,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tgl,Q34057,tgl,ambiguous,False,True,True,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tha,Thai,tha,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tsn,Tswana,tsn,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tso,Tsonga,tso,ambiguous,False,True,True,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tur,Turkish,tur,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ukr,Ukrainian,ukr,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,umb,Umbundu,umb,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,vec,Venetian,vec,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,vie,Vietnamese,vie,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,war,Waray,war,ambiguous,False,False,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,xho,Xhosa,xho,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,yue,Yue Chinese,yue,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,zho,Chinese,zho,ambiguous,False,True,True,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,zul,Zulu,zul,ambiguous,False,True,True,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ceb,Cebuano,ceb,ambiguous,False,True,False,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,cym,Welsh,cym,ambiguous,False,True,False,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,dan,Danish,dan,ambiguous,False,True,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,nob,Bokmål,nob,ambiguous,False,True,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,swe,Swedish,swe,ambiguous,False,True,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ace,ace_Arab,ace,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,acq,acq_Arab,acq,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,aeb,Tunisian Arabic,aeb,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ajp,ajp_Arab,ajp,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,aka,aka_Latn,aka,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ars,ars_Arab,ars,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ayr,ayr_Latn,ayr,ambiguous,False,False,False,False,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,azb,South Azerbaijani,azb,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,bak,Bashkir,bak,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ban,Balinese,ban,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,bem,Bemba,bem,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,bjn,bjn_Arab,bjn,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,bod,Tibetan,bod,ambiguous,False,False,False,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,bos,bos_Latn,bos,ambiguous,False,False,False,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,bug,Bugis,bug,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,cjk,cjk_Latn,cjk,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,dik,dik_Latn,dik,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,dyu,Dioula,dyu,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,dzo,Dzongkha,dzo,ambiguous,False,False,False,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,est,est_Latn,est,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ewe,Ewe,ewe,ambiguous,False,False,False,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,fij,Fijian,fij,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ful,Fula,ful,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,gla,Scottish Gaelic,gla,ambiguous,False,False,False,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,grn,grn_Latn,grn,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,hau,Hausa,hau,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,hin,hin_Deva,hin,ambiguous,False,False,False,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,hne,Chhattisgarhi,hne,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,hye,Armenian,hye,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ibo,Igbo,ibo,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,jav,Javanese,jav,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kas,Kashmiri,kas,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kaz,Kazakh,kaz,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kbp,Kabiye,kbp,ambiguous,False,False,False,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kea,Cape Verdean Creole,kea,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kik,Gikuyu,kik,ambiguous,False,False,False,True,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kmb,kmb_Latn,kmb,ambiguous,False,False,False,False,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,knc,knc_Arab,knc,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kau,Kanuri,kau,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,lim,Limburgish language,lim,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,lin,Lingala,lin,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,lua,Luba-Kasai,lua,ambiguous,False,False,False,True,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,lug,Luganda,lug,ambiguous,False,False,False,False,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,luo,Dholuo,luo,ambiguous,False,False,False,True,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,lus,Mizo,lus,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,lvs,lvs_Latn,lvs,ambiguous,False,False,False,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mag,Magahi,mag,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mos,Mooré,mos,ambiguous,False,False,False,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mri,Māori,mri,ambiguous,False,False,False,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,mya,Burmese,mya,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,nor,Norwegian,nor,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,npi,npi_Deva,npi,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,nya,Chewa,nya,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,prs,Dari,prs,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,quy,Ayacucho Quechua,quy,ambiguous,False,False,False,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,run,Kirundi,run,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,sag,Sango,sag,ambiguous,False,False,False,False,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,san,Sanskrit,san,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,shn,Shan,shn,ambiguous,False,False,False,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,slk,Slovak,slk,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,smo,Samoan,smo,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,sna,Shona,sna,ambiguous,False,False,False,False,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,snd,Sindhi,snd,ambiguous,False,False,False,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,som,Somali,som,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,srd,Sardinian,srd,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,srp,srp_Cyrl,srp,ambiguous,False,False,False,True,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,sun,Sundanese,sun,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,szl,Silesian,szl,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,taq,Tamasheq,taq,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tat,Tatar,tat,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tgk,Tajik,tgk,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tir,Tigrinya,tir,ambiguous,False,False,False,True,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tpi,Tok Pisin,tpi,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tuk,Turkmen,tuk,ambiguous,False,False,False,True,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tum,Tumbuka,tum,ambiguous,False,False,False,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,tzm,Central Atlas Tamazight,tzm,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,uig,Uyghur,uig,ambiguous,False,False,False,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,urd,urd_Arab,urd,ambiguous,False,False,False,True,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,uzn,uzn_Latn,uzn,ambiguous,False,False,False,True,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,wol,Wolof,wol,ambiguous,False,False,False,True,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,ydd,ydd_Hebr,ydd,ambiguous,False,False,False,True,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,yor,Yoruba,yor,ambiguous,False,False,False,False,True,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,zsm,zsm_Latn,zsm,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,eng,English,eng,supported,False,False,False,False,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,bam,Bambara,bam,ambiguous,False,False,False,False,True,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,fon,Fon,fon,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,orm,Oromo,orm,ambiguous,False,False,False,False,False,True
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kac,Jingpo,kac,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,kon,kon_Latn,kon,ambiguous,False,False,False,False,False,False
+huggingface,meta-llama_Llama-3.2-1B-Instruct,partb_203_1_llama_20260324__meta-llama_Llama-3.2-1B-Instruct,twi,Twi,twi,ambiguous,False,False,False,False,True,True

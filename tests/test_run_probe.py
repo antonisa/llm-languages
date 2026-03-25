@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -5,10 +6,15 @@ from pathlib import Path
 
 from scripts.run_probe import (
     api_key_env_for_provider,
+    backfill_missing_metrics,
     build_jobs,
+    build_translated_inventory_jobs,
     discover_base_task_ids,
     extract_anthropic_text,
+    metrics_record_from_generation,
     parse_args,
+    record_key,
+    shard_jobs,
 )
 from scripts.template_catalog import build_language_code_maps
 
@@ -233,6 +239,131 @@ class RunProbeJobBuildTests(unittest.TestCase):
             )
             task_ids = [job["task_id"] for job in jobs]
             self.assertEqual(task_ids, ["translation_to_en", "translation_to_en_translated", "code_generation"])
+
+    def test_build_translated_inventory_jobs_uses_inventory_plus_english(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            eng_mono = tmp / "eng.txt"
+            eng_mono.write_text("hello there\n", encoding="utf-8")
+            spa_parallel = tmp / "en-spa.tsv"
+            spa_parallel.write_text("hello\thola\n", encoding="utf-8")
+            eng_code = tmp / "eng_code.txt"
+            eng_code.write_text("Implement fizz buzz\n", encoding="utf-8")
+            spa_code = tmp / "spa_code.txt"
+            spa_code.write_text("Implementa fizz buzz\n", encoding="utf-8")
+
+            templates = {
+                "translation_to_en": "TO_EN:{text}",
+                "code_generation": "CODE:{text}",
+                "lang_id": "LID:{text}",
+            }
+            translated_templates = {
+                "translation_to_en_translated": {"spa_Latn": "TO_EN_TR:{text}"},
+                "code_generation_translated": {"spa_Latn": "CODE_TR:{text}"},
+            }
+            iso3_to_code, iso1_to_code = build_language_code_maps({"spa_Latn", "eng_Latn"})
+            english_row = {
+                "rank": "1",
+                "name": "English",
+                "language_id": "eng",
+                "iso639_3": "eng",
+                "monolingual_file": str(eng_mono),
+                "has_parallel": "0",
+                "parallel_file": "",
+                "has_code": "1",
+                "code_file": str(eng_code),
+            }
+            spanish_row = {
+                "rank": "2",
+                "name": "Spanish",
+                "language_id": "spa",
+                "iso639_3": "spa",
+                "has_parallel": "1",
+                "parallel_file": str(spa_parallel),
+                "monolingual_file": str(eng_mono),
+                "has_code": "1",
+                "code_file": str(spa_code),
+            }
+            jobs = build_translated_inventory_jobs(
+                languages=[english_row, spanish_row],
+                templates=templates,
+                translated_templates=translated_templates,
+                iso3_to_code=iso3_to_code,
+                iso1_to_code=iso1_to_code,
+                seed=42,
+                selected_task_ids=["translation_to_en", "code_generation", "lang_id"],
+            )
+            task_ids = [job["task_id"] for job in jobs]
+            self.assertEqual(
+                task_ids,
+                [
+                    "translation_to_en",
+                    "translation_to_en_translated",
+                    "code_generation",
+                    "code_generation_translated",
+                    "lang_id",
+                ],
+            )
+            self.assertEqual(jobs[0]["prompt_variant"], "english")
+            self.assertEqual(jobs[1]["prompt_variant"], "translated")
+            self.assertEqual(jobs[1]["prompt_language"], "spa_Latn")
+            self.assertEqual(jobs[-1]["item_id"], "lang_id_eng")
+
+    def test_shard_jobs_filters_deterministically(self):
+        jobs = [
+            {"task_id": "a", "item_id": "1"},
+            {"task_id": "a", "item_id": "2"},
+            {"task_id": "a", "item_id": "3"},
+            {"task_id": "a", "item_id": "4"},
+            {"task_id": "a", "item_id": "5"},
+        ]
+        shard = shard_jobs(jobs, shard_count=2, shard_index=1)
+        self.assertEqual([job["item_id"] for job in shard], ["2", "4"])
+
+    def test_backfill_missing_metrics_from_generations(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            generations = tmp / "gen.jsonl"
+            metrics = tmp / "metrics.jsonl"
+            generation_record = {
+                "run_id": "r1",
+                "timestamp_utc": "2026-01-01T00:00:00Z",
+                "task_id": "short_story",
+                "item_id": "short_story_eng",
+                "source_language": "eng",
+                "target_language": "eng",
+                "model_name": "m",
+                "model_provider": "openai",
+                "error": None,
+                "prompt_language": "eng",
+                "prompt_variant": "english",
+            }
+            generations.write_text(json.dumps(generation_record) + "\n", encoding="utf-8")
+            keys = backfill_missing_metrics(generations, metrics)
+            self.assertEqual(keys, {record_key("short_story", "short_story_eng")})
+            written = [json.loads(line) for line in metrics.read_text(encoding="utf-8").splitlines() if line.strip()]
+            self.assertEqual(len(written), 1)
+            self.assertEqual(written[0]["task_id"], "short_story")
+            self.assertEqual(written[0]["prompt_variant"], "english")
+
+    def test_metrics_record_from_generation_preserves_prompt_fields(self):
+        record = metrics_record_from_generation(
+            {
+                "run_id": "r1",
+                "timestamp_utc": "t",
+                "task_id": "code_generation_translated",
+                "item_id": "x",
+                "source_language": "spa",
+                "target_language": "spa",
+                "model_name": "m",
+                "model_provider": "huggingface",
+                "error": None,
+                "prompt_language": "spa_Latn",
+                "prompt_variant": "translated",
+            }
+        )
+        self.assertEqual(record["prompt_language"], "spa_Latn")
+        self.assertEqual(record["prompt_variant"], "translated")
 
 
 class RunProbeProviderTests(unittest.TestCase):
