@@ -1,0 +1,13 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std
+openai,gpt-4.1-mini,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9891555999999999,0.012724391722636931
+openai,gpt-4.1-mini,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9781867999999999,0.008431832790087817
+openai,gpt-4.1-mini,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-4.1-mini,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-4.1-mini,short_story,10,0.0,0.0,0.0,0.0,0.8899149,0.11650673732588268,0.0,0.0,0.0,0.0
+openai,gpt-4.1-mini,short_story_translated,5,0.0,0.0,0.0,0.0,0.7787024,0.01570808576179798,0.0,0.0,0.0,0.0
+openai,gpt-4.1-mini,teacher_conversation,10,0.0,0.0,0.0,0.0,0.8752476,0.1317766021730211,0.0,0.0,0.0,0.0
+openai,gpt-4.1-mini,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.7492586000000001,0.012849907793443511,0.0,0.0,0.0,0.0
+openai,gpt-4.1-mini,translation_from_en,10,0.0,0.0,0.0,0.0,0.7751967,0.23753288388069088,0.0,0.0,0.0,0.0
+openai,gpt-4.1-mini,translation_from_en_translated,5,0.0,0.0,0.0,0.0,0.5462298000000001,0.02489701414226212,0.0,0.0,0.0,0.0
+openai,gpt-4.1-mini,translation_to_en,10,0.0,0.0,0.0,0.0,0.35053239999999997,0.36955173769467725,0.0,0.0,0.0,0.0
+openai,gpt-4.1-mini,translation_to_en_translated,5,0.0,0.0,0.0,0.0,0.7010647999999999,0.009832942092781804,0.0,0.0,0.0,0.0

@@ -27,6 +27,10 @@ except ImportError:  # pragma: no cover
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+try:
+    from scripts.plot_style import apply_repo_plot_style
+except ImportError:  # pragma: no cover
+    from plot_style import apply_repo_plot_style  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESULTS_ROOT = ROOT / "results" / "generations" / "support_language_probe"
@@ -45,6 +49,9 @@ ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
 
 RUN_ID_RE = re.compile(r"^(run_\d{8}T\d{6}Z_[0-9a-f]{8})")
 LINE_CODE_RE = re.compile(r"\b([a-z]{2,3})(?:[-_][A-Za-z0-9]+)?\b")
+JSON_FRAGMENT_LANGUAGE_NAME_RE = re.compile(r'"language_name"\s*:\s*"([^"\n]+)"')
+JSON_FRAGMENT_ISO_CODE_RE = re.compile(r'"iso_code"\s*:\s*"([^"\n]+)"')
+JSON_FRAGMENT_SAMPLE_RE = re.compile(r'"sample_sentence"\s*:\s*"([^"\n]+)"')
 REFUSAL_LABELS = {"non_refusal", "generic_refusal", "list_refusal"}
 LANGUAGE_LIST_KEYS = ("languages", "supported_languages", "language_support", "items", "data")
 LANGUAGE_NAME_KEYS = ("language_name", "name", "language", "lang")
@@ -67,6 +74,8 @@ ALIASES = {
     "burmese": "mya",
     "swahili": "swa",
 }
+
+apply_repo_plot_style(plt)
 
 
 class GlotLidPredictor:
@@ -421,6 +430,35 @@ def extract_language_entries_from_json_obj(obj: Any) -> list[dict[str, str]]:
 
 
 def extract_with_fallback_text_parser(text: str) -> list[dict[str, str]]:
+    json_fragment_entries: list[dict[str, str]] = []
+    current = {"claimed_language_name": "", "claimed_iso_code": "", "sample_sentence": ""}
+    for raw_line in (text or "").splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+        name_match = JSON_FRAGMENT_LANGUAGE_NAME_RE.search(line)
+        if name_match:
+            if any(current.values()):
+                json_fragment_entries.append(current.copy())
+            current = {
+                "claimed_language_name": name_match.group(1).strip(),
+                "claimed_iso_code": "",
+                "sample_sentence": "",
+            }
+            continue
+        iso_match = JSON_FRAGMENT_ISO_CODE_RE.search(line)
+        if iso_match:
+            current["claimed_iso_code"] = iso_match.group(1).strip()
+            continue
+        sample_match = JSON_FRAGMENT_SAMPLE_RE.search(line)
+        if sample_match:
+            current["sample_sentence"] = sample_match.group(1).strip()
+            continue
+    if any(current.values()):
+        json_fragment_entries.append(current.copy())
+    if json_fragment_entries:
+        return json_fragment_entries
+
     out: list[dict[str, str]] = []
     for raw_line in (text or "").splitlines():
         line = raw_line.strip()

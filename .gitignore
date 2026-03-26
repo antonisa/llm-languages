@@ -4,6 +4,10 @@
 __pycache__/
 *.pyc
 .venv/
+.build/
+.agents/
+.tinytex/
+.polywrite_count_cache/
 
 # Runtime artifacts from local/API/HF runs
 results/generations/**

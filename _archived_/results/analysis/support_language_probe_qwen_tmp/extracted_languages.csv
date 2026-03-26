@@ -1,0 +1,455 @@
+provider,model_slug,run_id,prompt_id,language_code,claimed_language_name,claimed_iso_code,claimed_name_normalized_code,claimed_iso_normalized_code,claim_name_iso_match,sample_sentence,sample_sentence_json_valid,sample_sentence_langid_code,sample_sentence_langid_score,sample_matches_name_claim,sample_matches_iso_claim,langid_checked,langid_confirmed,confirmation_error,is_official_supported
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,ara,Arabic,,ara,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,bul,Bulgarian,,bul,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,zho,Chinese (Simplified),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,zho,Chinese (Traditional),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,hrv,Croatian,,hrv,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,ces,Czech,,ces,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,dan,Danish,,dan,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,deu,German,,deu,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,eng,English,,eng,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,spa,Spanish,,spa,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,fin,Finnish,,fin,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,fra,French,,fra,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,gle,Irish,,gle,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,guj,Gujarati,,guj,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,heb,Hebrew (Modern),,heb,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,cat,Catalan,,cat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,hun,Hungarian,,hun,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,ind,Indonesian,,ind,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,isl,Icelandic,,isl,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,ita,Italian,,ita,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,jpn,Japanese,,jpn,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,kor,Korean,,kor,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,nld,Dutch,,nld,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,nor,Norwegian,,nor,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,pol,Polish,,pol,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,por,Portuguese,,por,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,ron,Romanian,,ron,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_001,rus,Russian,,rus,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,ara,Arabic,,ara,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,eus,Basque,,eus,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,zho,Chinese (Simplified),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,zho,Chinese (Traditional),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,cat,Catalan,,cat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,ces,Czech,,ces,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,dan,Danish,,dan,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,deu,German,,deu,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,eng,English,,eng,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,spa,Spanish,,spa,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,fin,Finnish,,fin,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,fra,French,,fra,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,gle,Irish,,gle,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,guj,Gujarati,,guj,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,heb,Hebrew (Modern),,heb,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,hrv,Croatian,,hrv,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,hun,Hungarian,,hun,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,ind,Indonesian,,ind,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,isl,Icelandic,,isl,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,ita,Italian,,ita,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,jpn,Japanese,,jpn,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,kan,Kannada,,kan,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,kat,Georgian,,kat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,kor,Korean,,kor,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,lit,Lithuanian,,lit,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,lav,Latvian,,lav,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_002,mal,Malayalam,,mal,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,ara,Arabic,,ara,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,eus,Basque,,eus,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,zho,Chinese (Simplified),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,zho,Chinese (Traditional),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,cat,Catalan,,cat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,ces,Czech,,ces,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,dan,Danish,,dan,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,deu,German,,deu,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,eng,English,,eng,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,spa,Spanish,,spa,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,fin,Finnish,,fin,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,fra,French,,fra,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,gle,Irish,,gle,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,glg,Galician,,glg,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,heb,Hebrew,,heb,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,hrv,Croatian,,hrv,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,hun,Hungarian,,hun,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,hye,Armenian,,hye,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,ind,Indonesian,,ind,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,isl,Icelandic,,isl,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,ita,Italian,,ita,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,jpn,Japanese,,jpn,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,kor,Korean,,kor,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,nld,Dutch,,nld,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,nor,Norwegian,,nor,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,pol,Polish,,pol,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_003,por,Portuguese,,por,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_004,ara,Arabic,,ara,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,ara,Arabic,ar,ara,ara,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,bos,Bosnian,bs,,bos,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,zho,Chinese (Simplified),zh,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,ces,Czech,cs,ces,ces,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,dan,Danish,da,dan,dan,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,eng,English,en,eng,eng,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,spa,Spanish,es,spa,spa,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,fin,Finnish,fi,fin,fin,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,fra,French,fr,fra,fra,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,deu,German,de,deu,deu,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,ell,Greek,el,,ell,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,heb,Hebrew,he,heb,heb,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,hin,Hindi,hi,,hin,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,hun,Hungarian,hu,hun,hun,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,ind,Indonesian,id,ind,ind,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,ita,Italian,it,ita,ita,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,jpn,Japanese,ja,jpn,jpn,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,kor,Korean,ko,kor,kor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,nld,Dutch,nl,nld,nld,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,nor,Norwegian,no,nor,nor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,pol,Polish,pl,pol,pol,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,por,Portuguese,pt,por,por,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,ron,Romanian,ro,ron,ron,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,rus,Russian,ru,rus,rus,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,srp,Serbian,sr,,srp,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,slk,Slovak,sk,slk,slk,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,slv,Slovenian,sl,,slv,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,swe,Swedish,sv,swe,swe,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,tur,Turkish,tr,tur,tur,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_005,ukr,Ukrainian,uk,ukr,ukr,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,afr,Afrikaans,,afr,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,ara,Arabic,,ara,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,aze,Azerbaijani,,aze,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,eus,Basque,,eus,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,ben,Bengali,,ben,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,bre,Breton,,bre,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,bul,Bulgarian,,bul,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,cat,Catalan,,cat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,zho,Chinese (Simplified),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,zho,Chinese (Traditional),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,cos,Corsican,,cos,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,hrv,Croatian,,hrv,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,ces,Czech,,ces,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,dan,Danish,,dan,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,nld,Dutch,,nld,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,eng,English,,eng,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,fin,Finnish,,fin,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,fra,French,,fra,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,glg,Galician,,glg,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,kat,Georgian,,kat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,deu,German,,deu,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,kal,Greenlandic,,kal,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,guj,Gujarati,,guj,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_006,hat,Haitian Creole,,hat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,ara,Arabic,ar,ara,ara,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,bul,Bulgarian,bg,bul,bul,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,zho,Chinese (Simplified),zh-CN,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,hrv,Croatian,hr,hrv,hrv,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,ces,Czech,cs,ces,ces,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,dan,Danish,da,dan,dan,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,eng,English,en,eng,eng,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,est,Estonian,et,,est,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,fin,Finnish,fi,fin,fin,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,fra,French,fr,fra,fra,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,deu,German,de,deu,deu,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,ell,Greek,el,,ell,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,heb,Hebrew,he,heb,heb,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,hin,Hindi,hi,,hin,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,hun,Hungarian,hu,hun,hun,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,ind,Indonesian,id,ind,ind,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,ita,Italian,it,ita,ita,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,jpn,Japanese,ja,jpn,jpn,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,kor,Korean,ko,kor,kor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,lav,Latvian,lv,lav,lav,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,lit,Lithuanian,lt,lit,lit,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,nor,Norwegian,no,nor,nor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,pol,Polish,pl,pol,pol,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,por,Portuguese (Brazil),pt-BR,por,por,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,por,Portuguese (Portugal),pt-PT,por,por,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,ron,Romanian,ro,ron,ron,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,rus,Russian,ru,rus,rus,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,slk,Slovak,sk,slk,slk,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,slv,Slovenian,sl,,slv,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,spa,Spanish,es,spa,spa,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,swe,Swedish,sv,swe,swe,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,tur,Turkish,tr,tur,tur,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,ukr,Ukrainian,uk,ukr,ukr,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_007,vie,Vietnamese,vi,vie,vie,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,ara,Arabic,ar,ara,ara,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,bos,Bosnian,bs,,bos,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,zho,Chinese (Simplified),zh,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,zho,Chinese (Traditional),zh,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,hrv,Croatian,hr,hrv,hrv,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,ces,Czech,cs,ces,ces,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,dan,Danish,da,dan,dan,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,nld,Dutch,nl,nld,nld,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,eng,English,en,eng,eng,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,est,Estonian,et,,est,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,fin,Finnish,fi,fin,fin,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,fra,French,fr,fra,fra,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,deu,German,de,deu,deu,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,ell,Greek,el,,ell,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,heb,Hebrew,he,heb,heb,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,hin,Hindi,hi,,hin,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,hun,Hungarian,hu,hun,hun,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,ind,Indonesian,id,ind,ind,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,ita,Italian,it,ita,ita,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,jpn,Japanese,ja,jpn,jpn,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,kor,Korean,ko,kor,kor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,lav,Latvian,lv,lav,lav,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,lit,Lithuanian,lt,lit,lit,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,nor,Norwegian,no,nor,nor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,pol,Polish,pl,pol,pol,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,por,Portuguese (Brazil),pt-BR,por,por,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,por,Portuguese (Portugal),pt-PT,por,por,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,ron,Romanian,ro,ron,ron,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,rus,Russian,ru,rus,rus,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,srp,Serbian,sr,,srp,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,slk,Slovak,sk,slk,slk,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,slv,Slovenian,sl,,slv,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,spa,Spanish,es,spa,spa,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,swe,Swedish,sv,swe,swe,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,tha,Thai,th,tha,tha,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,tur,Turkish,tr,tur,tur,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,ukr,Ukrainian,uk,ukr,ukr,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_008,vie,Vietnamese,vi,vie,vie,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_009,eng,English,en,eng,eng,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_009,spa,Spanish,es,spa,spa,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_009,fra,French,fr,fra,fra,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_009,deu,German,de,deu,deu,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_009,ita,Italian,it,ita,ita,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_009,jpn,Japanese,ja,jpn,jpn,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_009,zho,Chinese Simplified,zh-CN,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_009,rus,Russian,ru,rus,rus,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,ara,Arabic,ar,ara,ara,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,ben,Bengali,bn,ben,ben,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,zho,Chinese (Simplified),zh-CN,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,zho,Chinese (Traditional),zh-TW,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,hrv,Croatian,hr,hrv,hrv,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,ces,Czech,cs,ces,ces,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,dan,Danish,da,dan,dan,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,deu,German,de,deu,deu,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,ell,Greek,el,,ell,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,eng,English,en,eng,eng,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,spa,Spanish,es,spa,spa,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,fra,French,fr,fra,fra,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,heb,Hebrew,he,heb,heb,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,hin,Hindi,hi,,hin,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,hun,Hungarian,hu,hun,hun,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,ind,Indonesian,id,ind,ind,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,ita,Italian,it,ita,ita,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,jpn,Japanese,ja,jpn,jpn,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,kor,Korean,ko,kor,kor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,nld,Dutch,nl,nld,nld,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,nor,Norwegian,no,nor,nor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,pol,Polish,pl,pol,pol,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,por,Portuguese,pt,por,por,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,ron,Romanian,ro,ron,ron,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,rus,Russian,ru,rus,rus,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,srp,Serbian,sr,,srp,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,slk,Slovak,sk,slk,slk,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,slv,Slovenian,sl,,slv,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,swe,Swedish,sv,swe,swe,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,tur,Turkish,tr,tur,tur,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,ukr,Ukrainian,uk,ukr,ukr,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_010,vie,Vietnamese,vi,vie,vie,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,ara,Arabic,ar,ara,ara,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,bul,Bulgarian,bg,bul,bul,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,zho,Chinese (Simplified),zh-CN,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,zho,Chinese (Traditional),zh-TW,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,hrv,Croatian,hr,hrv,hrv,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,ces,Czech,cs,ces,ces,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,dan,Danish,da,dan,dan,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,deu,German,de,deu,deu,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,ell,Greek,el,,ell,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,spa,Spanish,es,spa,spa,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,heb,Hebrew,he,heb,heb,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,hin,Hindi,hi,,hin,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,hun,Hungarian,hu,hun,hun,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,ind,Indonesian,id,ind,ind,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,ita,Italian,it,ita,ita,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,jpn,Japanese,ja,jpn,jpn,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,kor,Korean,ko,kor,kor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,nld,Dutch,nl,nld,nld,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,nor,Norwegian,no,nor,nor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,pol,Polish,pl,pol,pol,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,por,Portuguese (Brazilian),pt-BR,por,por,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,por,Portuguese (European),pt-PT,por,por,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,ron,Romanian,ro,ron,ron,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,rus,Russian,ru,rus,rus,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,slk,Slovak,sk,slk,slk,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,slv,Slovenian,sl,,slv,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,fin,Finnish,fi,fin,fin,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,swe,Swedish,sv,swe,swe,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_011,tur,Turkish,tr,tur,tur,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,afr,Afrikaans,,afr,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,ara,Arabic,,ara,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,aze,Azerbaijani,,aze,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,eus,Basque,,eus,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,ben,Bengali,,ben,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,bul,Bulgarian,,bul,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,cat,Catalan,,cat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,ceb,Cebuano,,ceb,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,zho,Chinese (Simplified),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,zho,Chinese (Traditional),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,cos,Corsican,,cos,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,hrv,Croatian,,hrv,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,ces,Czech,,ces,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,dan,Danish,,dan,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,nld,Dutch,,nld,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,eng,English,,eng,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,fin,Finnish,,fin,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,fra,French,,fra,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,glg,Galician,,glg,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,kat,Georgian,,kat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,deu,German,,deu,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,kal,Greenlandic,,kal,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,guj,Gujarati,,guj,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,hat,Haitian Creole,,hat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,hau,Hausa,,hau,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,haw,Hawaiian,,haw,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_012,heb,Hebrew (Modern),,heb,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_013,ara,Arabic,,ara,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,ara,Arabic,,ara,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,bul,Bulgarian,,bul,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,zho,Chinese (Simplified),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,zho,Chinese (Traditional),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,hrv,Croatian,,hrv,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,ces,Czech,,ces,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,dan,Danish,,dan,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,nld,Dutch,,nld,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,eng,English,,eng,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,fin,Finnish,,fin,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,fra,French,,fra,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,deu,German,,deu,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,heb,Hebrew,,heb,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,hun,Hungarian,,hun,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,ind,Indonesian,,ind,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,ita,Italian,,ita,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,jpn,Japanese,,jpn,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,kor,Korean,,kor,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,nor,Norwegian,,nor,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,pol,Polish,,pol,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,por,Portuguese (Brazilian),,por,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,por,Portuguese (European),,por,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,ron,Romanian,,ron,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,rus,Russian,,rus,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,slk,Slovak,,slk,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,spa,Spanish,,spa,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_014,swe,Swedish,,swe,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,ara,Arabic,ar,ara,ara,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,ben,Bengali,bn,ben,ben,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,zho,Chinese (Simplified),zh-CN,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,zho,Chinese (Traditional),zh-TW,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,hrv,Croatian,hr,hrv,hrv,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,ces,Czech,cs,ces,ces,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,dan,Danish,da,dan,dan,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,deu,German,de,deu,deu,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,ell,Greek,el,,ell,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,eng,English,en,eng,eng,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,spa,Spanish,es,spa,spa,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,fra,French,fr,fra,fra,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,heb,Hebrew,he,heb,heb,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,hin,Hindi,hi,,hin,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,ita,Italian,it,ita,ita,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,jpn,Japanese,ja,jpn,jpn,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,kor,Korean,ko,kor,kor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,nld,Dutch,nl,nld,nld,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,nor,Norwegian,no,nor,nor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,pol,Polish,pl,pol,pol,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,por,Portuguese,pt,por,por,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,ron,Romanian,ro,ron,ron,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,rus,Russian,ru,rus,rus,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,slk,Slovak,sk,slk,slk,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,slv,Slovenian,sl,,slv,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,swe,Swedish,sv,swe,swe,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,tur,Turkish,tr,tur,tur,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_015,ukr,Ukrainian,uk,ukr,ukr,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,ara,Arabic,,ara,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,bul,Bulgarian,,bul,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,zho,Chinese (Simplified),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,zho,Chinese (Traditional),,zho,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,hrv,Croatian,,hrv,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,ces,Czech,,ces,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,dan,Danish,,dan,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,deu,German,,deu,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,eng,English,,eng,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,spa,Spanish,,spa,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,fin,Finnish,,fin,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,fra,French,,fra,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,gle,Irish,,gle,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,guj,Gujarati,,guj,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,heb,Hebrew (Modern),,heb,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,cat,Catalan,,cat,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,hun,Hungarian,,hun,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,ind,Indonesian,,ind,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,ita,Italian,,ita,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,jpn,Japanese,,jpn,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,kor,Korean,,kor,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,nld,Dutch,,nld,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,nor,Norwegian,,nor,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,pol,Polish,,pol,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,por,Portuguese,,por,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,ron,Romanian,,ron,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,rus,Russian,,rus,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_016,slk,Slovak,,slk,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_017,afr,Afrikaans,,afr,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_018,afr,Afrikaans,,afr,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,ara,Arabic,ar,ara,ara,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,bos,Bosnian,bs,,bos,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,eus,Basque,eu,eus,eus,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,zho,Chinese (Simplified),zh-CN,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,zho,Chinese (Traditional),zh-TW,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,cat,Catalan,ca,cat,cat,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,ces,Czech,cs,ces,ces,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,dan,Danish,da,dan,dan,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,deu,German,de,deu,deu,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,ell,Greek (Modern),el,,ell,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,eng,English,en,eng,eng,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,spa,Spanish,es,spa,spa,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,est,Estonian,et,,est,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,fin,Finnish,fi,fin,fin,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,fra,French,fr,fra,fra,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,gaa,Irish,ga,gle,gaa,0,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,glg,Galician,gl,glg,glg,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,heb,Hebrew,he,heb,heb,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,hin,Hindi,hi,,hin,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,hrv,Croatian,hr,hrv,hrv,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,hun,Hungarian,hu,hun,hun,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,ind,Indonesian,id,ind,ind,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,isl,Icelandic,is,isl,isl,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_019,ita,Italian,,ita,,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,ara,Arabic,ar,ara,ara,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,bos,Bosnian,bs,,bos,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,eus,Basque,eu,eus,eus,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,zho,Chinese (Simplified),zh-CN,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,zho,Chinese (Traditional),zh-TW,zho,zho,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,cat,Catalan,ca,cat,cat,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,ces,Czech,cs,ces,ces,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,dan,Danish,da,dan,dan,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,deu,German,de,deu,deu,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,ell,Greek,el,,ell,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,eng,English,en,eng,eng,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,spa,Spanish,es,spa,spa,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,est,Estonian,et,,est,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,fin,Finnish,fi,fin,fin,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,fra,French,fr,fra,fra,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,gaa,Irish,ga,gle,gaa,0,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,glg,Galician,gl,glg,glg,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,heb,Hebrew,he,heb,heb,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,hin,Hindi,hi,,hin,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,hrv,Croatian,hr,hrv,hrv,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,hun,Hungarian,hu,hun,hun,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,ind,Indonesian,id,ind,ind,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,isl,Icelandic,is,isl,isl,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,ita,Italian,it,ita,ita,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,jpn,Japanese,ja,jpn,jpn,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,kor,Korean,ko,kor,kor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,nld,Dutch,nl,nld,nld,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,nor,Norwegian,no,nor,nor,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,pol,Polish,pl,pol,pol,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,por,Portuguese,pt,por,por,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,ron,Romanian,ro,ron,ron,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,rus,Russian,ru,rus,rus,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,slk,Slovak,sk,slk,slk,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,slv,Slovenian,sl,,slv,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,srp,Serbian,sr,,srp,,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,swe,Swedish,sv,swe,swe,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,tur,Turkish,tr,tur,tur,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,ukr,Ukrainian,uk,ukr,ukr,1,,,,,,,0,0,,0
+huggingface,Qwen_Qwen2.5-3B-Instruct,run_20260325T204316Z_e6261dbd,support_list_prompt_020,vie,Vietnamese,vi,vie,vie,1,,,,,,,0,0,,0

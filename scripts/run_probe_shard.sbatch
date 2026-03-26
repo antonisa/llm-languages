@@ -4,7 +4,7 @@
 #
 # Override runtime params with env vars, for example:
 # sbatch --account=aanastasopoulos \
-#   --export=ALL,PROVIDER=openai,MODEL=gpt-4.1-mini,RUN_ID=partb_203_1,TASKS=translation_to_en,translation_from_en,SHARD_COUNT=8,SHARD_INDEX=0,MAX_CONCURRENCY=16 \
+#   --export=ALL,PROVIDER=openai,MODEL=gpt-4.1-mini,RUN_ID=partb_203_1,TASKS=translation_to_en,translation_from_en,polywrite,SHARD_COUNT=8,SHARD_INDEX=0,MAX_CONCURRENCY=16 \
 #   scripts/run_probe_shard.sbatch
 
 #SBATCH --job-name=babel_probe
@@ -40,7 +40,7 @@ PROVIDER="${PROVIDER:-openai}"
 MODEL="${MODEL:-gpt-4.1-mini}"
 RUN_ID="${RUN_ID:-translated_inventory_run}"
 LANGUAGE_MODE="${LANGUAGE_MODE:-translated_inventory}"
-TASKS="${TASKS:-translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,lang_id,language_self_report}"
+TASKS="${TASKS:-translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,polywrite,lang_id,language_self_report}"
 MAX_CONCURRENCY="${MAX_CONCURRENCY:-1}"
 MAX_TOKENS="${MAX_TOKENS:-512}"
 TEMPERATURE="${TEMPERATURE:-0}"

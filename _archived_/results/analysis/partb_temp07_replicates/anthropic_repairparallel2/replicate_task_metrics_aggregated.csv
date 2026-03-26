@@ -1,0 +1,13 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std
+anthropic,claude-haiku-4-5,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9937043999999998,0.007363033043522221
+anthropic,claude-haiku-4-5,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9873363999999999,0.004812316884827903
+anthropic,claude-haiku-4-5,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,short_story,10,0.0,0.0,0.0,0.0,0.8687642,0.1385332522142849,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,short_story_translated,5,0.0,0.0,0.0,0.0,0.7361810000000001,0.011172266958858422,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,teacher_conversation,10,0.0,0.0,0.0,0.0,0.8484885,0.15982670590726278,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.695454,0.009322474161937913,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,translation_from_en,10,0.0,0.0,0.0,0.0,0.33714279999999996,0.3558444984964328,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,translation_from_en_translated,5,0.0,0.0,0.0,0.0,0.6742855999999999,0.02727218396645197,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,translation_to_en,10,0.0,0.0,0.0,0.0,0.32889369999999996,0.34680096775850167,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,translation_to_en_translated,5,0.0,0.0,0.0,0.0,0.6577873999999999,0.01348649460756944,0.0,0.0,0.0,0.0

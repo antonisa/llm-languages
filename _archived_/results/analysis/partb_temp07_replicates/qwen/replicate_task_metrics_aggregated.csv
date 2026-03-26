@@ -1,0 +1,13 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std
+huggingface,Qwen_Qwen2.5-3B-Instruct,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9815147,0.020502015977025834
+huggingface,Qwen_Qwen2.5-3B-Instruct,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9628144000000001,0.009619893388182631
+huggingface,Qwen_Qwen2.5-3B-Instruct,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,short_story,10,0.0,0.0,0.0,0.0,0.24721929999999998,0.26090466385851024,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,short_story_translated,5,0.0,0.0,0.0,0.0,0.49443859999999995,0.019153130835453516,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,teacher_conversation,10,0.0,0.0,0.0,0.0,0.7111606000000001,0.30494190575044144,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.41932539999999996,0.025710753592611792,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,translation_from_en,10,0.0,0.0,0.0,0.0,0.22913160000000002,0.24236467724677482,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,translation_from_en_translated,5,0.0,0.0,0.0,0.0,0.45826320000000004,0.03021932248909626,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,translation_to_en,10,0.0,0.0,0.0,0.0,0.2814999,0.29711284278366173,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,translation_to_en_translated,5,0.0,0.0,0.0,0.0,0.5629998,0.02270702051569071,0.0,0.0,0.0,0.0

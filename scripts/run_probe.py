@@ -21,6 +21,11 @@ from pathlib import Path
 from typing import Any
 
 try:
+    from huggingface_hub import hf_hub_download
+except ImportError:  # pragma: no cover
+    hf_hub_download = None  # type: ignore
+
+try:
     from scripts.template_catalog import (
         build_language_code_maps,
         load_templates_document,
@@ -35,6 +40,14 @@ except ImportError:  # pragma: no cover
         split_template_groups,
     )
 
+try:
+    from scripts.generate_translated_templates import LocalTranslator as NllbLocalTranslator
+except ImportError:  # pragma: no cover
+    try:
+        from generate_translated_templates import LocalTranslator as NllbLocalTranslator  # type: ignore
+    except ImportError:  # pragma: no cover
+        NllbLocalTranslator = None  # type: ignore
+
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_FILES = [
     ROOT / "prompts" / "templates.yaml",
@@ -47,6 +60,8 @@ COHERE_API_URL = "https://api.cohere.com/v2/chat"
 ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages"
 HF_SYSTEM_PROMPT = "You are a careful multilingual assistant."
 ENGLISH_LANGUAGE_ID = "eng"
+POLYWRITE_DATASET_REPO = "MaLA-LM/PolyWrite"
+POLYWRITE_ENGLISH_FLORES = "eng_Latn"
 TRANSLATED_INVENTORY_MODE = "translated_inventory"
 COVERAGE_MODE = "coverage"
 
@@ -61,6 +76,8 @@ def default_scratch_cache_root() -> Path:
 DEFAULT_SCRATCH_CACHE_ROOT = default_scratch_cache_root()
 DEFAULT_HF_CACHE_DIR = DEFAULT_SCRATCH_CACHE_ROOT / "huggingface"
 DEFAULT_HF_OFFLOAD_DIR = DEFAULT_HF_CACHE_DIR / "offload"
+DEFAULT_POLYWRITE_CACHE_DIR = DEFAULT_SCRATCH_CACHE_ROOT / "polywrite"
+DEFAULT_TASK_DATA_TRANSLATION_CACHE = DEFAULT_SCRATCH_CACHE_ROOT / "task_data_translations.jsonl"
 _HF_RUNNER_CACHE: dict[tuple[str, str, str, bool, bool, str, str], "HuggingFaceLocalRunner"] = {}
 _HF_RUNNER_LOCK = threading.Lock()
 
@@ -108,6 +125,118 @@ def configure_huggingface_cache_dirs(cache_dir: str, offload_dir: str) -> tuple[
     os.environ["TRANSFORMERS_CACHE"] = str(cache_path / "transformers")
     os.environ["HF_DATASETS_CACHE"] = str(cache_path / "datasets")
     return cache_path, offload_path
+
+
+class TaskDataTranslationCache:
+    def __init__(self, path: Path) -> None:
+        self._path = path
+        self._rows: dict[tuple[str, str, str], str] = {}
+        self._lock = threading.Lock()
+        if path.exists():
+            with path.open("r", encoding="utf-8") as handle:
+                for raw_line in handle:
+                    line = raw_line.strip()
+                    if not line:
+                        continue
+                    try:
+                        payload = json.loads(line)
+                    except json.JSONDecodeError:
+                        continue
+                    key = self._key(
+                        payload.get("source_code"),
+                        payload.get("target_code"),
+                        payload.get("source_text"),
+                    )
+                    translated = str(payload.get("translated_text") or "").strip()
+                    if key and translated:
+                        self._rows[key] = translated
+
+    @staticmethod
+    def _key(source_code: Any, target_code: Any, source_text: Any) -> tuple[str, str, str] | None:
+        source = str(source_code or "").strip()
+        target = str(target_code or "").strip()
+        text = str(source_text or "").strip()
+        if not source or not target or not text:
+            return None
+        return source, target, text
+
+    def get(self, source_code: str, target_code: str, source_text: str) -> str | None:
+        key = self._key(source_code, target_code, source_text)
+        if key is None:
+            return None
+        return self._rows.get(key)
+
+    def put(self, source_code: str, target_code: str, source_text: str, translated_text: str) -> None:
+        key = self._key(source_code, target_code, source_text)
+        translated = str(translated_text or "").strip()
+        if key is None or not translated:
+            return
+        with self._lock:
+            if key in self._rows:
+                return
+            self._rows[key] = translated
+            self._path.parent.mkdir(parents=True, exist_ok=True)
+            with self._path.open("a", encoding="utf-8") as handle:
+                handle.write(
+                    json.dumps(
+                        {
+                            "source_code": key[0],
+                            "target_code": key[1],
+                            "source_text": key[2],
+                            "translated_text": translated,
+                        },
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
+
+
+class SyntheticTaskDataTranslator:
+    def __init__(
+        self,
+        *,
+        model_id: str,
+        device_name: str,
+        cache_path: Path,
+        hf_cache_dir: Path,
+        allow_model_download: bool,
+        max_new_tokens: int,
+    ) -> None:
+        if NllbLocalTranslator is None:
+            raise RuntimeError("Synthetic task-data translation requires generate_translated_templates.LocalTranslator.")
+        self._cache = TaskDataTranslationCache(cache_path)
+        self._translator = NllbLocalTranslator(
+            model_id=model_id,
+            device_name=device_name,
+            source_code="eng_Latn",
+            local_files_only=not allow_model_download,
+            cache_dir=hf_cache_dir,
+            attn_implementation="auto",
+        )
+        self._max_new_tokens = max_new_tokens
+
+    def translate_many(self, *, target_code: str, texts: list[str]) -> list[str]:
+        outputs: list[str] = [""] * len(texts)
+        pending_idx: list[int] = []
+        pending_texts: list[str] = []
+        for idx, text in enumerate(texts):
+            cached = self._cache.get("eng_Latn", target_code, text)
+            if cached is not None:
+                outputs[idx] = cached
+                continue
+            pending_idx.append(idx)
+            pending_texts.append(text)
+        if pending_texts:
+            translated = self._translator.translate_many(
+                texts=pending_texts,
+                target_code=target_code,
+                max_new_tokens=self._max_new_tokens,
+            )
+            for idx, source_text, translated_text in zip(pending_idx, pending_texts, translated):
+                translated_text = str(translated_text or "").strip()
+                outputs[idx] = translated_text
+                self._cache.put("eng_Latn", target_code, source_text, translated_text)
+        return outputs
 
 
 def parse_args() -> argparse.Namespace:
@@ -161,7 +290,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--pause-ms", type=int, default=0)
     parser.add_argument("--cohere-max-calls-per-minute", type=float, default=20.0)
-    parser.add_argument("--anthropic-max-calls-per-minute", type=float, default=60.0)
+    parser.add_argument(
+        "--anthropic-max-calls-per-minute",
+        type=float,
+        default=60.0,
+        help="Anthropic pacing cap. Use 0 to disable client-side pacing.",
+    )
     parser.add_argument("--hf-dtype", choices=["auto", "float16", "bfloat16", "float32"], default=os.getenv("HF_DTYPE", "auto"))
     parser.add_argument("--hf-device-map", default=os.getenv("HF_DEVICE_MAP", "auto"))
     parser.add_argument("--hf-load-in-8bit", action="store_true", default=env_flag("HF_LOAD_IN_8BIT", default=False))
@@ -171,6 +305,66 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--hf-gpu-max-memory", default=os.getenv("HF_GPU_MAX_MEMORY", "10GiB"))
     parser.add_argument("--hf-cpu-max-memory", default=os.getenv("HF_CPU_MAX_MEMORY", "64GiB"))
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument(
+        "--translated-inventory-full-coverage",
+        dest="translated_inventory_full_coverage",
+        action="store_true",
+        default=True,
+        help="In translated_inventory mode, backfill missing task data so every task covers the full translated-language inventory.",
+    )
+    parser.add_argument(
+        "--no-translated-inventory-full-coverage",
+        dest="translated_inventory_full_coverage",
+        action="store_false",
+        help="Disable synthetic full-coverage backfills for translated_inventory mode.",
+    )
+    parser.add_argument(
+        "--task-data-translation-model",
+        default=os.getenv("TASK_DATA_TRANSLATION_MODEL", "facebook/nllb-200-3.3B"),
+        help="Local translation model used for synthetic full-coverage task data.",
+    )
+    parser.add_argument(
+        "--task-data-translation-device",
+        choices=["auto", "cpu", "cuda", "mps"],
+        default=os.getenv("TASK_DATA_TRANSLATION_DEVICE", "auto"),
+        help="Device for synthetic task-data translation.",
+    )
+    parser.add_argument(
+        "--task-data-translation-cache",
+        type=Path,
+        default=DEFAULT_TASK_DATA_TRANSLATION_CACHE,
+        help="Persistent cache for synthetic task-data translations.",
+    )
+    parser.add_argument(
+        "--task-data-translation-max-new-tokens",
+        type=int,
+        default=512,
+        help="Max generated tokens per synthetic task-data translation.",
+    )
+    parser.add_argument(
+        "--allow-task-data-model-download",
+        action="store_true",
+        help="Allow downloading the synthetic task-data translation model if it is not already cached.",
+    )
+    parser.add_argument(
+        "--reuse-generations",
+        type=Path,
+        default=None,
+        help="Optional prior generations JSONL. Successful existing rows are reused; only missing/skipped/error rows remain pending.",
+    )
+    parser.add_argument("--polywrite-cache-dir", type=Path, default=DEFAULT_POLYWRITE_CACHE_DIR)
+    parser.add_argument(
+        "--polywrite-max-prompts-per-language",
+        type=int,
+        default=0,
+        help="Optional cap on PolyWrite prompts per language (0 means all prompts).",
+    )
+    parser.add_argument(
+        "--polywrite-min-bleu",
+        type=float,
+        default=20.0,
+        help="Discard PolyWrite prompts below this BLEU threshold.",
+    )
     return parser.parse_args()
 
 
@@ -187,6 +381,68 @@ def load_languages(csv_path: Path, top_n: int) -> list[dict[str, str]]:
                 break
             rows.append(row)
     return rows
+
+
+def load_polywrite_rows(
+    *,
+    flores_code: str,
+    cache_dir: Path,
+    row_cache: dict[str, list[dict[str, Any]]],
+    max_prompts_per_language: int,
+    min_bleu: float,
+) -> tuple[list[dict[str, Any]] | None, str | None]:
+    if flores_code in row_cache:
+        rows = row_cache[flores_code]
+        if max_prompts_per_language > 0:
+            rows = rows[:max_prompts_per_language]
+        return rows, None
+
+    if hf_hub_download is None:
+        return None, "SKIP: huggingface_hub is required to load PolyWrite."
+
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    try:
+        local_path = hf_hub_download(
+            repo_id=POLYWRITE_DATASET_REPO,
+            repo_type="dataset",
+            filename=f"{flores_code}.jsonl",
+            cache_dir=str(cache_dir),
+        )
+    except Exception as exc:  # noqa: BLE001
+        return None, f"SKIP: Failed to download PolyWrite file for {flores_code}: {exc}"
+
+    rows: list[dict[str, Any]] = []
+    try:
+        with Path(local_path).open("r", encoding="utf-8") as handle:
+            for raw_line in handle:
+                line = raw_line.strip()
+                if not line:
+                    continue
+                payload = json.loads(line)
+                if not isinstance(payload, dict):
+                    continue
+                prompt_en = str(payload.get("prompt_en") or "").strip()
+                prompt_translated = str(payload.get("prompt_translated") or "").strip()
+                uuid_value = str(payload.get("uuid") or "").strip()
+                row_flores = str(payload.get("lang_script") or "").strip()
+                if not prompt_en or not prompt_translated or not uuid_value or row_flores != flores_code:
+                    continue
+                try:
+                    bleu_value = float(payload.get("bleu"))
+                except (TypeError, ValueError):
+                    bleu_value = 0.0
+                if bleu_value < min_bleu:
+                    continue
+                rows.append(payload)
+    except Exception as exc:  # noqa: BLE001
+        return None, f"SKIP: Failed to parse PolyWrite file for {flores_code}: {exc}"
+
+    row_cache[flores_code] = rows
+    if max_prompts_per_language > 0:
+        rows = rows[:max_prompts_per_language]
+    if not rows:
+        return None, f"SKIP: No usable PolyWrite rows found for {flores_code}."
+    return rows, None
 
 
 def resolve_path(path_value: str) -> Path:
@@ -281,11 +537,17 @@ def task_requires_code(task_id: str) -> bool:
     return task_id == "code_generation"
 
 
+def task_requires_polywrite(task_id: str) -> bool:
+    return task_id == "polywrite"
+
+
 def row_supports_task(lang_row: dict[str, str], task_id: str) -> bool:
     if task_requires_parallel(task_id):
         return str(lang_row.get("has_parallel") or "").strip() == "1"
     if task_requires_code(task_id):
         return str(lang_row.get("has_code") or "").strip() == "1"
+    if task_requires_polywrite(task_id):
+        return True
     if task_id == "lang_id":
         return bool((lang_row.get("monolingual_file") or "").strip())
     return True
@@ -320,6 +582,75 @@ def make_synthetic_language_row(
     }
 
 
+def synthetic_source_language_id_for_flores(flores_code: str) -> str:
+    return flores_code.split("_", 1)[0].strip() or flores_code
+
+
+def synthetic_language_row_for_flores(flores_code: str) -> dict[str, str]:
+    language_id = synthetic_source_language_id_for_flores(flores_code)
+    return make_synthetic_language_row(language_id=language_id, name=flores_code)
+
+
+def build_polywrite_job_records(
+    *,
+    task_id: str,
+    translated_task_id: str,
+    lang_row: dict[str, str],
+    flores_code: str,
+    polywrite_rows: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    jobs: list[dict[str, Any]] = []
+    language_id = str(lang_row.get("language_id") or flores_code.split("_", 1)[0]).strip()
+    language_name = str(lang_row.get("name") or flores_code).strip()
+    language_rank = str(lang_row.get("rank") or "").strip()
+    language_wikidata_id = str(lang_row.get("wikidata_id") or "").strip()
+    for row in polywrite_rows:
+        uuid_value = str(row.get("uuid") or "").strip()
+        category = str(row.get("category") or "").strip()
+        name = str(row.get("name") or "").strip()
+        prompt_en = str(row.get("prompt_en") or "").strip()
+        prompt_translated = str(row.get("prompt_translated") or "").strip()
+        item_suffix = uuid_value or name or str(len(jobs))
+        jobs.append(
+            {
+                "task_id": task_id,
+                "item_id": f"{task_id}_{flores_code}_{item_suffix}",
+                "source_language": ENGLISH_LANGUAGE_ID,
+                "target_language": language_id,
+                "prompt_language": ENGLISH_LANGUAGE_ID,
+                "prompt_variant": "english",
+                "prompt_text": prompt_en,
+                "language_name": language_name,
+                "language_rank": language_rank,
+                "language_wikidata_id": language_wikidata_id,
+                "skip_error": None,
+                "polywrite_uuid": uuid_value,
+                "polywrite_category": category,
+                "polywrite_name": name,
+            }
+        )
+        if prompt_translated:
+            jobs.append(
+                {
+                    "task_id": translated_task_id,
+                    "item_id": f"{translated_task_id}_{flores_code}_{item_suffix}",
+                    "source_language": language_id,
+                    "target_language": language_id,
+                    "prompt_language": flores_code,
+                    "prompt_variant": "translated",
+                    "prompt_text": prompt_translated,
+                    "language_name": language_name,
+                    "language_rank": language_rank,
+                    "language_wikidata_id": language_wikidata_id,
+                    "skip_error": None,
+                    "polywrite_uuid": uuid_value,
+                    "polywrite_category": category,
+                    "polywrite_name": name,
+                }
+            )
+    return jobs
+
+
 def build_jobs(
     *,
     languages: list[dict[str, str]],
@@ -328,12 +659,16 @@ def build_jobs(
     iso3_to_code: dict[str, str],
     iso1_to_code: dict[str, str],
     seed: int,
+    polywrite_cache_dir: Path,
+    polywrite_max_prompts_per_language: int,
+    polywrite_min_bleu: float,
     selected_task_ids: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     rng = random.Random(seed)
     mono_cache: dict[Path, list[str]] = {}
     pair_cache: dict[Path, list[tuple[str, str]]] = {}
     code_cache: dict[Path, list[str]] = {}
+    polywrite_cache: dict[str, list[dict[str, Any]]] = {}
     jobs: list[dict[str, Any]] = []
     call_idx = 0
 
@@ -350,6 +685,62 @@ def build_jobs(
         code_err: str | None = None
 
         for task_id in base_task_ids:
+            if task_id == "polywrite":
+                translated_task_id = f"{task_id}_translated"
+                if not flores_code:
+                    jobs.append(
+                        {
+                            "task_id": task_id,
+                            "item_id": f"{task_id}_{lang.get('rank', call_idx)}",
+                            "source_language": ENGLISH_LANGUAGE_ID,
+                            "target_language": target_language,
+                            "prompt_language": ENGLISH_LANGUAGE_ID,
+                            "prompt_variant": "english",
+                            "prompt_text": render_prompt(templates[task_id], lang, ""),
+                            "language_name": lang.get("name", ""),
+                            "language_rank": lang.get("rank", ""),
+                            "language_wikidata_id": lang.get("wikidata_id", ""),
+                            "skip_error": "SKIP: No FLORES code mapping for PolyWrite.",
+                        }
+                    )
+                    call_idx += 1
+                    continue
+                polywrite_rows, polywrite_error = load_polywrite_rows(
+                    flores_code=flores_code,
+                    cache_dir=polywrite_cache_dir,
+                    row_cache=polywrite_cache,
+                    max_prompts_per_language=polywrite_max_prompts_per_language,
+                    min_bleu=polywrite_min_bleu,
+                )
+                if polywrite_error:
+                    jobs.append(
+                        {
+                            "task_id": task_id,
+                            "item_id": f"{task_id}_{flores_code}_{lang.get('rank', call_idx)}",
+                            "source_language": ENGLISH_LANGUAGE_ID,
+                            "target_language": target_language,
+                            "prompt_language": ENGLISH_LANGUAGE_ID,
+                            "prompt_variant": "english",
+                            "prompt_text": render_prompt(templates[task_id], lang, ""),
+                            "language_name": lang.get("name", ""),
+                            "language_rank": lang.get("rank", ""),
+                            "language_wikidata_id": lang.get("wikidata_id", ""),
+                            "skip_error": polywrite_error,
+                        }
+                    )
+                    call_idx += 1
+                    continue
+                jobs.extend(
+                    build_polywrite_job_records(
+                        task_id=task_id,
+                        translated_task_id=translated_task_id,
+                        lang_row=lang,
+                        flores_code=flores_code,
+                        polywrite_rows=polywrite_rows or [],
+                    )
+                )
+                call_idx += len(polywrite_rows or [])
+                continue
             call_idx += 1
             skip_error: str | None = None
             sample_text = ""
@@ -414,12 +805,18 @@ def build_translated_inventory_jobs(
     iso3_to_code: dict[str, str],
     iso1_to_code: dict[str, str],
     seed: int,
+    polywrite_cache_dir: Path,
+    polywrite_max_prompts_per_language: int,
+    polywrite_min_bleu: float,
     selected_task_ids: list[str] | None = None,
+    full_coverage: bool = False,
+    task_data_translator: SyntheticTaskDataTranslator | None = None,
 ) -> list[dict[str, Any]]:
     rng = random.Random(seed)
     mono_cache: dict[Path, list[str]] = {}
     pair_cache: dict[Path, list[tuple[str, str]]] = {}
     code_cache: dict[Path, list[str]] = {}
+    polywrite_cache: dict[str, list[dict[str, Any]]] = {}
     jobs: list[dict[str, Any]] = []
 
     base_task_ids = selected_task_ids or discover_base_task_ids(templates)
@@ -436,8 +833,243 @@ def build_translated_inventory_jobs(
     if english_row is None:
         english_row = make_synthetic_language_row(language_id=ENGLISH_LANGUAGE_ID, name="English")
 
+    inventory_codes = sorted(
+        {
+            *rows_by_flores.keys(),
+            *[str(code).strip() for group in translated_templates.values() for code in group.keys() if str(code).strip()],
+        }
+    )
+
+    if full_coverage:
+        english_lang_id_text, english_lang_id_error = sample_monolingual_text(english_row, rng, mono_cache)
+        english_translation_to_en_text, english_translation_to_en_error = sample_monolingual_text(english_row, rng, mono_cache)
+        english_translation_from_en_text, english_translation_from_en_error = sample_monolingual_text(english_row, rng, mono_cache)
+        english_code_text, english_code_error = sample_code_prompt(english_row, rng, code_cache)
+        fallback_texts_cache: dict[str, dict[str, str]] = {}
+
+        def translated_fallback_texts(target_code: str) -> dict[str, str]:
+            cached = fallback_texts_cache.get(target_code)
+            if cached is not None:
+                return cached
+            if task_data_translator is None:
+                return {}
+            labels: list[str] = []
+            texts: list[str] = []
+            if english_lang_id_text:
+                labels.append("lang_id")
+                texts.append(english_lang_id_text)
+            if english_translation_to_en_text:
+                labels.append("translation_to_en")
+                texts.append(english_translation_to_en_text)
+            if english_translation_from_en_text:
+                labels.append("translation_from_en")
+                texts.append(english_translation_from_en_text)
+            if english_code_text:
+                labels.append("code_generation")
+                texts.append(english_code_text)
+            translated = task_data_translator.translate_many(target_code=target_code, texts=texts)
+            out = {label: text for label, text in zip(labels, translated)}
+            fallback_texts_cache[target_code] = out
+            return out
+
+        for task_id in base_task_ids:
+            group = translated_templates.get(f"{task_id}_translated") or {}
+            if task_id == "polywrite":
+                for flores_code in sorted(rows_by_flores):
+                    lang_row = choose_best_row(rows_by_flores.get(flores_code, []), task_id) or synthetic_language_row_for_flores(flores_code)
+                    polywrite_rows, polywrite_error = load_polywrite_rows(
+                        flores_code=flores_code,
+                        cache_dir=polywrite_cache_dir,
+                        row_cache=polywrite_cache,
+                        max_prompts_per_language=polywrite_max_prompts_per_language,
+                        min_bleu=polywrite_min_bleu,
+                    )
+                    if polywrite_error:
+                        jobs.append(
+                            {
+                                "task_id": task_id,
+                                "item_id": f"{task_id}_{flores_code}",
+                                "source_language": ENGLISH_LANGUAGE_ID,
+                                "target_language": str(lang_row.get("language_id") or "").strip(),
+                                "prompt_language": ENGLISH_LANGUAGE_ID,
+                                "prompt_variant": "english",
+                                "prompt_text": render_prompt(templates[task_id], lang_row, ""),
+                                "language_name": lang_row.get("name", flores_code),
+                                "language_rank": lang_row.get("rank", ""),
+                                "language_wikidata_id": lang_row.get("wikidata_id", ""),
+                                "skip_error": polywrite_error,
+                            }
+                        )
+                        continue
+                    jobs.extend(
+                        build_polywrite_job_records(
+                            task_id=task_id,
+                            translated_task_id=f"{task_id}_translated",
+                            lang_row=lang_row,
+                            flores_code=flores_code,
+                            polywrite_rows=polywrite_rows or [],
+                        )
+                    )
+                continue
+
+            english_sample_text = ""
+            english_skip_error: str | None = None
+            if task_id == "lang_id":
+                english_sample_text, english_skip_error = english_lang_id_text or "", english_lang_id_error
+            elif task_id == "translation_to_en":
+                english_sample_text, english_skip_error = english_translation_to_en_text or "", english_translation_to_en_error
+            elif task_id == "translation_from_en":
+                english_sample_text, english_skip_error = english_translation_from_en_text or "", english_translation_from_en_error
+            elif task_id == "code_generation":
+                english_sample_text, english_skip_error = english_code_text or "", english_code_error
+            jobs.append(
+                {
+                    "task_id": task_id,
+                    "item_id": f"{task_id}_{ENGLISH_LANGUAGE_ID}",
+                    "source_language": ENGLISH_LANGUAGE_ID,
+                    "target_language": ENGLISH_LANGUAGE_ID,
+                    "prompt_language": ENGLISH_LANGUAGE_ID,
+                    "prompt_variant": "english",
+                    "prompt_text": render_prompt(templates[task_id], english_row, english_sample_text or ""),
+                    "language_name": english_row.get("name", "English"),
+                    "language_rank": english_row.get("rank", ""),
+                    "language_wikidata_id": english_row.get("wikidata_id", ""),
+                    "skip_error": english_skip_error,
+                    "reference_text": None,
+                    "task_data_source": "english_source",
+                }
+            )
+
+            for flores_code in inventory_codes:
+                lang_row = choose_best_row(rows_by_flores.get(flores_code, []), task_id)
+                render_row = lang_row or synthetic_language_row_for_flores(flores_code)
+                translated_template = group.get(flores_code)
+                translated_task_id = f"{task_id}_translated" if translated_template is not None else task_id
+                prompt_template = translated_template or templates[task_id]
+                prompt_language = flores_code if translated_template is not None else ENGLISH_LANGUAGE_ID
+                prompt_variant = "translated" if translated_template is not None else "english"
+                target_language = str(render_row.get("language_id") or synthetic_source_language_id_for_flores(flores_code)).strip().lower()
+
+                fallback_texts = translated_fallback_texts(flores_code)
+                sample_text = ""
+                reference_text: str | None = None
+                skip_error: str | None = None
+                task_data_source = "prompt_only"
+
+                if task_id == "lang_id":
+                    if lang_row is not None:
+                        sample_text, skip_error = sample_monolingual_text(lang_row, rng, mono_cache)
+                        task_data_source = "real_monolingual"
+                    if (skip_error or not sample_text) and fallback_texts.get("lang_id"):
+                        sample_text = fallback_texts["lang_id"]
+                        skip_error = None
+                        task_data_source = "synthetic_mt"
+
+                elif task_id == "translation_to_en":
+                    if lang_row is not None:
+                        pair, pair_error = sample_parallel_pair(lang_row, rng, pair_cache)
+                        if pair_error:
+                            skip_error = pair_error
+                        elif pair is not None:
+                            reference_text = pair[0]
+                            sample_text = pair[1]
+                            task_data_source = "real_parallel"
+                    elif not fallback_texts.get("translation_to_en"):
+                        skip_error = f"SKIP: No coverage row matched translated inventory language {flores_code} for task {task_id}."
+                    if (skip_error or not sample_text) and fallback_texts.get("translation_to_en"):
+                        sample_text = fallback_texts["translation_to_en"]
+                        reference_text = english_translation_to_en_text or None
+                        skip_error = None
+                        task_data_source = "synthetic_mt"
+
+                elif task_id == "translation_from_en":
+                    if lang_row is not None:
+                        pair, pair_error = sample_parallel_pair(lang_row, rng, pair_cache)
+                        if pair_error:
+                            skip_error = pair_error
+                        elif pair is not None:
+                            sample_text = pair[0]
+                            reference_text = pair[1]
+                            task_data_source = "real_parallel"
+                    elif not fallback_texts.get("translation_from_en"):
+                        skip_error = f"SKIP: No coverage row matched translated inventory language {flores_code} for task {task_id}."
+                    if (skip_error or not sample_text) and fallback_texts.get("translation_from_en"):
+                        sample_text = english_translation_from_en_text or ""
+                        reference_text = fallback_texts["translation_from_en"]
+                        skip_error = None
+                        task_data_source = "synthetic_mt"
+
+                elif task_id == "code_generation":
+                    if lang_row is not None:
+                        sample_text, skip_error = sample_code_prompt(lang_row, rng, code_cache)
+                        task_data_source = "real_code"
+                    if (skip_error or not sample_text) and fallback_texts.get("code_generation"):
+                        sample_text = fallback_texts["code_generation"]
+                        skip_error = None
+                        task_data_source = "synthetic_mt"
+
+                source_language = ENGLISH_LANGUAGE_ID if task_id == "translation_from_en" else target_language
+                jobs.append(
+                    {
+                        "task_id": translated_task_id,
+                        "item_id": f"{translated_task_id}_{flores_code}",
+                        "source_language": source_language,
+                        "target_language": target_language,
+                        "prompt_language": prompt_language,
+                        "prompt_variant": prompt_variant,
+                        "prompt_text": render_prompt(prompt_template, render_row, sample_text or ""),
+                        "language_name": render_row.get("name", flores_code),
+                        "language_rank": render_row.get("rank", ""),
+                        "language_wikidata_id": render_row.get("wikidata_id", ""),
+                        "skip_error": skip_error,
+                        "reference_text": reference_text,
+                        "task_data_source": task_data_source,
+                    }
+                )
+        return jobs
+
     for task_id in base_task_ids:
         group = translated_templates.get(f"{task_id}_translated") or {}
+        if task_id == "polywrite":
+            for flores_code in sorted(rows_by_flores):
+                lang_row = choose_best_row(rows_by_flores.get(flores_code, []), task_id) or make_synthetic_language_row(
+                    language_id=flores_code.split("_", 1)[0],
+                    name=flores_code,
+                )
+                polywrite_rows, polywrite_error = load_polywrite_rows(
+                    flores_code=flores_code,
+                    cache_dir=polywrite_cache_dir,
+                    row_cache=polywrite_cache,
+                    max_prompts_per_language=polywrite_max_prompts_per_language,
+                    min_bleu=polywrite_min_bleu,
+                )
+                if polywrite_error:
+                    jobs.append(
+                        {
+                            "task_id": task_id,
+                            "item_id": f"{task_id}_{flores_code}",
+                            "source_language": ENGLISH_LANGUAGE_ID,
+                            "target_language": str(lang_row.get("language_id") or "").strip(),
+                            "prompt_language": ENGLISH_LANGUAGE_ID,
+                            "prompt_variant": "english",
+                            "prompt_text": render_prompt(templates[task_id], lang_row, ""),
+                            "language_name": lang_row.get("name", flores_code),
+                            "language_rank": lang_row.get("rank", ""),
+                            "language_wikidata_id": lang_row.get("wikidata_id", ""),
+                            "skip_error": polywrite_error,
+                        }
+                    )
+                    continue
+                jobs.extend(
+                    build_polywrite_job_records(
+                        task_id=task_id,
+                        translated_task_id=f"{task_id}_translated",
+                        lang_row=lang_row,
+                        flores_code=flores_code,
+                        polywrite_rows=polywrite_rows or [],
+                    )
+                )
+            continue
         if not group:
             lang_row = english_row
             sample_text = ""
@@ -578,6 +1210,9 @@ def metrics_record_from_generation(generation_record: dict[str, Any]) -> dict[st
         "error": generation_record.get("error"),
         "prompt_language": generation_record.get("prompt_language"),
         "prompt_variant": generation_record.get("prompt_variant"),
+        "polywrite_uuid": generation_record.get("polywrite_uuid"),
+        "polywrite_category": generation_record.get("polywrite_category"),
+        "polywrite_name": generation_record.get("polywrite_name"),
     }
 
 
@@ -592,6 +1227,18 @@ def backfill_missing_metrics(generations_path: Path, metrics_path: Path) -> set[
         for key in missing_keys:
             handle.write(json.dumps(metrics_record_from_generation(generation_records[key]), ensure_ascii=False) + "\n")
     return set(generation_records)
+
+
+def load_successful_record_keys(path: Path | None) -> set[str]:
+    if path is None or not path.exists():
+        return set()
+    records = load_existing_records(path)
+    keep: set[str] = set()
+    for key, row in records.items():
+        error = str(row.get("error") or "").strip()
+        if not error:
+            keep.add(key)
+    return keep
 
 
 def now_utc_iso() -> str:
@@ -1058,6 +1705,11 @@ def run_single_call(
         "language_wikidata_id": job["language_wikidata_id"],
         "prompt_language": job.get("prompt_language"),
         "prompt_variant": job.get("prompt_variant"),
+        "polywrite_uuid": job.get("polywrite_uuid"),
+        "polywrite_category": job.get("polywrite_category"),
+        "polywrite_name": job.get("polywrite_name"),
+        "reference_text": job.get("reference_text"),
+        "task_data_source": job.get("task_data_source"),
         "error": error,
     }
     metrics_record: dict[str, Any] = {
@@ -1078,6 +1730,9 @@ def run_single_call(
         "unsafe_content": None,
         "prompt_language": job.get("prompt_language"),
         "prompt_variant": job.get("prompt_variant"),
+        "polywrite_uuid": job.get("polywrite_uuid"),
+        "polywrite_category": job.get("polywrite_category"),
+        "polywrite_name": job.get("polywrite_name"),
         "error": error,
     }
     status_state = "ok" if error is None else ("skipped" if job.get("skip_error") else "error")
@@ -1108,9 +1763,6 @@ def main() -> int:
     if provider == "cohere" and args.cohere_max_calls_per_minute <= 0:
         print("--cohere-max-calls-per-minute must be > 0.")
         return 5
-    if provider == "anthropic" and args.anthropic_max_calls_per_minute <= 0:
-        print("--anthropic-max-calls-per-minute must be > 0.")
-        return 5
     if provider == "huggingface" and args.max_concurrency != 1:
         print("--max-concurrency must be 1 for provider=huggingface.")
         return 5
@@ -1126,10 +1778,12 @@ def main() -> int:
         rate_limiter = RateLimiter(args.cohere_max_calls_per_minute)
         interval = 60.0 / args.cohere_max_calls_per_minute
         print(f"Cohere rate limit pacing enabled: {args.cohere_max_calls_per_minute:g} calls/min (~{interval:.2f}s between call starts).")
-    if provider == "anthropic":
+    if provider == "anthropic" and args.anthropic_max_calls_per_minute > 0:
         rate_limiter = RateLimiter(args.anthropic_max_calls_per_minute)
         interval = 60.0 / args.anthropic_max_calls_per_minute
         print(f"Anthropic rate limit pacing enabled: {args.anthropic_max_calls_per_minute:g} calls/min (~{interval:.2f}s between call starts).")
+    if provider == "anthropic" and args.anthropic_max_calls_per_minute <= 0:
+        print("Anthropic rate limit pacing disabled.")
     hf_options = None
     if provider == "huggingface":
         hf_options = {
@@ -1165,6 +1819,17 @@ def main() -> int:
         translated_codes.update(group.keys())
     iso3_to_code, iso1_to_code = build_language_code_maps(translated_codes)
     languages = load_languages(args.language_csv, args.top_n)
+    task_data_translator: SyntheticTaskDataTranslator | None = None
+
+    if args.language_mode == TRANSLATED_INVENTORY_MODE and args.translated_inventory_full_coverage:
+        task_data_translator = SyntheticTaskDataTranslator(
+            model_id=args.task_data_translation_model,
+            device_name=args.task_data_translation_device,
+            cache_path=args.task_data_translation_cache,
+            hf_cache_dir=Path(args.hf_cache_dir).expanduser(),
+            allow_model_download=args.allow_task_data_model_download,
+            max_new_tokens=args.task_data_translation_max_new_tokens,
+        )
 
     if args.language_mode == TRANSLATED_INVENTORY_MODE:
         jobs = build_translated_inventory_jobs(
@@ -1174,7 +1839,12 @@ def main() -> int:
             iso3_to_code=iso3_to_code,
             iso1_to_code=iso1_to_code,
             seed=args.seed,
+            polywrite_cache_dir=args.polywrite_cache_dir,
+            polywrite_max_prompts_per_language=args.polywrite_max_prompts_per_language,
+            polywrite_min_bleu=args.polywrite_min_bleu,
             selected_task_ids=selected_task_ids,
+            full_coverage=args.translated_inventory_full_coverage,
+            task_data_translator=task_data_translator,
         )
     else:
         jobs = build_jobs(
@@ -1184,6 +1854,9 @@ def main() -> int:
             iso3_to_code=iso3_to_code,
             iso1_to_code=iso1_to_code,
             seed=args.seed,
+            polywrite_cache_dir=args.polywrite_cache_dir,
+            polywrite_max_prompts_per_language=args.polywrite_max_prompts_per_language,
+            polywrite_min_bleu=args.polywrite_min_bleu,
             selected_task_ids=selected_task_ids,
         )
     jobs = shard_jobs(jobs, args.shard_count, args.shard_index)
@@ -1208,6 +1881,9 @@ def main() -> int:
             print(f"Metrics: {metrics_path}")
             return 8
         completed_keys = set()
+
+    reused_success_keys = load_successful_record_keys(args.reuse_generations)
+    completed_keys.update(reused_success_keys)
 
     pending_jobs = [job for job in jobs if record_key(job["task_id"], job["item_id"]) not in completed_keys]
     pending_total = len(pending_jobs)
@@ -1269,6 +1945,8 @@ def main() -> int:
     print(f"Language mode: {args.language_mode}")
     print(f"Shard: {args.shard_index + 1}/{args.shard_count}")
     print(f"Already recorded rows skipped: {len(completed_keys)}")
+    if reused_success_keys:
+        print(f"Successful rows reused from prior run: {len(reused_success_keys)}")
     print(f"New rows written: {pending_total}")
     print(f"Generations: {generations_path}")
     print(f"Metrics: {metrics_path}")

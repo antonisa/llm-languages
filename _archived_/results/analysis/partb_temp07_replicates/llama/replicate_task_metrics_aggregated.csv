@@ -1,0 +1,13 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std
+huggingface,meta-llama_Llama-3.2-1B-Instruct,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9260487,0.0782346302222431
+huggingface,meta-llama_Llama-3.2-1B-Instruct,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8512511999999999,0.010032269817942495
+huggingface,meta-llama_Llama-3.2-1B-Instruct,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,meta-llama_Llama-3.2-1B-Instruct,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,meta-llama_Llama-3.2-1B-Instruct,short_story,10,0.0,0.0,0.0,0.0,0.2750044,0.2905640909760033,0.0,0.0,0.0,0.0
+huggingface,meta-llama_Llama-3.2-1B-Instruct,short_story_translated,5,0.0,0.0,0.0,0.0,0.5500088,0.029888202056999012,0.0,0.0,0.0,0.0
+huggingface,meta-llama_Llama-3.2-1B-Instruct,teacher_conversation,10,0.0,0.0,0.0,0.0,0.7369459,0.27760795737292304,0.0,0.0,0.0,0.0
+huggingface,meta-llama_Llama-3.2-1B-Instruct,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.4712873999999999,0.020230421740537182,0.0,0.0,0.0,0.0
+huggingface,meta-llama_Llama-3.2-1B-Instruct,translation_from_en,10,0.0,0.0,0.0,0.0,0.2793535,0.2947556550136061,0.0,0.0,0.0,0.0
+huggingface,meta-llama_Llama-3.2-1B-Instruct,translation_from_en_translated,5,0.0,0.0,0.0,0.0,0.558707,0.0196487012293434,0.0,0.0,0.0,0.0
+huggingface,meta-llama_Llama-3.2-1B-Instruct,translation_to_en,10,0.0,0.0,0.0,0.0,0.0493796,0.05383978686229894,0.0,0.0,0.0,0.0
+huggingface,meta-llama_Llama-3.2-1B-Instruct,translation_to_en_translated,5,0.0,0.0,0.0,0.0,0.0987592,0.020646155106944244,0.0,0.0,0.0,0.0

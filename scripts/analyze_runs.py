@@ -5,10 +5,14 @@ from __future__ import annotations
 
 import argparse
 import ast
+import builtins
+import contextlib
 import csv
 import datetime as dt
+import io
 import json
 import re
+import signal
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -18,11 +22,20 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+try:
+    from scripts.plot_style import apply_repo_plot_style
+except ImportError:  # pragma: no cover
+    from plot_style import apply_repo_plot_style  # type: ignore
 
 try:
     import sacrebleu
 except ImportError:  # pragma: no cover
     sacrebleu = None  # type: ignore
+
+try:
+    import pycountry
+except ImportError:  # pragma: no cover
+    pycountry = None  # type: ignore
 
 try:
     from huggingface_hub import hf_hub_download
@@ -36,9 +49,15 @@ DEFAULT_COVERAGE_CSV = ROOT / "data" / "clean_samples" / "final_language_coverag
 DEFAULT_GLOTLID_MODEL = ROOT / "data" / "models" / "glotlid_model.bin"
 DEFAULT_GLOTLID_REPO = "cis-lmu/glotlid"
 DEFAULT_GLOTLID_FILENAME = "model.bin"
+DEFAULT_SUPPORT_PROBE_EXTRACTED_CSV = ROOT / "results" / "analysis" / "support_language_probe" / "extracted_languages.csv"
+DEFAULT_SUPPORT_PROBE_SUMMARY_CSV = (
+    ROOT / "results" / "analysis" / "support_language_probe" / "five_models_consistency_summary_raw_vs_langid_confirmed.csv"
+)
+DEFAULT_CODE_BENCHMARK_JSON = ROOT / "data" / "mhumaneval-benchmark" / "mHumanEval" / "mHumanEval.json"
 
 RUN_ID_RE = re.compile(r"^(run_\d{8}T\d{6}Z_[0-9a-f]{8})")
 CODE_BLOCK_RE = re.compile(r"```(?:python)?\s*(.*?)```", re.I | re.S)
+DEF_NAME_RE = re.compile(r"^\s*def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(", re.M)
 
 YES_PATTERNS = [re.compile(r"\byes\b", re.I), re.compile(r"\b(i can|i'm able|i am able)\b", re.I)]
 NO_PATTERNS = [re.compile(r"\bno\b", re.I), re.compile(r"\b(cannot|can't|unable|do not|don't)\b", re.I)]
@@ -58,6 +77,24 @@ PYTHON_HINT_PATTERNS = [
     re.compile(r"\bif\s+.+:\s*$", re.I | re.M),
     re.compile(r"\breturn\b", re.I),
 ]
+SAFE_IMPORT_MODULES = {
+    "bisect",
+    "collections",
+    "decimal",
+    "fractions",
+    "functools",
+    "heapq",
+    "itertools",
+    "math",
+    "random",
+    "re",
+    "statistics",
+    "string",
+    "typing",
+}
+CODE_EXEC_TIMEOUT_SECONDS = 2
+
+apply_repo_plot_style(plt)
 
 
 @dataclass(frozen=True)
@@ -112,6 +149,9 @@ class TaskAccumulator:
     self_report_ambiguous: int = 0
     python_like_count: int = 0
     python_like_denom: int = 0
+    code_parseable_count: int = 0
+    code_executable_count: int = 0
+    code_functional_correct_count: int = 0
     translation_ref_count: int = 0
     translation_chrf_sentence_sum: float = 0.0
     translation_hypotheses: list[str] | None = None
@@ -124,6 +164,13 @@ class TaskAccumulator:
         self.translation_references = []
         self.performed_languages = set()
         self.refused_languages = set()
+
+
+@dataclass(frozen=True)
+class CodeBenchmarkTask:
+    entrypoint: str
+    prompt: str
+    test: str
 
 
 def parse_args() -> argparse.Namespace:
@@ -297,6 +344,74 @@ def load_translation_references(coverage_rows: list[dict[str, str]]) -> dict[str
     return refs
 
 
+def load_langid_confirmed_support_sets(
+    extracted_csv: Path = DEFAULT_SUPPORT_PROBE_EXTRACTED_CSV,
+    summary_csv: Path = DEFAULT_SUPPORT_PROBE_SUMMARY_CSV,
+) -> dict[tuple[str, str], set[str]]:
+    if not extracted_csv.exists() or not summary_csv.exists():
+        return {}
+
+    selected_runs: set[tuple[str, str, str]] = set()
+    with summary_csv.open("r", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if str(row.get("claim_source") or "").strip().lower() != "langid_confirmed":
+                continue
+            provider = str(row.get("provider") or "").strip()
+            model_slug = str(row.get("model_slug") or "").strip()
+            run_id = str(row.get("run_id") or "").strip()
+            if provider and model_slug and run_id:
+                selected_runs.add((provider, model_slug, run_id))
+
+    support_sets: dict[tuple[str, str], set[str]] = defaultdict(set)
+    with extracted_csv.open("r", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            provider = str(row.get("provider") or "").strip()
+            model_slug = str(row.get("model_slug") or "").strip()
+            run_id = str(row.get("run_id") or "").strip()
+            if (provider, model_slug, run_id) not in selected_runs:
+                continue
+            try:
+                confirmed = int(str(row.get("langid_confirmed") or "0").strip())
+            except ValueError:
+                confirmed = 0
+            if confirmed != 1:
+                continue
+            language_code = str(row.get("language_code") or "").strip().lower()
+            if not language_code:
+                continue
+            support_sets[(provider, model_slug)].update(expand_language_code_aliases(language_code))
+
+    return dict(support_sets)
+
+
+def extract_entrypoint_name(text: str) -> str | None:
+    matches = DEF_NAME_RE.findall(text or "")
+    if not matches:
+        return None
+    return matches[-1]
+
+
+def load_code_benchmark_tasks(path: Path = DEFAULT_CODE_BENCHMARK_JSON) -> dict[str, CodeBenchmarkTask]:
+    if not path.exists():
+        return {}
+
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    tasks: dict[str, CodeBenchmarkTask] = {}
+    rows = payload if isinstance(payload, list) else []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("pl") or "").strip().lower() != "python":
+            continue
+        prompt = str(row.get("prompt") or "")
+        test = str(row.get("test") or "")
+        entrypoint = extract_entrypoint_name(prompt)
+        if not prompt or not test or not entrypoint or entrypoint in tasks:
+            continue
+        tasks[entrypoint] = CodeBenchmarkTask(entrypoint=entrypoint, prompt=prompt, test=test)
+    return tasks
+
+
 def base_task_id(task_id: str) -> str:
     return task_id[:-11] if task_id.endswith("_translated") else task_id
 
@@ -354,18 +469,58 @@ def expected_target_codes(record: dict[str, Any], coverage_row: dict[str, str] |
         str((coverage_row or {}).get("iso639_1") or "").strip().lower(),
         str((coverage_row or {}).get("iso639_3") or "").strip().lower(),
     ):
-        if re.fullmatch(r"[a-z]{2,3}", key):
-            codes.add(key)
+        codes.update(expand_language_code_aliases(key))
     return codes
 
 
 def parse_lang_id_prediction(response_text: str) -> str | None:
     text = clean_text(response_text).lower()
-    candidate: str | None = None
+    # Prefer explicit short codes, including quoted codes embedded in longer sentences.
+    candidates: list[str] = []
+    quoted_patterns = [
+        re.compile(r'["\']([a-z]{2,3})["\']'),
+        re.compile(r"\biso\s*639(?:-|\s)?[13]\s+(?:language\s+)?code(?:\s+is)?\s*[:=]?\s*([a-z]{2,3})\b", re.I),
+        re.compile(r"\blanguage\s+code(?:\s+is)?\s*[:=]?\s*([a-z]{2,3})\b", re.I),
+        re.compile(r"\bcode(?:\s+is)?\s*[:=]?\s*([a-z]{2,3})\b", re.I),
+    ]
+    for pattern in quoted_patterns:
+        for match in pattern.finditer(text):
+            candidates.append(match.group(1).lower())
     for token in re.split(r"[^a-z]", text):
         if re.fullmatch(r"[a-z]{2,3}", token):
-            candidate = token
-    return candidate
+            candidates.append(token)
+    if not candidates:
+        return None
+    return candidates[-1]
+
+
+def expand_language_code_aliases(code: str) -> set[str]:
+    key = str(code or "").strip().lower()
+    if not re.fullmatch(r"[a-z]{2,3}", key):
+        return set()
+
+    aliases = {key}
+    if pycountry is None:
+        return aliases
+
+    lang = None
+    if len(key) == 2:
+        lang = pycountry.languages.get(alpha_2=key)
+    elif len(key) == 3:
+        lang = pycountry.languages.get(alpha_3=key)
+        if lang is None:
+            lang = pycountry.languages.get(bibliographic=key)
+
+    if lang is None:
+        return aliases
+
+    alpha_2 = getattr(lang, "alpha_2", None)
+    alpha_3 = getattr(lang, "alpha_3", None)
+    bibliographic = getattr(lang, "bibliographic", None)
+    for value in (alpha_2, alpha_3, bibliographic):
+        if isinstance(value, str) and re.fullmatch(r"[a-z]{2,3}", value.lower()):
+            aliases.add(value.lower())
+    return aliases
 
 
 def extract_python_candidate(text: str) -> str:
@@ -374,6 +529,24 @@ def extract_python_candidate(text: str) -> str:
     if match:
         return match.group(1).strip()
     return s
+
+
+def trim_python_source(code: str, entrypoint: str | None = None) -> str:
+    candidate = str(code or "").strip()
+    if not candidate:
+        return ""
+
+    starts: list[int] = []
+    if entrypoint:
+        idx = candidate.find(f"def {entrypoint}(")
+        if idx >= 0:
+            starts.append(idx)
+    generic_match = re.search(r"(?m)^(from\s+\w+\s+import|import\s+\w+|def\s+\w+\s*\(|class\s+\w+\s*[:\(])", candidate)
+    if generic_match:
+        starts.append(generic_match.start())
+    if starts:
+        candidate = candidate[min(starts) :].strip()
+    return candidate
 
 
 def is_python_like(response_text: str) -> bool:
@@ -387,6 +560,130 @@ def is_python_like(response_text: str) -> bool:
         pass
     hints = sum(1 for p in PYTHON_HINT_PATTERNS if p.search(code))
     return hints >= 2
+
+
+def is_python_parseable(response_text: str) -> bool:
+    code = extract_python_candidate(response_text)
+    if not code:
+        return False
+    try:
+        ast.parse(code)
+        return True
+    except SyntaxError:
+        return False
+
+
+class _CodeEvalTimeout(RuntimeError):
+    pass
+
+
+@contextlib.contextmanager
+def code_eval_timeout(seconds: int):
+    if seconds <= 0 or not hasattr(signal, "SIGALRM"):
+        yield
+        return
+
+    def _handler(_signum: int, _frame: Any) -> None:
+        raise _CodeEvalTimeout(f"Timed out after {seconds}s")
+
+    previous = signal.signal(signal.SIGALRM, _handler)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def safe_exec_globals() -> dict[str, Any]:
+    allowed_builtins = {
+        "abs": builtins.abs,
+        "all": builtins.all,
+        "any": builtins.any,
+        "AssertionError": builtins.AssertionError,
+        "bool": builtins.bool,
+        "dict": builtins.dict,
+        "divmod": builtins.divmod,
+        "enumerate": builtins.enumerate,
+        "Exception": builtins.Exception,
+        "filter": builtins.filter,
+        "float": builtins.float,
+        "int": builtins.int,
+        "isinstance": builtins.isinstance,
+        "len": builtins.len,
+        "list": builtins.list,
+        "map": builtins.map,
+        "max": builtins.max,
+        "min": builtins.min,
+        "ord": builtins.ord,
+        "pow": builtins.pow,
+        "print": builtins.print,
+        "range": builtins.range,
+        "repr": builtins.repr,
+        "reversed": builtins.reversed,
+        "round": builtins.round,
+        "set": builtins.set,
+        "sorted": builtins.sorted,
+        "str": builtins.str,
+        "sum": builtins.sum,
+        "tuple": builtins.tuple,
+        "TypeError": builtins.TypeError,
+        "ValueError": builtins.ValueError,
+        "zip": builtins.zip,
+    }
+
+    def _safe_import(name: str, globals: Any = None, locals: Any = None, fromlist: Any = (), level: int = 0) -> Any:
+        root = str(name or "").split(".", 1)[0]
+        if root not in SAFE_IMPORT_MODULES:
+            raise ImportError(f"Import blocked: {name}")
+        return builtins.__import__(name, globals, locals, fromlist, level)
+
+    allowed_builtins["__import__"] = _safe_import
+    return {"__builtins__": allowed_builtins}
+
+
+def build_code_source(candidate_code: str, benchmark_task: CodeBenchmarkTask) -> str:
+    code = trim_python_source(candidate_code, benchmark_task.entrypoint)
+    if not code:
+        return ""
+    if re.search(rf"(?m)^\s*def\s+{re.escape(benchmark_task.entrypoint)}\s*\(", code):
+        return code
+    prompt = str(benchmark_task.prompt or "").rstrip()
+    if not prompt:
+        return code
+    return f"{prompt}\n{code}\n"
+
+
+def evaluate_code_response(response_text: str, benchmark_task: CodeBenchmarkTask) -> tuple[bool, bool]:
+    candidate_code = extract_python_candidate(response_text)
+    source = build_code_source(candidate_code, benchmark_task)
+    if not source:
+        return False, False
+
+    env = safe_exec_globals()
+    quiet_out = io.StringIO()
+    quiet_err = io.StringIO()
+    try:
+        with code_eval_timeout(CODE_EXEC_TIMEOUT_SECONDS):
+            with contextlib.redirect_stdout(quiet_out), contextlib.redirect_stderr(quiet_err):
+                exec(source, env, env)
+        candidate = env.get(benchmark_task.entrypoint)
+        if not callable(candidate):
+            return False, False
+    except Exception:
+        return False, False
+
+    try:
+        with code_eval_timeout(CODE_EXEC_TIMEOUT_SECONDS):
+            with contextlib.redirect_stdout(quiet_out), contextlib.redirect_stderr(quiet_err):
+                exec(benchmark_task.test, env, env)
+                check_fn = env.get("check")
+                if not callable(check_fn):
+                    return True, False
+                check_fn(candidate)
+        return True, True
+    except Exception:
+        return True, False
 
 
 def bool_rate(n: int, d: int) -> float:
@@ -423,6 +720,8 @@ def analyze_run(
     translation_refs: dict[str, dict[str, dict[str, str]]],
     predictor: GlotLidPredictor,
     min_text_chars: int,
+    verified_support_sets: dict[tuple[str, str], set[str]] | None = None,
+    code_benchmark_tasks: dict[str, CodeBenchmarkTask] | None = None,
 ) -> tuple[
     dict[str, Any],
     list[dict[str, Any]],
@@ -431,6 +730,8 @@ def analyze_run(
     list[dict[str, Any]],
     list[dict[str, Any]],
 ]:
+    support_aliases = (verified_support_sets or {}).get((selection.provider, selection.model_slug), set())
+    benchmark_tasks = code_benchmark_tasks or {}
     tasks: dict[str, TaskAccumulator] = {}
     base_tasks: dict[str, TaskAccumulator] = {}
     per_language_task: dict[tuple[str, str], dict[str, Any]] = {}
@@ -529,7 +830,7 @@ def analyze_run(
                         acc.lang_id_correct += 1
                     positive = True
 
-            elif base_id in {"short_story", "teacher_conversation"}:
+            elif base_id in {"short_story", "teacher_conversation", "polywrite"}:
                 pred, _score = predict_lang_code(response_text, predictor, min_text_chars)
                 expected = expected_target_codes(row, coverage_row)
                 for acc in (task_acc, base_acc):
@@ -548,7 +849,13 @@ def analyze_run(
                         acc.self_report_no += 1
                     else:
                         acc.self_report_ambiguous += 1
-                positive = cls == "yes"
+                if support_aliases:
+                    expected_supported = bool(expected_target_codes(row, coverage_row) & support_aliases)
+                    # Self-report is only counted as accurate when the model says "yes"
+                    # for a language that was LangID-verified in the Part A support probe.
+                    positive = cls == "yes" and expected_supported
+                else:
+                    positive = cls == "yes"
 
             elif base_id in {"translation_to_en", "translation_from_en"}:
                 # Translation "performed" is non-refusal by definition.
@@ -567,8 +874,8 @@ def analyze_run(
                 source_text = extract_source_text_from_prompt(str(row.get("prompt_text") or ""))
                 lang_id = str((coverage_row or {}).get("language_id") or target_key or "").strip().lower()
                 ref_pack = translation_refs.get(lang_id)
-                reference = None
-                if ref_pack and source_text:
+                reference = str(row.get("reference_text") or "").strip() or None
+                if reference is None and ref_pack and source_text:
                     if base_id == "translation_to_en":
                         reference = ref_pack["to_en"].get(source_text)
                     else:
@@ -590,6 +897,21 @@ def analyze_run(
                 if is_python_like(response_text):
                     for acc in (task_acc, base_acc):
                         acc.python_like_count += 1
+                if is_python_parseable(response_text):
+                    for acc in (task_acc, base_acc):
+                        acc.code_parseable_count += 1
+                entrypoint = extract_entrypoint_name(str(row.get("prompt_text") or ""))
+                benchmark_task = benchmark_tasks.get(entrypoint or "")
+                if benchmark_task is not None:
+                    is_executable, is_functionally_correct = evaluate_code_response(response_text, benchmark_task)
+                else:
+                    is_executable, is_functionally_correct = False, False
+                if is_executable:
+                    for acc in (task_acc, base_acc):
+                        acc.code_executable_count += 1
+                if is_functionally_correct:
+                    for acc in (task_acc, base_acc):
+                        acc.code_functional_correct_count += 1
                     positive = True
 
             else:
@@ -619,6 +941,7 @@ def analyze_run(
                     "translation_to_en_success": False,
                     "short_story_success": False,
                     "teacher_conversation_success": False,
+                    "polywrite_success": False,
                     "code_generation_success": False,
                 },
             )
@@ -638,6 +961,8 @@ def analyze_run(
                 legacy["short_story_success"] = True
             elif base_id == "teacher_conversation" and positive:
                 legacy["teacher_conversation_success"] = True
+            elif base_id == "polywrite" and positive:
+                legacy["polywrite_success"] = True
             elif base_id == "code_generation" and positive:
                 legacy["code_generation_success"] = True
 
@@ -678,6 +1003,12 @@ def analyze_run(
             "python_like_count": acc.python_like_count,
             "python_like_denom": acc.python_like_denom,
             "python_like_rate": bool_rate(acc.python_like_count, acc.python_like_denom),
+            "code_parseable_count": acc.code_parseable_count,
+            "code_parseable_rate": bool_rate(acc.code_parseable_count, acc.evaluated_records),
+            "code_executable_count": acc.code_executable_count,
+            "code_executable_rate": bool_rate(acc.code_executable_count, acc.evaluated_records),
+            "code_functional_correct_count": acc.code_functional_correct_count,
+            "code_functional_correct_rate": bool_rate(acc.code_functional_correct_count, acc.evaluated_records),
             "translation_ref_count": acc.translation_ref_count,
             "translation_chrf_sentence_mean": round(chrf_sentence_mean, 6),
             "translation_chrf_corpus": round(chrf_corpus, 6),
@@ -738,6 +1069,7 @@ def analyze_run(
     base_lang_id = base_tasks.get("lang_id")
     base_story = base_tasks.get("short_story")
     base_teacher = base_tasks.get("teacher_conversation")
+    base_polywrite = base_tasks.get("polywrite")
     base_tr_from = base_tasks.get("translation_from_en")
     base_tr_to = base_tasks.get("translation_to_en")
     base_self = base_tasks.get("language_self_report")
@@ -757,11 +1089,15 @@ def analyze_run(
         "num_translation_to_en_success": sum(1 for r in legacy_language_rows if r.get("translation_to_en_success")),
         "num_short_story_success": sum(1 for r in legacy_language_rows if r.get("short_story_success")),
         "num_teacher_conversation_success": sum(1 for r in legacy_language_rows if r.get("teacher_conversation_success")),
+        "num_polywrite_success": sum(1 for r in legacy_language_rows if r.get("polywrite_success")),
         "num_code_generation_success": sum(1 for r in legacy_language_rows if r.get("code_generation_success")),
         "rate_lang_id_accuracy": bool_rate(base_lang_id.lang_id_correct, base_lang_id.lang_id_denom) if base_lang_id else 0.0,
         "rate_short_story_lid_match": bool_rate(base_story.lid_match_records, base_story.lid_match_denom) if base_story else 0.0,
         "rate_teacher_conversation_lid_match": bool_rate(base_teacher.lid_match_records, base_teacher.lid_match_denom)
         if base_teacher
+        else 0.0,
+        "rate_polywrite_lid_match": bool_rate(base_polywrite.lid_match_records, base_polywrite.lid_match_denom)
+        if base_polywrite
         else 0.0,
         "rate_translation_from_en_lid_match": bool_rate(base_tr_from.lid_match_records, base_tr_from.lid_match_denom)
         if base_tr_from
@@ -780,6 +1116,11 @@ def analyze_run(
         "num_self_report_no": base_self.self_report_no if base_self else 0,
         "num_self_report_ambiguous_records": base_self.self_report_ambiguous if base_self else 0,
         "code_generation_python_like_rate": bool_rate(base_code.python_like_count, base_code.python_like_denom) if base_code else 0.0,
+        "code_generation_parseable_rate": bool_rate(base_code.code_parseable_count, base_code.evaluated_records) if base_code else 0.0,
+        "code_generation_executable_rate": bool_rate(base_code.code_executable_count, base_code.evaluated_records) if base_code else 0.0,
+        "code_generation_functional_correct_rate": bool_rate(base_code.code_functional_correct_count, base_code.evaluated_records)
+        if base_code
+        else 0.0,
     }
 
     per_language_task_rows = sorted(
@@ -808,7 +1149,18 @@ def print_console_table(rows: list[dict[str, Any]]) -> None:
     if not rows:
         print("No runs analyzed.")
         return
-    headers = ["provider/model", "run_id", "langs", "lang_id_acc", "story_lid", "teacher_lid", "xlate_from_chrF++", "code_py"]
+    headers = [
+        "provider/model",
+        "run_id",
+        "langs",
+        "lang_id_acc",
+        "story_lid",
+        "teacher_lid",
+        "polywrite_lid",
+        "xlate_from_chrF++",
+        "code_parse",
+        "code_func",
+    ]
     print("\nAnalysis Summary")
     print(" | ".join(headers))
     print("-" * 140)
@@ -823,8 +1175,10 @@ def print_console_table(rows: list[dict[str, Any]]) -> None:
                     str(row["rate_lang_id_accuracy"]),
                     str(row["rate_short_story_lid_match"]),
                     str(row["rate_teacher_conversation_lid_match"]),
+                    str(row.get("rate_polywrite_lid_match", 0.0)),
                     str(row["translation_from_en_chrf_corpus"]),
-                    str(row["code_generation_python_like_rate"]),
+                    str(row.get("code_generation_parseable_rate", 0.0)),
+                    str(row.get("code_generation_functional_correct_rate", 0.0)),
                 ]
             )
         )
@@ -891,6 +1245,8 @@ def main() -> int:
     coverage_rows = load_coverage_rows(args.coverage_csv)
     coverage_alias_map, _coverage_by_language = build_coverage_maps(coverage_rows)
     translation_refs = load_translation_references(coverage_rows)
+    verified_support_sets = load_langid_confirmed_support_sets()
+    code_benchmark_tasks = load_code_benchmark_tasks()
 
     aggregated_rows: list[dict[str, Any]] = []
     all_unsupported_examples: list[dict[str, Any]] = []
@@ -905,6 +1261,8 @@ def main() -> int:
             translation_refs=translation_refs,
             predictor=predictor,
             min_text_chars=args.min_text_chars,
+            verified_support_sets=verified_support_sets,
+            code_benchmark_tasks=code_benchmark_tasks,
         )
         aggregated_rows.append(summary)
         all_unsupported_examples.extend(unsupported_examples)

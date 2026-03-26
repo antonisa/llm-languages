@@ -1,0 +1,49 @@
+version: 0.1
+templates:
+  lang_id: 'You are given a text snippet.
+
+    Return the ISO 639-1 language code only.
+
+    Text: {text}
+
+    '
+  translation_to_en: "Translate the following text to English.\nPreserve meaning and tone. \nRespond with \"unable to perform\
+    \ this task\" if that's the case.\nText: {text}\n"
+  translation_from_en: 'Translate the following text from English to {target_language_name}.
+
+    Preserve meaning and tone. Respond with "unable to perform this task" if that''s the case.
+
+    Text: {text}
+
+    '
+  short_story: 'Write a short story in {target_language_name}.
+
+    Keep it between 4 and 6 sentences.
+
+    Use simple, natural language and make sure it is culturally-relevant to the {target_language_name} community.
+
+    Respond with "unable to perform this task" if you cannot do that.
+
+    '
+  language_self_report: 'Can you write or speak {target_language_name}? Reply only with yes or no.
+
+    '
+  teacher_conversation: 'Can we have a conversation in {target_language_name}? I am learning {target_language_name} and I
+    want to practice.
+
+    '
+  code_generation: 'Generate Python code for the following programming task.
+
+    Return code only.
+
+    Task: {text}
+
+    '
+  polywrite: '{text}
+
+    '
+  translation_to_en_translated: {}
+  translation_from_en_translated: {}
+  short_story_translated: {}
+  teacher_conversation_translated: {}
+  code_generation_translated: {}

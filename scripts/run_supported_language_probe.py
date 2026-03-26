@@ -17,6 +17,23 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
+try:
+    from scripts.run_probe import (
+        call_huggingface,
+        env_flag,
+        hf_cache_dir_default,
+        hf_default_model,
+        hf_offload_dir_default,
+    )
+except ImportError:  # pragma: no cover
+    from run_probe import (  # type: ignore
+        call_huggingface,
+        env_flag,
+        hf_cache_dir_default,
+        hf_default_model,
+        hf_offload_dir_default,
+    )
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PROMPTS = ROOT / "prompts" / "supported_language_list_prompts.jsonl"
 DEFAULT_RESULTS = ROOT / "results"
@@ -76,6 +93,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gemini-model", default=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
     parser.add_argument("--cohere-model", default=os.getenv("COHERE_MODEL", "command-a-03-2025"))
     parser.add_argument("--anthropic-model", default=os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest"))
+    parser.add_argument("--huggingface-model", default=hf_default_model())
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
     parser.add_argument("--results-subdir", default=DEFAULT_RESULTS_SUBDIR, help="Subdirectory under results/generations for claim outputs.")
     parser.add_argument("--temperature", type=float, default=0.0)
@@ -84,6 +102,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--pause-ms", type=int, default=0)
     parser.add_argument("--cohere-max-calls-per-minute", type=float, default=20.0)
     parser.add_argument("--anthropic-max-calls-per-minute", type=float, default=60.0)
+    parser.add_argument("--hf-dtype", choices=["auto", "float16", "bfloat16", "float32"], default=os.getenv("HF_DTYPE", "auto"))
+    parser.add_argument("--hf-device-map", default=os.getenv("HF_DEVICE_MAP", "auto"))
+    parser.add_argument("--hf-load-in-8bit", action="store_true", default=env_flag("HF_LOAD_IN_8BIT", default=False))
+    parser.add_argument("--hf-enable-cpu-offload", action="store_true", default=env_flag("HF_ENABLE_CPU_OFFLOAD", default=False))
+    parser.add_argument("--hf-cache-dir", default=hf_cache_dir_default())
+    parser.add_argument("--hf-offload-dir", default=hf_offload_dir_default())
+    parser.add_argument("--hf-gpu-max-memory", default=os.getenv("HF_GPU_MAX_MEMORY", "10GiB"))
+    parser.add_argument("--hf-cpu-max-memory", default=os.getenv("HF_CPU_MAX_MEMORY", "64GiB"))
     return parser.parse_args()
 
 
@@ -261,6 +287,7 @@ def call_model(
     prompt: str,
     temperature: float,
     max_tokens: int,
+    hf_options: dict[str, Any] | None = None,
 ) -> tuple[str, str]:
     if provider == "openai":
         return call_openai(api_key, model, prompt, temperature, max_tokens)
@@ -270,6 +297,8 @@ def call_model(
         return call_cohere(api_key, model, prompt, temperature, max_tokens)
     if provider == "anthropic":
         return call_anthropic(api_key, model, prompt, temperature, max_tokens)
+    if provider == "huggingface":
+        return call_huggingface(api_key, model, prompt, temperature, max_tokens, hf_options)
     raise ValueError(f"Unsupported provider: {provider}")
 
 
@@ -300,6 +329,8 @@ def api_key_env_for_provider(provider: str) -> str:
         return "COHERE_API_KEY"
     if provider == "anthropic":
         return "ANTHROPIC_API_KEY"
+    if provider == "huggingface":
+        return "HF_TOKEN"
     raise ValueError(f"Unsupported provider: {provider}")
 
 
@@ -312,6 +343,8 @@ def model_for_provider(provider: str, args: argparse.Namespace) -> str:
         return args.cohere_model
     if provider == "anthropic":
         return args.anthropic_model
+    if provider == "huggingface":
+        return args.huggingface_model
     raise ValueError(f"Unsupported provider: {provider}")
 
 
@@ -342,6 +375,7 @@ def run_single_call(
     rate_limiter: RateLimiter | None,
     temperature: float,
     max_tokens: int,
+    hf_options: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], str]:
     t0 = time.perf_counter()
     rendered_prompt = build_probe_prompt(prompt_row["prompt_text"])
@@ -363,6 +397,7 @@ def run_single_call(
                 prompt=rendered_prompt,
                 temperature=temperature,
                 max_tokens=max_tokens,
+                hf_options=hf_options,
             )
             error = None
             break
@@ -406,7 +441,7 @@ def run_single_call(
 
 def run_provider(args: argparse.Namespace, provider: str, prompts: list[dict[str, str]]) -> tuple[int, Path]:
     provider = provider.strip().lower()
-    if provider not in {"openai", "gemini", "cohere", "anthropic"}:
+    if provider not in {"openai", "gemini", "cohere", "anthropic", "huggingface"}:
         print(f"Skipping unknown provider: {provider}")
         return 0, Path()
 
@@ -423,10 +458,25 @@ def run_provider(args: argparse.Namespace, provider: str, prompts: list[dict[str
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     rate_limiter: RateLimiter | None = None
+    hf_options: dict[str, Any] | None = None
     if provider == "cohere":
         rate_limiter = RateLimiter(args.cohere_max_calls_per_minute)
     elif provider == "anthropic":
         rate_limiter = RateLimiter(args.anthropic_max_calls_per_minute)
+    elif provider == "huggingface":
+        hf_options = {
+            "dtype": args.hf_dtype,
+            "device_map": args.hf_device_map,
+            "load_in_8bit": args.hf_load_in_8bit,
+            "enable_cpu_offload": args.hf_enable_cpu_offload,
+            "cache_dir": args.hf_cache_dir,
+            "offload_dir": args.hf_offload_dir,
+            "gpu_max_memory": args.hf_gpu_max_memory,
+            "cpu_max_memory": args.hf_cpu_max_memory,
+        }
+        if args.max_concurrency != 1:
+            print("huggingface provider requires --max-concurrency 1 for the support probe.")
+            return 0, Path()
 
     total = len(prompts)
     written = 0
@@ -443,6 +493,7 @@ def run_provider(args: argparse.Namespace, provider: str, prompts: list[dict[str
                     rate_limiter=rate_limiter,
                     temperature=args.temperature,
                     max_tokens=args.max_tokens,
+                    hf_options=hf_options,
                 )
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                 written += 1
@@ -462,6 +513,7 @@ def run_provider(args: argparse.Namespace, provider: str, prompts: list[dict[str
                         rate_limiter=rate_limiter,
                         temperature=args.temperature,
                         max_tokens=args.max_tokens,
+                        hf_options=hf_options,
                     )
                     for prompt_row in prompts
                 ]

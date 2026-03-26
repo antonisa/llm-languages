@@ -1,0 +1,7 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std
+gemini,gemini-2.5-flash,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.11079540000000002,0.1171872128710675
+gemini,gemini-2.5-flash,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.22285719999999998,0.014568683217779148
+gemini,gemini-2.5-flash,short_story,10,0.0,0.0,0.0,0.0,0.8898872000000001,0.11658683140980279,0.0,0.0,0.0,0.0
+gemini,gemini-2.5-flash,short_story_translated,5,0.0,0.0,0.0,0.0,0.7786768000000001,0.01654407442862854,0.0,0.0,0.0,0.0
+gemini,gemini-2.5-flash,teacher_conversation,10,0.0,0.0,0.0,0.0,0.8875774999999999,0.11896403544886068,0.0,0.0,0.0,0.0
+gemini,gemini-2.5-flash,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.7740408,0.015759879304740865,0.0,0.0,0.0,0.0

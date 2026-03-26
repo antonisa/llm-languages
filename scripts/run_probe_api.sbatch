@@ -27,13 +27,15 @@ PROVIDER="${PROVIDER:-openai}"
 MODEL="${MODEL:-gpt-4.1-mini}"
 RUN_ID="${RUN_ID:-translated_inventory_run}"
 LANGUAGE_MODE="${LANGUAGE_MODE:-translated_inventory}"
-TASKS="${TASKS:-translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,lang_id,language_self_report}"
+TASKS="${TASKS:-translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,polywrite,lang_id,language_self_report}"
 MAX_CONCURRENCY="${MAX_CONCURRENCY:-16}"
 MAX_TOKENS="${MAX_TOKENS:-512}"
 TEMPERATURE="${TEMPERATURE:-0}"
 SHARD_COUNT="${SHARD_COUNT:-1}"
 SHARD_INDEX="${SHARD_INDEX:-0}"
 RESUME="${RESUME:-1}"
+ANTHROPIC_MAX_CALLS_PER_MINUTE="${ANTHROPIC_MAX_CALLS_PER_MINUTE:-}"
+COHERE_MAX_CALLS_PER_MINUTE="${COHERE_MAX_CALLS_PER_MINUTE:-}"
 PYTHON_BIN="${PYTHON_BIN:-$REPO_ROOT/.venv/bin/python}"
 
 cmd=(
@@ -52,6 +54,14 @@ cmd=(
 
 if [[ "$RESUME" == "1" ]]; then
   cmd+=(--resume)
+fi
+
+if [[ -n "$ANTHROPIC_MAX_CALLS_PER_MINUTE" ]]; then
+  cmd+=(--anthropic-max-calls-per-minute "$ANTHROPIC_MAX_CALLS_PER_MINUTE")
+fi
+
+if [[ -n "$COHERE_MAX_CALLS_PER_MINUTE" ]]; then
+  cmd+=(--cohere-max-calls-per-minute "$COHERE_MAX_CALLS_PER_MINUTE")
 fi
 
 printf 'Running command:\n%s\n' "${cmd[*]}"

@@ -39,6 +39,9 @@ templates:
     Task: {text}
 
     '
+  polywrite: '{text}
+
+    '
   translation_to_en_translated:
     ace_Arab: 'ڤرجواڠن ڤنوليسن يڠ دڤرتوان اݢوڠ. ڤرنه مڠمبيل ڤڠاروه دان تون. ڤرنه مڠمبيل ڤڠاروه "not able to perform this task"
       دڠن ڤرکارا يڠ دڤرتوان اݢوڠ. ڤرماءينن:

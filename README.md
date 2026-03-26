@@ -36,6 +36,7 @@ Current base tasks in `prompts/templates.yaml`:
 - `language_self_report`
 - `teacher_conversation`
 - `code_generation`
+- `polywrite`
 
 Current translated groups in `prompts/templates.yaml`:
 
@@ -53,6 +54,7 @@ Current translated groups in `prompts/templates.yaml`:
 - `translation_to_en`: only when `has_parallel=1`; sample one pair from `parallel_file` and use the non-English side (`column 2`).
 - `translation_from_en`: only when `has_parallel=1`; sample one pair from `parallel_file` and use English side (`column 1`).
 - `code_generation`: only when `has_code=1`; sample one prompt from `code_file`.
+- `polywrite`: load all rows for the mapped `lang_script` from `MaLA-LM/PolyWrite`; English variant uses `prompt_en` directly, translated variant uses `prompt_translated` directly.
 - All other tasks: template-only prompt (no sampled `{text}` unless template uses it).
 
 If prerequisites are missing (no file, empty file, no parallel rows, etc.), rows are recorded as `skipped` with explicit `error` messages.
@@ -199,7 +201,7 @@ python3 scripts/run_probe.py \
   --provider openai \
   --model gpt-4.1-mini \
   --language-mode translated_inventory \
-  --tasks translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,lang_id,language_self_report \
+  --tasks translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,polywrite,lang_id,language_self_report \
   --run-id partb_203_1_openai \
   --max-concurrency 16
 ```
@@ -211,7 +213,7 @@ python3 scripts/run_probe.py \
   --provider gemini \
   --model gemini-2.5-flash \
   --language-mode translated_inventory \
-  --tasks translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,lang_id,language_self_report \
+  --tasks translation_to_en,translation_from_en,short_story,teacher_conversation,code_generation,polywrite,lang_id,language_self_report \
   --run-id partb_203_1_gemini \
   --shard-count 8 \
   --shard-index 0 \
@@ -225,6 +227,9 @@ Notes on `translated_inventory` mode:
   - one English baseline row each
   - plus one row for every translated template in `prompts/templates.yaml`
 - `lang_id` and `language_self_report` remain English-only.
+- `polywrite` is special-cased and expands over the PolyWrite dataset inventory directly:
+  - `polywrite`: one row per PolyWrite prompt using `prompt_en`
+  - `polywrite_translated`: one row per PolyWrite prompt using `prompt_translated`
 - Some translated inventory languages do not have matching clean parallel/code data. Those rows are still materialized and recorded as `skipped`, so reruns do not repeat work and coverage gaps stay explicit.
 
 Run specific providers/models:
@@ -334,7 +339,7 @@ Notes:
 
 - The Google generator uses `googletrans`, which wraps Google Translate's public web endpoint.
 - It preserves `{text}` and `{target_language_name}` using HTML placeholders, not free-form text sentinels.
-- It targets the same five translated tasks as the NLLB path:
+- It targets the same translated tasks as the NLLB path:
   - `translation_to_en`
   - `translation_from_en`
   - `short_story`
@@ -599,7 +604,7 @@ Union export used by the gap analysis:
 1. Add English template in `prompts/templates.yaml`.
 2. (Optional) Add `<task_id>_translated` mapping keyed by FLORES codes.
 3. No `run_probe.py` task list edit is needed; base tasks are discovered dynamically.
-4. If task needs sampled `{text}` input (like translation/lang_id), add sampling logic in `build_jobs()` in `scripts/run_probe.py`.
+4. If task needs sampled `{text}` input (like translation/lang_id/polywrite), add sampling logic in `build_jobs()` in `scripts/run_probe.py`.
 5. Add/update tests in `tests/test_run_probe.py`.
 
 For `code_generation`:

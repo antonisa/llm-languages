@@ -17,8 +17,16 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.offsetbox import AnnotationBbox, OffsetImage
+from matplotlib.patches import Patch
+from PIL import Image
+try:
+    from scripts.plot_style import apply_repo_plot_style
+except ImportError:  # pragma: no cover
+    from plot_style import apply_repo_plot_style  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
+LOGOS_DIR = ROOT / "results" / "model-logos"
 DEFAULT_PROMPT_METRICS = ROOT / "results" / "analysis" / "support_language_probe" / "prompt_level_metrics.csv"
 DEFAULT_EXTRACTED = ROOT / "results" / "analysis" / "support_language_probe" / "extracted_languages.csv"
 DEFAULT_OUT_SUMMARY = ROOT / "results" / "analysis" / "support_language_probe" / "three_models_consistency_summary.csv"
@@ -28,6 +36,9 @@ DEFAULT_OUT_COMPARISON_SUMMARY = (
 DEFAULT_CHARTS_DIR = ROOT / "results" / "analysis" / "visualizations" / "support_language_probe" / "three_models"
 
 RUN_TS_RE = re.compile(r"run_(\d{8}T\d{6}Z)_[0-9a-f]{8}")
+MODEL_PLOT_ORDER = ["openai", "anthropic", "gemini", "llama", "qwen"]
+
+apply_repo_plot_style(plt)
 
 
 def parse_args() -> argparse.Namespace:
@@ -68,6 +79,95 @@ def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
             writer.writerow(row)
 
 
+def logo_path_for_label(label: str) -> Path | None:
+    label_l = label.lower()
+    if "openai/" in label_l or "gpt-" in label_l:
+        path = LOGOS_DIR / "openai.png"
+    elif "anthropic/" in label_l or "claude" in label_l:
+        path = LOGOS_DIR / "claude.png"
+    elif "gemini/" in label_l or "gemini" in label_l:
+        path = LOGOS_DIR / "gemini.png"
+    elif "qwen" in label_l:
+        path = LOGOS_DIR / "qwen.png"
+    elif "llama" in label_l:
+        path = LOGOS_DIR / "llama.png"
+    else:
+        return None
+    return path if path.exists() else None
+
+
+def model_plot_rank(label: str) -> tuple[int, str]:
+    label_l = label.lower()
+    for idx, token in enumerate(MODEL_PLOT_ORDER):
+        if token in label_l:
+            return (idx, label_l)
+    return (len(MODEL_PLOT_ORDER), label_l)
+
+
+def short_model_name(label: str) -> str:
+    label_l = label.lower()
+    if "gpt-4.1-mini" in label_l or "openai/" in label_l:
+        return "GPT-4.1 mini"
+    if "claude" in label_l:
+        return "Claude Haiku 4.5"
+    if "gemini" in label_l:
+        return "Gemini 2.5 Flash"
+    if "llama" in label_l:
+        return "Llama 3.2 1B"
+    if "qwen" in label_l:
+        return "Qwen 2.5 3B"
+    return label.split("/", 1)[-1]
+
+
+def add_model_logos(ax: Any, positions: list[float], labels: list[str], zoom: float = 0.042, y: float = -0.005) -> None:
+    for pos, label in zip(positions, labels):
+        logo_path = logo_path_for_label(label)
+        if logo_path is None:
+            continue
+        image = Image.open(logo_path).convert("RGBA")
+        image_box = OffsetImage(image, zoom=zoom)
+        annotation = AnnotationBbox(
+            image_box,
+            (pos, y),
+            xycoords=("data", "axes fraction"),
+            frameon=False,
+            box_alignment=(0.5, 1.0),
+            annotation_clip=False,
+        )
+        ax.add_artist(annotation)
+
+
+def add_model_name_boxes(ax: Any, positions: list[float], labels: list[str], y: float = -0.145) -> None:
+    bbox_props = dict(
+        facecolor="lightgrey",
+        edgecolor="grey",
+        alpha=0.75,
+        boxstyle="round",
+        pad=0.28,
+    )
+    for pos, label in zip(positions, labels):
+        ax.text(
+            pos,
+            y,
+            short_model_name(label),
+            transform=ax.get_xaxis_transform(),
+            ha="center",
+            va="center",
+            fontsize=9,
+            bbox=bbox_props,
+            clip_on=False,
+        )
+
+
+def style_axes(ax: Any) -> None:
+    ax.set_title("")
+    ax.grid(axis="y", linestyle="--", linewidth=0.5, alpha=0.3)
+    ax.tick_params(axis="y", labelsize=12)
+    ax.tick_params(axis="x", length=0)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+
 def parse_run_sort_key(run_id: str) -> tuple[int, str]:
     m = RUN_TS_RE.search(run_id or "")
     if not m:
@@ -76,17 +176,17 @@ def parse_run_sort_key(run_id: str) -> tuple[int, str]:
     return (1, ts)
 
 
-def choose_latest_error_free_judged_run(prompt_rows: list[dict[str, str]], provider: str) -> tuple[str, str] | None:
+def choose_latest_error_free_judged_runs(prompt_rows: list[dict[str, str]], provider: str) -> list[tuple[str, str]]:
     provider_rows = [r for r in prompt_rows if (r.get("provider") or "").strip().lower() == provider]
     if not provider_rows:
-        return None
+        return []
 
     grouped: dict[tuple[str, str], list[dict[str, str]]] = defaultdict(list)
     for row in provider_rows:
         key = ((row.get("model_slug") or "").strip(), (row.get("run_id") or "").strip())
         grouped[key].append(row)
 
-    eligible: list[tuple[str, str, tuple[int, str], int]] = []
+    eligible_by_model: dict[str, tuple[str, str, tuple[int, str], int]] = {}
     for (model_slug, run_id), rows in grouped.items():
         if not model_slug or not run_id:
             continue
@@ -94,14 +194,16 @@ def choose_latest_error_free_judged_run(prompt_rows: list[dict[str, str]], provi
             continue
         if any((r.get("refusal_label") or "").strip() not in {"non_refusal", "generic_refusal", "list_refusal"} for r in rows):
             continue
-        eligible.append((model_slug, run_id, parse_run_sort_key(run_id), len(rows)))
+        candidate = (model_slug, run_id, parse_run_sort_key(run_id), len(rows))
+        current = eligible_by_model.get(model_slug)
+        if current is None or (candidate[3], candidate[2]) > (current[3], current[2]):
+            eligible_by_model[model_slug] = candidate
 
-    if not eligible:
-        return None
+    if not eligible_by_model:
+        return []
 
-    eligible.sort(key=lambda x: (x[3], x[2]), reverse=True)
-    model_slug, run_id, _, _ = eligible[0]
-    return model_slug, run_id
+    eligible = sorted(eligible_by_model.values(), key=lambda x: (x[0], x[2]), reverse=False)
+    return [(model_slug, run_id) for model_slug, run_id, _, _ in eligible]
 
 
 def include_extracted_row(row: dict[str, str], claim_source: str) -> bool:
@@ -119,13 +221,13 @@ def include_extracted_row(row: dict[str, str], claim_source: str) -> bool:
 def compute_consistency(
     extracted_rows: list[dict[str, str]],
     prompt_rows: list[dict[str, str]],
-    selections: dict[str, tuple[str, str]],
+    selections: list[tuple[str, str, str]],
     claim_source: str = "auto",
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     per_prompt_rows: list[dict[str, Any]] = []
     summary_rows: list[dict[str, Any]] = []
 
-    for provider, (model_slug, run_id) in selections.items():
+    for provider, model_slug, run_id in selections:
         prompt_rows_for_run = [
             r
             for r in prompt_rows
@@ -235,13 +337,13 @@ def plot_violin(
         label = f"{row['provider']}/{row['model_slug']}"
         grouped[label].append(int(row["reported_language_count"]))
 
-    labels = sorted(grouped.keys())
+    labels = sorted(grouped.keys(), key=model_plot_rank)
     data = [grouped[l] for l in labels]
     summary_by_label: dict[str, dict[str, Any]] = {
         f"{row['provider']}/{row['model_slug']}": row for row in summary_rows
     }
 
-    fig, ax = plt.subplots(figsize=(max(7, len(labels) * 2.2), 5))
+    fig, ax = plt.subplots(figsize=(max(7, len(labels) * 2.2), 5.4))
     if data:
         parts = ax.violinplot(data, showmeans=True, showextrema=True, widths=0.8)
         for body in parts["bodies"]:
@@ -265,19 +367,27 @@ def plot_violin(
         ax.text(x1 + 0.02, inter, f"I={int(inter)}", color="#2b8cbe", fontsize=8, va="center")
         ax.text(x1 + 0.02, union, f"U={int(union)}", color="#31a354", fontsize=8, va="center")
 
-    ax.set_xticks(range(1, len(labels) + 1))
-    ax.set_xticklabels(labels, rotation=20, ha="right")
-    ax.set_ylabel("Reported supported-language count per prompt")
-    ax.set_title("Run consistency across non-refusal prompt runs")
-    ax.grid(axis="y", alpha=0.2)
+    positions = list(range(1, len(labels) + 1))
+    ax.set_xticks(positions)
+    ax.set_xticklabels([""] * len(labels))
+    ax.set_ylabel("Reported supportd-language count", fontsize=12)
+    style_axes(ax)
     ax.legend(
         handles=[
             Line2D([0], [0], color="#2b8cbe", lw=2, label="Intersection size"),
             Line2D([0], [0], color="#31a354", lw=2, label="Union size"),
         ],
-        loc="upper left",
+        loc="upper center",
+        bbox_to_anchor=(0.5, 0.99),
+        ncol=2,
+        frameon=True,
+        fancybox=True,
+        framealpha=0.9,
+        edgecolor="black",
+        fontsize=10,
     )
-    fig.tight_layout()
+    add_model_logos(ax, positions, labels)
+    fig.subplots_adjust(left=0.14, right=0.98, bottom=0.27, top=0.84)
 
     out = charts_dir / f"three_models_reported_count_violin{filename_suffix}.png"
     fig.savefig(out, dpi=170)
@@ -287,7 +397,7 @@ def plot_violin(
 
 def plot_intersection_union(summary_rows: list[dict[str, Any]], charts_dir: Path, filename_suffix: str) -> Path:
     charts_dir.mkdir(parents=True, exist_ok=True)
-    rows = sorted(summary_rows, key=lambda r: (str(r["provider"]), str(r["model_slug"])))
+    rows = sorted(summary_rows, key=lambda r: model_plot_rank(f"{r['provider']}/{r['model_slug']}"))
     labels = [f"{r['provider']}/{r['model_slug']}" for r in rows]
     inter = [int(r["intersection_size"]) for r in rows]
     union = [int(r["union_size"]) for r in rows]
@@ -295,7 +405,7 @@ def plot_intersection_union(summary_rows: list[dict[str, Any]], charts_dir: Path
     x = list(range(len(labels)))
     width = 0.38
 
-    fig, ax = plt.subplots(figsize=(max(8, len(labels) * 2.2), 5))
+    fig, ax = plt.subplots(figsize=(max(8, len(labels) * 2.2), 5.2))
     b1 = ax.bar([i - width / 2 for i in x], inter, width=width, label="Intersection (non-refusal runs)", color="#2b8cbe")
     b2 = ax.bar([i + width / 2 for i in x], union, width=width, label="Union (non-refusal runs)", color="#31a354")
 
@@ -304,12 +414,12 @@ def plot_intersection_union(summary_rows: list[dict[str, Any]], charts_dir: Path
         ax.text(bar.get_x() + bar.get_width() / 2, h + 0.3, str(h), ha="center", va="bottom", fontsize=8)
 
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, rotation=20, ha="right")
-    ax.set_ylabel("Number of languages")
-    ax.set_title("Intersection vs union of reported supported languages")
-    ax.legend(loc="upper right")
-    ax.grid(axis="y", alpha=0.2)
-    fig.tight_layout()
+    ax.set_xticklabels([""] * len(labels))
+    ax.set_ylabel("Number of languages", fontsize=12)
+    style_axes(ax)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 0.99), ncol=2, frameon=True, fancybox=True, framealpha=0.9, edgecolor="black", fontsize=10)
+    add_model_logos(ax, x, labels)
+    fig.subplots_adjust(left=0.1, right=0.98, bottom=0.27, top=0.84)
 
     out = charts_dir / f"three_models_intersection_union{filename_suffix}.png"
     fig.savefig(out, dpi=170)
@@ -336,7 +446,7 @@ def plot_claim_source_comparison(
     for row in per_prompt_rows_confirmed:
         grouped_confirmed[f"{row['provider']}/{row['model_slug']}"].append(int(row["reported_language_count"]))
 
-    labels = sorted(set(grouped_raw) | set(grouped_confirmed))
+    labels = sorted(set(grouped_raw) | set(grouped_confirmed), key=model_plot_rank)
     summary_raw_by_label = {f"{row['provider']}/{row['model_slug']}": row for row in summary_rows_raw}
     summary_confirmed_by_label = {f"{row['provider']}/{row['model_slug']}": row for row in summary_rows_confirmed}
 
@@ -344,7 +454,7 @@ def plot_claim_source_comparison(
     raw_positions = [p - 0.18 for p in base_positions]
     confirmed_positions = [p + 0.18 for p in base_positions]
 
-    fig, ax = plt.subplots(figsize=(max(8, len(labels) * 2.6), 5.6))
+    fig, ax = plt.subplots(figsize=(max(8, len(labels) * 2.4), 5.8))
 
     raw_data = [grouped_raw.get(label, []) for label in labels]
     confirmed_data = [grouped_confirmed.get(label, []) for label in labels]
@@ -382,8 +492,8 @@ def plot_claim_source_comparison(
         x0, x1 = pos - 0.11, pos + 0.11
         ax.hlines(inter, x0, x1, colors="#2563eb", linewidth=1.8, zorder=5)
         ax.hlines(union, x0, x1, colors="#16a34a", linewidth=1.8, zorder=5)
-        ax.text(x0, union + 0.35, f"R U={int(union)}", color="#16a34a", fontsize=8, ha="left", va="bottom")
-        ax.text(x0, inter + 0.35, f"R I={int(inter)}", color="#2563eb", fontsize=8, ha="left", va="bottom")
+        ax.text(pos, union + 1.3, f"U={int(union)}", color="#16a34a", fontsize=8, ha="center", va="bottom")
+        ax.text(pos, inter - 1.3, f"I={int(inter)}", color="#2563eb", fontsize=8, ha="center", va="top")
 
     for pos, label in zip(confirmed_positions, labels):
         row = summary_confirmed_by_label.get(label)
@@ -394,26 +504,30 @@ def plot_claim_source_comparison(
         x0, x1 = pos - 0.11, pos + 0.11
         ax.hlines(inter, x0, x1, colors="#1d4ed8", linewidth=2.2, zorder=5)
         ax.hlines(union, x0, x1, colors="#15803d", linewidth=2.2, zorder=5)
-        ax.text(x1, union + 0.35, f"C U={int(union)}", color="#15803d", fontsize=8, ha="right", va="bottom")
-        ax.text(x1, inter + 0.35, f"C I={int(inter)}", color="#1d4ed8", fontsize=8, ha="right", va="bottom")
+        ax.text(pos, union + 1.3, f"U={int(union)}", color="#15803d", fontsize=8, ha="center", va="bottom")
+        ax.text(pos, inter - 1.3, f"I={int(inter)}", color="#1d4ed8", fontsize=8, ha="center", va="top")
 
     ax.set_xticks(base_positions)
-    ax.set_xticklabels(labels, rotation=20, ha="right")
-    ax.set_ylabel("Reported supported-language count per prompt")
-    ax.set_title("Raw vs LangID-confirmed support claims")
-    ax.grid(axis="y", alpha=0.2)
+    ax.set_xticklabels([""] * len(labels))
+    ax.set_ylabel("Reported supportd-language count", fontsize=12)
+    style_axes(ax)
     ax.legend(
         handles=[
-            Line2D([0], [0], color="#94a3b8", lw=8, alpha=0.6, label="Raw claim distribution"),
-            Line2D([0], [0], color="#f59e0b", lw=8, alpha=0.6, label="LangID-confirmed distribution"),
-            Line2D([0], [0], color="#2563eb", lw=2, label="Raw intersection"),
-            Line2D([0], [0], color="#16a34a", lw=2, label="Raw union"),
-            Line2D([0], [0], color="#1d4ed8", lw=2.2, label="Confirmed intersection"),
-            Line2D([0], [0], color="#15803d", lw=2.2, label="Confirmed union"),
+            Patch(facecolor="#94a3b8", edgecolor="#475569", alpha=0.45, label="Raw"),
+            Patch(facecolor="#f59e0b", edgecolor="#b45309", alpha=0.4, label="LangID verified"),
         ],
-        loc="upper left",
+        loc="upper right",
+        bbox_to_anchor=(0.98, 0.995),
+        ncol=2,
+        frameon=True,
+        fancybox=True,
+        framealpha=0.9,
+        edgecolor="black",
+        fontsize=10,
     )
-    fig.tight_layout()
+    add_model_logos(ax, base_positions, labels)
+    add_model_name_boxes(ax, base_positions, labels)
+    fig.subplots_adjust(left=0.075, right=0.998, bottom=0.17, top=0.985)
 
     out = charts_dir / f"three_models_violin_raw_vs_langid_confirmed{filename_suffix}.png"
     fig.savefig(out, dpi=170)
@@ -439,13 +553,13 @@ def main() -> int:
     prompt_rows = read_csv(args.prompt_csv)
     extracted_rows = read_csv(args.extracted_csv)
 
-    selections: dict[str, tuple[str, str]] = {}
+    selections: list[tuple[str, str, str]] = []
     for provider in providers:
-        picked = choose_latest_error_free_judged_run(prompt_rows, provider)
-        if picked is None:
+        picked = choose_latest_error_free_judged_runs(prompt_rows, provider)
+        if not picked:
             print(f"WARNING: No error-free + judged run found for provider '{provider}'. Skipping.")
             continue
-        selections[provider] = picked
+        selections.extend((provider, model_slug, run_id) for model_slug, run_id in picked)
 
     if not selections:
         print("No eligible providers with error-free + judged runs.")
@@ -461,16 +575,19 @@ def main() -> int:
         extracted_rows, prompt_rows, selections, claim_source="langid_confirmed"
     )
 
-    by_provider = {str(r["provider"]): r for r in summary_rows}
-    for provider in selections:
-        row = by_provider.get(provider)
+    by_provider_model = {(str(r["provider"]), str(r["model_slug"])): r for r in summary_rows}
+    for provider, model_slug, _run_id in selections:
+        row = by_provider_model.get((provider, model_slug))
         if not row:
-            print(f"WARNING: No summary row produced for provider '{provider}'.")
+            print(f"WARNING: No summary row produced for provider '{provider}' model '{model_slug}'.")
             continue
         if int(row["num_runs"]) != args.expected_runs:
-            print(f"WARNING: Provider '{provider}' has {row['num_runs']} total runs (expected {args.expected_runs}).")
+            print(
+                f"WARNING: Provider '{provider}' model '{model_slug}' has {row['num_runs']} total runs "
+                f"(expected {args.expected_runs})."
+            )
         if int(row["intersection_size"]) > int(row["union_size"]):
-            print(f"WARNING: intersection_size > union_size for provider '{provider}' (data issue).")
+            print(f"WARNING: intersection_size > union_size for provider '{provider}' model '{model_slug}' (data issue).")
 
     write_csv(args.out_summary_csv, sorted(summary_rows, key=lambda r: (str(r["provider"]), str(r["model_slug"]))))
     comparison_rows: list[dict[str, Any]] = []

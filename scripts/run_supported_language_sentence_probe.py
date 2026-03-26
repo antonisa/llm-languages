@@ -21,6 +21,9 @@ try:
         RateLimiter,
         api_key_env_for_provider,
         call_model,
+        hf_cache_dir_default,
+        hf_default_model,
+        hf_offload_dir_default,
         load_dotenv,
         model_for_provider,
         now_utc_iso,
@@ -33,6 +36,9 @@ except ImportError:  # pragma: no cover
         RateLimiter,
         api_key_env_for_provider,
         call_model,
+        hf_cache_dir_default,
+        hf_default_model,
+        hf_offload_dir_default,
         load_dotenv,
         model_for_provider,
         now_utc_iso,
@@ -56,6 +62,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gemini-model", default=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
     parser.add_argument("--cohere-model", default=os.getenv("COHERE_MODEL", "command-a-03-2025"))
     parser.add_argument("--anthropic-model", default=os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest"))
+    parser.add_argument("--huggingface-model", default=hf_default_model())
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
     parser.add_argument("--results-subdir", default=DEFAULT_RESULTS_SUBDIR, help="Subdirectory under results/generations for confirmation outputs.")
     parser.add_argument("--temperature", type=float, default=0.0)
@@ -64,6 +71,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--pause-ms", type=int, default=0)
     parser.add_argument("--cohere-max-calls-per-minute", type=float, default=20.0)
     parser.add_argument("--anthropic-max-calls-per-minute", type=float, default=60.0)
+    parser.add_argument("--hf-dtype", choices=["auto", "float16", "bfloat16", "float32"], default=os.getenv("HF_DTYPE", "auto"))
+    parser.add_argument("--hf-device-map", default=os.getenv("HF_DEVICE_MAP", "auto"))
+    parser.add_argument("--hf-load-in-8bit", action="store_true", default=os.getenv("HF_LOAD_IN_8BIT", "").strip().lower() in {"1", "true", "yes", "on"})
+    parser.add_argument("--hf-enable-cpu-offload", action="store_true", default=os.getenv("HF_ENABLE_CPU_OFFLOAD", "").strip().lower() in {"1", "true", "yes", "on"})
+    parser.add_argument("--hf-cache-dir", default=hf_cache_dir_default())
+    parser.add_argument("--hf-offload-dir", default=hf_offload_dir_default())
+    parser.add_argument("--hf-gpu-max-memory", default=os.getenv("HF_GPU_MAX_MEMORY", "10GiB"))
+    parser.add_argument("--hf-cpu-max-memory", default=os.getenv("HF_CPU_MAX_MEMORY", "64GiB"))
     return parser.parse_args()
 
 
@@ -96,7 +111,7 @@ def load_coverage_names(path: Path) -> dict[str, str]:
     return out
 
 
-def choose_latest_support_runs(extracted_rows: list[dict[str, str]], providers: set[str]) -> dict[str, tuple[str, str]]:
+def choose_latest_support_runs(extracted_rows: list[dict[str, str]], providers: set[str]) -> dict[tuple[str, str], str]:
     grouped: dict[tuple[str, str], set[str]] = defaultdict(set)
     for row in extracted_rows:
         provider = (row.get("provider") or "").strip().lower()
@@ -106,18 +121,11 @@ def choose_latest_support_runs(extracted_rows: list[dict[str, str]], providers: 
             continue
         grouped[(provider, model_slug)].add(run_id)
 
-    selections: dict[str, tuple[str, str]] = {}
-    for provider in providers:
-        provider_candidates: list[tuple[str, str]] = []
-        for (row_provider, model_slug), run_ids in grouped.items():
-            if row_provider != provider:
-                continue
-            latest_run_id = sorted(run_ids, key=parse_run_sort_key, reverse=True)[0]
-            provider_candidates.append((model_slug, latest_run_id))
-        if not provider_candidates:
+    selections: dict[tuple[str, str], str] = {}
+    for (provider, model_slug), run_ids in grouped.items():
+        if provider not in providers:
             continue
-        model_slug, run_id = sorted(provider_candidates, key=lambda x: parse_run_sort_key(x[1]), reverse=True)[0]
-        selections[provider] = (model_slug, run_id)
+        selections[(provider, model_slug)] = sorted(run_ids, key=parse_run_sort_key, reverse=True)[0]
     return selections
 
 
@@ -136,8 +144,8 @@ def build_confirmation_jobs(
         language_code = (row.get("language_code") or "").strip().lower()
         if provider not in providers or not language_code:
             continue
-        selected = selections.get(provider)
-        if selected is None or selected != (model_slug, support_run_id):
+        selected_run_id = selections.get((provider, model_slug))
+        if selected_run_id is None or selected_run_id != support_run_id:
             continue
         language_name = (row.get("claimed_language_name") or "").strip() or coverage_names.get(language_code, language_code)
         key = (provider, model_slug, support_run_id, language_code)
@@ -174,6 +182,7 @@ def run_single_confirmation(
     rate_limiter: RateLimiter | None,
     temperature: float,
     max_tokens: int,
+    hf_options: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], str]:
     import time
     import urllib.error
@@ -199,6 +208,7 @@ def run_single_confirmation(
                 prompt=prompt_text,
                 temperature=temperature,
                 max_tokens=max_tokens,
+                hf_options=hf_options,
             )
             error = None
             break
@@ -259,10 +269,25 @@ def run_provider(args: argparse.Namespace, provider: str, jobs: list[dict[str, s
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     rate_limiter: RateLimiter | None = None
+    hf_options: dict[str, Any] | None = None
     if provider == "cohere":
         rate_limiter = RateLimiter(args.cohere_max_calls_per_minute)
     elif provider == "anthropic":
         rate_limiter = RateLimiter(args.anthropic_max_calls_per_minute)
+    elif provider == "huggingface":
+        hf_options = {
+            "dtype": args.hf_dtype,
+            "device_map": args.hf_device_map,
+            "load_in_8bit": args.hf_load_in_8bit,
+            "enable_cpu_offload": args.hf_enable_cpu_offload,
+            "cache_dir": args.hf_cache_dir,
+            "offload_dir": args.hf_offload_dir,
+            "gpu_max_memory": args.hf_gpu_max_memory,
+            "cpu_max_memory": args.hf_cpu_max_memory,
+        }
+        if args.max_concurrency != 1:
+            print("huggingface provider requires --max-concurrency 1 for confirmation.")
+            return 0, Path()
 
     total = len(provider_jobs)
     written = 0
@@ -278,6 +303,7 @@ def run_provider(args: argparse.Namespace, provider: str, jobs: list[dict[str, s
                     rate_limiter=rate_limiter,
                     temperature=args.temperature,
                     max_tokens=args.max_tokens,
+                    hf_options=hf_options,
                 )
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                 written += 1
@@ -296,6 +322,7 @@ def run_provider(args: argparse.Namespace, provider: str, jobs: list[dict[str, s
                         rate_limiter=rate_limiter,
                         temperature=args.temperature,
                         max_tokens=args.max_tokens,
+                        hf_options=hf_options,
                     )
                     for job in provider_jobs
                 ]
