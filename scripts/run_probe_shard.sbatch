@@ -48,6 +48,7 @@ SHARD_COUNT="${SHARD_COUNT:-1}"
 SHARD_INDEX="${SHARD_INDEX:-0}"
 RESUME="${RESUME:-1}"
 PYTHON_BIN="${PYTHON_BIN:-$REPO_ROOT/.venv/bin/python}"
+POLYWRITE_SAMPLE_CSV="${POLYWRITE_SAMPLE_CSV:-}"
 
 cmd=(
   "$PYTHON_BIN" scripts/run_probe.py
@@ -84,6 +85,10 @@ if [[ "$PROVIDER" == "huggingface" ]]; then
   if [[ -n "${HF_CPU_MAX_MEMORY:-}" ]]; then
     cmd+=(--hf-cpu-max-memory "$HF_CPU_MAX_MEMORY")
   fi
+fi
+
+if [[ -n "$POLYWRITE_SAMPLE_CSV" ]]; then
+  cmd+=(--polywrite-sample-csv "$POLYWRITE_SAMPLE_CSV")
 fi
 
 printf 'Running command:\n%s\n' "${cmd[*]}"

@@ -36,7 +36,10 @@ SHARD_INDEX="${SHARD_INDEX:-0}"
 RESUME="${RESUME:-1}"
 ANTHROPIC_MAX_CALLS_PER_MINUTE="${ANTHROPIC_MAX_CALLS_PER_MINUTE:-}"
 COHERE_MAX_CALLS_PER_MINUTE="${COHERE_MAX_CALLS_PER_MINUTE:-}"
+GEMINI_MAX_CALLS_PER_MINUTE="${GEMINI_MAX_CALLS_PER_MINUTE:-}"
+REUSE_GENERATIONS="${REUSE_GENERATIONS:-}"
 PYTHON_BIN="${PYTHON_BIN:-$REPO_ROOT/.venv/bin/python}"
+POLYWRITE_SAMPLE_CSV="${POLYWRITE_SAMPLE_CSV:-}"
 
 cmd=(
   "$PYTHON_BIN" scripts/run_probe.py
@@ -62,6 +65,18 @@ fi
 
 if [[ -n "$COHERE_MAX_CALLS_PER_MINUTE" ]]; then
   cmd+=(--cohere-max-calls-per-minute "$COHERE_MAX_CALLS_PER_MINUTE")
+fi
+
+if [[ -n "$GEMINI_MAX_CALLS_PER_MINUTE" ]]; then
+  cmd+=(--gemini-max-calls-per-minute "$GEMINI_MAX_CALLS_PER_MINUTE")
+fi
+
+if [[ -n "$REUSE_GENERATIONS" ]]; then
+  cmd+=(--reuse-generations "$REUSE_GENERATIONS")
+fi
+
+if [[ -n "$POLYWRITE_SAMPLE_CSV" ]]; then
+  cmd+=(--polywrite-sample-csv "$POLYWRITE_SAMPLE_CSV")
 fi
 
 printf 'Running command:\n%s\n' "${cmd[*]}"

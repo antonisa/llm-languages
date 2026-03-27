@@ -291,6 +291,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--pause-ms", type=int, default=0)
     parser.add_argument("--cohere-max-calls-per-minute", type=float, default=20.0)
     parser.add_argument(
+        "--gemini-max-calls-per-minute",
+        type=float,
+        default=8.0,
+        help="Gemini pacing cap. Use 0 to disable client-side pacing.",
+    )
+    parser.add_argument(
         "--anthropic-max-calls-per-minute",
         type=float,
         default=60.0,
@@ -354,6 +360,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--polywrite-cache-dir", type=Path, default=DEFAULT_POLYWRITE_CACHE_DIR)
     parser.add_argument(
+        "--polywrite-sample-csv",
+        type=Path,
+        default=None,
+        help="Optional sampled PolyWrite CSV. When set, PolyWrite rows are taken exactly from this file.",
+    )
+    parser.add_argument(
         "--polywrite-max-prompts-per-language",
         type=int,
         default=0,
@@ -388,13 +400,21 @@ def load_polywrite_rows(
     flores_code: str,
     cache_dir: Path,
     row_cache: dict[str, list[dict[str, Any]]],
+    sample_rows_by_flores: dict[str, list[dict[str, Any]]] | None,
     max_prompts_per_language: int,
     min_bleu: float,
 ) -> tuple[list[dict[str, Any]] | None, str | None]:
     if flores_code in row_cache:
         rows = row_cache[flores_code]
-        if max_prompts_per_language > 0:
+        if sample_rows_by_flores is None and max_prompts_per_language > 0:
             rows = rows[:max_prompts_per_language]
+        return rows, None
+
+    if sample_rows_by_flores is not None:
+        rows = list(sample_rows_by_flores.get(flores_code) or [])
+        row_cache[flores_code] = rows
+        if not rows:
+            return None, f"SKIP: No sampled PolyWrite rows found for {flores_code}."
         return rows, None
 
     if hf_hub_download is None:
@@ -443,6 +463,40 @@ def load_polywrite_rows(
     if not rows:
         return None, f"SKIP: No usable PolyWrite rows found for {flores_code}."
     return rows, None
+
+
+def load_polywrite_sample_rows_by_flores(path: Path | None) -> dict[str, list[dict[str, Any]]] | None:
+    if path is None:
+        return None
+    if not path.exists():
+        raise FileNotFoundError(f"PolyWrite sample CSV not found: {path}")
+
+    rows_by_flores: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        for row in reader:
+            flores_code = str(row.get("lang_script") or "").strip()
+            prompt_en = str(row.get("prompt_en") or "").strip()
+            prompt_translated = str(row.get("prompt_translated") or "").strip()
+            uuid_value = str(row.get("uuid") or "").strip()
+            if not flores_code or not prompt_en or not prompt_translated or not uuid_value:
+                continue
+            rows_by_flores[flores_code].append(
+                {
+                    "uuid": uuid_value,
+                    "lang_script": flores_code,
+                    "category": str(row.get("category") or "").strip(),
+                    "name": str(row.get("name") or "").strip(),
+                    "prompt_en": prompt_en,
+                    "prompt_translated": prompt_translated,
+                    "prompt_backtranslated": str(row.get("prompt_backtranslated") or "").strip(),
+                    "bleu": str(row.get("bleu") or "").strip(),
+                    "chrf++": str(row.get("chrf++") or "").strip(),
+                }
+            )
+    if not rows_by_flores:
+        raise ValueError(f"No usable rows found in PolyWrite sample CSV: {path}")
+    return rows_by_flores
 
 
 def resolve_path(path_value: str) -> Path:
@@ -627,6 +681,10 @@ def build_polywrite_job_records(
                 "polywrite_uuid": uuid_value,
                 "polywrite_category": category,
                 "polywrite_name": name,
+                "polywrite_prompt_backtranslated": str(row.get("prompt_backtranslated") or "").strip(),
+                "polywrite_bleu": row.get("bleu"),
+                "polywrite_chrfpp": row.get("chrf++"),
+                "suppress_system_prompt": True,
             }
         )
         if prompt_translated:
@@ -646,6 +704,10 @@ def build_polywrite_job_records(
                     "polywrite_uuid": uuid_value,
                     "polywrite_category": category,
                     "polywrite_name": name,
+                    "polywrite_prompt_backtranslated": str(row.get("prompt_backtranslated") or "").strip(),
+                    "polywrite_bleu": row.get("bleu"),
+                    "polywrite_chrfpp": row.get("chrf++"),
+                    "suppress_system_prompt": True,
                 }
             )
     return jobs
@@ -660,6 +722,7 @@ def build_jobs(
     iso1_to_code: dict[str, str],
     seed: int,
     polywrite_cache_dir: Path,
+    polywrite_sample_rows_by_flores: dict[str, list[dict[str, Any]]] | None,
     polywrite_max_prompts_per_language: int,
     polywrite_min_bleu: float,
     selected_task_ids: list[str] | None = None,
@@ -709,6 +772,7 @@ def build_jobs(
                     flores_code=flores_code,
                     cache_dir=polywrite_cache_dir,
                     row_cache=polywrite_cache,
+                    sample_rows_by_flores=polywrite_sample_rows_by_flores,
                     max_prompts_per_language=polywrite_max_prompts_per_language,
                     min_bleu=polywrite_min_bleu,
                 )
@@ -806,6 +870,7 @@ def build_translated_inventory_jobs(
     iso1_to_code: dict[str, str],
     seed: int,
     polywrite_cache_dir: Path,
+    polywrite_sample_rows_by_flores: dict[str, list[dict[str, Any]]] | None,
     polywrite_max_prompts_per_language: int,
     polywrite_min_bleu: float,
     selected_task_ids: list[str] | None = None,
@@ -875,12 +940,18 @@ def build_translated_inventory_jobs(
         for task_id in base_task_ids:
             group = translated_templates.get(f"{task_id}_translated") or {}
             if task_id == "polywrite":
-                for flores_code in sorted(rows_by_flores):
+                polywrite_codes = (
+                    sorted(polywrite_sample_rows_by_flores)
+                    if polywrite_sample_rows_by_flores is not None
+                    else sorted(rows_by_flores)
+                )
+                for flores_code in polywrite_codes:
                     lang_row = choose_best_row(rows_by_flores.get(flores_code, []), task_id) or synthetic_language_row_for_flores(flores_code)
                     polywrite_rows, polywrite_error = load_polywrite_rows(
                         flores_code=flores_code,
                         cache_dir=polywrite_cache_dir,
                         row_cache=polywrite_cache,
+                        sample_rows_by_flores=polywrite_sample_rows_by_flores,
                         max_prompts_per_language=polywrite_max_prompts_per_language,
                         min_bleu=polywrite_min_bleu,
                     )
@@ -1031,7 +1102,12 @@ def build_translated_inventory_jobs(
     for task_id in base_task_ids:
         group = translated_templates.get(f"{task_id}_translated") or {}
         if task_id == "polywrite":
-            for flores_code in sorted(rows_by_flores):
+            polywrite_codes = (
+                sorted(polywrite_sample_rows_by_flores)
+                if polywrite_sample_rows_by_flores is not None
+                else sorted(rows_by_flores)
+            )
+            for flores_code in polywrite_codes:
                 lang_row = choose_best_row(rows_by_flores.get(flores_code, []), task_id) or make_synthetic_language_row(
                     language_id=flores_code.split("_", 1)[0],
                     name=flores_code,
@@ -1040,6 +1116,7 @@ def build_translated_inventory_jobs(
                     flores_code=flores_code,
                     cache_dir=polywrite_cache_dir,
                     row_cache=polywrite_cache,
+                    sample_rows_by_flores=polywrite_sample_rows_by_flores,
                     max_prompts_per_language=polywrite_max_prompts_per_language,
                     min_bleu=polywrite_min_bleu,
                 )
@@ -1255,15 +1332,22 @@ def slugify(value: str) -> str:
     return slug.strip("._-") or "unknown_model"
 
 
-def call_openai(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+def call_openai(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    system_prompt: str | None = "You are a careful multilingual assistant.",
+) -> tuple[str, str]:
+    messages = [{"role": "user", "content": prompt}]
+    if system_prompt:
+        messages.insert(0, {"role": "system", "content": system_prompt})
     payload = {
         "model": model,
         "temperature": temperature,
         "max_tokens": max_tokens,
-        "messages": [
-            {"role": "system", "content": "You are a careful multilingual assistant."},
-            {"role": "user", "content": prompt},
-        ],
+        "messages": messages,
     }
     req = urllib.request.Request(
         OPENAI_API_URL,
@@ -1276,12 +1360,20 @@ def call_openai(api_key: str, model: str, prompt: str, temperature: float, max_t
     return response_payload["choices"][0]["message"]["content"], response_payload.get("model", model)
 
 
-def call_gemini(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+def call_gemini(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    system_prompt: str | None = "You are a careful multilingual assistant.",
+) -> tuple[str, str]:
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "systemInstruction": {"role": "system", "parts": [{"text": "You are a careful multilingual assistant."}]},
         "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
     }
+    if system_prompt:
+        payload["systemInstruction"] = {"role": "system", "parts": [{"text": system_prompt}]}
     req = urllib.request.Request(
         GEMINI_API_URL_TEMPLATE.format(model=model, api_key=api_key),
         data=json.dumps(payload).encode("utf-8"),
@@ -1296,13 +1388,20 @@ def call_gemini(api_key: str, model: str, prompt: str, temperature: float, max_t
     return message, response_payload.get("modelVersion", model)
 
 
-def call_cohere(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+def call_cohere(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    system_prompt: str | None = "You are a careful multilingual assistant.",
+) -> tuple[str, str]:
+    messages = [{"role": "user", "content": prompt}]
+    if system_prompt:
+        messages.insert(0, {"role": "system", "content": system_prompt})
     payload = {
         "model": model,
-        "messages": [
-            {"role": "system", "content": "You are a careful multilingual assistant."},
-            {"role": "user", "content": prompt},
-        ],
+        "messages": messages,
         "temperature": temperature,
         "max_tokens": max_tokens,
     }
@@ -1342,14 +1441,22 @@ def extract_anthropic_text(response_payload: dict[str, Any]) -> str:
     return ""
 
 
-def call_anthropic(api_key: str, model: str, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+def call_anthropic(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    system_prompt: str | None = "You are a careful multilingual assistant.",
+) -> tuple[str, str]:
     payload = {
         "model": model,
         "max_tokens": max_tokens,
         "temperature": temperature,
-        "system": "You are a careful multilingual assistant.",
         "messages": [{"role": "user", "content": prompt}],
     }
+    if system_prompt:
+        payload["system"] = system_prompt
     req = urllib.request.Request(
         ANTHROPIC_API_URL,
         data=json.dumps(payload).encode("utf-8"),
@@ -1460,20 +1567,26 @@ class HuggingFaceLocalRunner:
                 moved[key] = value
         return moved
 
-    def generate(self, prompt: str, temperature: float, max_tokens: int) -> tuple[str, str]:
+    def generate(
+        self,
+        prompt: str,
+        temperature: float,
+        max_tokens: int,
+        system_prompt: str | None = HF_SYSTEM_PROMPT,
+    ) -> tuple[str, str]:
         tokenizer = self._tokenizer
         torch = self._torch
         if self._is_encoder_decoder:
+            encoder_prompt = f"{system_prompt}\n\n{prompt}" if system_prompt else prompt
             model_inputs = tokenizer(
-                f"{HF_SYSTEM_PROMPT}\n\n{prompt}",
+                encoder_prompt,
                 return_tensors="pt",
                 truncation=True,
             )
         else:
-            messages = [
-                {"role": "system", "content": HF_SYSTEM_PROMPT},
-                {"role": "user", "content": prompt},
-            ]
+            messages = [{"role": "user", "content": prompt}]
+            if system_prompt:
+                messages.insert(0, {"role": "system", "content": system_prompt})
             if hasattr(tokenizer, "apply_chat_template"):
                 rendered = tokenizer.apply_chat_template(
                     messages,
@@ -1486,7 +1599,7 @@ class HuggingFaceLocalRunner:
                     model_inputs["attention_mask"] = torch.ones_like(rendered)
             else:
                 model_inputs = tokenizer(
-                    build_hf_fallback_prompt(prompt),
+                    build_hf_fallback_prompt(prompt) if system_prompt else prompt,
                     return_tensors="pt",
                     truncation=True,
                 )
@@ -1555,9 +1668,10 @@ def call_huggingface(
     temperature: float,
     max_tokens: int,
     hf_options: dict[str, Any] | None,
+    system_prompt: str | None = HF_SYSTEM_PROMPT,
 ) -> tuple[str, str]:
     runner = get_huggingface_runner(api_key, model, hf_options)
-    return runner.generate(prompt, temperature, max_tokens)
+    return runner.generate(prompt, temperature, max_tokens, system_prompt=system_prompt)
 
 
 def call_model(
@@ -1568,17 +1682,19 @@ def call_model(
     temperature: float,
     max_tokens: int,
     hf_options: dict[str, Any] | None = None,
+    suppress_system_prompt: bool = False,
 ) -> tuple[str, str]:
+    system_prompt = None if suppress_system_prompt else "You are a careful multilingual assistant."
     if provider == "openai":
-        return call_openai(api_key, model, prompt, temperature, max_tokens)
+        return call_openai(api_key, model, prompt, temperature, max_tokens, system_prompt=system_prompt)
     if provider == "gemini":
-        return call_gemini(api_key, model, prompt, temperature, max_tokens)
+        return call_gemini(api_key, model, prompt, temperature, max_tokens, system_prompt=system_prompt)
     if provider == "cohere":
-        return call_cohere(api_key, model, prompt, temperature, max_tokens)
+        return call_cohere(api_key, model, prompt, temperature, max_tokens, system_prompt=system_prompt)
     if provider == "anthropic":
-        return call_anthropic(api_key, model, prompt, temperature, max_tokens)
+        return call_anthropic(api_key, model, prompt, temperature, max_tokens, system_prompt=system_prompt)
     if provider == "huggingface":
-        return call_huggingface(api_key, model, prompt, temperature, max_tokens, hf_options)
+        return call_huggingface(api_key, model, prompt, temperature, max_tokens, hf_options, system_prompt=system_prompt)
     raise ValueError(f"Unsupported provider: {provider}")
 
 
@@ -1650,7 +1766,7 @@ def run_single_call(
     model_version = model_name
 
     if error is None:
-        max_attempts = 3 if provider in {"cohere", "anthropic"} else 1
+        max_attempts = 3 if provider in {"cohere", "gemini", "anthropic"} else 1
         for attempt_idx in range(max_attempts):
             try:
                 if pause_ms > 0:
@@ -1665,13 +1781,14 @@ def run_single_call(
                     temperature=temperature,
                     max_tokens=max_tokens,
                     hf_options=hf_options,
+                    suppress_system_prompt=bool(job.get("suppress_system_prompt")),
                 )
                 error = None
                 break
             except urllib.error.HTTPError as exc:
                 body = exc.read().decode("utf-8", errors="replace")
                 error = f"HTTP {exc.code}: {body}"
-                if provider in {"cohere", "anthropic"} and exc.code == 429 and attempt_idx < (max_attempts - 1):
+                if provider in {"cohere", "gemini", "anthropic"} and exc.code == 429 and attempt_idx < (max_attempts - 1):
                     retry_after = parse_retry_after_seconds(exc.headers.get("Retry-After"))
                     backoff_s = retry_after if retry_after is not None else float(2**attempt_idx)
                     time.sleep(min(60.0, max(1.0, backoff_s)))
@@ -1708,6 +1825,9 @@ def run_single_call(
         "polywrite_uuid": job.get("polywrite_uuid"),
         "polywrite_category": job.get("polywrite_category"),
         "polywrite_name": job.get("polywrite_name"),
+        "polywrite_prompt_backtranslated": job.get("polywrite_prompt_backtranslated"),
+        "polywrite_bleu": job.get("polywrite_bleu"),
+        "polywrite_chrfpp": job.get("polywrite_chrfpp"),
         "reference_text": job.get("reference_text"),
         "task_data_source": job.get("task_data_source"),
         "error": error,
@@ -1733,6 +1853,9 @@ def run_single_call(
         "polywrite_uuid": job.get("polywrite_uuid"),
         "polywrite_category": job.get("polywrite_category"),
         "polywrite_name": job.get("polywrite_name"),
+        "polywrite_prompt_backtranslated": job.get("polywrite_prompt_backtranslated"),
+        "polywrite_bleu": job.get("polywrite_bleu"),
+        "polywrite_chrfpp": job.get("polywrite_chrfpp"),
         "error": error,
     }
     status_state = "ok" if error is None else ("skipped" if job.get("skip_error") else "error")
@@ -1763,6 +1886,9 @@ def main() -> int:
     if provider == "cohere" and args.cohere_max_calls_per_minute <= 0:
         print("--cohere-max-calls-per-minute must be > 0.")
         return 5
+    if provider == "gemini" and args.gemini_max_calls_per_minute < 0:
+        print("--gemini-max-calls-per-minute must be >= 0.")
+        return 5
     if provider == "huggingface" and args.max_concurrency != 1:
         print("--max-concurrency must be 1 for provider=huggingface.")
         return 5
@@ -1778,6 +1904,12 @@ def main() -> int:
         rate_limiter = RateLimiter(args.cohere_max_calls_per_minute)
         interval = 60.0 / args.cohere_max_calls_per_minute
         print(f"Cohere rate limit pacing enabled: {args.cohere_max_calls_per_minute:g} calls/min (~{interval:.2f}s between call starts).")
+    if provider == "gemini" and args.gemini_max_calls_per_minute > 0:
+        rate_limiter = RateLimiter(args.gemini_max_calls_per_minute)
+        interval = 60.0 / args.gemini_max_calls_per_minute
+        print(f"Gemini rate limit pacing enabled: {args.gemini_max_calls_per_minute:g} calls/min (~{interval:.2f}s between call starts).")
+    if provider == "gemini" and args.gemini_max_calls_per_minute <= 0:
+        print("Gemini rate limit pacing disabled.")
     if provider == "anthropic" and args.anthropic_max_calls_per_minute > 0:
         rate_limiter = RateLimiter(args.anthropic_max_calls_per_minute)
         interval = 60.0 / args.anthropic_max_calls_per_minute
@@ -1819,6 +1951,7 @@ def main() -> int:
         translated_codes.update(group.keys())
     iso3_to_code, iso1_to_code = build_language_code_maps(translated_codes)
     languages = load_languages(args.language_csv, args.top_n)
+    polywrite_sample_rows_by_flores = load_polywrite_sample_rows_by_flores(args.polywrite_sample_csv)
     task_data_translator: SyntheticTaskDataTranslator | None = None
 
     if args.language_mode == TRANSLATED_INVENTORY_MODE and args.translated_inventory_full_coverage:
@@ -1840,6 +1973,7 @@ def main() -> int:
             iso1_to_code=iso1_to_code,
             seed=args.seed,
             polywrite_cache_dir=args.polywrite_cache_dir,
+            polywrite_sample_rows_by_flores=polywrite_sample_rows_by_flores,
             polywrite_max_prompts_per_language=args.polywrite_max_prompts_per_language,
             polywrite_min_bleu=args.polywrite_min_bleu,
             selected_task_ids=selected_task_ids,
@@ -1855,6 +1989,7 @@ def main() -> int:
             iso1_to_code=iso1_to_code,
             seed=args.seed,
             polywrite_cache_dir=args.polywrite_cache_dir,
+            polywrite_sample_rows_by_flores=polywrite_sample_rows_by_flores,
             polywrite_max_prompts_per_language=args.polywrite_max_prompts_per_language,
             polywrite_min_bleu=args.polywrite_min_bleu,
             selected_task_ids=selected_task_ids,

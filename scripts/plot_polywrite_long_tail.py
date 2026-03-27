@@ -1,0 +1,706 @@
+#!/usr/bin/env python3
+"""Skeleton plots for PolyWrite long-tail language evaluation."""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import datetime as dt
+import json
+from pathlib import Path
+import re
+from typing import Any
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from matplotlib.patches import Patch
+from matplotlib.offsetbox import AnnotationBbox, OffsetImage
+from PIL import Image
+
+try:
+    from scripts import analyze_runs
+    from scripts.plot_style import apply_repo_plot_style
+except ImportError:  # pragma: no cover
+    import analyze_runs  # type: ignore
+    from plot_style import apply_repo_plot_style  # type: ignore
+
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_RESULTS_ROOT = ROOT / "results" / "generations"
+DEFAULT_OUT_DIR = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500"
+DEFAULT_SUMMARY_CSV = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "polywrite_long_tail_summary.csv"
+DEFAULT_COVERAGE_CSV = ROOT / "data" / "clean_samples" / "final_language_coverage.csv"
+DEFAULT_EFFECTIVE_RUNS_DIR = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "_tmp_effective_runs"
+DEFAULT_MAIN_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_long_tail_main.png"
+DEFAULT_BUMP_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_bump_chart.png"
+DEFAULT_HEATMAP_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_model_language_heatmap.png"
+DEFAULT_SCATTER_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_scatter_log_rank.png"
+DEFAULT_SLOPEGRAPH_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_slopegraph_easy_vs_hard.png"
+LOGOS_DIR = ROOT / "results" / "model-logos"
+BIN_COUNT = 30
+
+MODEL_ORDER = ["openai", "anthropic", "gemini", "llama", "qwen"]
+MODEL_LABELS = {
+    "openai": "GPT-4.1 mini",
+    "anthropic": "Claude Haiku 4.5",
+    "gemini": "Gemini 2.5 Flash",
+    "llama": "Llama 3.2 1B",
+    "qwen": "Qwen 2.5 3B",
+}
+MODEL_COLORS = {
+    "openai": "#2C7FB8",
+    "anthropic": "#1B9E77",
+    "gemini": "#D95F02",
+    "llama": "#7570B3",
+    "qwen": "#E7298A",
+}
+DEFAULT_PREFIXES = {
+    "openai": "polywrite500_temp07_openai_20260326",
+    "gemini": "polywrite500_temp07_gemini_20260326",
+    "anthropic": "polywrite500_temp07_anthropic_20260326",
+    "llama": "polywrite500_temp07_llama_20260326",
+    "qwen": "polywrite500_temp07_qwen_20260326",
+}
+REPLICATE_RE = re.compile(r"(?P<rep>r[1-5])(?:_|$)")
+
+apply_repo_plot_style(plt)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results-root", type=Path, default=DEFAULT_RESULTS_ROOT)
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
+    parser.add_argument("--summary-csv", type=Path, default=DEFAULT_SUMMARY_CSV)
+    parser.add_argument("--coverage-csv", type=Path, default=DEFAULT_COVERAGE_CSV)
+    parser.add_argument("--effective-runs-dir", type=Path, default=DEFAULT_EFFECTIVE_RUNS_DIR)
+    parser.add_argument("--main-figure", type=Path, default=DEFAULT_MAIN_FIGURE)
+    parser.add_argument("--bump-figure", type=Path, default=DEFAULT_BUMP_FIGURE)
+    parser.add_argument("--heatmap-figure", type=Path, default=DEFAULT_HEATMAP_FIGURE)
+    parser.add_argument("--scatter-figure", type=Path, default=DEFAULT_SCATTER_FIGURE)
+    parser.add_argument("--slopegraph-figure", type=Path, default=DEFAULT_SLOPEGRAPH_FIGURE)
+    parser.add_argument("--glotlid-model-path", type=Path, default=analyze_runs.DEFAULT_GLOTLID_MODEL)
+    parser.add_argument("--glotlid-repo", default=analyze_runs.DEFAULT_GLOTLID_REPO)
+    parser.add_argument("--glotlid-filename", default=analyze_runs.DEFAULT_GLOTLID_FILENAME)
+    parser.add_argument("--download-glotlid", action="store_true", default=True)
+    parser.add_argument("--no-download-glotlid", dest="download_glotlid", action="store_false")
+    parser.add_argument("--min-text-chars", type=int, default=20)
+    parser.add_argument("--rolling-window", type=int, default=12)
+    parser.add_argument("--task-ids", default="polywrite,polywrite_translated")
+    parser.add_argument(
+        "--language-order",
+        choices=["observed_difficulty", "external_rank"],
+        default="observed_difficulty",
+        help="How to order languages on the x-axis.",
+    )
+    parser.add_argument(
+        "--run-prefixes",
+        default=",".join(f"{key}:{prefix}" for key, prefix in DEFAULT_PREFIXES.items()),
+        help="Comma-separated key:run_id_prefix pairs.",
+    )
+    return parser.parse_args()
+
+
+def provider_key(provider: str, model_slug: str) -> str:
+    label = model_slug.lower()
+    provider = provider.lower()
+    if "gpt" in label or provider == "openai":
+        return "openai"
+    if "claude" in label or provider == "anthropic":
+        return "anthropic"
+    if "gemini" in label or provider == "gemini":
+        return "gemini"
+    if "llama" in label:
+        return "llama"
+    if "qwen" in label:
+        return "qwen"
+    return provider
+
+
+def logo_path(key: str) -> Path | None:
+    lookup = {
+        "openai": LOGOS_DIR / "openai.png",
+        "anthropic": LOGOS_DIR / "claude.png",
+        "gemini": LOGOS_DIR / "gemini.png",
+        "llama": LOGOS_DIR / "llama.png",
+        "qwen": LOGOS_DIR / "qwen.png",
+    }
+    path = lookup.get(key)
+    return path if path and path.exists() else None
+
+
+def parse_prefix_map(raw: str) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for item in raw.split(","):
+        piece = item.strip()
+        if not piece:
+            continue
+        if ":" not in piece:
+            raise ValueError(f"Invalid --run-prefixes item: {piece}")
+        key, prefix = piece.split(":", 1)
+        out[key.strip()] = prefix.strip()
+    return out
+
+
+def discover_matching_files(results_root: Path, prefix: str) -> list[analyze_runs.RunSelection]:
+    rows: list[analyze_runs.RunSelection] = []
+    prefix_lower = prefix.lower()
+    for provider_dir in sorted(p for p in results_root.iterdir() if p.is_dir()):
+        for model_dir in sorted(p for p in provider_dir.iterdir() if p.is_dir()):
+            for path in sorted(model_dir.rglob("*.jsonl")):
+                if not analyze_runs.is_valid_jsonl(path):
+                    continue
+                run_id = analyze_runs.parse_run_id(path.name)
+                run_id_base = run_id.split("__", 1)[0]
+                if not run_id_base.lower().startswith(prefix_lower):
+                    continue
+                rows.append(
+                    analyze_runs.RunSelection(
+                        provider=provider_dir.name,
+                        model_slug=model_dir.name,
+                        run_id=run_id_base,
+                        run_timestamp=analyze_runs.parse_ts_from_name_or_mtime(path),
+                        path=path,
+                    )
+                )
+    return sorted(rows, key=lambda row: (row.provider, row.model_slug, row.run_id))
+
+
+def replicate_id_from_run_id(run_id: str) -> str | None:
+    match = REPLICATE_RE.search(run_id)
+    if not match:
+        return None
+    return match.group("rep")
+
+
+def merge_effective_rows(selections: list[analyze_runs.RunSelection]) -> tuple[list[dict[str, Any]], dt.datetime]:
+    effective_rows: dict[tuple[str, str], tuple[bool, dt.datetime, dict[str, Any]]] = {}
+    latest_ts = max(selection.run_timestamp for selection in selections)
+    ordered = sorted(selections, key=lambda row: (row.run_timestamp, row.path.as_posix()))
+    for selection in ordered:
+        with selection.path.open("r", encoding="utf-8") as handle:
+            for line in handle:
+                line = line.strip()
+                if not line:
+                    continue
+                row = json.loads(line)
+                item_id = str(row.get("item_id") or "")
+                task_id = str(row.get("task_id") or "")
+                if not item_id or not task_id:
+                    continue
+                key = (item_id, task_id)
+                has_err = row.get("error") not in (None, {}, "")
+                prev = effective_rows.get(key)
+                if prev is None or (prev[0] and not has_err) or (prev[0] == has_err and selection.run_timestamp >= prev[1]):
+                    effective_rows[key] = (has_err, selection.run_timestamp, row)
+    merged = [payload for _has_err, _ts, payload in effective_rows.values()]
+    merged.sort(key=lambda row: (str(row.get("task_id") or ""), str(row.get("item_id") or "")))
+    return merged, latest_ts
+
+
+def build_effective_selections(
+    results_root: Path,
+    prefix: str,
+    effective_runs_dir: Path,
+) -> list[analyze_runs.RunSelection]:
+    discovered = discover_matching_files(results_root, prefix)
+    grouped: dict[tuple[str, str, str], list[analyze_runs.RunSelection]] = {}
+    for selection in discovered:
+        rep = replicate_id_from_run_id(selection.run_id)
+        if rep is None:
+            continue
+        grouped.setdefault((selection.provider, selection.model_slug, rep), []).append(selection)
+
+    selections: list[analyze_runs.RunSelection] = []
+    for (provider, model_slug, rep), rows in sorted(grouped.items()):
+        merged_rows, latest_ts = merge_effective_rows(rows)
+        out_dir = effective_runs_dir / provider / model_slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_path = out_dir / f"{prefix}_{rep}__{model_slug}.jsonl"
+        with out_path.open("w", encoding="utf-8") as handle:
+            for row in merged_rows:
+                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+        selections.append(
+            analyze_runs.RunSelection(
+                provider=provider,
+                model_slug=model_slug,
+                run_id=f"{prefix}_{rep}",
+                run_timestamp=latest_ts,
+                path=out_path,
+            )
+        )
+    return selections
+
+
+def load_rank_map(path: Path) -> dict[str, dict[str, Any]]:
+    rank_map: dict[str, dict[str, Any]] = {}
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        for row in reader:
+            language_id = str(row.get("language_id") or "").strip().lower()
+            if not language_id:
+                continue
+            raw_rank = str(row.get("rank") or "").strip()
+            rank = int(raw_rank) if raw_rank.isdigit() else 10**9
+            rank_map[language_id] = {
+                "rank": rank,
+                "language_name": str(row.get("name") or "").strip(),
+            }
+    return rank_map
+
+
+def build_long_tail_records(args: argparse.Namespace) -> pd.DataFrame:
+    task_ids = [task.strip() for task in args.task_ids.split(",") if task.strip()]
+    prefix_map = parse_prefix_map(args.run_prefixes)
+
+    model_path = analyze_runs.ensure_glotlid_model(
+        args.glotlid_model_path,
+        args.download_glotlid,
+        repo_id=args.glotlid_repo,
+        filename=args.glotlid_filename,
+    )
+    predictor = analyze_runs.GlotLidPredictor.load(model_path)
+    coverage_rows = analyze_runs.load_coverage_rows(args.coverage_csv)
+    coverage_alias_map, _ = analyze_runs.build_coverage_maps(coverage_rows)
+    translation_refs = analyze_runs.load_translation_references(coverage_rows)
+    verified_support_sets = analyze_runs.load_langid_confirmed_support_sets()
+    code_benchmark_tasks = analyze_runs.load_code_benchmark_tasks()
+    rank_map = load_rank_map(args.coverage_csv)
+
+    records: list[dict[str, Any]] = []
+    for model_key in MODEL_ORDER:
+        prefix = prefix_map.get(model_key)
+        if not prefix:
+            continue
+        selections = build_effective_selections(args.results_root, prefix, args.effective_runs_dir)
+        for selection in selections:
+            _summary, _language_rows, _unsupported, _task_rows, _performed_rows, language_task_rows = analyze_runs.analyze_run(
+                selection=selection,
+                coverage_alias_map=coverage_alias_map,
+                translation_refs=translation_refs,
+                predictor=predictor,
+                min_text_chars=args.min_text_chars,
+                verified_support_sets=verified_support_sets,
+                code_benchmark_tasks=code_benchmark_tasks,
+            )
+            for row in language_task_rows:
+                task_id = str(row.get("task_id") or "")
+                if task_id not in task_ids:
+                    continue
+                non_refusal = float(row.get("non_refusal") or 0)
+                positive = float(row.get("positive") or 0)
+                records.append(
+                    {
+                        "model_key": provider_key(selection.provider, selection.model_slug),
+                        "provider": selection.provider,
+                        "model_slug": selection.model_slug,
+                        "run_id": selection.run_id,
+                        "run_timestamp_utc": selection.run_timestamp.isoformat().replace("+00:00", "Z"),
+                        "task_id": task_id,
+                        "prompt_variant": "translated" if task_id.endswith("_translated") else "english",
+                        "target_language": str(row.get("target_language") or "").strip().lower(),
+                        "language_name": str(row.get("language_name") or "").strip(),
+                        "language_rank": rank_map.get(str(row.get("target_language") or "").strip().lower(), {}).get("rank", 10**9),
+                        "records": int(row.get("records") or 0),
+                        "refused": int(row.get("refused") or 0),
+                        "non_refusal": int(non_refusal),
+                        "positive": int(positive),
+                        "lid_match_rate": (positive / non_refusal) if non_refusal > 0 else np.nan,
+                        "refusal_rate": (float(row.get("refused") or 0) / float(row.get("records") or 1))
+                        if float(row.get("records") or 0) > 0
+                        else np.nan,
+                    }
+                )
+    if not records:
+        raise ValueError("No PolyWrite long-tail records found. Check run prefixes and results paths.")
+    return pd.DataFrame.from_records(records)
+
+
+def summarize_records(df: pd.DataFrame) -> pd.DataFrame:
+    grouped = (
+        df.groupby(["model_key", "provider", "model_slug", "task_id", "prompt_variant", "target_language", "language_name", "language_rank"], dropna=False)
+        .agg(
+            replicate_count=("run_id", "nunique"),
+            lid_match_rate_mean=("lid_match_rate", "mean"),
+            lid_match_rate_std=("lid_match_rate", "std"),
+            refusal_rate_mean=("refusal_rate", "mean"),
+            refusal_rate_std=("refusal_rate", "std"),
+            non_refusal_mean=("non_refusal", "mean"),
+        )
+        .reset_index()
+    )
+    grouped["lid_match_rate_std"] = grouped["lid_match_rate_std"].fillna(0.0)
+    grouped["refusal_rate_std"] = grouped["refusal_rate_std"].fillna(0.0)
+    grouped["model_key"] = pd.Categorical(grouped["model_key"], categories=MODEL_ORDER, ordered=True)
+    return grouped.sort_values(["task_id", "language_rank", "target_language", "model_key"]).reset_index(drop=True)
+
+
+def language_order(df: pd.DataFrame, task_id: str, order_mode: str) -> list[str]:
+    subset = df[df["task_id"] == task_id].copy()
+    if order_mode == "observed_difficulty":
+        order_df = (
+            subset.groupby(["target_language", "language_name"], dropna=False)
+            .agg(
+                avg_lid_match=("lid_match_rate_mean", "mean"),
+                avg_refusal=("refusal_rate_mean", "mean"),
+                language_rank=("language_rank", "min"),
+            )
+            .reset_index()
+            .sort_values(
+                ["avg_lid_match", "avg_refusal", "language_rank", "language_name", "target_language"],
+                ascending=[False, True, True, True, True],
+            )
+        )
+    else:
+        order_df = (
+            subset.groupby(["target_language", "language_name", "language_rank"], dropna=False)
+            .size()
+            .reset_index(name="n")
+            .sort_values(["language_rank", "language_name", "target_language"])
+        )
+    return order_df["target_language"].tolist()
+
+
+def rolling_mean(values: np.ndarray, window: int) -> np.ndarray:
+    if values.size == 0:
+        return values
+    out = np.full(values.shape, np.nan, dtype=float)
+    for idx in range(values.size):
+        lo = max(0, idx - window + 1)
+        segment = values[lo : idx + 1]
+        valid = segment[~np.isnan(segment)]
+        out[idx] = valid.mean() if valid.size else np.nan
+    return out
+
+
+def difficulty_bins(ordered_langs: list[str], label_map: dict[str, str], bin_count: int) -> list[dict[str, Any]]:
+    if not ordered_langs:
+        return []
+    chunks = np.array_split(np.array(ordered_langs, dtype=object), min(bin_count, len(ordered_langs)))
+    bins: list[dict[str, Any]] = []
+    for idx, chunk in enumerate(chunks):
+        langs = [str(item) for item in chunk.tolist()]
+        rep_idx = len(langs) // 2
+        representative = langs[rep_idx]
+        bins.append(
+            {
+                "index": idx,
+                "langs": langs,
+                "label": label_map.get(representative, representative),
+                "code": representative,
+            }
+        )
+    return bins
+
+
+def translated_task_df(summary_df: pd.DataFrame) -> pd.DataFrame:
+    task_df = summary_df[summary_df["task_id"] == "polywrite_translated"].copy()
+    if task_df.empty:
+        raise ValueError("No polywrite_translated rows found in summary data.")
+    return task_df
+
+
+def translated_bins(summary_df: pd.DataFrame, order_mode: str) -> tuple[pd.DataFrame, list[str], list[dict[str, Any]], dict[str, str]]:
+    task_df = translated_task_df(summary_df)
+    ordered_langs = language_order(task_df, "polywrite_translated", order_mode)
+    label_map = task_df.groupby("target_language", dropna=False)["language_name"].first().to_dict()
+    bins = difficulty_bins(ordered_langs, label_map, BIN_COUNT)
+    return task_df, ordered_langs, bins, label_map
+
+
+def add_logo_at_point(ax: Any, model_key: str, x: float, y: float, *, xybox: tuple[float, float] = (12, 0), zoom: float = 0.028) -> None:
+    path = logo_path(model_key)
+    if path is None or np.isnan(y):
+        return
+    image = Image.open(path).convert("RGBA")
+    image_box = OffsetImage(image, zoom=zoom)
+    annotation = AnnotationBbox(
+        image_box,
+        (x, y),
+        xybox=xybox,
+        boxcoords="offset points",
+        frameon=False,
+        annotation_clip=False,
+    )
+    ax.add_artist(annotation)
+
+
+def plot_main_figure(summary_df: pd.DataFrame, out_path: Path, rolling_window: int, order_mode: str) -> None:
+    task_df, _ordered_langs, bins, _label_map = translated_bins(summary_df, order_mode)
+    x_positions = np.arange(len(bins), dtype=float)
+
+    bars_df = (
+        task_df.groupby("target_language", dropna=False)
+        .agg(avg_lid_match=("lid_match_rate_mean", "mean"))
+        .reset_index()
+    )
+    bar_map = dict(zip(bars_df["target_language"], bars_df["avg_lid_match"]))
+    bar_values = np.array(
+        [np.nanmean([bar_map.get(lang, np.nan) for lang in bucket["langs"]]) for bucket in bins],
+        dtype=float,
+    )
+
+    fig, ax = plt.subplots(figsize=(18, 6.5))
+    bar_width = 1.0
+    ax.bar(
+        x_positions,
+        bar_values,
+        width=bar_width,
+        color="#F6C8A8",
+        edgecolor="black",
+        linewidth=1.35,
+        alpha=0.55,
+        zorder=1,
+    )
+
+    logo_y_offsets = {
+        "openai": 16,
+        "anthropic": 8,
+        "gemini": 0,
+        "llama": -8,
+        "qwen": -16,
+    }
+    for model_key in MODEL_ORDER:
+        model_df = task_df[task_df["model_key"] == model_key].copy()
+        if model_df.empty:
+            continue
+        model_mean_map = dict(zip(model_df["target_language"], model_df["lid_match_rate_mean"]))
+        model_std_map = dict(zip(model_df["target_language"], model_df["lid_match_rate_std"]))
+        y = np.array(
+            [np.nanmean([model_mean_map.get(lang, np.nan) for lang in bucket["langs"]]) for bucket in bins],
+            dtype=float,
+        )
+        y_std = np.array(
+            [np.nanmean([model_std_map.get(lang, np.nan) for lang in bucket["langs"]]) for bucket in bins],
+            dtype=float,
+        )
+        y_roll = rolling_mean(y, max(1, min(rolling_window, len(bins))))
+        y_std_roll = rolling_mean(y_std, max(1, min(rolling_window, len(bins))))
+        lower = np.clip(y_roll - y_std_roll, 0.0, 1.05)
+        upper = np.clip(y_roll + y_std_roll, 0.0, 1.05)
+        ax.fill_between(
+            x_positions,
+            lower,
+            upper,
+            color=MODEL_COLORS[model_key],
+            alpha=0.12,
+            linewidth=0,
+            zorder=2,
+        )
+        ax.plot(
+            x_positions,
+            y_roll,
+            color=MODEL_COLORS[model_key],
+            linewidth=2.8,
+            label=MODEL_LABELS[model_key],
+            zorder=3,
+        )
+        valid_idx = np.where(~np.isnan(y_roll))[0]
+        if valid_idx.size:
+            last_idx = int(valid_idx[-1])
+            add_logo_at_point(ax, model_key, x_positions[last_idx], float(y_roll[last_idx]), xybox=(12, logo_y_offsets.get(model_key, 0)))
+
+    ax.set_ylim(0.0, 1.05)
+    ax.set_ylabel("LangID Match")
+    ax.set_xlabel("")
+    if bins:
+        ax.set_xticks(x_positions)
+        ax.set_xticklabels([bucket["code"] for bucket in bins], rotation=40, ha="right", fontsize=9)
+    else:
+        ax.set_xticks([])
+    ax.grid(axis="y", linestyle="--", linewidth=0.55, alpha=0.5, zorder=0)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.set_xlim(-0.5, len(bins) - 0.5)
+
+    line_handles, line_labels = ax.get_legend_handles_labels()
+    if line_handles:
+        ax.legend(
+            line_handles,
+            line_labels,
+            frameon=True,
+            fancybox=True,
+            framealpha=0.92,
+            edgecolor="black",
+            fontsize=8.1,
+            loc="upper center",
+            ncol=len(line_handles),
+            bbox_to_anchor=(0.5, 1.16),
+        )
+
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_bump_chart(summary_df: pd.DataFrame, out_path: Path, order_mode: str) -> None:
+    task_df, _ordered_langs, bins, _label_map = translated_bins(summary_df, order_mode)
+    x_positions = np.arange(len(bins), dtype=float)
+    fig, ax = plt.subplots(figsize=(17, 6))
+
+    rank_table: dict[str, list[float]] = {key: [] for key in MODEL_ORDER}
+    for bucket in bins:
+        bucket_rows = task_df[task_df["target_language"].isin(bucket["langs"])].copy()
+        model_means = (
+            bucket_rows.groupby("model_key", dropna=False)["lid_match_rate_mean"]
+            .mean()
+            .reindex(MODEL_ORDER)
+        )
+        ranks = model_means.rank(ascending=False, method="average")
+        for model_key in MODEL_ORDER:
+            rank_table[model_key].append(float(ranks.get(model_key, np.nan)))
+
+    for model_key in MODEL_ORDER:
+        y = np.asarray(rank_table[model_key], dtype=float)
+        ax.plot(x_positions, y, color=MODEL_COLORS[model_key], linewidth=3.0, zorder=3)
+        valid = np.where(~np.isnan(y))[0]
+        if valid.size:
+            idx = int(valid[-1])
+            add_logo_at_point(ax, model_key, x_positions[idx], float(y[idx]), xybox=(12, 0), zoom=0.03)
+
+    ax.set_ylim(5.25, 0.75)
+    ax.set_yticks([1, 2, 3, 4, 5])
+    ax.set_ylabel("Rank (1 = best)")
+    ax.set_xticks(x_positions)
+    ax.set_xticklabels([bucket["code"] for bucket in bins], rotation=40, ha="right", fontsize=9)
+    ax.set_xlabel("Language Difficulty Bins")
+    ax.grid(axis="y", linestyle="--", linewidth=0.55, alpha=0.45)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_model_language_heatmap(summary_df: pd.DataFrame, out_path: Path, order_mode: str) -> None:
+    task_df, _ordered_langs, bins, _label_map = translated_bins(summary_df, order_mode)
+    model_scores: dict[str, list[float]] = {key: [] for key in MODEL_ORDER}
+    overall: dict[str, float] = {}
+    for model_key in MODEL_ORDER:
+        model_rows = task_df[task_df["model_key"] == model_key]
+        overall[model_key] = float(model_rows["lid_match_rate_mean"].mean())
+        score_map = dict(zip(model_rows["target_language"], model_rows["lid_match_rate_mean"]))
+        model_scores[model_key] = [
+            float(np.nanmean([score_map.get(lang, np.nan) for lang in bucket["langs"]])) for bucket in bins
+        ]
+    sorted_models = sorted(MODEL_ORDER, key=lambda key: overall.get(key, np.nan), reverse=True)
+    matrix = np.array([model_scores[key] for key in sorted_models], dtype=float)
+
+    fig, ax = plt.subplots(figsize=(16, 4.5))
+    im = ax.imshow(matrix, aspect="auto", cmap="viridis", vmin=0.0, vmax=1.0)
+    ax.set_yticks(np.arange(len(sorted_models)))
+    ax.set_yticklabels([MODEL_LABELS[key] for key in sorted_models], fontsize=10)
+    ax.set_xticks(np.arange(len(bins)))
+    ax.set_xticklabels([bucket["code"] for bucket in bins], rotation=40, ha="right", fontsize=8.5)
+    ax.set_xlabel("Language Difficulty Bins")
+    ax.set_ylabel("Model")
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    cbar = fig.colorbar(im, ax=ax, fraction=0.026, pad=0.02)
+    cbar.set_label("LangID Match")
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_scatter_log_rank(summary_df: pd.DataFrame, out_path: Path) -> None:
+    task_df = translated_task_df(summary_df).copy()
+    fig, ax = plt.subplots(figsize=(17, 6))
+    for model_key in MODEL_ORDER:
+        model_df = task_df[task_df["model_key"] == model_key].copy()
+        if model_df.empty:
+            continue
+        model_df = model_df.sort_values(["language_rank", "target_language"]).copy()
+        x = pd.to_numeric(model_df["language_rank"], errors="coerce").to_numpy(dtype=float)
+        y = pd.to_numeric(model_df["lid_match_rate_mean"], errors="coerce").to_numpy(dtype=float)
+        valid = ~(np.isnan(x) | np.isnan(y) | (x <= 0))
+        x = x[valid]
+        y = y[valid]
+        order = np.argsort(x)
+        x = x[order]
+        y = y[order]
+        ax.scatter(x, y, s=18, alpha=0.18, color=MODEL_COLORS[model_key], linewidths=0, zorder=1)
+        y_roll = rolling_mean(y, 12)
+        ax.plot(x, y_roll, color=MODEL_COLORS[model_key], linewidth=2.5, label=MODEL_LABELS[model_key], zorder=3)
+    ax.set_xscale("log")
+    ax.set_ylim(0.0, 1.05)
+    ax.set_xlabel("Language Rank (log scale)")
+    ax.set_ylabel("LangID Match")
+    ax.grid(axis="y", linestyle="--", linewidth=0.55, alpha=0.45)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.legend(frameon=True, fancybox=True, framealpha=0.92, edgecolor="black", fontsize=8.1, loc="upper right", ncol=2)
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+
+def plot_slopegraph(summary_df: pd.DataFrame, out_path: Path, order_mode: str) -> None:
+    task_df, ordered_langs, _bins, _label_map = translated_bins(summary_df, order_mode)
+    midpoint = len(ordered_langs) // 2
+    easy_langs = set(ordered_langs[:midpoint])
+    hard_langs = set(ordered_langs[midpoint:])
+    fig, ax = plt.subplots(figsize=(8, 6))
+    x_easy, x_hard = 0.0, 1.0
+    ax.axvline(x_easy, color="#B7B7B7", linewidth=1.0, zorder=0)
+    ax.axvline(x_hard, color="#B7B7B7", linewidth=1.0, zorder=0)
+    for model_key in MODEL_ORDER:
+        model_df = task_df[task_df["model_key"] == model_key].copy()
+        easy = float(model_df[model_df["target_language"].isin(easy_langs)]["lid_match_rate_mean"].mean())
+        hard = float(model_df[model_df["target_language"].isin(hard_langs)]["lid_match_rate_mean"].mean())
+        ax.plot([x_easy, x_hard], [easy, hard], color=MODEL_COLORS[model_key], linewidth=3.0, zorder=3)
+        add_logo_at_point(ax, model_key, x_easy, easy, xybox=(-18, 0), zoom=0.03)
+        add_logo_at_point(ax, model_key, x_hard, hard, xybox=(18, 0), zoom=0.03)
+    ax.set_xlim(-0.2, 1.2)
+    ax.set_ylim(0.0, 1.05)
+    ax.set_xticks([x_easy, x_hard])
+    ax.set_xticklabels(["Easy", "Hard"])
+    ax.set_ylabel("Avg. LangID Match")
+    ax.grid(axis="y", linestyle="--", linewidth=0.55, alpha=0.45)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+
+def main() -> int:
+    args = parse_args()
+    raw_df = build_long_tail_records(args)
+    summary_df = summarize_records(raw_df)
+
+    args.summary_csv.parent.mkdir(parents=True, exist_ok=True)
+    summary_df.to_csv(args.summary_csv, index=False)
+
+    out_dir = args.out_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
+    plot_main_figure(
+        summary_df,
+        args.main_figure,
+        rolling_window=args.rolling_window,
+        order_mode=args.language_order,
+    )
+    plot_bump_chart(summary_df, args.bump_figure, order_mode=args.language_order)
+    plot_model_language_heatmap(summary_df, args.heatmap_figure, order_mode=args.language_order)
+    plot_scatter_log_rank(summary_df, args.scatter_figure)
+    plot_slopegraph(summary_df, args.slopegraph_figure, order_mode=args.language_order)
+
+    print(f"Wrote {args.summary_csv}")
+    print(f"Wrote {args.main_figure}")
+    print(f"Wrote {args.bump_figure}")
+    print(f"Wrote {args.heatmap_figure}")
+    print(f"Wrote {args.scatter_figure}")
+    print(f"Wrote {args.slopegraph_figure}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

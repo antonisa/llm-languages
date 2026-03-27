@@ -2,6 +2,32 @@
 
 Probe multilingual behavior of language models across clean-sample languages and prompt templates, plus a separate self-declared support-list probe workflow.
 
+## Current Paper Status
+
+As of 2026-03-26, the repo is in this state:
+
+- Figure 1 is stabilized at `results/analysis/visualizations/support_language_probe/five_models/three_models_violin_raw_vs_langid_confirmed_with_qwen.png`.
+- Figure 2 is stabilized at `results/analysis/visualizations/partb_temp07_full203/partb_main_takeaways.png`.
+- Figure 2 uses the updated metrics:
+  - `language_self_report` counts as accurate only when the model says `yes` and the language is in that model's Part A LangID-verified support set.
+  - the code panel uses `Parseable` and `Functional` stacked bars instead of the old single Python-like bar.
+- A sampled PolyWrite evaluation path is implemented for adding a new generation task to Part B.
+
+Current sampled PolyWrite run status:
+
+- OpenAI: `5/5` replicates complete, `1000/1000` each
+- Anthropic: `5/5` replicates complete, `1000/1000` each
+- Llama: `5/5` replicates complete, `1000/1000` each
+- Qwen: `5/5` replicates complete, `1000/1000` each
+- Gemini: incomplete because of Gemini daily per-model quota failures; best merged totals so far are:
+  - `r1: 768/1000`
+  - `r2: 768/1000`
+  - `r3: 765/1000`
+  - `r4: 756/1000`
+  - `r5: 779/1000`
+
+There are currently no active PolyWrite jobs in Slurm.
+
 ## End-to-End Pipelines
 
 There are two complementary pipelines in this repo:
@@ -231,6 +257,32 @@ Notes on `translated_inventory` mode:
   - `polywrite`: one row per PolyWrite prompt using `prompt_en`
   - `polywrite_translated`: one row per PolyWrite prompt using `prompt_translated`
 - Some translated inventory languages do not have matching clean parallel/code data. Those rows are still materialized and recorded as `skipped`, so reruns do not repeat work and coverage gaps stay explicit.
+
+### Sampled PolyWrite Evaluation
+
+The current paper work does not use all PolyWrite rows. Instead it uses a sampled overlap slice:
+
+- sample CSV: `data/polywrite/polywrite_overlap_sample_500.csv`
+- sample metadata: `data/polywrite/polywrite_overlap_sample_500.metadata.json`
+- builder: `scripts/build_polywrite_overlap_sample.py`
+- plotting skeleton for the future language-by-model view:
+  - `scripts/plot_polywrite_long_tail.py`
+
+Sample design:
+
+- `500` total rows
+- all `142` PolyWrite languages that overlap the repo's translated-inventory set
+- all `31` PolyWrite categories
+- balanced to `3-4` rows per language and `16-17` rows per category
+
+Runtime behavior for sampled PolyWrite:
+
+- pass `--polywrite-sample-csv data/polywrite/polywrite_overlap_sample_500.csv`
+- English evaluation uses `prompt_en`
+- target-language evaluation uses `prompt_translated`
+- the prompt is used directly, with no extra instruction wrapper
+- PolyWrite rows suppress the generic system prompt
+- intended evaluation metric is LangID match, aligned with `short_story` / `teacher_conversation`
 
 Run specific providers/models:
 

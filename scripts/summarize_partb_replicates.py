@@ -152,6 +152,7 @@ def main() -> int:
         "rate_lang_id_accuracy",
         "rate_short_story_lid_match",
         "rate_teacher_conversation_lid_match",
+        "rate_polywrite_lid_match",
         "rate_translation_from_en_lid_match",
         "rate_translation_to_en_lid_match",
         "translation_from_en_chrf_corpus",
