@@ -31,19 +31,20 @@ except ImportError:  # pragma: no cover
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_RESULTS_ROOT = ROOT / "results" / "generations"
-DEFAULT_OUT_DIR = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500"
+PAPER_BUNDLE = ROOT / "results" / "paper_bundle"
+DEFAULT_RESULTS_ROOT = PAPER_BUNDLE / "generations" / "figure3_4_polywrite_translated_effective"
+DEFAULT_OUT_DIR = PAPER_BUNDLE / "figures"
 DEFAULT_SUMMARY_CSV = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "polywrite_long_tail_summary.csv"
 DEFAULT_COVERAGE_CSV = ROOT / "data" / "clean_samples" / "final_language_coverage.csv"
 DEFAULT_TAXONOMY_TXT = ROOT / "data" / "linguisticdiversity" / "lang2tax.txt"
 DEFAULT_EFFECTIVE_RUNS_DIR = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "_tmp_effective_runs"
 DEFAULT_TAXONOMY_MAP_CSV = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "polywrite_language_taxonomy_classes.csv"
-DEFAULT_MAIN_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_long_tail_main.png"
-DEFAULT_BUMP_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_bump_chart.png"
-DEFAULT_HEATMAP_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_model_language_heatmap.png"
-DEFAULT_SCATTER_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_scatter_log_rank.png"
-DEFAULT_SLOPEGRAPH_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_slopegraph_taxonomy_classes.png"
-LOGOS_DIR = ROOT / "results" / "model-logos"
+DEFAULT_MAIN_FIGURE = PAPER_BUNDLE / "figures" / "figure3_polywrite_long_tail_main.png"
+DEFAULT_BUMP_FIGURE = PAPER_BUNDLE / "figures" / "polywrite_bump_chart.png"
+DEFAULT_HEATMAP_FIGURE = PAPER_BUNDLE / "figures" / "polywrite_model_language_heatmap.png"
+DEFAULT_SCATTER_FIGURE = PAPER_BUNDLE / "figures" / "polywrite_scatter_log_rank.png"
+DEFAULT_SLOPEGRAPH_FIGURE = PAPER_BUNDLE / "figures" / "figure4_polywrite_taxonomy_slopegraph.png"
+LOGOS_DIR = PAPER_BUNDLE / "logos"
 BIN_COUNT = 30
 
 MODEL_ORDER = ["openai", "anthropic", "gemini", "llama", "qwen"]

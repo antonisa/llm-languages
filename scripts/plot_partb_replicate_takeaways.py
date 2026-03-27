@@ -24,11 +24,12 @@ except ImportError:  # pragma: no cover
     from plot_style import apply_repo_plot_style  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
-LOGOS_DIR = ROOT / "results" / "model-logos"
+PAPER_BUNDLE = ROOT / "results" / "paper_bundle"
+LOGOS_DIR = PAPER_BUNDLE / "logos"
 DEFAULT_ALL_MODELS = ROOT / "results" / "analysis" / "partb_temp07_replicates" / "all_models_run_summary_aggregated.csv"
 DEFAULT_GEMINI_REPAIRED = ROOT / "results" / "analysis" / "partb_temp07_replicates" / "gemini_repaired_run_summary_aggregated.csv"
 DEFAULT_ANTHROPIC_REPAIRED = ROOT / "results" / "analysis" / "partb_temp07_replicates" / "anthropic_repairparallel2" / "replicate_run_summary_aggregated.csv"
-DEFAULT_OUT_DIR = ROOT / "results" / "analysis" / "visualizations" / "partb_temp07_replicates"
+DEFAULT_OUT_DIR = PAPER_BUNDLE / "figures"
 PARTB_REPLICATES_DIR = ROOT / "results" / "analysis" / "partb_temp07_replicates"
 MODEL_ORDER = ["openai", "anthropic", "gemini", "llama", "qwen"]
 MODEL_DIR_NAMES = {

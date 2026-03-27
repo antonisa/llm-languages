@@ -14,12 +14,10 @@ results/generations/**
 results/metrics/**
 slurm/
 
-# Ignore all data files except curated clean samples
-data/**
-!data/clean_samples/
-!data/clean_samples/**
-data/mhumaneval-benchmark/
+# Local source data is recreated outside git
+data/
 
 # Local archive snapshots kept out of git
 _archived_/results_20260327/
 _archived_/repo_surface_20260327/
+_archived_/results_surface_cleanup_20260327/

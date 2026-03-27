@@ -4,9 +4,13 @@ Probe multilingual behavior of language models across clean-sample languages and
 
 ## Current Paper Status
 
-As of 2026-03-27, the active repo surface is intentionally slimmed down to the preserved-figure workflow.
+As of 2026-03-27, the active repo surface is intentionally slimmed down to the preserved-paper workflow.
 
-Active `results/` keeps only four paper figures, the compact CSV inputs needed to rerender them, and the model-logo assets used by the plotting code.
+Active `results/` now keeps a single curated bundle:
+
+- `results/paper_bundle/`
+
+That bundle contains only the four paper figures, the compact CSV inputs needed to rerender them, the final generation files relevant to those figures, and the model-logo assets used by the plotting code.
 
 Preserved figures:
 
@@ -14,6 +18,13 @@ Preserved figures:
 - Figure 2: `results/analysis/visualizations/partb_temp07_full203/partb_main_takeaways.png`
 - PolyWrite long-tail main: `results/analysis/visualizations/polywrite_overlap_sample_500/polywrite_long_tail_main.png`
 - PolyWrite taxonomy slopegraph: `results/analysis/visualizations/polywrite_overlap_sample_500/polywrite_slopegraph_taxonomy_classes.png`
+ 
+Curated bundle paths:
+
+- Figure 1 composite: `results/paper_bundle/figures/figure1_support_probe_composite.png`
+- Figure 2: `results/paper_bundle/figures/figure2_partb_main_takeaways.png`
+- PolyWrite long-tail main: `results/paper_bundle/figures/figure3_polywrite_long_tail_main.png`
+- PolyWrite taxonomy slopegraph: `results/paper_bundle/figures/figure4_polywrite_taxonomy_slopegraph.png`
 
 Important metric state:
 
@@ -32,6 +43,7 @@ PolyWrite translated sampled evaluation status:
 Everything else previously under `results/` was moved to:
 
 - `_archived_/results_20260327/`
+- `_archived_/results_surface_cleanup_20260327/`
 
 The large source-data tree was moved to:
 
@@ -63,14 +75,19 @@ The active scripts for the current workflow are:
 - `scripts/build_polywrite_overlap_sample.py`
 - `scripts/build_polywrite_overlap_sample_results.sh`
 
-To rebuild the compact figure inputs and rerender the preserved figures:
+For a numbered view of the workflow order, see:
+
+- `scripts/README.md`
+- `scripts/01_template_catalog.py` through `scripts/21_run_probe_shard.sbatch`
+
+To rebuild the compact figure inputs, repopulate the paper bundle, and rerender the preserved figures:
 
 ```bash
-./.venv/bin/python scripts/build_preserved_figure_inputs.py
-./.venv/bin/python scripts/render_preserved_figures_from_inputs.py
+./.venv/bin/python scripts/14_build_preserved_figure_inputs.py
+./.venv/bin/python scripts/19_render_preserved_figures_from_inputs.py
 ```
 
-`build_preserved_figure_inputs.py` now reads the archived analysis artifacts under `_archived_/results_20260327/` and rewrites the compact input CSVs in active `results/`.
+`build_preserved_figure_inputs.py` now reads the archived analysis artifacts under `_archived_/results_20260327/`, rewrites the compact input CSVs, and refreshes the curated `results/paper_bundle/` generations/logos surface.
 
 The remainder of this README documents the older full probe-running workflow. Those files now live under `_archived_/repo_surface_20260327/` and `_archived_/results_20260327/`.
 

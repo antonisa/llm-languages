@@ -28,18 +28,21 @@ except ImportError:  # pragma: no cover
     from plot_style import apply_repo_plot_style  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
+PAPER_BUNDLE = ROOT / "results" / "paper_bundle"
+PAPER_INPUTS = PAPER_BUNDLE / "inputs"
+PAPER_FIGURES = PAPER_BUNDLE / "figures"
 
-PARTB_INPUT_CSV = ROOT / "results" / "analysis" / "visualizations" / "partb_temp07_full203" / "partb_main_takeaways_input.csv"
-PARTB_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "partb_temp07_full203" / "partb_main_takeaways.png"
+PARTB_INPUT_CSV = PAPER_INPUTS / "figure2_partb_main_takeaways_input.csv"
+PARTB_FIGURE = PAPER_FIGURES / "figure2_partb_main_takeaways.png"
 
-POLYWRITE_MAIN_INPUT_CSV = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "polywrite_long_tail_main_input.csv"
-POLYWRITE_MAIN_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_long_tail_main.png"
-POLYWRITE_SLOPE_INPUT_CSV = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "polywrite_slopegraph_taxonomy_classes_input.csv"
-POLYWRITE_SLOPE_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_slopegraph_taxonomy_classes.png"
+POLYWRITE_MAIN_INPUT_CSV = PAPER_INPUTS / "figure3_polywrite_long_tail_main_input.csv"
+POLYWRITE_MAIN_FIGURE = PAPER_FIGURES / "figure3_polywrite_long_tail_main.png"
+POLYWRITE_SLOPE_INPUT_CSV = PAPER_INPUTS / "figure4_polywrite_taxonomy_slopegraph_input.csv"
+POLYWRITE_SLOPE_FIGURE = PAPER_FIGURES / "figure4_polywrite_taxonomy_slopegraph.png"
 
-SUPPORT_VIOLIN_INPUT_CSV = ROOT / "results" / "analysis" / "support_language_probe" / "five_models" / "support_violin_plot_input.csv"
-SUPPORT_STACK_INPUT_CSV = ROOT / "results" / "analysis" / "support_language_probe" / "five_models" / "language_support_awareness_stack_input.csv"
-SUPPORT_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "support_language_probe" / "five_models" / "three_models_violin_raw_vs_langid_confirmed_with_qwen.png"
+SUPPORT_VIOLIN_INPUT_CSV = PAPER_INPUTS / "figure1_support_violin_input.csv"
+SUPPORT_STACK_INPUT_CSV = PAPER_INPUTS / "figure1_support_awareness_stack_input.csv"
+SUPPORT_FIGURE = PAPER_FIGURES / "figure1_support_probe_composite.png"
 
 apply_repo_plot_style(plt)
 

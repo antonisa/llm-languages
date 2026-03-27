@@ -30,14 +30,15 @@ except ImportError:  # pragma: no cover
     import plot_partb_replicate_takeaways as partb_plot  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
-LOGOS_DIR = ROOT / "results" / "model-logos"
+PAPER_BUNDLE = ROOT / "results" / "paper_bundle"
+LOGOS_DIR = PAPER_BUNDLE / "logos"
 DEFAULT_PROMPT_METRICS = ROOT / "results" / "analysis" / "support_language_probe" / "prompt_level_metrics.csv"
 DEFAULT_EXTRACTED = ROOT / "results" / "analysis" / "support_language_probe" / "extracted_languages.csv"
 DEFAULT_OUT_SUMMARY = ROOT / "results" / "analysis" / "support_language_probe" / "three_models_consistency_summary.csv"
 DEFAULT_OUT_COMPARISON_SUMMARY = (
     ROOT / "results" / "analysis" / "support_language_probe" / "three_models_consistency_summary_raw_vs_langid_confirmed.csv"
 )
-DEFAULT_CHARTS_DIR = ROOT / "results" / "analysis" / "visualizations" / "support_language_probe" / "three_models"
+DEFAULT_CHARTS_DIR = PAPER_BUNDLE / "figures"
 DEFAULT_PARTB_SUMMARY_CSV = ROOT / "results" / "analysis" / "visualizations" / "partb_temp07_full203" / "all_models_run_summary_repaired.csv"
 
 RUN_TS_RE = re.compile(r"run_(\d{8}T\d{6}Z)_[0-9a-f]{8}")
