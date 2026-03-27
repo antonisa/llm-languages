@@ -19,3 +19,7 @@ data/**
 !data/clean_samples/
 !data/clean_samples/**
 data/mhumaneval-benchmark/
+
+# Local archive snapshots kept out of git
+_archived_/results_20260327/
+_archived_/repo_surface_20260327/

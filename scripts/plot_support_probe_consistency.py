@@ -16,14 +16,18 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.offsetbox import AnnotationBbox, OffsetImage
 from matplotlib.patches import Patch
 from PIL import Image
 try:
     from scripts.plot_style import apply_repo_plot_style
+    from scripts import plot_partb_replicate_takeaways as partb_plot
 except ImportError:  # pragma: no cover
     from plot_style import apply_repo_plot_style  # type: ignore
+    import plot_partb_replicate_takeaways as partb_plot  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
 LOGOS_DIR = ROOT / "results" / "model-logos"
@@ -34,6 +38,7 @@ DEFAULT_OUT_COMPARISON_SUMMARY = (
     ROOT / "results" / "analysis" / "support_language_probe" / "three_models_consistency_summary_raw_vs_langid_confirmed.csv"
 )
 DEFAULT_CHARTS_DIR = ROOT / "results" / "analysis" / "visualizations" / "support_language_probe" / "three_models"
+DEFAULT_PARTB_SUMMARY_CSV = ROOT / "results" / "analysis" / "visualizations" / "partb_temp07_full203" / "all_models_run_summary_repaired.csv"
 
 RUN_TS_RE = re.compile(r"run_(\d{8}T\d{6}Z)_[0-9a-f]{8}")
 MODEL_PLOT_ORDER = ["openai", "anthropic", "gemini", "llama", "qwen"]
@@ -51,6 +56,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--charts-dir", type=Path, default=DEFAULT_CHARTS_DIR)
     parser.add_argument("--expected-runs", type=int, default=20)
     parser.add_argument("--jitter-seed", type=int, default=42)
+    parser.add_argument("--partb-summary-csv", type=Path, default=DEFAULT_PARTB_SUMMARY_CSV)
     parser.add_argument(
         "--claim-source",
         choices=["auto", "raw", "langid_confirmed"],
@@ -436,6 +442,7 @@ def plot_claim_source_comparison(
     charts_dir: Path,
     jitter_seed: int,
     filename_suffix: str,
+    partb_summary_csv: Path,
 ) -> Path:
     charts_dir.mkdir(parents=True, exist_ok=True)
 
@@ -454,7 +461,14 @@ def plot_claim_source_comparison(
     raw_positions = [p - 0.18 for p in base_positions]
     confirmed_positions = [p + 0.18 for p in base_positions]
 
-    fig, ax = plt.subplots(figsize=(max(8, len(labels) * 2.4), 5.8))
+    fig, axes = plt.subplots(
+        2,
+        1,
+        figsize=(max(8.5, len(labels) * 2.45), 9.6),
+        sharex=True,
+        gridspec_kw={"height_ratios": [1.25, 0.95]},
+    )
+    ax = axes[0]
 
     raw_data = [grouped_raw.get(label, []) for label in labels]
     confirmed_data = [grouped_confirmed.get(label, []) for label in labels]
@@ -525,9 +539,124 @@ def plot_claim_source_comparison(
         edgecolor="black",
         fontsize=10,
     )
-    add_model_logos(ax, base_positions, labels)
-    add_model_name_boxes(ax, base_positions, labels)
-    fig.subplots_adjust(left=0.075, right=0.998, bottom=0.17, top=0.985)
+    ax.set_xticklabels([""] * len(labels))
+
+    if not partb_summary_csv.exists():
+        raise FileNotFoundError(f"Missing Part B repaired summary CSV: {partb_summary_csv}")
+    partb_df = pd.read_csv(partb_summary_csv)
+    partb_df["model_key"] = pd.Categorical(partb_df["model_key"], categories=partb_plot.MODEL_ORDER, ordered=True)
+    partb_df = partb_df.sort_values("model_key").reset_index(drop=True)
+    partb_df = partb_df[partb_df["model_key"].isin(MODEL_PLOT_ORDER)].copy()
+
+    ax2 = axes[1]
+    partb_plot.style_axes(ax2)
+    ax2.axhline(1.0, color="black", linewidth=0.6, linestyle="--", alpha=0.4, zorder=0)
+    x = np.asarray(base_positions, dtype=float)
+    task_offsets = [-0.12, 0.12]
+    capsule_width = 0.13
+    breakdown_colors = {
+        "correct": "#5FAE78",
+        "incorrect": "#C8553D",
+        "refusal": "#E9C94B",
+    }
+    lang_vals = {
+        "correct": partb_plot.breakdown_metric_values(partb_df, "lang_id", "correct"),
+        "incorrect": partb_plot.breakdown_metric_values(partb_df, "lang_id", "incorrect"),
+        "refusal": partb_plot.breakdown_metric_values(partb_df, "lang_id", "refusal"),
+        "non_refusal": partb_plot.breakdown_metric_values(partb_df, "lang_id", "non_refusal"),
+    }
+    self_vals = {
+        "correct": partb_plot.breakdown_metric_values(partb_df, "language_self_report", "correct"),
+        "incorrect": partb_plot.breakdown_metric_values(partb_df, "language_self_report", "incorrect"),
+        "refusal": partb_plot.breakdown_metric_values(partb_df, "language_self_report", "refusal"),
+        "non_refusal": partb_plot.breakdown_metric_values(partb_df, "language_self_report", "non_refusal"),
+    }
+    partb_plot.panel_label(ax2, "Language Support Awareness", y=1.015)
+    partb_plot.plot_capsule_stacks(
+        ax2,
+        x,
+        {
+            "Lang ID": lang_vals,
+            "Self-Report": self_vals,
+        },
+        task_offsets=task_offsets,
+        task_hatches=["oo", "////"],
+        outcome_colors=breakdown_colors,
+        capsule_width=capsule_width,
+    )
+    ax2.set_ylabel("Accuracy", fontsize=12)
+    ax2.set_ylim(-0.06, 1.06)
+    task_handles = [
+        Patch(facecolor="#ECECEC", edgecolor="#6E6E6E", linewidth=0.8, hatch="oo", label="Lang ID"),
+        Patch(facecolor="#ECECEC", edgecolor="#6E6E6E", linewidth=0.8, hatch="////", label="Self-Report"),
+    ]
+    task_legend = ax2.legend(
+        handles=task_handles,
+        frameon=True,
+        fancybox=True,
+        framealpha=0.92,
+        edgecolor="black",
+        fontsize=8.1,
+        loc="upper left",
+        ncol=2,
+        bbox_to_anchor=(0.0, 1.085),
+    )
+    ax2.add_artist(task_legend)
+    outcome_handles = [
+        Line2D(
+            [],
+            [],
+            marker="o",
+            linestyle="None",
+            color=breakdown_colors["correct"],
+            markerfacecolor=breakdown_colors["correct"],
+            markeredgecolor="black",
+            markeredgewidth=1.0,
+            markersize=6.8,
+            label="Correct",
+        ),
+        Line2D(
+            [],
+            [],
+            marker="o",
+            linestyle="None",
+            color=breakdown_colors["incorrect"],
+            markerfacecolor=breakdown_colors["incorrect"],
+            markeredgecolor="black",
+            markeredgewidth=1.0,
+            markersize=6.8,
+            label="Incorrect",
+        ),
+        Line2D(
+            [],
+            [],
+            marker="o",
+            linestyle="None",
+            color=breakdown_colors["refusal"],
+            markerfacecolor=breakdown_colors["refusal"],
+            markeredgecolor="black",
+            markeredgewidth=1.0,
+            markersize=6.8,
+            label="Refusal",
+        ),
+    ]
+    ax2.legend(
+        handles=outcome_handles,
+        frameon=True,
+        fancybox=True,
+        framealpha=0.92,
+        edgecolor="black",
+        fontsize=8.6,
+        loc="upper right",
+        ncol=3,
+        bbox_to_anchor=(0.995, 1.085),
+    )
+
+    axes[-1].set_xticks(base_positions)
+    axes[-1].set_xticklabels([""] * len(labels))
+    add_model_logos(axes[-1], base_positions, labels)
+    add_model_name_boxes(axes[-1], base_positions, labels, y=-0.225)
+    fig.subplots_adjust(left=0.075, right=0.998, bottom=0.102, top=0.985, hspace=0.24)
 
     out = charts_dir / f"three_models_violin_raw_vs_langid_confirmed{filename_suffix}.png"
     fig.savefig(out, dpi=170)
@@ -606,6 +735,7 @@ def main() -> int:
         charts_dir=args.charts_dir,
         jitter_seed=args.jitter_seed,
         filename_suffix=args.filename_suffix,
+        partb_summary_csv=args.partb_summary_csv,
     )
 
     print(f"Wrote summary CSV: {args.out_summary_csv}")

@@ -4,29 +4,75 @@ Probe multilingual behavior of language models across clean-sample languages and
 
 ## Current Paper Status
 
-As of 2026-03-26, the repo is in this state:
+As of 2026-03-27, the active repo surface is intentionally slimmed down to the preserved-figure workflow.
 
-- Figure 1 is stabilized at `results/analysis/visualizations/support_language_probe/five_models/three_models_violin_raw_vs_langid_confirmed_with_qwen.png`.
-- Figure 2 is stabilized at `results/analysis/visualizations/partb_temp07_full203/partb_main_takeaways.png`.
-- Figure 2 uses the updated metrics:
-  - `language_self_report` counts as accurate only when the model says `yes` and the language is in that model's Part A LangID-verified support set.
-  - the code panel uses `Parseable` and `Functional` stacked bars instead of the old single Python-like bar.
-- A sampled PolyWrite evaluation path is implemented for adding a new generation task to Part B.
+Active `results/` keeps only four paper figures, the compact CSV inputs needed to rerender them, and the model-logo assets used by the plotting code.
 
-Current sampled PolyWrite run status:
+Preserved figures:
 
-- OpenAI: `5/5` replicates complete, `1000/1000` each
-- Anthropic: `5/5` replicates complete, `1000/1000` each
-- Llama: `5/5` replicates complete, `1000/1000` each
-- Qwen: `5/5` replicates complete, `1000/1000` each
-- Gemini: incomplete because of Gemini daily per-model quota failures; best merged totals so far are:
-  - `r1: 768/1000`
-  - `r2: 768/1000`
-  - `r3: 765/1000`
-  - `r4: 756/1000`
-  - `r5: 779/1000`
+- Figure 1 composite: `results/analysis/visualizations/support_language_probe/five_models/three_models_violin_raw_vs_langid_confirmed_with_qwen.png`
+- Figure 2: `results/analysis/visualizations/partb_temp07_full203/partb_main_takeaways.png`
+- PolyWrite long-tail main: `results/analysis/visualizations/polywrite_overlap_sample_500/polywrite_long_tail_main.png`
+- PolyWrite taxonomy slopegraph: `results/analysis/visualizations/polywrite_overlap_sample_500/polywrite_slopegraph_taxonomy_classes.png`
 
-There are currently no active PolyWrite jobs in Slurm.
+Important metric state:
+
+- `language_self_report` counts as accurate only when the model says `yes` and the language is in that model's Part A LangID-verified support set.
+- the Part B code panel uses `Parseable` and `Functional` stacked bars instead of the old single Python-like bar.
+- GlotLID matching now treats `cmn` as equivalent to `zho` and `arb` as equivalent to `ara` in the main run analysis.
+
+PolyWrite translated sampled evaluation status:
+
+- OpenAI: `5/5` replicates complete
+- Anthropic: `5/5` replicates complete
+- Gemini: `5/5` replicates complete
+- Llama: `5/5` replicates complete
+- Qwen: `5/5` replicates complete
+
+Everything else previously under `results/` was moved to:
+
+- `_archived_/results_20260327/`
+
+The large source-data tree was moved to:
+
+- `_archived_/repo_surface_20260327/data/`
+
+Small config files and the full experiment scripts were kept active so the prompting/evaluation code still lives in the main repo surface.
+
+Other archived repo-surface files live under:
+
+- `_archived_/repo_surface_20260327/`
+
+The active scripts for the current workflow are:
+
+- `scripts/build_preserved_figure_inputs.py`
+- `scripts/render_preserved_figures_from_inputs.py`
+- `scripts/plot_partb_replicate_takeaways.py`
+- `scripts/plot_polywrite_long_tail.py`
+- `scripts/plot_support_probe_consistency.py`
+- `scripts/plot_style.py`
+- `scripts/analyze_runs.py`
+- `scripts/run_probe.py`
+- `scripts/run_supported_language_probe.py`
+- `scripts/run_supported_language_sentence_probe.py`
+- `scripts/generate_support_list_prompts.py`
+- `scripts/generate_translated_templates.py`
+- `scripts/template_catalog.py`
+- `scripts/summarize_partb_replicates.py`
+- `scripts/build_partb_full203_results.sh`
+- `scripts/build_polywrite_overlap_sample.py`
+- `scripts/build_polywrite_overlap_sample_results.sh`
+
+To rebuild the compact figure inputs and rerender the preserved figures:
+
+```bash
+./.venv/bin/python scripts/build_preserved_figure_inputs.py
+./.venv/bin/python scripts/render_preserved_figures_from_inputs.py
+```
+
+`build_preserved_figure_inputs.py` now reads the archived analysis artifacts under `_archived_/results_20260327/` and rewrites the compact input CSVs in active `results/`.
+
+The remainder of this README documents the older full probe-running workflow. Those files now live under `_archived_/repo_surface_20260327/` and `_archived_/results_20260327/`.
 
 ## End-to-End Pipelines
 

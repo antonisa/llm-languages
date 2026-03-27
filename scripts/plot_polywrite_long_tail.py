@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import re
 from typing import Any
+import unicodedata
 
 import matplotlib
 
@@ -34,12 +35,14 @@ DEFAULT_RESULTS_ROOT = ROOT / "results" / "generations"
 DEFAULT_OUT_DIR = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500"
 DEFAULT_SUMMARY_CSV = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "polywrite_long_tail_summary.csv"
 DEFAULT_COVERAGE_CSV = ROOT / "data" / "clean_samples" / "final_language_coverage.csv"
+DEFAULT_TAXONOMY_TXT = ROOT / "data" / "linguisticdiversity" / "lang2tax.txt"
 DEFAULT_EFFECTIVE_RUNS_DIR = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "_tmp_effective_runs"
+DEFAULT_TAXONOMY_MAP_CSV = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "polywrite_language_taxonomy_classes.csv"
 DEFAULT_MAIN_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_long_tail_main.png"
 DEFAULT_BUMP_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_bump_chart.png"
 DEFAULT_HEATMAP_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_model_language_heatmap.png"
 DEFAULT_SCATTER_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_scatter_log_rank.png"
-DEFAULT_SLOPEGRAPH_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_slopegraph_easy_vs_hard.png"
+DEFAULT_SLOPEGRAPH_FIGURE = ROOT / "results" / "analysis" / "visualizations" / "polywrite_overlap_sample_500" / "polywrite_slopegraph_taxonomy_classes.png"
 LOGOS_DIR = ROOT / "results" / "model-logos"
 BIN_COUNT = 30
 
@@ -66,6 +69,33 @@ DEFAULT_PREFIXES = {
     "qwen": "polywrite500_temp07_qwen_20260326",
 }
 REPLICATE_RE = re.compile(r"(?P<rep>r[1-5])(?:_|$)")
+POLYWRITE_TAXONOMY_ALIASES = {
+    "aka": "akan",
+    "amh": "amharic",
+    "bos": "bosnian",
+    "ckb": "kurdish (sorani)",
+    "dyu": "dyula",
+    "ell": "greek",
+    "epo": "esperanto",
+    "est": "estonian",
+    "fon": "fongbe",
+    "grn": "guarani",
+    "hin": "hindi",
+    "kac": "jingpho",
+    "kir": "kirghiz",
+    "kon": "kongo",
+    "lim": "limburgish",
+    "luo": "luwo",
+    "mni": "meithei",
+    "nya": "chichewa",
+    "pan": "eastern punjabi",
+    "pap": "papiamentu",
+    "srp": "serbian",
+    "ssw": "swati",
+    "urd": "urdu",
+    "yue": "cantonese",
+    "zho": "mandarin",
+}
 
 apply_repo_plot_style(plt)
 
@@ -76,7 +106,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR)
     parser.add_argument("--summary-csv", type=Path, default=DEFAULT_SUMMARY_CSV)
     parser.add_argument("--coverage-csv", type=Path, default=DEFAULT_COVERAGE_CSV)
+    parser.add_argument("--taxonomy-txt", type=Path, default=DEFAULT_TAXONOMY_TXT)
     parser.add_argument("--effective-runs-dir", type=Path, default=DEFAULT_EFFECTIVE_RUNS_DIR)
+    parser.add_argument("--taxonomy-map-csv", type=Path, default=DEFAULT_TAXONOMY_MAP_CSV)
     parser.add_argument("--main-figure", type=Path, default=DEFAULT_MAIN_FIGURE)
     parser.add_argument("--bump-figure", type=Path, default=DEFAULT_BUMP_FIGURE)
     parser.add_argument("--heatmap-figure", type=Path, default=DEFAULT_HEATMAP_FIGURE)
@@ -250,6 +282,74 @@ def load_rank_map(path: Path) -> dict[str, dict[str, Any]]:
                 "language_name": str(row.get("name") or "").strip(),
             }
     return rank_map
+
+
+def normalize_taxonomy_name(value: str) -> str:
+    text = unicodedata.normalize("NFKD", str(value or "").strip().lower())
+    text = "".join(ch for ch in text if not unicodedata.combining(ch))
+    text = text.replace("&", " and ")
+    text = text.replace("(", " ").replace(")", " ")
+    text = re.sub(r"[^a-z0-9]+", " ", text)
+    return " ".join(text.split())
+
+
+def load_taxonomy_class_map(path: Path) -> dict[str, tuple[str, int]]:
+    class_map: dict[str, tuple[str, int]] = {}
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            line = line.strip()
+            if not line:
+                continue
+            raw_name, raw_class = line.rsplit(",", 1)
+            class_map[normalize_taxonomy_name(raw_name)] = (raw_name, int(raw_class))
+    return class_map
+
+
+def build_taxonomy_assignments(summary_df: pd.DataFrame, taxonomy_txt: Path) -> pd.DataFrame:
+    taxonomy_map = load_taxonomy_class_map(taxonomy_txt)
+    rows: list[dict[str, Any]] = []
+    seen = (
+        translated_task_df(summary_df)[["target_language", "language_name"]]
+        .drop_duplicates()
+        .sort_values(["target_language", "language_name"])
+    )
+    for record in seen.to_dict("records"):
+        code = str(record["target_language"] or "").strip().lower()
+        language_name = str(record["language_name"] or "").strip()
+        candidates: list[tuple[str, str]] = []
+        if language_name:
+            candidates.append(("language_name", language_name))
+        alias = POLYWRITE_TAXONOMY_ALIASES.get(code)
+        if alias:
+            candidates.append(("alias", alias))
+        if code:
+            candidates.append(("code", code))
+
+        matched = None
+        for source, candidate in candidates:
+            norm_candidate = normalize_taxonomy_name(candidate)
+            if norm_candidate in taxonomy_map:
+                raw_name, class_id = taxonomy_map[norm_candidate]
+                matched = {
+                    "target_language": code,
+                    "language_name": language_name,
+                    "taxonomy_name": raw_name,
+                    "taxonomy_class": class_id,
+                    "mapping_source": source,
+                }
+                break
+        if matched is None:
+            matched = {
+                "target_language": code,
+                "language_name": language_name,
+                "taxonomy_name": "",
+                "taxonomy_class": np.nan,
+                "mapping_source": "unmapped",
+            }
+        rows.append(matched)
+
+    assignments = pd.DataFrame.from_records(rows)
+    return assignments.sort_values(["taxonomy_class", "target_language"], na_position="last").reset_index(drop=True)
 
 
 def build_long_tail_records(args: argparse.Namespace) -> pd.DataFrame:
@@ -642,31 +742,100 @@ def plot_scatter_log_rank(summary_df: pd.DataFrame, out_path: Path) -> None:
     plt.close(fig)
 
 
-def plot_slopegraph(summary_df: pd.DataFrame, out_path: Path, order_mode: str) -> None:
-    task_df, ordered_langs, _bins, _label_map = translated_bins(summary_df, order_mode)
-    midpoint = len(ordered_langs) // 2
-    easy_langs = set(ordered_langs[:midpoint])
-    hard_langs = set(ordered_langs[midpoint:])
-    fig, ax = plt.subplots(figsize=(8, 6))
-    x_easy, x_hard = 0.0, 1.0
-    ax.axvline(x_easy, color="#B7B7B7", linewidth=1.0, zorder=0)
-    ax.axvline(x_hard, color="#B7B7B7", linewidth=1.0, zorder=0)
+def plot_slopegraph(raw_df: pd.DataFrame, summary_df: pd.DataFrame, taxonomy_df: pd.DataFrame, out_path: Path) -> None:
+    class_df = translated_task_df(summary_df).merge(
+        taxonomy_df, on=["target_language", "language_name"], how="left"
+    )
+    class_df = class_df.dropna(subset=["taxonomy_class"]).copy()
+    class_df["taxonomy_class"] = class_df["taxonomy_class"].astype(int)
+    raw_class_df = raw_df[raw_df["task_id"] == "polywrite_translated"].merge(
+        taxonomy_df, on=["target_language", "language_name"], how="left"
+    )
+    raw_class_df = raw_class_df.dropna(subset=["taxonomy_class"]).copy()
+    raw_class_df["taxonomy_class"] = raw_class_df["taxonomy_class"].astype(int)
+    class_order = [5, 4, 3, 2, 1, 0]
+    x_positions = np.arange(len(class_order), dtype=float)
+
+    fig, ax = plt.subplots(figsize=(10.2, 5.8))
+    for x in x_positions:
+        ax.axvline(x, color="#D1D1D1", linewidth=1.0, zorder=0)
+
+    legend_handles: list[Any] = []
+    legend_labels: list[str] = []
     for model_key in MODEL_ORDER:
-        model_df = task_df[task_df["model_key"] == model_key].copy()
-        easy = float(model_df[model_df["target_language"].isin(easy_langs)]["lid_match_rate_mean"].mean())
-        hard = float(model_df[model_df["target_language"].isin(hard_langs)]["lid_match_rate_mean"].mean())
-        ax.plot([x_easy, x_hard], [easy, hard], color=MODEL_COLORS[model_key], linewidth=3.0, zorder=3)
-        add_logo_at_point(ax, model_key, x_easy, easy, xybox=(-18, 0), zoom=0.03)
-        add_logo_at_point(ax, model_key, x_hard, hard, xybox=(18, 0), zoom=0.03)
-    ax.set_xlim(-0.2, 1.2)
+        model_df = class_df[class_df["model_key"] == model_key].copy()
+        means = (
+            model_df.groupby("taxonomy_class", dropna=False)["lid_match_rate_mean"]
+            .mean()
+            .reindex(class_order)
+            .to_numpy(dtype=float)
+        )
+        replicate_class_means = (
+            raw_class_df[raw_class_df["model_key"] == model_key]
+            .groupby(["run_id", "taxonomy_class"], dropna=False)["lid_match_rate"]
+            .mean()
+            .reset_index()
+        )
+        band = (
+            replicate_class_means.groupby("taxonomy_class", dropna=False)["lid_match_rate"]
+            .std()
+            .reindex(class_order)
+            .fillna(0.0)
+            .to_numpy(dtype=float)
+        )
+        lower = np.clip(means - band, 0.0, 1.05)
+        upper = np.clip(means + band, 0.0, 1.05)
+        ax.fill_between(
+            x_positions,
+            lower,
+            upper,
+            color=MODEL_COLORS[model_key],
+            alpha=0.12,
+            linewidth=0,
+            zorder=2,
+        )
+        (line,) = ax.plot(
+            x_positions,
+            means,
+            color=MODEL_COLORS[model_key],
+            linewidth=2.8,
+            marker="o",
+            markersize=5.4,
+            markerfacecolor="white",
+            markeredgewidth=1.4,
+            zorder=3,
+        )
+        legend_handles.append(line)
+        legend_labels.append(MODEL_LABELS[model_key])
+        valid = np.where(~np.isnan(means))[0]
+        if valid.size:
+            first_idx = int(valid[0])
+            last_idx = int(valid[-1])
+            add_logo_at_point(ax, model_key, x_positions[first_idx], float(means[first_idx]), xybox=(-18, 0), zoom=0.03)
+            add_logo_at_point(ax, model_key, x_positions[last_idx], float(means[last_idx]), xybox=(18, 0), zoom=0.03)
+
+    ax.set_xlim(-0.25, 5.25)
     ax.set_ylim(0.0, 1.05)
-    ax.set_xticks([x_easy, x_hard])
-    ax.set_xticklabels(["Easy", "Hard"])
+    ax.set_xticks(x_positions)
+    ax.set_xticklabels([str(i) for i in class_order])
     ax.set_ylabel("Avg. LangID Match")
+    ax.set_xlabel("Language Class")
     ax.grid(axis="y", linestyle="--", linewidth=0.55, alpha=0.45)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    fig.tight_layout()
+    ax.legend(
+        legend_handles,
+        legend_labels,
+        frameon=True,
+        fancybox=True,
+        framealpha=0.92,
+        edgecolor="black",
+        fontsize=8.1,
+        loc="upper center",
+        ncol=len(legend_handles),
+        bbox_to_anchor=(0.5, 1.16),
+    )
+    fig.tight_layout(rect=[0, 0, 1, 0.95])
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=220, bbox_inches="tight")
     plt.close(fig)
@@ -676,9 +845,12 @@ def main() -> int:
     args = parse_args()
     raw_df = build_long_tail_records(args)
     summary_df = summarize_records(raw_df)
+    taxonomy_df = build_taxonomy_assignments(summary_df, args.taxonomy_txt)
 
     args.summary_csv.parent.mkdir(parents=True, exist_ok=True)
     summary_df.to_csv(args.summary_csv, index=False)
+    args.taxonomy_map_csv.parent.mkdir(parents=True, exist_ok=True)
+    taxonomy_df.to_csv(args.taxonomy_map_csv, index=False)
 
     out_dir = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -691,9 +863,10 @@ def main() -> int:
     plot_bump_chart(summary_df, args.bump_figure, order_mode=args.language_order)
     plot_model_language_heatmap(summary_df, args.heatmap_figure, order_mode=args.language_order)
     plot_scatter_log_rank(summary_df, args.scatter_figure)
-    plot_slopegraph(summary_df, args.slopegraph_figure, order_mode=args.language_order)
+    plot_slopegraph(raw_df, summary_df, taxonomy_df, args.slopegraph_figure)
 
     print(f"Wrote {args.summary_csv}")
+    print(f"Wrote {args.taxonomy_map_csv}")
     print(f"Wrote {args.main_figure}")
     print(f"Wrote {args.bump_figure}")
     print(f"Wrote {args.heatmap_figure}")

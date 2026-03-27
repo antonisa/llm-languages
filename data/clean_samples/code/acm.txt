@@ -1,5 +1,0 @@
-def monotonic(l: list): """اعيد صحيح هو عناصر القائمة تزيد او تنخفض بشكل متواصل. >>> متواصل (([1, 2, 4, 20]) صحيح >>> متواصل (([1, 20, 4, 10]) غلط >>> متواصل (([4, 1, 0, -10]) صحيح """
-def max_element(l: list): """يعيد اعلى عنصر في القائمة. >>> max_element (([1, 2, 3]) 3 >>> max_element (([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10]) 123 """
-from typing import List def remove_duplicates(numbers: List[int]) -> List[int]: """من قائمة من الأعداد الصحيحة، اخرج كل العناصر التي تظهر اكثر من مرة. اترك ترتيب العناصر كما هو في المدخلات. >>> remove_duplicates (([1, 2, 3, 2, 4]) [1, 3, 4] """
-def special_factorial(n): """العامل البرازيلي يعرف على شكل: brazilian_factorial(n) = n! * (n-1)! * (n-2)! * ... * 1! حيث n > 0 مثلاً: >>> special_factorial(4) 288 الوظيفة ستستلم عدد صحيح كمدخل ويجب ترجع العامل الخاص لهذا العدد الصحيح. """
-from typing import List, Any def filter_integers(values: List[Any]) -> List[int]: """تصفية قائمة معطاة من اي قيم بايثون فقط للأعداد الصحيحة >>> filter_integers(['a', 3.14, 5]) [5] >>> filter_integers([1, 2, 3, 'abc', {}, []]) [1, 2, 3] """

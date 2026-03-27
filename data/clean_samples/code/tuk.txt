@@ -1,5 +1,0 @@
-def modp(n: int, p: int): """2^n modulo p (saylary bil) gaýd et. >>> modp(3, 5) 3 >>> modp(1101, 101) 2 >>> modp(0, 101) 1 >>> modp(3, 11) 8 >>> modp(100, 101) 1"""
-def is_multiply_prime(a): """Eger berilýän san 3 sany ilkinji sanlary köpeltsek we başga ýagdaýda ýalan bolsa, dogry funksiýany ýaz. a-nyň 100-den kiçidigini bilip. Mysal: is_multiply_prime ((30) == True 30 = 2 * 3 * 5 """
-def common(l1: list, l2: list): """Iki listiň aýratyn ortaq elementlerini tertib et. >>> common (([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121]) [1, 5, 653] >>> common (([5, 3, 2, 8], [3, 2]) [2, 3]"""
-def any_int(x, y, z): '''3 sany sany alýan funksiýany bejer. Eger bir sany beýleki ikisiniň jemine deň bolsa we ähli sanylar sany bolsa dogry gaýtarýar. Başga ýagdaýlarda ýalňyş gaýtarýar. Mysallar any_int{5, 2, 7} -> True any_int{3, 2, 2} -> False any_int{3, -2, 1) -> True any_int{3.6, -2.2, 2) -> False '''
-def triangle_area(a, h): """Üçburç üçin bir tarapyň uzynlygy we beýik gaýd etüv meýdança berilse. >>> üçburç_ meýdança"""

@@ -1,5 +1,0 @@
-def prime_fib(n: int): """prime_fib מחזיר מספר n שהוא מספר פיבונאצ'י והוא גם מספר ראשוני. >>> prime_fib(1) 2 >>> prime_fib(2) 3 >>> prime_fib(3) 5 >>> prime_fib(4) 13 >>> prime_fib(5) 89 """
-def is_palindrome(text: str): """בדיקות אם מחרוזת נתונה היא פאלינדרום >>> is_palindrome (('') נכון >>> is_palindrome (('aba') נכון >>> is_palindrome (('aaaaa') נכון >>> is_palindrome (('zbcd') שקר """
-def is_multiply_prime(a): """כתבו פונקציה אשר מחזירה אמת אם המספר נתון הוא הכפל של 3 מספרים ראשוניים ושקר אחרת. בידיעה ש (א) הוא פחות מ 100. דוגמה: is_multiply_prime(30) == True 30 = 2 * 3 * 5 """
-def fib(n: int): """מחזיר מספר פיבונאצ'י n. >>> fib(10) 55 >>> fib(1) 1 >>> fib(8) 21 """
-from typing import List def all_prefixes(string: str) -> List[str]: """מחזיר רשימה של כל הפרופיקסים מהקצר ביותר לארוך ביותר של מחרוזת ההכנסה >>> all_prefixes (('abc') ['a', 'ab', 'abc'] """

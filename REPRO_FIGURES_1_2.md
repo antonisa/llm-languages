@@ -1,89 +1,60 @@
-# Figure 1 / Figure 2 Repro Scope
+# Preserved Figure Repro
 
-This repo has been trimmed to keep the material needed to reproduce:
+The active `results/` tree now keeps only:
 
-- Figure 1: `results/analysis/visualizations/support_language_probe/five_models/three_models_violin_raw_vs_langid_confirmed_with_qwen.png`
-- Figure 2: `results/analysis/visualizations/partb_temp07_full203/partb_main_takeaways.png`
+- four paper figures
+- the compact CSV inputs needed to rerender them
+- model-logo assets used by the plots
 
-## Kept
+Everything else from `results/` was moved to:
 
-- Core runtime/config:
-  - `README.md`
-  - `requirements.txt`
-  - `configs/`
-  - `prompts/templates.yaml`
-  - `prompts/supported_language_list_prompts.jsonl`
-- Data needed by the two pipelines:
-  - `data/clean_samples/`
-  - `data/mhumaneval-benchmark/`
-  - `data/models/`
-- Figure 1 scripts:
-  - `scripts/generate_support_list_prompts.py`
-  - `scripts/run_supported_language_probe.py`
-  - `scripts/run_supported_language_sentence_probe.py`
-  - `scripts/analyze_supported_language_probe.py`
-  - `scripts/plot_support_probe_consistency.py`
-  - `scripts/plot_style.py`
-- Figure 2 scripts:
-  - `scripts/run_probe.py`
-  - `scripts/analyze_runs.py`
-  - `scripts/summarize_partb_replicates.py`
-  - `scripts/build_partb_full203_results.sh`
-  - `scripts/merge_partb_generation_jsonl.py`
-  - `scripts/plot_partb_replicate_takeaways.py`
-  - `scripts/template_catalog.py`
-  - `scripts/generate_translated_templates.py`
-  - `scripts/run_probe_api.sbatch`
-  - `scripts/run_probe_shard.sbatch`
-- Slurm wrappers used for the two figure pipelines:
-  - `slurm/qwen_parta_pipeline.sh`
-  - `slurm/qwen_parta_finish.sh`
-  - `slurm/submit_partb_temp07_replicates.sh`
-  - `slurm/submit_partb_full203_backfills.sh`
-- Result artifacts kept for repro without rerunning unrelated experiments:
-  - `results/generations/support_language_probe/`
-  - `results/generations/support_language_confirmation/`
-  - `results/generations/*/*partb_203_1_temp07_full203*`
-  - `results/analysis/support_language_probe/`
-  - `results/analysis/partb_temp07_full203/`
-  - `results/analysis/visualizations/support_language_probe/`
-  - `results/analysis/visualizations/partb_temp07_full203/`
-  - `results/model-logos/`
+- `_archived_/results_20260327/`
 
-## Archived
+Unused `configs/`, `data/`, and `scripts/` from the old full workflow were moved to:
 
-Anything outside the Figure 1 / Figure 2 repro surface was moved under `_archived_/`, preserving relative paths.
+- `_archived_/repo_surface_20260327/`
 
-## Main Commands
+## Preserved Figures
 
-Figure 1:
+- Figure 1 composite:
+  - `results/analysis/visualizations/support_language_probe/five_models/three_models_violin_raw_vs_langid_confirmed_with_qwen.png`
+- Figure 2:
+  - `results/analysis/visualizations/partb_temp07_full203/partb_main_takeaways.png`
+- PolyWrite long-tail main:
+  - `results/analysis/visualizations/polywrite_overlap_sample_500/polywrite_long_tail_main.png`
+- PolyWrite taxonomy slopegraph:
+  - `results/analysis/visualizations/polywrite_overlap_sample_500/polywrite_slopegraph_taxonomy_classes.png`
+
+## Preserved Inputs
+
+- Figure 1 composite:
+  - `results/analysis/support_language_probe/five_models/support_violin_plot_input.csv`
+  - `results/analysis/support_language_probe/five_models/language_support_awareness_stack_input.csv`
+- Figure 2:
+  - `results/analysis/visualizations/partb_temp07_full203/partb_main_takeaways_input.csv`
+- PolyWrite long-tail main:
+  - `results/analysis/polywrite_overlap_sample_500/polywrite_long_tail_main_input.csv`
+- PolyWrite taxonomy slopegraph:
+  - `results/analysis/polywrite_overlap_sample_500/polywrite_slopegraph_taxonomy_classes_input.csv`
+
+## Rebuild Commands
+
+Regenerate the compact input CSVs:
 
 ```bash
-python3 scripts/analyze_supported_language_probe.py \
-  --results-root results/generations/support_language_probe \
-  --sentence-results-root results/generations/support_language_confirmation \
-  --providers openai,gemini,anthropic,huggingface \
-  --out-dir results/analysis/support_language_probe \
-  --charts-dir results/analysis/visualizations/support_language_probe
-
-python3 scripts/plot_support_probe_consistency.py \
-  --providers openai,gemini,anthropic,huggingface \
-  --out-summary-csv results/analysis/support_language_probe/five_models_consistency_summary.csv \
-  --out-comparison-summary-csv results/analysis/support_language_probe/five_models_consistency_summary_raw_vs_langid_confirmed.csv \
-  --charts-dir results/analysis/visualizations/support_language_probe/five_models \
-  --filename-suffix _with_qwen
+./.venv/bin/python scripts/build_preserved_figure_inputs.py
 ```
 
-Figure 2:
+That script now reads the archived source analysis files from `_archived_/results_20260327/`.
+
+Rerender all four preserved figures from those inputs only:
 
 ```bash
-PYTHON_BIN=./.venv/bin/python bash scripts/build_partb_full203_results.sh
-
-./.venv/bin/python scripts/plot_partb_replicate_takeaways.py \
-  --all-models-csv results/analysis/partb_temp07_full203/all_models_run_summary_aggregated.csv \
-  --analysis-root results/analysis/partb_temp07_full203 \
-  --out-dir results/analysis/visualizations/partb_temp07_full203 \
-  --gemini-repaired-csv /tmp/does_not_exist_g.csv \
-  --anthropic-repaired-csv /tmp/does_not_exist_a.csv \
-  --no-repair-overrides
+./.venv/bin/python scripts/render_preserved_figures_from_inputs.py
 ```
+
+## Kept Result Assets
+
+- `results/model-logos/`
+
+Those logo files are still in the active tree because the preserved figures use them directly.

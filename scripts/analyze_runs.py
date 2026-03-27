@@ -93,6 +93,16 @@ SAFE_IMPORT_MODULES = {
     "typing",
 }
 CODE_EXEC_TIMEOUT_SECONDS = 2
+GLOTLID_CODE_ALIASES = {
+    "cmn": "zho",
+    "arb": "ara",
+}
+MANUAL_LANGUAGE_CODE_EQUIVALENTS = {
+    "zho": {"zho", "zh", "chi", "cmn"},
+    "cmn": {"zho", "zh", "chi", "cmn"},
+    "ara": {"ara", "ar", "arb"},
+    "arb": {"ara", "ar", "arb"},
+}
 
 apply_repo_plot_style(plt)
 
@@ -458,7 +468,8 @@ def normalize_glotlid_code(label: str | None) -> str | None:
     label = label.replace("__label__", "").strip()
     if not label:
         return None
-    return label.split("_", 1)[0].lower()
+    base = label.split("_", 1)[0].lower()
+    return GLOTLID_CODE_ALIASES.get(base, base)
 
 
 def expected_target_codes(record: dict[str, Any], coverage_row: dict[str, str] | None) -> set[str]:
@@ -500,6 +511,7 @@ def expand_language_code_aliases(code: str) -> set[str]:
         return set()
 
     aliases = {key}
+    aliases.update(MANUAL_LANGUAGE_CODE_EQUIVALENTS.get(key, set()))
     if pycountry is None:
         return aliases
 
@@ -520,6 +532,7 @@ def expand_language_code_aliases(code: str) -> set[str]:
     for value in (alpha_2, alpha_3, bibliographic):
         if isinstance(value, str) and re.fullmatch(r"[a-z]{2,3}", value.lower()):
             aliases.add(value.lower())
+            aliases.update(MANUAL_LANGUAGE_CODE_EQUIVALENTS.get(value.lower(), set()))
     return aliases
 
 

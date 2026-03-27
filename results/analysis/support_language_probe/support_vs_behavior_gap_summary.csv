@@ -1,4 +1,0 @@
-provider,model_slug,support_run_id,behavior_run_id,support_union_count,behavior_non_refusal_count,behavior_not_in_support_count,support_not_seen_in_behavior_count
-anthropic,claude-haiku-4-5,run_20260322T213424Z_6510c93b,partb_203_1_anthropic_20260324__claude-haiku-4-5,77,198,124,3
-gemini,gemini-2.5-flash,run_20260322T213403Z_19d7212d,partb_203_1_gemini_20260324__gemini-2.5-flash,113,199,114,28
-openai,gpt-4.1-mini,run_20260322T213328Z_4209096a,partb_203_1_openai_20260324__gpt-4.1-mini,128,199,100,29

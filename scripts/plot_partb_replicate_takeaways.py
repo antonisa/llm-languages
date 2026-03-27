@@ -597,7 +597,7 @@ def plot_capsule_stacks(
 def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: str) -> None:
     keys = [str(v) for v in df["model_key"].tolist()]
     x = np.arange(len(keys), dtype=float)
-    fig, axes = plt.subplots(5, 1, figsize=(10.4, 11.2), sharex=True, gridspec_kw={"height_ratios": [1.08, 1.02, 0.95, 0.95, 0.95]})
+    fig, axes = plt.subplots(4, 1, figsize=(10.4, 9.4), sharex=True, gridspec_kw={"height_ratios": [1.08, 1.02, 0.95, 0.95]})
 
     breakdown_colors = {
         "correct": "#5FAE78",
@@ -669,7 +669,7 @@ def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: s
             "To English": to_vals,
         },
         task_offsets=task_offsets,
-        task_hatches=["oo", "////"],
+        task_hatches=["xx", "\\\\\\\\"],
         outcome_colors=breakdown_colors,
         capsule_width=capsule_width,
     )
@@ -692,36 +692,6 @@ def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: s
     ax.set_ylabel("chrF / 100", fontsize=ylabel_fs)
     ax.set_ylim(-0.06, 1.06)
     ax.legend(frameon=True, fancybox=True, framealpha=0.92, edgecolor="black", fontsize=legend_fs, loc="upper right", ncol=2, bbox_to_anchor=(0.995, 1.19))
-
-    lang_vals = {
-        "correct": breakdown_metric_values(df, "lang_id", "correct"),
-        "incorrect": breakdown_metric_values(df, "lang_id", "incorrect"),
-        "refusal": breakdown_metric_values(df, "lang_id", "refusal"),
-        "non_refusal": breakdown_metric_values(df, "lang_id", "non_refusal"),
-    }
-    self_vals = {
-        "correct": breakdown_metric_values(df, "language_self_report", "correct"),
-        "incorrect": breakdown_metric_values(df, "language_self_report", "incorrect"),
-        "refusal": breakdown_metric_values(df, "language_self_report", "refusal"),
-        "non_refusal": breakdown_metric_values(df, "language_self_report", "non_refusal"),
-    }
-    ax = axes[3]
-    panel_label(ax, language_awareness_title)
-    plot_capsule_stacks(
-        ax,
-        x,
-        {
-            "Lang ID": lang_vals,
-            "Self-Report": self_vals,
-        },
-        task_offsets=task_offsets,
-        task_hatches=["oo", "////"],
-        outcome_colors=breakdown_colors,
-        capsule_width=capsule_width,
-    )
-    ax.set_ylabel("Accuracy", fontsize=ylabel_fs)
-    ax.set_ylim(-0.06, 1.06)
-    add_task_style_legend(ax, [("Lang ID", "oo"), ("Self-Report", "////")], 1.21)
 
     code_parse_correct_mean, code_parse_correct_std = metric_values(
         df, "code_generation_parseable_correct_mean", "code_generation_parseable_correct_std"
@@ -747,7 +717,7 @@ def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: s
     code_func_non_refusal_mean, code_func_non_refusal_std = metric_values(
         df, "code_generation_functional_non_refusal_mean", "code_generation_functional_non_refusal_std"
     )
-    ax = axes[4]
+    ax = axes[3]
     panel_label(ax, "Code Generation")
     for xpos, correct, correct_sd, incorrect, incorrect_sd, refusal, refusal_sd, non_refusal, non_refusal_sd in zip(
         x - 0.12,
@@ -771,7 +741,7 @@ def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: s
             refusal_sd=refusal_sd,
             non_refusal=non_refusal,
             non_refusal_sd=non_refusal_sd,
-            hatch="oo",
+            hatch="..",
             outcome_colors=breakdown_colors,
             capsule_width=capsule_width,
         )
@@ -797,13 +767,13 @@ def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: s
             refusal_sd=refusal_sd,
             non_refusal=non_refusal,
             non_refusal_sd=non_refusal_sd,
-            hatch="////",
+            hatch="++",
             outcome_colors=breakdown_colors,
             capsule_width=capsule_width,
         )
     ax.set_ylabel("Fraction", fontsize=ylabel_fs)
     ax.set_ylim(-0.06, 1.06)
-    add_task_style_legend(ax, [("Parseable", "oo"), ("Functional", "////")], 1.19)
+    add_task_style_legend(ax, [("Parseable", ".."), ("Functional", "++")], 1.19)
 
     axes[-1].set_xticks(x)
     axes[-1].set_xticklabels([""] * len(x))
@@ -860,7 +830,7 @@ def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: s
         bbox_to_anchor=(0.084, 0.953),
     )
 
-    fig.subplots_adjust(left=0.085, right=0.993, top=0.93, bottom=0.145, hspace=0.24)
+    fig.subplots_adjust(left=0.085, right=0.993, top=0.92, bottom=0.145, hspace=0.22)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=500, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)

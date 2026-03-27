@@ -1,4 +1,0 @@
-provider,model_slug,run_id,num_runs,intersection_size,union_size,stability_ratio,min_count,median_count,max_count,mean_count
-anthropic,claude-haiku-4-5,run_20260316T172039Z_da0e55de,20,0,192,0.0,10,32.5,117,35.85
-gemini,gemini-2.5-flash,run_20260316T170806Z_9e81e3d1,20,0,22,0.0,3,6.0,9,5.7
-openai,gpt-4.1-mini,run_20260316T170737Z_f50527f5,20,1,127,0.007874,6,42.5,117,52.85
