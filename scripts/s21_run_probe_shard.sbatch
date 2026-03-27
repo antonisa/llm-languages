@@ -1,11 +1,11 @@
 #!/bin/bash
 # Submit with account/qos flags at invocation time, for example:
-# sbatch --account=aanastasopoulos scripts/run_probe_shard.sbatch
+# sbatch --account=aanastasopoulos scripts/s21_run_probe_shard.sbatch
 #
 # Override runtime params with env vars, for example:
 # sbatch --account=aanastasopoulos \
 #   --export=ALL,PROVIDER=openai,MODEL=gpt-4.1-mini,RUN_ID=partb_203_1,TASKS=translation_to_en,translation_from_en,polywrite,SHARD_COUNT=8,SHARD_INDEX=0,MAX_CONCURRENCY=16 \
-#   scripts/run_probe_shard.sbatch
+#   scripts/s21_run_probe_shard.sbatch
 
 #SBATCH --job-name=babel_probe
 #SBATCH --partition=gpuq
@@ -51,7 +51,7 @@ PYTHON_BIN="${PYTHON_BIN:-$REPO_ROOT/.venv/bin/python}"
 POLYWRITE_SAMPLE_CSV="${POLYWRITE_SAMPLE_CSV:-}"
 
 cmd=(
-  "$PYTHON_BIN" scripts/run_probe.py
+  "$PYTHON_BIN" scripts/s03_run_probe.py
   --provider "$PROVIDER"
   --model "$MODEL"
   --language-mode "$LANGUAGE_MODE"

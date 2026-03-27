@@ -14,7 +14,7 @@ merge_family() {
   local model_slug="$2"
   local tag="$3"
   for r in 1 2 3 4 5; do
-    "$PYTHON_BIN" scripts/merge_partb_generation_jsonl.py \
+    "$PYTHON_BIN" scripts/s10_merge_partb_generation_jsonl.py \
       --out "results/generations/${provider}/${model_slug}/partb_203_1_temp07_full203_${tag}_${DATE_TAG}_r${r}__${model_slug}.jsonl" \
       "results/generations/${provider}/${model_slug}/partb_203_1_temp07_full203_seed_${tag}_${DATE_TAG}_r${r}__${model_slug}.jsonl" \
       "results/generations/${provider}/${model_slug}/partb_203_1_temp07_full203_backfill_${tag}_${DATE_TAG}_r${r}__${model_slug}.jsonl"
@@ -27,11 +27,11 @@ merge_family "anthropic" "claude-haiku-4-5" "anthropic"
 merge_family "huggingface" "meta-llama_Llama-3.2-1B-Instruct" "llama"
 merge_family "huggingface" "Qwen_Qwen2.5-3B-Instruct" "qwen"
 
-"$PYTHON_BIN" scripts/summarize_partb_replicates.py --run-id-prefix "partb_203_1_temp07_full203_openai_${DATE_TAG}" --out-dir "${OUT_ANALYSIS_DIR}/openai"
-"$PYTHON_BIN" scripts/summarize_partb_replicates.py --run-id-prefix "partb_203_1_temp07_full203_gemini_${DATE_TAG}" --out-dir "${OUT_ANALYSIS_DIR}/gemini"
-"$PYTHON_BIN" scripts/summarize_partb_replicates.py --run-id-prefix "partb_203_1_temp07_full203_anthropic_${DATE_TAG}" --out-dir "${OUT_ANALYSIS_DIR}/anthropic"
-"$PYTHON_BIN" scripts/summarize_partb_replicates.py --run-id-prefix "partb_203_1_temp07_full203_llama_${DATE_TAG}" --out-dir "${OUT_ANALYSIS_DIR}/llama"
-"$PYTHON_BIN" scripts/summarize_partb_replicates.py --run-id-prefix "partb_203_1_temp07_full203_qwen_${DATE_TAG}" --out-dir "${OUT_ANALYSIS_DIR}/qwen"
+"$PYTHON_BIN" scripts/s09_summarize_partb_replicates.py --run-id-prefix "partb_203_1_temp07_full203_openai_${DATE_TAG}" --out-dir "${OUT_ANALYSIS_DIR}/openai"
+"$PYTHON_BIN" scripts/s09_summarize_partb_replicates.py --run-id-prefix "partb_203_1_temp07_full203_gemini_${DATE_TAG}" --out-dir "${OUT_ANALYSIS_DIR}/gemini"
+"$PYTHON_BIN" scripts/s09_summarize_partb_replicates.py --run-id-prefix "partb_203_1_temp07_full203_anthropic_${DATE_TAG}" --out-dir "${OUT_ANALYSIS_DIR}/anthropic"
+"$PYTHON_BIN" scripts/s09_summarize_partb_replicates.py --run-id-prefix "partb_203_1_temp07_full203_llama_${DATE_TAG}" --out-dir "${OUT_ANALYSIS_DIR}/llama"
+"$PYTHON_BIN" scripts/s09_summarize_partb_replicates.py --run-id-prefix "partb_203_1_temp07_full203_qwen_${DATE_TAG}" --out-dir "${OUT_ANALYSIS_DIR}/qwen"
 
 "$PYTHON_BIN" - <<'PY'
 from pathlib import Path

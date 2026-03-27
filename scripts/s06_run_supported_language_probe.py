@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts.run_probe import (
+    from scripts.s03_run_probe import (
         call_huggingface,
         env_flag,
         hf_cache_dir_default,
@@ -26,7 +26,7 @@ try:
         hf_offload_dir_default,
     )
 except ImportError:  # pragma: no cover
-    from run_probe import (  # type: ignore
+    from s03_run_probe import (  # type: ignore
         call_huggingface,
         env_flag,
         hf_cache_dir_default,

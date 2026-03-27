@@ -1,6 +1,6 @@
 #!/bin/bash
 # Submit with account at invocation time, for example:
-# sbatch --account=aanastasopoulos scripts/run_probe_api.sbatch
+# sbatch --account=aanastasopoulos scripts/s20_run_probe_api.sbatch
 
 #SBATCH --job-name=babel_probe_api
 #SBATCH --partition=normal
@@ -42,7 +42,7 @@ PYTHON_BIN="${PYTHON_BIN:-$REPO_ROOT/.venv/bin/python}"
 POLYWRITE_SAMPLE_CSV="${POLYWRITE_SAMPLE_CSV:-}"
 
 cmd=(
-  "$PYTHON_BIN" scripts/run_probe.py
+  "$PYTHON_BIN" scripts/s03_run_probe.py
   --provider "$PROVIDER"
   --model "$MODEL"
   --language-mode "$LANGUAGE_MODE"

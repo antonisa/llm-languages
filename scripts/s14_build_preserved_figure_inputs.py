@@ -13,11 +13,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVED_RESULTS = ROOT / "_archived_" / "results_20260327"
-PAPER_BUNDLE = ROOT / "results" / "paper_bundle"
-PAPER_INPUTS = PAPER_BUNDLE / "inputs"
-PAPER_GENERATIONS = PAPER_BUNDLE / "generations"
-PAPER_LOGOS = PAPER_BUNDLE / "logos"
-PAPER_README = PAPER_BUNDLE / "README.md"
+RESULTS_ROOT = ROOT / "results"
+PAPER_INPUTS = RESULTS_ROOT / "inputs"
+PAPER_GENERATIONS = RESULTS_ROOT / "generations"
+PAPER_LOGOS = RESULTS_ROOT / "logos"
+PAPER_README = RESULTS_ROOT / "README.md"
 
 PARTB_REPAIRED_CSV = ARCHIVED_RESULTS / "analysis" / "visualizations" / "partb_temp07_full203" / "all_models_run_summary_repaired.csv"
 POLYWRITE_SUMMARY_CSV = ARCHIVED_RESULTS / "analysis" / "polywrite_overlap_sample_500" / "polywrite_long_tail_summary.csv"
@@ -324,8 +324,8 @@ def write_bundle_readme() -> None:
         "Rebuild compact inputs and refresh this bundle with:",
         "",
         "```bash",
-        "./.venv/bin/python scripts/build_preserved_figure_inputs.py",
-        "./.venv/bin/python scripts/render_preserved_figures_from_inputs.py",
+        "./.venv/bin/python scripts/s14_build_preserved_figure_inputs.py",
+        "./.venv/bin/python scripts/s19_render_preserved_figures_from_inputs.py",
         "```",
     ]
     ensure_parent(PAPER_README)
@@ -333,7 +333,7 @@ def write_bundle_readme() -> None:
 
 
 def main() -> int:
-    PAPER_BUNDLE.mkdir(parents=True, exist_ok=True)
+    RESULTS_ROOT.mkdir(parents=True, exist_ok=True)
     PAPER_INPUTS.mkdir(parents=True, exist_ok=True)
     PAPER_GENERATIONS.mkdir(parents=True, exist_ok=True)
     build_partb_input()
@@ -344,7 +344,7 @@ def main() -> int:
     build_partb_effective_generations()
     copy_polywrite_effective_generations()
     write_bundle_readme()
-    print(f"Prepared paper bundle inputs and generations under {PAPER_BUNDLE}")
+    print(f"Prepared paper-facing results under {RESULTS_ROOT}")
     return 0
 
 

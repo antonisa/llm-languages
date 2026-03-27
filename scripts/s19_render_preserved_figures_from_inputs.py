@@ -17,20 +17,20 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
 try:
-    from scripts import plot_partb_replicate_takeaways as partb_plot
-    from scripts import plot_polywrite_long_tail as poly_plot
-    from scripts import plot_support_probe_consistency as support_plot
-    from scripts.plot_style import apply_repo_plot_style
+    from scripts import s16_plot_partb_replicate_takeaways as partb_plot
+    from scripts import s18_plot_polywrite_long_tail as poly_plot
+    from scripts import s17_plot_support_probe_consistency as support_plot
+    from scripts.s15_plot_style import apply_repo_plot_style
 except ImportError:  # pragma: no cover
-    import plot_partb_replicate_takeaways as partb_plot  # type: ignore
-    import plot_polywrite_long_tail as poly_plot  # type: ignore
-    import plot_support_probe_consistency as support_plot  # type: ignore
-    from plot_style import apply_repo_plot_style  # type: ignore
+    import s16_plot_partb_replicate_takeaways as partb_plot  # type: ignore
+    import s18_plot_polywrite_long_tail as poly_plot  # type: ignore
+    import s17_plot_support_probe_consistency as support_plot  # type: ignore
+    from s15_plot_style import apply_repo_plot_style  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER_BUNDLE = ROOT / "results" / "paper_bundle"
-PAPER_INPUTS = PAPER_BUNDLE / "inputs"
-PAPER_FIGURES = PAPER_BUNDLE / "figures"
+RESULTS_ROOT = ROOT / "results"
+PAPER_INPUTS = RESULTS_ROOT / "inputs"
+PAPER_FIGURES = RESULTS_ROOT / "figures"
 
 PARTB_INPUT_CSV = PAPER_INPUTS / "figure2_partb_main_takeaways_input.csv"
 PARTB_FIGURE = PAPER_FIGURES / "figure2_partb_main_takeaways.png"

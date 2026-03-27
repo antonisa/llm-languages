@@ -11,9 +11,9 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts import analyze_runs
+    from scripts import s04_analyze_runs as analyze_runs
 except ImportError:  # pragma: no cover
-    import analyze_runs  # type: ignore
+    import s04_analyze_runs as analyze_runs  # type: ignore
 
 RUN_ID_RE = re.compile(r"^(?P<prefix>.+)_r(?P<replicate>\d+)$")
 

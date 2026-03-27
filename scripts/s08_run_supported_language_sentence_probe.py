@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts.run_supported_language_probe import (
+    from scripts.s06_run_supported_language_probe import (
         ROOT,
         RateLimiter,
         api_key_env_for_provider,
@@ -31,7 +31,7 @@ try:
         slugify,
     )
 except ImportError:  # pragma: no cover
-    from run_supported_language_probe import (  # type: ignore
+    from s06_run_supported_language_probe import (  # type: ignore
         ROOT,
         RateLimiter,
         api_key_env_for_provider,
@@ -47,7 +47,7 @@ except ImportError:  # pragma: no cover
     )
 
 DEFAULT_SUPPORT_EXTRACTED = ROOT / "results" / "analysis" / "support_language_probe" / "extracted_languages.csv"
-DEFAULT_COVERAGE_CSV = ROOT / "data" / "clean_samples" / "final_language_coverage.csv"
+DEFAULT_COVERAGE_CSV = ROOT / "data" / "final_language_coverage.csv"
 DEFAULT_RESULTS = ROOT / "results"
 DEFAULT_RESULTS_SUBDIR = "support_language_confirmation"
 RUN_TS_RE = re.compile(r"run_(\d{8}T\d{6}Z)_[0-9a-f]{8}")

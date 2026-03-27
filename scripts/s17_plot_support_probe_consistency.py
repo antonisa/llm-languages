@@ -23,22 +23,22 @@ from matplotlib.offsetbox import AnnotationBbox, OffsetImage
 from matplotlib.patches import Patch
 from PIL import Image
 try:
-    from scripts.plot_style import apply_repo_plot_style
-    from scripts import plot_partb_replicate_takeaways as partb_plot
+    from scripts.s15_plot_style import apply_repo_plot_style
+    from scripts import s16_plot_partb_replicate_takeaways as partb_plot
 except ImportError:  # pragma: no cover
-    from plot_style import apply_repo_plot_style  # type: ignore
-    import plot_partb_replicate_takeaways as partb_plot  # type: ignore
+    from s15_plot_style import apply_repo_plot_style  # type: ignore
+    import s16_plot_partb_replicate_takeaways as partb_plot  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER_BUNDLE = ROOT / "results" / "paper_bundle"
-LOGOS_DIR = PAPER_BUNDLE / "logos"
+RESULTS_ROOT = ROOT / "results"
+LOGOS_DIR = RESULTS_ROOT / "logos"
 DEFAULT_PROMPT_METRICS = ROOT / "results" / "analysis" / "support_language_probe" / "prompt_level_metrics.csv"
 DEFAULT_EXTRACTED = ROOT / "results" / "analysis" / "support_language_probe" / "extracted_languages.csv"
 DEFAULT_OUT_SUMMARY = ROOT / "results" / "analysis" / "support_language_probe" / "three_models_consistency_summary.csv"
 DEFAULT_OUT_COMPARISON_SUMMARY = (
     ROOT / "results" / "analysis" / "support_language_probe" / "three_models_consistency_summary_raw_vs_langid_confirmed.csv"
 )
-DEFAULT_CHARTS_DIR = PAPER_BUNDLE / "figures"
+DEFAULT_CHARTS_DIR = RESULTS_ROOT / "figures"
 DEFAULT_PARTB_SUMMARY_CSV = ROOT / "results" / "analysis" / "visualizations" / "partb_temp07_full203" / "all_models_run_summary_repaired.csv"
 
 RUN_TS_RE = re.compile(r"run_(\d{8}T\d{6}Z)_[0-9a-f]{8}")

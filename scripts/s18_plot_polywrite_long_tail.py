@@ -23,28 +23,28 @@ from matplotlib.offsetbox import AnnotationBbox, OffsetImage
 from PIL import Image
 
 try:
-    from scripts import analyze_runs
-    from scripts.plot_style import apply_repo_plot_style
+    from scripts import s04_analyze_runs as analyze_runs
+    from scripts.s15_plot_style import apply_repo_plot_style
 except ImportError:  # pragma: no cover
-    import analyze_runs  # type: ignore
-    from plot_style import apply_repo_plot_style  # type: ignore
+    import s04_analyze_runs as analyze_runs  # type: ignore
+    from s15_plot_style import apply_repo_plot_style  # type: ignore
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAPER_BUNDLE = ROOT / "results" / "paper_bundle"
-DEFAULT_RESULTS_ROOT = PAPER_BUNDLE / "generations" / "figure3_4_polywrite_translated_effective"
-DEFAULT_OUT_DIR = PAPER_BUNDLE / "figures"
+RESULTS_ROOT = ROOT / "results"
+DEFAULT_RESULTS_ROOT = RESULTS_ROOT / "generations" / "figure3_4_polywrite_translated_effective"
+DEFAULT_OUT_DIR = RESULTS_ROOT / "figures"
 DEFAULT_SUMMARY_CSV = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "polywrite_long_tail_summary.csv"
-DEFAULT_COVERAGE_CSV = ROOT / "data" / "clean_samples" / "final_language_coverage.csv"
+DEFAULT_COVERAGE_CSV = ROOT / "data" / "final_language_coverage.csv"
 DEFAULT_TAXONOMY_TXT = ROOT / "data" / "linguisticdiversity" / "lang2tax.txt"
 DEFAULT_EFFECTIVE_RUNS_DIR = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "_tmp_effective_runs"
 DEFAULT_TAXONOMY_MAP_CSV = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "polywrite_language_taxonomy_classes.csv"
-DEFAULT_MAIN_FIGURE = PAPER_BUNDLE / "figures" / "figure3_polywrite_long_tail_main.png"
-DEFAULT_BUMP_FIGURE = PAPER_BUNDLE / "figures" / "polywrite_bump_chart.png"
-DEFAULT_HEATMAP_FIGURE = PAPER_BUNDLE / "figures" / "polywrite_model_language_heatmap.png"
-DEFAULT_SCATTER_FIGURE = PAPER_BUNDLE / "figures" / "polywrite_scatter_log_rank.png"
-DEFAULT_SLOPEGRAPH_FIGURE = PAPER_BUNDLE / "figures" / "figure4_polywrite_taxonomy_slopegraph.png"
-LOGOS_DIR = PAPER_BUNDLE / "logos"
+DEFAULT_MAIN_FIGURE = RESULTS_ROOT / "figures" / "figure3_polywrite_long_tail_main.png"
+DEFAULT_BUMP_FIGURE = RESULTS_ROOT / "figures" / "polywrite_bump_chart.png"
+DEFAULT_HEATMAP_FIGURE = RESULTS_ROOT / "figures" / "polywrite_model_language_heatmap.png"
+DEFAULT_SCATTER_FIGURE = RESULTS_ROOT / "figures" / "polywrite_scatter_log_rank.png"
+DEFAULT_SLOPEGRAPH_FIGURE = RESULTS_ROOT / "figures" / "figure4_polywrite_taxonomy_slopegraph.png"
+LOGOS_DIR = RESULTS_ROOT / "logos"
 BIN_COUNT = 30
 
 MODEL_ORDER = ["openai", "anthropic", "gemini", "llama", "qwen"]

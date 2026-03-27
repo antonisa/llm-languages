@@ -1,1 +1,0 @@
-render_preserved_figures_from_inputs.py

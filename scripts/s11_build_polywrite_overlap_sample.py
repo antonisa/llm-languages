@@ -12,9 +12,9 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from scripts.template_catalog import load_templates_document, split_template_groups
+    from scripts.s01_template_catalog import load_templates_document, split_template_groups
 except ImportError:  # pragma: no cover
-    from template_catalog import load_templates_document, split_template_groups  # type: ignore
+    from s01_template_catalog import load_templates_document, split_template_groups  # type: ignore
 
 
 ROOT = Path(__file__).resolve().parents[1]

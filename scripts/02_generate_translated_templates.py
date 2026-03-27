@@ -1,1 +1,0 @@
-generate_translated_templates.py

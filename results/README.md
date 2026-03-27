@@ -28,6 +28,6 @@ Source analysis and older results remain in `_archived_/results_20260327/`.
 Rebuild compact inputs and refresh this bundle with:
 
 ```bash
-./.venv/bin/python scripts/build_preserved_figure_inputs.py
-./.venv/bin/python scripts/render_preserved_figures_from_inputs.py
+./.venv/bin/python scripts/s14_build_preserved_figure_inputs.py
+./.venv/bin/python scripts/s19_render_preserved_figures_from_inputs.py
 ```

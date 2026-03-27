@@ -1,1 +1,0 @@
-plot_polywrite_long_tail.py

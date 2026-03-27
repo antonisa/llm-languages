@@ -26,14 +26,14 @@ except ImportError:  # pragma: no cover
     hf_hub_download = None  # type: ignore
 
 try:
-    from scripts.template_catalog import (
+    from scripts.s01_template_catalog import (
         build_language_code_maps,
         load_templates_document,
         resolve_flores_code_for_language,
         split_template_groups,
     )
 except ImportError:  # pragma: no cover
-    from template_catalog import (  # type: ignore
+    from s01_template_catalog import (  # type: ignore
         build_language_code_maps,
         load_templates_document,
         resolve_flores_code_for_language,
@@ -41,17 +41,17 @@ except ImportError:  # pragma: no cover
     )
 
 try:
-    from scripts.generate_translated_templates import LocalTranslator as NllbLocalTranslator
+    from scripts.s02_generate_translated_templates import LocalTranslator as NllbLocalTranslator
 except ImportError:  # pragma: no cover
     try:
-        from generate_translated_templates import LocalTranslator as NllbLocalTranslator  # type: ignore
+        from s02_generate_translated_templates import LocalTranslator as NllbLocalTranslator  # type: ignore
     except ImportError:  # pragma: no cover
         NllbLocalTranslator = None  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED_FILES = [
     ROOT / "prompts" / "templates.yaml",
-    ROOT / "data" / "clean_samples" / "final_language_coverage.csv",
+    ROOT / "data" / "final_language_coverage.csv",
 ]
 
 OPENAI_API_URL = "https://api.openai.com/v1/chat/completions"
@@ -269,7 +269,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--language-csv",
         type=Path,
-        default=ROOT / "data" / "clean_samples" / "final_language_coverage.csv",
+        default=ROOT / "data" / "final_language_coverage.csv",
         help="Language coverage CSV path.",
     )
     parser.add_argument("--probe-spec", type=Path, default=ROOT / "configs" / "probe_spec.yaml")

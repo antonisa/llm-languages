@@ -28,15 +28,15 @@ except ImportError:  # pragma: no cover
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 try:
-    from scripts.plot_style import apply_repo_plot_style
+    from scripts.s15_plot_style import apply_repo_plot_style
 except ImportError:  # pragma: no cover
-    from plot_style import apply_repo_plot_style  # type: ignore
+    from s15_plot_style import apply_repo_plot_style  # type: ignore
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RESULTS_ROOT = ROOT / "results" / "generations" / "support_language_probe"
 DEFAULT_SENTENCE_RESULTS_ROOT = ROOT / "results" / "generations" / "support_language_confirmation"
 DEFAULT_SUPPORT_YAML = ROOT / "configs" / "model_official_language_support.yaml"
-DEFAULT_COVERAGE_CSV = ROOT / "data" / "clean_samples" / "final_language_coverage.csv"
+DEFAULT_COVERAGE_CSV = ROOT / "data" / "final_language_coverage.csv"
 DEFAULT_GLOTLID_MODEL = ROOT / "data" / "models" / "glotlid_model.bin"
 DEFAULT_GLOTLID_REPO = "cis-lmu/glotlid"
 DEFAULT_GLOTLID_FILENAME = "model.bin"
