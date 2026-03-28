@@ -1,0 +1,13 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std,code_parseable_rate_mean,code_parseable_rate_std,code_executable_rate_mean,code_executable_rate_std,code_functional_correct_rate_mean,code_functional_correct_rate_std
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9955665999999999,0.005421087307911562,0.9935962,0.00806086548703055,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9910893999999999,0.004141945231409977,0.9871288,0.006641941786857193,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,short_story,10,0.0,0.0,0.0,0.0,0.8864637,0.11992572249897017,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,short_story_translated,5,0.0,0.0,0.0,0.0,0.7717381999999999,0.011621277046865372,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,teacher_conversation,10,0.0,0.0,0.0,0.0,0.8763546,0.1306931695819555,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.7514852000000001,0.014601860230806205,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,translation_from_en,10,0.0,0.0,0.0,0.0,0.8166340999999999,0.19336955716477194,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,translation_from_en_translated,5,0.0,0.0,0.0,0.0,0.6313854,0.008647967466405025,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,translation_to_en,10,0.0,0.0,0.0,0.0,0.3027238,0.3192161871323083,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8,translation_to_en_translated,5,0.0,0.0,0.0,0.0,0.6054476,0.012978600475397931,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
