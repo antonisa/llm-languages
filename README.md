@@ -4,9 +4,9 @@ This repo contains the trimmed workflow that leads to the current paper figures.
 
 The active surface keeps:
 
-- probing scripts needed to generate the final runs
-- analysis and plotting scripts needed to rebuild the final figures
-- the compact result inputs, final curated generations, and logos used by those figures
+- probing scripts needed to generate the kept runs
+- analysis and plotting scripts needed to rebuild the figures
+- the curated `results/` surface with canonical figure inputs, figures, and experiment-specific generations
 
 Older results, bulky intermediate analysis, and unused workflow surface were moved under:
 
@@ -14,9 +14,9 @@ Older results, bulky intermediate analysis, and unused workflow surface were mov
 - `_archived_/results_surface_cleanup_20260327/`
 - `_archived_/repo_surface_20260327/`
 
-## Current Figures
+## Current Canonical Figures
 
-The active figure set is:
+The current paper-facing figures are:
 
 - `results/figures/figure1_support_probe_composite.png`
 - `results/figures/figure2_partb_main_takeaways.png`
@@ -31,12 +31,46 @@ The compact inputs used to rerender them are:
 - `results/inputs/figure3_polywrite_long_tail_main_input.csv`
 - `results/inputs/figure4_polywrite_taxonomy_slopegraph_input.csv`
 
-The curated final generations kept for inspection are:
+These canonical figures now reflect the final replacement set with:
 
-- `results/generations/figure1_support_probe/raw/`
-- `results/generations/figure1_support_probe/confirmation/`
+- `Llama 4 Maverick` replacing the old small Llama row
+- `Qwen 3.5 397B` replacing the old small Qwen row
+
+## Results Layout
+
+`results/` is organized into:
+
+- `results/figures/`
+- `results/inputs/`
+- `results/generations/`
+- `results/analysis/`
+- `results/logos/`
+
+The kept generation families are:
+
+- `results/generations/figure1_support_probe/`
+- `results/generations/figure1_support_probe_stopreason/`
+- `results/generations/figure1_support_probe_maverick/`
+- `results/generations/figure1_support_probe_qwen397b/`
+- `results/generations/figure1_partb_maverick_effective/`
 - `results/generations/figure2_partb_full203_effective/`
+- `results/generations/figure2_partb_maverick_effective/`
 - `results/generations/figure3_4_polywrite_translated_effective/`
+
+The kept experiment-specific analysis folders are:
+
+- `results/analysis/figure1_support_probe_stopreason/`
+- `results/analysis/figure1_support_probe_maverick/`
+- `results/analysis/figure1_support_probe_qwen397b/`
+- `results/analysis/figure1_partb_maverick/`
+- `results/analysis/figure2_partb_maverick/`
+- `results/analysis/figure2_partb_qwen397b/`
+- `results/analysis/figure3_4_polywrite_maverick/`
+- `results/analysis/figure3_4_polywrite_qwen397b/`
+
+The Figure 1 stop-reason diagnostic visualization lives in:
+
+- `results/analysis/visualizations/figure1_support_probe_stopreason/figure1_support_probe_composite_stopreason.png`
 
 Model logos used by the plots live in:
 
@@ -56,7 +90,7 @@ Rerender all active figures from the compact inputs:
 ./.venv/bin/python scripts/s19_render_preserved_figures_from_inputs.py
 ```
 
-`s14_build_preserved_figure_inputs.py` reads the archived source analysis from `_archived_/results_20260327/` and refreshes the active `results/` surface.
+`s14_build_preserved_figure_inputs.py` reads the archived source analysis from `_archived_/results_20260327/` and refreshes the baseline compact `results/` surface. The kept experiment-specific reruns in `results/generations/` and `results/analysis/` are additive to that baseline.
 
 ## Active Workflow Scripts
 
@@ -121,16 +155,6 @@ Large source-data trees and older recreated data remain archived.
 - The Part B code panel uses stacked `Parseable` and `Functional` bars.
 - The PolyWrite paper figures use the `polywrite_translated` setting.
 
-## PolyWrite Status
-
-For the final sampled PolyWrite translated evaluation:
-
-- OpenAI: `5/5` replicates complete
-- Anthropic: `5/5` replicates complete
-- Gemini: `5/5` replicates complete
-- Llama: `5/5` replicates complete
-- Qwen: `5/5` replicates complete
-
 ## Environment
 
 Install:
@@ -151,9 +175,10 @@ Provider/model env vars are read by `scripts/s03_run_probe.py`.
 
 ## Results Provenance
 
-If you want to inspect the full underlying generations later, use:
+If you want to inspect underlying generations later, use:
 
-- `results/generations/` for the curated active final files
+- `results/generations/` for the curated active experiment files
+- `results/analysis/` for kept analysis summaries and diagnostics
 - `_archived_/results_20260327/` for older analysis artifacts and broader result history
 
-The active `results/` tree is intentionally small and paper-focused.
+The active `results/` tree is intentionally compact and paper-focused.

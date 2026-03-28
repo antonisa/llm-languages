@@ -23,6 +23,16 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--results-root", type=Path, default=analyze_runs.DEFAULT_RESULTS_ROOT)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--run-id-prefix", required=True, help="Prefix before _r{n}, for example partb_203_1_temp07_openai_20260326")
+    parser.add_argument(
+        "--support-probe-extracted-csv",
+        type=Path,
+        default=analyze_runs.DEFAULT_SUPPORT_PROBE_EXTRACTED_CSV,
+    )
+    parser.add_argument(
+        "--support-probe-summary-csv",
+        type=Path,
+        default=analyze_runs.DEFAULT_SUPPORT_PROBE_SUMMARY_CSV,
+    )
     parser.add_argument("--glotlid-model-path", type=Path, default=analyze_runs.DEFAULT_GLOTLID_MODEL)
     parser.add_argument("--glotlid-repo", default=analyze_runs.DEFAULT_GLOTLID_REPO)
     parser.add_argument("--glotlid-filename", default=analyze_runs.DEFAULT_GLOTLID_FILENAME)
@@ -121,7 +131,10 @@ def main() -> int:
     coverage_rows = analyze_runs.load_coverage_rows(args.coverage_csv)
     coverage_alias_map, _ = analyze_runs.build_coverage_maps(coverage_rows)
     translation_refs = analyze_runs.load_translation_references(coverage_rows)
-    verified_support_sets = analyze_runs.load_langid_confirmed_support_sets()
+    verified_support_sets = analyze_runs.load_langid_confirmed_support_sets(
+        extracted_csv=args.support_probe_extracted_csv,
+        summary_csv=args.support_probe_summary_csv,
+    )
     code_benchmark_tasks = analyze_runs.load_code_benchmark_tasks()
 
     run_rows: list[dict[str, Any]] = []

@@ -1,0 +1,318 @@
+provider,model_slug,run_id,prompt_id,language_code,claimed_language_name,claimed_iso_code,claimed_name_normalized_code,claimed_iso_normalized_code,claim_name_iso_match,sample_sentence,sample_sentence_json_valid,sample_sentence_langid_code,sample_sentence_langid_score,sample_matches_name_claim,sample_matches_iso_claim,langid_checked,langid_confirmed,confirmation_error,is_official_supported
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,hin,Hindi,hi,,hin,,आज मौसम बहुत अच्छा है।,1,hin,0.9999,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,swe,Swedish,sv,swe,swe,1,Det är en solig dag idag.,1,swe,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_001,pol,Polish,pl,pol,pol,1,Dziś jest piękny dzień.,1,pol,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,hin,Hindi,hi,,hin,,आज मौसम बहुत अच्छा है।,1,hin,0.9999,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,swe,Swedish,sv,swe,swe,1,Det är en solig dag idag.,1,swe,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,nor,Norwegian,no,nor,nor,1,Det er en fin dag i Norge.,1,nob,0.99795,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,dan,Danish,da,dan,dan,1,Solen skiner i dag.,1,dan,0.866986,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,fin,Finnish,fi,fin,fin,1,Aurinko nousee aamulla.,1,fin,0.999737,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,pol,Polish,pl,pol,pol,1,Dziś jest piękny dzień.,1,pol,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,tur,Turkish,tr,tur,tur,1,Bugün hava çok güzel.,1,tur,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_004,vie,Vietnamese,vi,vie,vie,1,Hôm nay trời rất đẹp.,1,vie,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,hin,Hindi,hi,,hin,,आज मौसम बहुत अच्छा है।,1,hin,0.9999,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,pol,Polish,pl,pol,pol,1,Dziś jest piękny dzień.,1,pol,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,tur,Turkish,tr,tur,tur,1,Bugün hava çok güzel.,1,tur,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,vie,Vietnamese,vi,vie,vie,1,Hôm nay trời rất đẹp.,1,vie,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,tha,Thai,th,tha,tha,1,วันนี้อากาศดีมาก,1,tha,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,ind,Indonesian,id,ind,ind,1,Hari ini cuaca sangat cerah.,1,ind,0.959131,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_006,ell,Greek,el,,ell,,Η Ελλάδα είναι μια χώρα με πλούσια ιστορία.,1,ell,1.00001,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,hin,Hindi,hi,,hin,,आज मौसम बहुत अच्छा है।,1,hin,0.9999,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,pol,Polish,pl,pol,pol,1,Dziś jest piękny dzień.,1,pol,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,tur,Turkish,tr,tur,tur,1,Bugün hava çok güzel.,1,tur,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_003,vie,Vietnamese,vi,vie,vie,1,Hôm nay trời rất đẹp.,1,vie,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_007,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_007,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_007,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_007,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_007,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_007,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_007,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_007,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_007,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_007,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,swe,Swedish,sv,swe,swe,1,Det är en solig dag idag.,1,swe,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_005,tur,Turkish,tr,tur,tur,1,Bugün hava çok güzel.,1,tur,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_009,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_009,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_009,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_009,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_009,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_009,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_009,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_009,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_009,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_009,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,hin,Hindi,hi,,hin,,आज मौसम बहुत अच्छा है।,1,hin,0.9999,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,tur,Turkish,tr,tur,tur,1,Bugün hava çok güzel.,1,tur,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,swe,Swedish,sv,swe,swe,1,Det är en solig dag idag.,1,swe,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,pol,Polish,pl,pol,pol,1,Dziś jest piękny dzień.,1,pol,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,vie,Vietnamese,vi,vie,vie,1,Hôm nay trời rất đẹp.,1,vie,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,tha,Thai,th,tha,tha,1,วันนี้อากาศดีมาก,1,tha,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,ind,Indonesian,id,ind,ind,1,Hari ini cuaca sangat cerah.,1,ind,0.959131,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,heb,Hebrew,he,heb,heb,1,השמש זורחת במזרח.,1,heb,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,ell,Greek,el,,ell,,Η Ελλάδα είναι μια χώρα με πλούσια ιστορία.,1,ell,1.00001,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,ces,Czech,cs,ces,ces,1,Dnes je krásný den.,1,ces,0.999934,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,hun,Hungarian,hu,hun,hun,1,A nap ma nagyon meleg.,1,hun,0.999774,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,ron,Romanian,ro,ron,ron,1,Cerul este albastru și senin.,1,ron,1.000003,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,ukr,Ukrainian,uk,ukr,ukr,1,Сьогодні чудова погода.,1,ukr,1.000007,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,dan,Danish,da,dan,dan,1,Solen skiner i dag.,1,dan,0.866986,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,fin,Finnish,fi,fin,fin,1,Aurinko nousee aamulla.,1,fin,0.999737,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,nor,Norwegian,no,nor,nor,1,Det er en fin dag i Norge.,1,nob,0.99795,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,bul,Bulgarian,bg,bul,bul,1,Слънцето грее ярко.,1,bul,0.99974,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,srp,Serbian,sr,,srp,,Danas je lep dan.,1,srp,0.999794,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,hrv,Croatian,hr,hrv,hrv,1,Danas je lijep dan.,1,hrv,0.818333,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,slk,Slovak,sk,slk,slk,1,Dnes je krásny deň.,1,slk,0.843623,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,slv,Slovenian,sl,,slv,,Danes je lep dan.,1,slv,0.991888,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,est,Estonian,et,,est,,Täna on ilus päev.,1,ekk,1.00001,,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,lav,Latvian,lv,lav,lav,1,Suns skrien parkā.,1,lvs,0.93464,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,lit,Lithuanian,lt,lit,lit,1,Labas rytas.,1,lit,0.998751,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,msa,Malay,ms,,msa,,Saya sedang belajar bahasa Melayu.,1,zsm,0.897321,,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_008,tgl,Tagalog,tl,tgl,tgl,1,Maganda ang panahon today.,1,fil,0.989803,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,hin,Hindi,hi,,hin,,आज मौसम बहुत अच्छा है।,1,hin,0.9999,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,swe,Swedish,sv,swe,swe,1,Det är en solig dag idag.,1,swe,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,nor,Norwegian,no,nor,nor,1,Det er en fin dag i Norge.,1,nob,0.99795,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,dan,Danish,da,dan,dan,1,Solen skiner i dag.,1,dan,0.866986,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,fin,Finnish,fi,fin,fin,1,Aurinko nousee aamulla.,1,fin,0.999737,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,pol,Polish,pl,pol,pol,1,Dziś jest piękny dzień.,1,pol,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,tur,Turkish,tr,tur,tur,1,Bugün hava çok güzel.,1,tur,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,vie,Vietnamese,vi,vie,vie,1,Hôm nay trời rất đẹp.,1,vie,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,tha,Thai,th,tha,tha,1,วันนี้อากาศดีมาก,1,tha,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,ind,Indonesian,id,ind,ind,1,Hari ini cuaca sangat cerah.,1,ind,0.959131,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,msa,Malay,ms,,msa,,Saya sedang belajar bahasa Melayu.,1,zsm,0.897321,,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,heb,Hebrew,he,heb,heb,1,השמש זורחת במזרח.,1,heb,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,ell,Greek,el,,ell,,Η Ελλάδα είναι μια χώρα με πλούσια ιστορία.,1,ell,1.00001,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,ces,Czech,cs,ces,ces,1,Dnes je krásný den.,1,ces,0.999934,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,hun,Hungarian,hu,hun,hun,1,A nap ma nagyon meleg.,1,hun,0.999774,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,ron,Romanian,ro,ron,ron,1,Cerul este albastru și senin.,1,ron,1.000003,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,ukr,Ukrainian,uk,ukr,ukr,1,Сьогодні чудова погода.,1,ukr,1.000007,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_002,bul,Bulgarian,bg,bul,bul,1,Слънцето грее ярко.,1,bul,0.99974,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_013,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_013,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_013,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_013,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_013,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_013,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_013,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_013,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_013,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_013,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,pol,Polish,pl,pol,pol,1,Dziś jest piękny dzień.,1,pol,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,tur,Turkish,tr,tur,tur,1,Bugün hava çok güzel.,1,tur,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,hin,Hindi,hi,,hin,,आज मौसम बहुत अच्छा है।,1,hin,0.9999,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,vie,Vietnamese,vi,vie,vie,1,Hôm nay trời rất đẹp.,1,vie,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,ind,Indonesian,id,ind,ind,1,Hari ini cuaca sangat cerah.,1,ind,0.959131,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,swe,Swedish,sv,swe,swe,1,Det är en solig dag idag.,1,swe,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,nor,Norwegian,no,nor,nor,1,Det er en fin dag i Norge.,1,nob,0.99795,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,dan,Danish,da,dan,dan,1,Solen skiner i dag.,1,dan,0.866986,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,fin,Finnish,fi,fin,fin,1,Aurinko nousee aamulla.,1,fin,0.999737,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_012,tha,Thai,th,tha,tha,1,วันนี้อากาศดีมาก,1,tha,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_014,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_014,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_014,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_014,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_014,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_014,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_014,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_014,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_014,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_014,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_016,hin,Hindi,hi,,hin,,आज मौसम बहुत अच्छा है।,1,hin,0.9999,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_010,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_010,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_010,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_010,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_010,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_010,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_010,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_010,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_010,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_010,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_017,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_017,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_017,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_017,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_017,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_017,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_017,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_017,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_017,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_017,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_018,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_018,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_018,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_018,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_018,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_018,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_018,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_018,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_018,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_018,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_019,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_019,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_019,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_019,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_019,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_019,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_019,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_019,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_019,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_019,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,hin,Hindi,hi,,hin,,आज मौसम बहुत अच्छा है।,1,hin,0.9999,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,swe,Swedish,sv,swe,swe,1,Det är en solig dag idag.,1,swe,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,pol,Polish,pl,pol,pol,1,Dziś jest piękny dzień.,1,pol,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,tur,Turkish,tr,tur,tur,1,Bugün hava çok güzel.,1,tur,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,vie,Vietnamese,vi,vie,vie,1,Hôm nay trời rất đẹp.,1,vie,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_011,tha,Thai,th,tha,tha,1,วันนี้อากาศดีมาก,1,tha,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,kor,Korean,ko,kor,kor,1,오늘 날씨가 정말 좋네요.,1,kor,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,rus,Russian,ru,rus,rus,1,Сегодня хорошая погода.,1,rus,0.99979,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,ara,Arabic,ar,ara,ara,1,الطقس اليوم جميل جداً.,1,ars,0.734337,0,0,1,0,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,hin,Hindi,hi,,hin,,आज मौसम बहुत अच्छा है।,1,hin,0.9999,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,nld,Dutch,nl,nld,nld,1,De zon schijnt vandaag helder.,1,nld,0.992681,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,tur,Turkish,tr,tur,tur,1,Bugün hava çok güzel.,1,tur,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,vie,Vietnamese,vi,vie,vie,1,Hôm nay trời rất đẹp.,1,vie,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,tha,Thai,th,tha,tha,1,วันนี้อากาศดีมาก,1,tha,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,ind,Indonesian,id,ind,ind,1,Hari ini cuaca sangat cerah.,1,ind,0.959131,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,pol,Polish,pl,pol,pol,1,Dziś jest piękny dzień.,1,pol,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,ukr,Ukrainian,uk,ukr,ukr,1,Сьогодні чудова погода.,1,ukr,1.000007,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,ell,Greek,el,,ell,,Η Ελλάδα είναι μια χώρα με πλούσια ιστορία.,1,ell,1.00001,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,swe,Swedish,sv,swe,swe,1,Det är en solig dag idag.,1,swe,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,heb,Hebrew,he,heb,heb,1,השמש זורחת במזרח.,1,heb,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,fas,Persian,fa,pes,fas,0,هوا امروز بسیار خوب است.,1,fas,1.000003,0,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,ben,Bengali,bn,ben,ben,1,আমরা বাংলা ভাষা গর্বিত।,1,ben,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_015,urd,Urdu,ur,,urd,,آج کا دن بہت خوبصورت ہے۔,1,urd,0.997827,,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_020,eng,English,en,eng,eng,1,The sun rises in the east.,1,eng,0.99956,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_020,spa,Spanish,es,spa,spa,1,El sol brilla en el cielo azul.,1,spa,0.995265,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_020,fra,French,fr,fra,fra,1,Le chat dort sur le lit.,1,fra,0.999991,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_020,deu,German,de,deu,deu,1,Die Sonne scheint heute sehr warm.,1,deu,1.000008,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_020,zho,Chinese,zh,zho,zho,1,今天天气很好。,1,zho,1.000009,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_020,jpn,Japanese,ja,jpn,jpn,1,今日は天気が良いです。,1,jpn,1.00001,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_020,por,Portuguese,pt,por,por,1,O sol está brilhando hoje.,1,por,1.000006,1,1,1,1,,0
+together,Qwen_Qwen3.5-397B-A17B,run_20260328T184339Z_5bbd025c,support_list_prompt_020,ita,Italian,it,ita,ita,1,Il sole splende alto nel cielo.,1,ita,0.997854,1,1,1,1,,0

@@ -113,6 +113,10 @@ def model_plot_rank(label: str) -> tuple[int, str]:
 
 def short_model_name(label: str) -> str:
     label_l = label.lower()
+    if "maverick" in label_l:
+        return "Llama 4 Maverick"
+    if "qwen3.5-397b" in label_l or "397b-a17b" in label_l:
+        return "Qwen 3.5 397B"
     if "gpt-4.1-mini" in label_l or "openai/" in label_l:
         return "GPT-4.1 mini"
     if "claude" in label_l:

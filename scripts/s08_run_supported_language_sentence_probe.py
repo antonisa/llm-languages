@@ -62,6 +62,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gemini-model", default=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
     parser.add_argument("--cohere-model", default=os.getenv("COHERE_MODEL", "command-a-03-2025"))
     parser.add_argument("--anthropic-model", default=os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest"))
+    parser.add_argument(
+        "--together-model",
+        default=os.getenv("TOGETHER_MODEL", "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8"),
+    )
     parser.add_argument("--huggingface-model", default=hf_default_model())
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
     parser.add_argument("--results-subdir", default=DEFAULT_RESULTS_SUBDIR, help="Subdirectory under results/generations for confirmation outputs.")
@@ -172,6 +176,23 @@ def build_confirmation_prompt(language_name: str, language_code: str) -> str:
     )
 
 
+def together_confirmation_schema() -> dict[str, Any]:
+    return {
+        "type": "object",
+        "properties": {
+            "sample_sentence": {"type": "string"},
+        },
+        "required": ["sample_sentence"],
+        "additionalProperties": False,
+    }
+
+
+def append_jsonl_record(handle: Any, record: dict[str, Any]) -> None:
+    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+    handle.flush()
+    os.fsync(handle.fileno())
+
+
 def run_single_confirmation(
     *,
     run_id: str,
@@ -192,6 +213,12 @@ def run_single_confirmation(
     response_text = ""
     error: str | None = None
     model_version = model_name
+    response_meta: dict[str, Any] = {
+        "finish_reason": "",
+        "stop_reason": "",
+        "stop_sequence": "",
+        "generated_token_count": "",
+    }
     provider = job["provider"]
 
     max_attempts = 3 if provider in {"cohere", "anthropic"} else 1
@@ -201,7 +228,7 @@ def run_single_confirmation(
                 time.sleep(pause_ms / 1000)
             if rate_limiter is not None:
                 rate_limiter.wait_for_slot()
-            response_text, model_version = call_model(
+            response_text, model_version, response_meta = call_model(
                 provider=provider,
                 api_key=api_key,
                 model=model_name,
@@ -209,6 +236,14 @@ def run_single_confirmation(
                 temperature=temperature,
                 max_tokens=max_tokens,
                 hf_options=hf_options,
+                together_schema=together_confirmation_schema() if provider == "together" else None,
+                together_schema_name="language_confirmation" if provider == "together" else "language_support",
+                together_system_instruction=(
+                    "Return only JSON. You must output exactly one short natural sentence in the requested language. "
+                    "Do not repeat the language name or ISO code. Follow this schema exactly and do not add commentary: "
+                )
+                if provider == "together"
+                else None,
             )
             error = None
             break
@@ -241,6 +276,10 @@ def run_single_confirmation(
         "language_name": job["language_name"],
         "prompt_text": prompt_text,
         "response_text": response_text,
+        "provider_finish_reason": response_meta.get("finish_reason", ""),
+        "provider_stop_reason": response_meta.get("stop_reason", ""),
+        "provider_stop_sequence": response_meta.get("stop_sequence", ""),
+        "provider_generated_token_count": response_meta.get("generated_token_count", ""),
         "latency_ms": latency_ms,
         "error": error,
     }
@@ -305,7 +344,7 @@ def run_provider(args: argparse.Namespace, provider: str, jobs: list[dict[str, s
                     max_tokens=args.max_tokens,
                     hf_options=hf_options,
                 )
-                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                append_jsonl_record(handle, record)
                 written += 1
                 print(f"[{idx}/{total}] {status_text}")
         else:
@@ -329,7 +368,7 @@ def run_provider(args: argparse.Namespace, provider: str, jobs: list[dict[str, s
                 completed = 0
                 for future in as_completed(futures):
                     record, status_text = future.result()
-                    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                    append_jsonl_record(handle, record)
                     written += 1
                     completed += 1
                     print(f"[{completed}/{total}] {status_text}")

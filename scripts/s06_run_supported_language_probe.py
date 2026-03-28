@@ -19,6 +19,7 @@ from typing import Any
 
 try:
     from scripts.s03_run_probe import (
+        call_huggingface_with_metadata,
         call_huggingface,
         env_flag,
         hf_cache_dir_default,
@@ -27,6 +28,7 @@ try:
     )
 except ImportError:  # pragma: no cover
     from s03_run_probe import (  # type: ignore
+        call_huggingface_with_metadata,
         call_huggingface,
         env_flag,
         hf_cache_dir_default,
@@ -93,6 +95,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--gemini-model", default=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
     parser.add_argument("--cohere-model", default=os.getenv("COHERE_MODEL", "command-a-03-2025"))
     parser.add_argument("--anthropic-model", default=os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest"))
+    parser.add_argument(
+        "--together-model",
+        default=os.getenv("TOGETHER_MODEL", "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8"),
+    )
     parser.add_argument("--huggingface-model", default=hf_default_model())
     parser.add_argument("--results-dir", type=Path, default=DEFAULT_RESULTS)
     parser.add_argument("--results-subdir", default=DEFAULT_RESULTS_SUBDIR, help="Subdirectory under results/generations for claim outputs.")
@@ -153,7 +159,7 @@ def call_openai(
     prompt: str,
     temperature: float,
     max_tokens: int,
-) -> tuple[str, str]:
+) -> tuple[str, str, dict[str, Any]]:
     payload = {
         "model": model,
         "temperature": temperature,
@@ -175,7 +181,15 @@ def call_openai(
     )
     with urllib.request.urlopen(req, timeout=120) as resp:
         response_payload = json.loads(resp.read().decode("utf-8"))
-    return response_payload["choices"][0]["message"]["content"], response_payload.get("model", model)
+    choice = (response_payload.get("choices") or [{}])[0]
+    finish_reason = str(choice.get("finish_reason") or "")
+    meta = {
+        "finish_reason": finish_reason,
+        "stop_reason": finish_reason,
+        "stop_sequence": "",
+        "generated_token_count": "",
+    }
+    return response_payload["choices"][0]["message"]["content"], response_payload.get("model", model), meta
 
 
 def call_gemini(
@@ -184,7 +198,7 @@ def call_gemini(
     prompt: str,
     temperature: float,
     max_tokens: int,
-) -> tuple[str, str]:
+) -> tuple[str, str, dict[str, Any]]:
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
         "systemInstruction": {
@@ -210,7 +224,19 @@ def call_gemini(
     candidates = response_payload.get("candidates") or []
     parts = ((candidates[0].get("content") or {}).get("parts") or []) if candidates else []
     message = "".join(part.get("text", "") for part in parts).strip()
-    return message, response_payload.get("modelVersion", model)
+    finish_reason = ""
+    if candidates and isinstance(candidates[0], dict):
+        finish_reason = str(candidates[0].get("finishReason") or "")
+    if not finish_reason:
+        prompt_feedback = response_payload.get("promptFeedback") or {}
+        finish_reason = str(prompt_feedback.get("blockReason") or "")
+    meta = {
+        "finish_reason": finish_reason,
+        "stop_reason": finish_reason,
+        "stop_sequence": "",
+        "generated_token_count": "",
+    }
+    return message, response_payload.get("modelVersion", model), meta
 
 
 def call_cohere(
@@ -219,7 +245,7 @@ def call_cohere(
     prompt: str,
     temperature: float,
     max_tokens: int,
-) -> tuple[str, str]:
+) -> tuple[str, str, dict[str, Any]]:
     payload = {
         "model": model,
         "messages": [
@@ -248,7 +274,18 @@ def call_cohere(
         message = "".join(chunk.get("text", "") for chunk in content if isinstance(chunk, dict)).strip()
     else:
         message = str(response_payload.get("text", "")).strip()
-    return message, str(response_payload.get("model") or model)
+    finish_reason = str(
+        response_payload.get("finish_reason")
+        or message_payload.get("finish_reason")
+        or ""
+    )
+    meta = {
+        "finish_reason": finish_reason,
+        "stop_reason": finish_reason,
+        "stop_sequence": "",
+        "generated_token_count": "",
+    }
+    return message, str(response_payload.get("model") or model), meta
 
 
 def call_anthropic(
@@ -257,7 +294,7 @@ def call_anthropic(
     prompt: str,
     temperature: float,
     max_tokens: int,
-) -> tuple[str, str]:
+) -> tuple[str, str, dict[str, Any]]:
     payload = {
         "model": model,
         "max_tokens": max_tokens,
@@ -277,7 +314,87 @@ def call_anthropic(
     )
     with urllib.request.urlopen(req, timeout=120) as resp:
         response_payload = json.loads(resp.read().decode("utf-8"))
-    return extract_anthropic_text(response_payload), str(response_payload.get("model") or model)
+    stop_reason = str(response_payload.get("stop_reason") or "")
+    stop_sequence = str(response_payload.get("stop_sequence") or "")
+    meta = {
+        "finish_reason": stop_reason,
+        "stop_reason": stop_reason,
+        "stop_sequence": stop_sequence,
+        "generated_token_count": "",
+    }
+    return extract_anthropic_text(response_payload), str(response_payload.get("model") or model), meta
+
+
+def call_together(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    *,
+    schema: dict[str, Any] | None = None,
+    schema_name: str = "language_support",
+    system_instruction: str | None = None,
+) -> tuple[str, str, dict[str, Any]]:
+    try:
+        from together import Together  # type: ignore
+    except ImportError as exc:  # pragma: no cover
+        raise RuntimeError("Missing Python dependency 'together'. Install it in the active environment.") from exc
+
+    if schema is None:
+        schema = {
+            "type": "object",
+            "properties": {
+                "languages": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "language_name": {"type": "string"},
+                            "iso_code": {"type": "string"},
+                        },
+                        "required": ["language_name", "iso_code"],
+                        "additionalProperties": False,
+                    },
+                }
+            },
+            "required": ["languages"],
+            "additionalProperties": False,
+        }
+    if system_instruction is None:
+        system_instruction = "Return only JSON. Follow this schema exactly and do not add commentary: "
+    client = Together(api_key=api_key)
+    response = client.chat.completions.create(
+        model=model,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        reasoning={"enabled": False},
+        messages=[
+            {
+                "role": "system",
+                "content": system_instruction + json.dumps(schema, ensure_ascii=False),
+            },
+            {"role": "user", "content": prompt},
+        ],
+        response_format={
+            "type": "json_schema",
+            "json_schema": {
+                "name": schema_name,
+                "schema": schema,
+            },
+        },
+    )
+    choice = (response.choices or [None])[0]
+    message_obj = getattr(choice, "message", None) if choice is not None else None
+    message = str(getattr(message_obj, "content", "") or "").strip()
+    finish_reason = str(getattr(choice, "finish_reason", "") or "")
+    meta = {
+        "finish_reason": finish_reason,
+        "stop_reason": finish_reason,
+        "stop_sequence": "",
+        "generated_token_count": "",
+    }
+    return message, str(getattr(response, "model", None) or model), meta
 
 
 def call_model(
@@ -288,7 +405,10 @@ def call_model(
     temperature: float,
     max_tokens: int,
     hf_options: dict[str, Any] | None = None,
-) -> tuple[str, str]:
+    together_schema: dict[str, Any] | None = None,
+    together_schema_name: str = "language_support",
+    together_system_instruction: str | None = None,
+) -> tuple[str, str, dict[str, Any]]:
     if provider == "openai":
         return call_openai(api_key, model, prompt, temperature, max_tokens)
     if provider == "gemini":
@@ -297,8 +417,19 @@ def call_model(
         return call_cohere(api_key, model, prompt, temperature, max_tokens)
     if provider == "anthropic":
         return call_anthropic(api_key, model, prompt, temperature, max_tokens)
+    if provider == "together":
+        return call_together(
+            api_key,
+            model,
+            prompt,
+            temperature,
+            max_tokens,
+            schema=together_schema,
+            schema_name=together_schema_name,
+            system_instruction=together_system_instruction,
+        )
     if provider == "huggingface":
-        return call_huggingface(api_key, model, prompt, temperature, max_tokens, hf_options)
+        return call_huggingface_with_metadata(api_key, model, prompt, temperature, max_tokens, hf_options)
     raise ValueError(f"Unsupported provider: {provider}")
 
 
@@ -329,6 +460,8 @@ def api_key_env_for_provider(provider: str) -> str:
         return "COHERE_API_KEY"
     if provider == "anthropic":
         return "ANTHROPIC_API_KEY"
+    if provider == "together":
+        return "TOGETHER_API_KEY"
     if provider == "huggingface":
         return "HF_TOKEN"
     raise ValueError(f"Unsupported provider: {provider}")
@@ -343,6 +476,8 @@ def model_for_provider(provider: str, args: argparse.Namespace) -> str:
         return args.cohere_model
     if provider == "anthropic":
         return args.anthropic_model
+    if provider == "together":
+        return args.together_model
     if provider == "huggingface":
         return args.huggingface_model
     raise ValueError(f"Unsupported provider: {provider}")
@@ -364,6 +499,12 @@ def load_prompts(path: Path) -> list[dict[str, str]]:
     return prompts
 
 
+def append_jsonl_record(handle: Any, record: dict[str, Any]) -> None:
+    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+    handle.flush()
+    os.fsync(handle.fileno())
+
+
 def run_single_call(
     *,
     run_id: str,
@@ -382,6 +523,12 @@ def run_single_call(
     response_text = ""
     error: str | None = None
     model_version = model_name
+    response_meta: dict[str, Any] = {
+        "finish_reason": "",
+        "stop_reason": "",
+        "stop_sequence": "",
+        "generated_token_count": "",
+    }
 
     max_attempts = 3 if provider in {"cohere", "anthropic"} else 1
     for attempt_idx in range(max_attempts):
@@ -390,7 +537,7 @@ def run_single_call(
                 time.sleep(pause_ms / 1000)
             if rate_limiter is not None:
                 rate_limiter.wait_for_slot()
-            response_text, model_version = call_model(
+            response_text, model_version, response_meta = call_model(
                 provider=provider,
                 api_key=api_key,
                 model=model_name,
@@ -431,6 +578,10 @@ def run_single_call(
         "prompt_text_full": rendered_prompt,
         "prompt_schema_version": SUPPORT_PROBE_SCHEMA_VERSION,
         "response_text": response_text,
+        "provider_finish_reason": response_meta.get("finish_reason", ""),
+        "provider_stop_reason": response_meta.get("stop_reason", ""),
+        "provider_stop_sequence": response_meta.get("stop_sequence", ""),
+        "provider_generated_token_count": response_meta.get("generated_token_count", ""),
         "latency_ms": latency_ms,
         "error": error,
     }
@@ -441,7 +592,7 @@ def run_single_call(
 
 def run_provider(args: argparse.Namespace, provider: str, prompts: list[dict[str, str]]) -> tuple[int, Path]:
     provider = provider.strip().lower()
-    if provider not in {"openai", "gemini", "cohere", "anthropic", "huggingface"}:
+    if provider not in {"openai", "gemini", "cohere", "anthropic", "together", "huggingface"}:
         print(f"Skipping unknown provider: {provider}")
         return 0, Path()
 
@@ -495,7 +646,7 @@ def run_provider(args: argparse.Namespace, provider: str, prompts: list[dict[str
                     max_tokens=args.max_tokens,
                     hf_options=hf_options,
                 )
-                handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                append_jsonl_record(handle, record)
                 written += 1
                 print(f"[{idx}/{total}] {status_text}")
         else:
@@ -520,7 +671,7 @@ def run_provider(args: argparse.Namespace, provider: str, prompts: list[dict[str
                 completed = 0
                 for future in as_completed(futures):
                     record, status_text = future.result()
-                    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+                    append_jsonl_record(handle, record)
                     written += 1
                     completed += 1
                     print(f"[{completed}/{total}] {status_text}")

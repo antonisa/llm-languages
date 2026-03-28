@@ -103,7 +103,11 @@ def render_polywrite_slope() -> Path:
             zorder=3,
         )
         legend_handles.append(line)
-        legend_labels.append(poly_plot.MODEL_LABELS[model_key])
+        if "model_label" in model_df.columns and model_df["model_label"].notna().any():
+            label = str(model_df["model_label"].dropna().astype(str).iloc[0])
+        else:
+            label = poly_plot.MODEL_LABELS[model_key]
+        legend_labels.append(label)
         valid = np.where(~np.isnan(means))[0]
         if valid.size:
             first_idx = int(valid[0])
@@ -242,7 +246,21 @@ def render_support_composite() -> Path:
     capsule_width = 0.13
     breakdown_colors = {"correct": "#5FAE78", "incorrect": "#C8553D", "refusal": "#E9C94B"}
 
-    keys = [label.split("/", 1)[0] if "huggingface/" not in label else ("llama" if "llama" in label.lower() else "qwen") for label in labels]
+    def support_label_to_model_key(label: str) -> str:
+        label_l = label.lower()
+        if "llama" in label_l:
+            return "llama"
+        if "qwen" in label_l:
+            return "qwen"
+        if "gemini" in label_l:
+            return "gemini"
+        if "claude" in label_l or "anthropic" in label_l:
+            return "anthropic"
+        if "gpt-" in label_l or "openai/" in label_l:
+            return "openai"
+        return label.split("/", 1)[0]
+
+    keys = [support_label_to_model_key(label) for label in labels]
     stack_df["model_key"] = pd.Categorical(stack_df["model_key"], categories=partb_plot.MODEL_ORDER, ordered=True)
     stack_df = stack_df.sort_values(["model_key", "task_id", "outcome"]).reset_index(drop=True)
 

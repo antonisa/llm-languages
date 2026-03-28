@@ -1,0 +1,13 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std,code_parseable_rate_mean,code_parseable_rate_std,code_executable_rate_mean,code_executable_rate_std,code_functional_correct_rate_mean,code_functional_correct_rate_std
+together,Qwen_Qwen3.5-397B-A17B,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9763546999999999,0.025837888433031395,0.9344829000000002,0.07138788317424742,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9524754,0.010265647631786301,0.868317,0.027250306567082893,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,short_story,10,0.0,0.0,0.0,0.0,0.8821855000000001,0.12431085625805618,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,short_story_translated,5,0.0,0.0,0.0,0.0,0.7631526,0.008357649059394633,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,teacher_conversation,10,0.0,0.0,0.0,0.0,0.8695641000000001,0.13767728092451081,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.737833,0.010778184378641897,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,translation_from_en,10,0.0,0.0,0.0,0.0,0.7927681000000001,0.2191433272538267,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,translation_from_en_translated,5,0.0,0.0,0.0,0.0,0.5833992,0.02643177480230945,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,translation_to_en,10,0.0,0.0,0.0,0.0,0.3331868,0.3513050674059039,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+together,Qwen_Qwen3.5-397B-A17B,translation_to_en_translated,5,0.0,0.0,0.0,0.0,0.6663736,0.01227616107747043,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

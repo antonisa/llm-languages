@@ -120,13 +120,13 @@ def add_model_logos(ax: Any, positions: list[float], keys: list[str], zoom: floa
         ax.add_artist(annotation)
 
 
-def add_model_name_boxes(ax: Any, positions: list[float], keys: list[str], y: float = -0.385) -> None:
+def add_model_name_boxes(ax: Any, positions: list[float], labels: list[str], y: float = -0.385) -> None:
     bbox_props = dict(facecolor="lightgrey", edgecolor="grey", alpha=0.75, boxstyle="round", pad=0.24)
-    for pos, key in zip(positions, keys):
+    for pos, label in zip(positions, labels):
         ax.text(
             pos,
             y,
-            short_model_name(key),
+            label,
             transform=ax.get_xaxis_transform(),
             ha="center",
             va="center",
@@ -597,6 +597,11 @@ def plot_capsule_stacks(
 
 def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: str) -> None:
     keys = [str(v) for v in df["model_key"].tolist()]
+    labels = (
+        df["model_label"].astype(str).tolist()
+        if "model_label" in df.columns
+        else [short_model_name(key) for key in keys]
+    )
     x = np.arange(len(keys), dtype=float)
     fig, axes = plt.subplots(4, 1, figsize=(10.4, 9.4), sharex=True, gridspec_kw={"height_ratios": [1.08, 1.02, 0.95, 0.95]})
 
@@ -779,7 +784,7 @@ def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: s
     axes[-1].set_xticks(x)
     axes[-1].set_xticklabels([""] * len(x))
     add_model_logos(axes[-1], list(x), keys)
-    add_model_name_boxes(axes[-1], list(x), keys)
+    add_model_name_boxes(axes[-1], list(x), labels)
 
     outcome_handles = [
         Line2D(
@@ -839,6 +844,11 @@ def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: s
 
 def plot_translation_focus(df: pd.DataFrame, out_path: Path) -> None:
     keys = [str(v) for v in df["model_key"].tolist()]
+    labels = (
+        df["model_label"].astype(str).tolist()
+        if "model_label" in df.columns
+        else [short_model_name(key) for key in keys]
+    )
     x = np.arange(len(keys), dtype=float)
     fig, axes = plt.subplots(2, 1, figsize=(10.4, 6.65), sharex=True)
 
@@ -884,7 +894,7 @@ def plot_translation_focus(df: pd.DataFrame, out_path: Path) -> None:
     axes[-1].set_xticks(x)
     axes[-1].set_xticklabels([""] * len(x))
     add_model_logos(axes[-1], list(x), keys)
-    add_model_name_boxes(axes[-1], list(x), keys)
+    add_model_name_boxes(axes[-1], list(x), labels)
 
     fig.subplots_adjust(left=0.085, right=0.993, top=0.83, bottom=0.175, hspace=0.16)
     out_path.parent.mkdir(parents=True, exist_ok=True)

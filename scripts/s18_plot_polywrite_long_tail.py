@@ -165,6 +165,20 @@ def logo_path(key: str) -> Path | None:
     return path if path and path.exists() else None
 
 
+def model_display_label(df: pd.DataFrame, model_key: str) -> str:
+    if "model_label" in df.columns:
+        labels = (
+            df[df["model_key"] == model_key]["model_label"]
+            .dropna()
+            .astype(str)
+            .str.strip()
+        )
+        labels = labels[labels != ""]
+        if not labels.empty:
+            return str(labels.iloc[0])
+    return MODEL_LABELS[model_key]
+
+
 def parse_prefix_map(raw: str) -> dict[str, str]:
     out: dict[str, str] = {}
     for item in raw.split(","):
@@ -596,7 +610,7 @@ def plot_main_figure(summary_df: pd.DataFrame, out_path: Path, rolling_window: i
             y_roll,
             color=MODEL_COLORS[model_key],
             linewidth=2.8,
-            label=MODEL_LABELS[model_key],
+            label=model_display_label(task_df, model_key),
             zorder=3,
         )
         valid_idx = np.where(~np.isnan(y_roll))[0]
@@ -695,7 +709,7 @@ def plot_model_language_heatmap(summary_df: pd.DataFrame, out_path: Path, order_
     fig, ax = plt.subplots(figsize=(16, 4.5))
     im = ax.imshow(matrix, aspect="auto", cmap="viridis", vmin=0.0, vmax=1.0)
     ax.set_yticks(np.arange(len(sorted_models)))
-    ax.set_yticklabels([MODEL_LABELS[key] for key in sorted_models], fontsize=10)
+    ax.set_yticklabels([model_display_label(task_df, key) for key in sorted_models], fontsize=10)
     ax.set_xticks(np.arange(len(bins)))
     ax.set_xticklabels([bucket["code"] for bucket in bins], rotation=40, ha="right", fontsize=8.5)
     ax.set_xlabel("Language Difficulty Bins")
@@ -728,7 +742,14 @@ def plot_scatter_log_rank(summary_df: pd.DataFrame, out_path: Path) -> None:
         y = y[order]
         ax.scatter(x, y, s=18, alpha=0.18, color=MODEL_COLORS[model_key], linewidths=0, zorder=1)
         y_roll = rolling_mean(y, 12)
-        ax.plot(x, y_roll, color=MODEL_COLORS[model_key], linewidth=2.5, label=MODEL_LABELS[model_key], zorder=3)
+        ax.plot(
+            x,
+            y_roll,
+            color=MODEL_COLORS[model_key],
+            linewidth=2.5,
+            label=model_display_label(task_df, model_key),
+            zorder=3,
+        )
     ax.set_xscale("log")
     ax.set_ylim(0.0, 1.05)
     ax.set_xlabel("Language Rank (log scale)")
@@ -807,7 +828,7 @@ def plot_slopegraph(raw_df: pd.DataFrame, summary_df: pd.DataFrame, taxonomy_df:
             zorder=3,
         )
         legend_handles.append(line)
-        legend_labels.append(MODEL_LABELS[model_key])
+        legend_labels.append(model_display_label(class_df, model_key))
         valid = np.where(~np.isnan(means))[0]
         if valid.size:
             first_idx = int(valid[0])

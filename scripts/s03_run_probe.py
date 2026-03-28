@@ -242,7 +242,7 @@ class SyntheticTaskDataTranslator:
 def parse_args() -> argparse.Namespace:
     default_provider = os.getenv("MODEL_PROVIDER", "openai").strip().lower()
     default_provider = (
-        default_provider if default_provider in {"openai", "gemini", "cohere", "anthropic", "huggingface"} else "openai"
+        default_provider if default_provider in {"openai", "gemini", "cohere", "anthropic", "huggingface", "together"} else "openai"
     )
     if default_provider == "gemini":
         default_model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
@@ -250,13 +250,15 @@ def parse_args() -> argparse.Namespace:
         default_model = os.getenv("COHERE_MODEL", "command-a-03-2025")
     elif default_provider == "anthropic":
         default_model = os.getenv("ANTHROPIC_MODEL", "claude-3-5-haiku-latest")
+    elif default_provider == "together":
+        default_model = os.getenv("TOGETHER_MODEL", "meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8")
     elif default_provider == "huggingface":
         default_model = hf_default_model()
     else:
         default_model = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
 
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--provider", choices=["openai", "gemini", "cohere", "anthropic", "huggingface"], default=default_provider)
+    parser.add_argument("--provider", choices=["openai", "gemini", "cohere", "anthropic", "huggingface", "together"], default=default_provider)
     parser.add_argument("--model", default=default_model)
     parser.add_argument(
         "--language-mode",
@@ -1302,7 +1304,7 @@ def backfill_missing_metrics(generations_path: Path, metrics_path: Path) -> set[
     metrics_path.parent.mkdir(parents=True, exist_ok=True)
     with metrics_path.open("a", encoding="utf-8") as handle:
         for key in missing_keys:
-            handle.write(json.dumps(metrics_record_from_generation(generation_records[key]), ensure_ascii=False) + "\n")
+            append_jsonl_record(handle, metrics_record_from_generation(generation_records[key]))
     return set(generation_records)
 
 
@@ -1472,6 +1474,36 @@ def call_anthropic(
     return extract_anthropic_text(response_payload), str(response_payload.get("model") or model)
 
 
+def call_together(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    system_prompt: str | None = "You are a careful multilingual assistant.",
+) -> tuple[str, str]:
+    try:
+        from together import Together  # type: ignore
+    except ImportError as exc:  # pragma: no cover
+        raise RuntimeError("Missing Python dependency 'together'. Install it in the active environment.") from exc
+
+    messages = [{"role": "user", "content": prompt}]
+    if system_prompt:
+        messages.insert(0, {"role": "system", "content": system_prompt})
+    client = Together(api_key=api_key)
+    response = client.chat.completions.create(
+        model=model,
+        temperature=temperature,
+        max_tokens=max_tokens,
+        reasoning={"enabled": False},
+        messages=messages,
+    )
+    choice = (response.choices or [None])[0]
+    message_obj = getattr(choice, "message", None) if choice is not None else None
+    message = str(getattr(message_obj, "content", "") or "").strip()
+    return message, str(getattr(response, "model", None) or model)
+
+
 def load_huggingface_modules() -> tuple[Any, Any, Any, Any, Any]:
     try:
         import torch
@@ -1567,13 +1599,13 @@ class HuggingFaceLocalRunner:
                 moved[key] = value
         return moved
 
-    def generate(
+    def generate_with_metadata(
         self,
         prompt: str,
         temperature: float,
         max_tokens: int,
         system_prompt: str | None = HF_SYSTEM_PROMPT,
-    ) -> tuple[str, str]:
+    ) -> tuple[str, str, dict[str, Any]]:
         tokenizer = self._tokenizer
         torch = self._torch
         if self._is_encoder_decoder:
@@ -1624,8 +1656,42 @@ class HuggingFaceLocalRunner:
             input_ids = model_inputs["input_ids"]
             prompt_length = input_ids.shape[-1]
             response_ids = output_ids[0][prompt_length:]
+        response_id_list = response_ids.tolist() if hasattr(response_ids, "tolist") else list(response_ids)
         response_text = tokenizer.decode(response_ids, skip_special_tokens=True).strip()
-        return response_text, self._model_version
+        eos_token_ids: set[int] = set()
+        eos_token_id = getattr(tokenizer, "eos_token_id", None)
+        if isinstance(eos_token_id, int):
+            eos_token_ids.add(eos_token_id)
+        elif isinstance(eos_token_id, (list, tuple)):
+            eos_token_ids.update(int(item) for item in eos_token_id if isinstance(item, int))
+
+        finish_reason = "unknown"
+        if response_id_list and response_id_list[-1] in eos_token_ids:
+            finish_reason = "stop"
+        elif len(response_id_list) >= max_tokens:
+            finish_reason = "length"
+        elif response_id_list:
+            finish_reason = "stop_or_eos_unknown"
+        else:
+            finish_reason = "empty"
+
+        meta = {
+            "finish_reason": finish_reason,
+            "stop_reason": finish_reason,
+            "stop_sequence": "",
+            "generated_token_count": len(response_id_list),
+        }
+        return response_text, self._model_version, meta
+
+    def generate(
+        self,
+        prompt: str,
+        temperature: float,
+        max_tokens: int,
+        system_prompt: str | None = HF_SYSTEM_PROMPT,
+    ) -> tuple[str, str]:
+        response_text, model_version, _ = self.generate_with_metadata(prompt, temperature, max_tokens, system_prompt=system_prompt)
+        return response_text, model_version
 
 
 def get_huggingface_runner(api_key: str, model: str, hf_options: dict[str, Any] | None) -> HuggingFaceLocalRunner:
@@ -1674,6 +1740,25 @@ def call_huggingface(
     return runner.generate(prompt, temperature, max_tokens, system_prompt=system_prompt)
 
 
+def call_huggingface_with_metadata(
+    api_key: str,
+    model: str,
+    prompt: str,
+    temperature: float,
+    max_tokens: int,
+    hf_options: dict[str, Any] | None,
+    system_prompt: str | None = HF_SYSTEM_PROMPT,
+) -> tuple[str, str, dict[str, Any]]:
+    runner = get_huggingface_runner(api_key, model, hf_options)
+    return runner.generate_with_metadata(prompt, temperature, max_tokens, system_prompt=system_prompt)
+
+
+def append_jsonl_record(handle: Any, record: dict[str, Any]) -> None:
+    handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+    handle.flush()
+    os.fsync(handle.fileno())
+
+
 def call_model(
     provider: str,
     api_key: str,
@@ -1693,6 +1778,8 @@ def call_model(
         return call_cohere(api_key, model, prompt, temperature, max_tokens, system_prompt=system_prompt)
     if provider == "anthropic":
         return call_anthropic(api_key, model, prompt, temperature, max_tokens, system_prompt=system_prompt)
+    if provider == "together":
+        return call_together(api_key, model, prompt, temperature, max_tokens, system_prompt=system_prompt)
     if provider == "huggingface":
         return call_huggingface(api_key, model, prompt, temperature, max_tokens, hf_options, system_prompt=system_prompt)
     raise ValueError(f"Unsupported provider: {provider}")
@@ -1741,6 +1828,8 @@ def api_key_env_for_provider(provider: str) -> str:
         return "COHERE_API_KEY"
     if provider == "anthropic":
         return "ANTHROPIC_API_KEY"
+    if provider == "together":
+        return "TOGETHER_API_KEY"
     if provider == "huggingface":
         return "HF_TOKEN"
     raise ValueError(f"Unsupported provider: {provider}")
@@ -2040,10 +2129,8 @@ def main() -> int:
                     job=job,
                     hf_options=hf_options,
                 )
-                gen_handle.write(json.dumps(generation_record, ensure_ascii=False) + "\n")
-                metrics_handle.write(json.dumps(metrics_record, ensure_ascii=False) + "\n")
-                gen_handle.flush()
-                metrics_handle.flush()
+                append_jsonl_record(gen_handle, generation_record)
+                append_jsonl_record(metrics_handle, metrics_record)
                 print(f"[{idx}/{pending_total}] {status_text}")
         else:
             print(f"Running with max concurrency: {args.max_concurrency}")
@@ -2068,10 +2155,8 @@ def main() -> int:
                 ]
                 for future in as_completed(futures):
                     generation_record, metrics_record, status_text = future.result()
-                    gen_handle.write(json.dumps(generation_record, ensure_ascii=False) + "\n")
-                    metrics_handle.write(json.dumps(metrics_record, ensure_ascii=False) + "\n")
-                    gen_handle.flush()
-                    metrics_handle.flush()
+                    append_jsonl_record(gen_handle, generation_record)
+                    append_jsonl_record(metrics_handle, metrics_record)
                     completed += 1
                     print(f"[{completed}/{pending_total}] {status_text}")
 
