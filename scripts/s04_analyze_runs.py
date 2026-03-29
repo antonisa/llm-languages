@@ -108,6 +108,11 @@ MANUAL_LANGUAGE_CODE_EQUIVALENTS = {
 }
 
 apply_repo_plot_style(plt)
+SAVEFIG_DPI = 600
+
+
+def pdf_out(path: Path) -> Path:
+    return path.with_suffix(".pdf")
 
 
 @dataclass(frozen=True)
@@ -1311,7 +1316,7 @@ def plot_task_charts(task_rows: list[dict[str, Any]], out_dir: Path) -> None:
         fig.tight_layout()
 
         safe = re.sub(r"[^A-Za-z0-9._-]+", "_", task_id)
-        fig.savefig(out_dir / f"{safe}.png", dpi=150)
+        fig.savefig(pdf_out(out_dir / f"{safe}.pdf"), dpi=SAVEFIG_DPI)
         plt.close(fig)
 
 

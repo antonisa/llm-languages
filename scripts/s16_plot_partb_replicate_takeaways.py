@@ -50,6 +50,11 @@ TASK_METRIC_OVERRIDES = {
 }
 
 apply_repo_plot_style(plt)
+SAVEFIG_DPI = 600
+
+
+def pdf_out(path: Path) -> Path:
+    return path.with_suffix(".pdf")
 
 
 def parse_args() -> argparse.Namespace:
@@ -596,6 +601,7 @@ def plot_capsule_stacks(
 
 
 def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: str) -> None:
+    out_path = pdf_out(out_path)
     keys = [str(v) for v in df["model_key"].tolist()]
     labels = (
         df["model_label"].astype(str).tolist()
@@ -837,11 +843,12 @@ def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: s
 
     fig.subplots_adjust(left=0.085, right=0.993, top=0.92, bottom=0.145, hspace=0.22)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=500, bbox_inches="tight", pad_inches=0.03)
+    fig.savefig(out_path, dpi=SAVEFIG_DPI, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 
 def plot_translation_focus(df: pd.DataFrame, out_path: Path) -> None:
+    out_path = pdf_out(out_path)
     keys = [str(v) for v in df["model_key"].tolist()]
     labels = (
         df["model_label"].astype(str).tolist()
@@ -897,7 +904,7 @@ def plot_translation_focus(df: pd.DataFrame, out_path: Path) -> None:
 
     fig.subplots_adjust(left=0.085, right=0.993, top=0.83, bottom=0.175, hspace=0.16)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=500, bbox_inches="tight", pad_inches=0.03)
+    fig.savefig(out_path, dpi=SAVEFIG_DPI, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
 
 
@@ -910,8 +917,8 @@ def main() -> None:
     combined_csv = args.out_dir / 'all_models_run_summary_repaired.csv'
     combined_csv.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(combined_csv, index=False)
-    plot_takeaways(df, args.out_dir / 'partb_main_takeaways.png', args.language_awareness_title)
-    plot_translation_focus(df, args.out_dir / 'partb_translation_focus.png')
+    plot_takeaways(df, args.out_dir / 'partb_main_takeaways.pdf', args.language_awareness_title)
+    plot_translation_focus(df, args.out_dir / 'partb_translation_focus.pdf')
 
 
 if __name__ == '__main__':

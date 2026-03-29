@@ -33,16 +33,17 @@ PAPER_INPUTS = RESULTS_ROOT / "inputs"
 PAPER_FIGURES = RESULTS_ROOT / "figures"
 
 PARTB_INPUT_CSV = PAPER_INPUTS / "figure2_partb_main_takeaways_input.csv"
-PARTB_FIGURE = PAPER_FIGURES / "figure2_partb_main_takeaways.png"
+PARTB_FIGURE = PAPER_FIGURES / "figure2_partb_main_takeaways.pdf"
 
 POLYWRITE_MAIN_INPUT_CSV = PAPER_INPUTS / "figure3_polywrite_long_tail_main_input.csv"
-POLYWRITE_MAIN_FIGURE = PAPER_FIGURES / "figure3_polywrite_long_tail_main.png"
+POLYWRITE_MAIN_FIGURE = PAPER_FIGURES / "figure3_polywrite_long_tail_main.pdf"
 POLYWRITE_SLOPE_INPUT_CSV = PAPER_INPUTS / "figure4_polywrite_taxonomy_slopegraph_input.csv"
-POLYWRITE_SLOPE_FIGURE = PAPER_FIGURES / "figure4_polywrite_taxonomy_slopegraph.png"
+POLYWRITE_SLOPE_FIGURE = PAPER_FIGURES / "figure4_polywrite_taxonomy_slopegraph.pdf"
 
 SUPPORT_VIOLIN_INPUT_CSV = PAPER_INPUTS / "figure1_support_violin_input.csv"
 SUPPORT_STACK_INPUT_CSV = PAPER_INPUTS / "figure1_support_awareness_stack_input.csv"
-SUPPORT_FIGURE = PAPER_FIGURES / "figure1_support_probe_composite.png"
+SUPPORT_FIGURE = PAPER_FIGURES / "figure1_support_probe_composite.pdf"
+SAVEFIG_DPI = 600
 
 apply_repo_plot_style(plt)
 
@@ -138,7 +139,7 @@ def render_polywrite_slope() -> Path:
     )
     fig.tight_layout(rect=[0, 0, 1, 0.95])
     POLYWRITE_SLOPE_FIGURE.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(POLYWRITE_SLOPE_FIGURE, dpi=220, bbox_inches="tight")
+    fig.savefig(POLYWRITE_SLOPE_FIGURE, dpi=SAVEFIG_DPI, bbox_inches="tight")
     plt.close(fig)
     return POLYWRITE_SLOPE_FIGURE
 
@@ -309,7 +310,7 @@ def render_support_composite() -> Path:
     support_plot.add_model_name_boxes(axes[-1], base_positions, labels, y=-0.225)
     fig.subplots_adjust(left=0.075, right=0.998, bottom=0.102, top=0.985, hspace=0.11)
     SUPPORT_FIGURE.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(SUPPORT_FIGURE, dpi=170)
+    fig.savefig(SUPPORT_FIGURE, dpi=SAVEFIG_DPI)
     plt.close(fig)
     return SUPPORT_FIGURE
 

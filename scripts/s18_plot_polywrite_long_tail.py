@@ -39,11 +39,11 @@ DEFAULT_COVERAGE_CSV = ROOT / "data" / "final_language_coverage.csv"
 DEFAULT_TAXONOMY_TXT = ROOT / "data" / "linguisticdiversity" / "lang2tax.txt"
 DEFAULT_EFFECTIVE_RUNS_DIR = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "_tmp_effective_runs"
 DEFAULT_TAXONOMY_MAP_CSV = ROOT / "results" / "analysis" / "polywrite_overlap_sample_500" / "polywrite_language_taxonomy_classes.csv"
-DEFAULT_MAIN_FIGURE = RESULTS_ROOT / "figures" / "figure3_polywrite_long_tail_main.png"
-DEFAULT_BUMP_FIGURE = RESULTS_ROOT / "figures" / "polywrite_bump_chart.png"
-DEFAULT_HEATMAP_FIGURE = RESULTS_ROOT / "figures" / "polywrite_model_language_heatmap.png"
-DEFAULT_SCATTER_FIGURE = RESULTS_ROOT / "figures" / "polywrite_scatter_log_rank.png"
-DEFAULT_SLOPEGRAPH_FIGURE = RESULTS_ROOT / "figures" / "figure4_polywrite_taxonomy_slopegraph.png"
+DEFAULT_MAIN_FIGURE = RESULTS_ROOT / "figures" / "figure3_polywrite_long_tail_main.pdf"
+DEFAULT_BUMP_FIGURE = RESULTS_ROOT / "figures" / "polywrite_bump_chart.pdf"
+DEFAULT_HEATMAP_FIGURE = RESULTS_ROOT / "figures" / "polywrite_model_language_heatmap.pdf"
+DEFAULT_SCATTER_FIGURE = RESULTS_ROOT / "figures" / "polywrite_scatter_log_rank.pdf"
+DEFAULT_SLOPEGRAPH_FIGURE = RESULTS_ROOT / "figures" / "figure4_polywrite_taxonomy_slopegraph.pdf"
 LOGOS_DIR = RESULTS_ROOT / "logos"
 BIN_COUNT = 30
 
@@ -99,6 +99,11 @@ POLYWRITE_TAXONOMY_ALIASES = {
 }
 
 apply_repo_plot_style(plt)
+SAVEFIG_DPI = 600
+
+
+def pdf_out(path: Path) -> Path:
+    return path.with_suffix(".pdf")
 
 
 def parse_args() -> argparse.Namespace:
@@ -544,6 +549,7 @@ def add_logo_at_point(ax: Any, model_key: str, x: float, y: float, *, xybox: tup
 
 
 def plot_main_figure(summary_df: pd.DataFrame, out_path: Path, rolling_window: int, order_mode: str) -> None:
+    out_path = pdf_out(out_path)
     task_df, _ordered_langs, bins, _label_map = translated_bins(summary_df, order_mode)
     x_positions = np.arange(len(bins), dtype=float)
 
@@ -648,11 +654,12 @@ def plot_main_figure(summary_df: pd.DataFrame, out_path: Path, rolling_window: i
 
     fig.tight_layout(rect=[0, 0, 1, 0.95])
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    fig.savefig(out_path, dpi=SAVEFIG_DPI, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_bump_chart(summary_df: pd.DataFrame, out_path: Path, order_mode: str) -> None:
+    out_path = pdf_out(out_path)
     task_df, _ordered_langs, bins, _label_map = translated_bins(summary_df, order_mode)
     x_positions = np.arange(len(bins), dtype=float)
     fig, ax = plt.subplots(figsize=(17, 6))
@@ -688,11 +695,12 @@ def plot_bump_chart(summary_df: pd.DataFrame, out_path: Path, order_mode: str) -
     ax.spines["right"].set_visible(False)
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    fig.savefig(out_path, dpi=SAVEFIG_DPI, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_model_language_heatmap(summary_df: pd.DataFrame, out_path: Path, order_mode: str) -> None:
+    out_path = pdf_out(out_path)
     task_df, _ordered_langs, bins, _label_map = translated_bins(summary_df, order_mode)
     model_scores: dict[str, list[float]] = {key: [] for key in MODEL_ORDER}
     overall: dict[str, float] = {}
@@ -720,11 +728,12 @@ def plot_model_language_heatmap(summary_df: pd.DataFrame, out_path: Path, order_
     cbar.set_label("LangID Match")
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    fig.savefig(out_path, dpi=SAVEFIG_DPI, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_scatter_log_rank(summary_df: pd.DataFrame, out_path: Path) -> None:
+    out_path = pdf_out(out_path)
     task_df = translated_task_df(summary_df).copy()
     fig, ax = plt.subplots(figsize=(17, 6))
     for model_key in MODEL_ORDER:
@@ -760,11 +769,12 @@ def plot_scatter_log_rank(summary_df: pd.DataFrame, out_path: Path) -> None:
     ax.legend(frameon=True, fancybox=True, framealpha=0.92, edgecolor="black", fontsize=8.1, loc="upper right", ncol=2)
     fig.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    fig.savefig(out_path, dpi=SAVEFIG_DPI, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_slopegraph(raw_df: pd.DataFrame, summary_df: pd.DataFrame, taxonomy_df: pd.DataFrame, out_path: Path) -> None:
+    out_path = pdf_out(out_path)
     class_df = translated_task_df(summary_df).merge(
         taxonomy_df, on=["target_language", "language_name"], how="left"
     )
@@ -859,7 +869,7 @@ def plot_slopegraph(raw_df: pd.DataFrame, summary_df: pd.DataFrame, taxonomy_df:
     )
     fig.tight_layout(rect=[0, 0, 1, 0.95])
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=220, bbox_inches="tight")
+    fig.savefig(out_path, dpi=SAVEFIG_DPI, bbox_inches="tight")
     plt.close(fig)
 
 

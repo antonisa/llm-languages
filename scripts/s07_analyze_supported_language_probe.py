@@ -76,6 +76,11 @@ ALIASES = {
 }
 
 apply_repo_plot_style(plt)
+SAVEFIG_DPI = 600
+
+
+def pdf_out(path: Path) -> Path:
+    return path.with_suffix(".pdf")
 
 
 class GlotLidPredictor:
@@ -1004,7 +1009,7 @@ def plot_per_model_coverage(summary_rows: list[dict[str, Any]], charts_dir: Path
         ax.set_title(f"Support-list coverage (non-refusal only): {label}")
         ax.grid(axis="y", alpha=0.2)
         fig.tight_layout()
-        fig.savefig(charts_dir / f"{safe_slug(label)}__coverage_bars.png", dpi=160)
+        fig.savefig(pdf_out(charts_dir / f"{safe_slug(label)}__coverage_bars.pdf"), dpi=SAVEFIG_DPI)
         plt.close(fig)
 
 
@@ -1030,7 +1035,7 @@ def plot_cross_model_metrics(summary_rows: list[dict[str, Any]], charts_dir: Pat
     ax.legend(loc="upper right")
     ax.grid(axis="y", alpha=0.2)
     fig.tight_layout()
-    fig.savefig(charts_dir / "cross_model_precision_recall_f1.png", dpi=160)
+    fig.savefig(pdf_out(charts_dir / "cross_model_precision_recall_f1.pdf"), dpi=SAVEFIG_DPI)
     plt.close(fig)
 
     json_valid = [float(r["json_valid_rate"]) for r in summary_rows]
@@ -1044,7 +1049,7 @@ def plot_cross_model_metrics(summary_rows: list[dict[str, Any]], charts_dir: Pat
     ax.grid(axis="y", alpha=0.2)
     plt.xticks(rotation=20, ha="right")
     fig.tight_layout()
-    fig.savefig(charts_dir / "cross_model_json_valid_rate.png", dpi=160)
+    fig.savefig(pdf_out(charts_dir / "cross_model_json_valid_rate.pdf"), dpi=SAVEFIG_DPI)
     plt.close(fig)
 
 
@@ -1068,7 +1073,7 @@ def plot_refusal_counts(summary_rows: list[dict[str, Any]], charts_dir: Path) ->
     ax.legend(loc="upper right")
     ax.grid(axis="y", alpha=0.2)
     fig.tight_layout()
-    fig.savefig(charts_dir / "cross_model_refusal_breakdown.png", dpi=160)
+    fig.savefig(pdf_out(charts_dir / "cross_model_refusal_breakdown.pdf"), dpi=SAVEFIG_DPI)
     plt.close(fig)
 
 

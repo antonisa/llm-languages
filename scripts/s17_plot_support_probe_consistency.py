@@ -45,6 +45,11 @@ RUN_TS_RE = re.compile(r"run_(\d{8}T\d{6}Z)_[0-9a-f]{8}")
 MODEL_PLOT_ORDER = ["openai", "anthropic", "gemini", "llama", "qwen"]
 
 apply_repo_plot_style(plt)
+SAVEFIG_DPI = 600
+
+
+def pdf_out(path: Path) -> Path:
+    return path.with_suffix(".pdf")
 
 
 def parse_args() -> argparse.Namespace:
@@ -64,7 +69,7 @@ def parse_args() -> argparse.Namespace:
         default="auto",
         help="Which extracted-language rows count toward intersection/union.",
     )
-    parser.add_argument("--filename-suffix", default="", help="Optional suffix appended before .png (e.g. _non_refusal).")
+    parser.add_argument("--filename-suffix", default="", help="Optional suffix appended before .pdf (e.g. _non_refusal).")
     return parser.parse_args()
 
 
@@ -408,8 +413,8 @@ def plot_violin(
     add_model_logos(ax, positions, labels)
     fig.subplots_adjust(left=0.14, right=0.98, bottom=0.27, top=0.84)
 
-    out = charts_dir / f"three_models_reported_count_violin{filename_suffix}.png"
-    fig.savefig(out, dpi=170)
+    out = pdf_out(charts_dir / f"three_models_reported_count_violin{filename_suffix}.pdf")
+    fig.savefig(out, dpi=SAVEFIG_DPI)
     plt.close(fig)
     return out
 
@@ -440,8 +445,8 @@ def plot_intersection_union(summary_rows: list[dict[str, Any]], charts_dir: Path
     add_model_logos(ax, x, labels)
     fig.subplots_adjust(left=0.1, right=0.98, bottom=0.27, top=0.84)
 
-    out = charts_dir / f"three_models_intersection_union{filename_suffix}.png"
-    fig.savefig(out, dpi=170)
+    out = pdf_out(charts_dir / f"three_models_intersection_union{filename_suffix}.pdf")
+    fig.savefig(out, dpi=SAVEFIG_DPI)
     plt.close(fig)
     return out
 
@@ -671,8 +676,8 @@ def plot_claim_source_comparison(
     add_model_name_boxes(axes[-1], base_positions, labels, y=-0.225)
     fig.subplots_adjust(left=0.075, right=0.998, bottom=0.102, top=0.985, hspace=0.24)
 
-    out = charts_dir / f"three_models_violin_raw_vs_langid_confirmed{filename_suffix}.png"
-    fig.savefig(out, dpi=170)
+    out = pdf_out(charts_dir / f"three_models_violin_raw_vs_langid_confirmed{filename_suffix}.pdf")
+    fig.savefig(out, dpi=SAVEFIG_DPI)
     plt.close(fig)
     return out
 
