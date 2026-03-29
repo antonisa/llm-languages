@@ -136,6 +136,7 @@ def main() -> int:
         summary_csv=args.support_probe_summary_csv,
     )
     code_benchmark_tasks = analyze_runs.load_code_benchmark_tasks()
+    code_item_benchmark_map = analyze_runs.load_code_item_benchmark_map()
 
     run_rows: list[dict[str, Any]] = []
     task_rows: list[dict[str, Any]] = []
@@ -149,6 +150,7 @@ def main() -> int:
             min_text_chars=args.min_text_chars,
             verified_support_sets=verified_support_sets,
             code_benchmark_tasks=code_benchmark_tasks,
+            code_item_benchmark_map=code_item_benchmark_map,
         )
 
         match = RUN_ID_RE.match(selection.run_id)

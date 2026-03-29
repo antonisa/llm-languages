@@ -1,0 +1,56 @@
+{
+  "name": "figure34_polywrite_r3",
+  "provider": "openai",
+  "model": "gpt-5.4",
+  "file_status": 200,
+  "file_data": {
+    "object": "file",
+    "id": "file-Li8ceJmUZZLrDbfEqZZEDi",
+    "purpose": "batch",
+    "filename": "requests.jsonl",
+    "bytes": 241259,
+    "created_at": 1774743016,
+    "expires_at": 1777335016,
+    "status": "processed",
+    "status_details": null
+  },
+  "batch_status": 200,
+  "batch_data": {
+    "id": "batch_69c86de958b48190876747889e23265a",
+    "object": "batch",
+    "endpoint": "/v1/chat/completions",
+    "model": null,
+    "errors": null,
+    "input_file_id": "file-Li8ceJmUZZLrDbfEqZZEDi",
+    "completion_window": "24h",
+    "status": "validating",
+    "output_file_id": null,
+    "error_file_id": null,
+    "created_at": 1774743017,
+    "in_progress_at": null,
+    "expires_at": 1774829417,
+    "finalizing_at": null,
+    "completed_at": null,
+    "failed_at": null,
+    "expired_at": null,
+    "cancelling_at": null,
+    "cancelled_at": null,
+    "request_counts": {
+      "total": 0,
+      "completed": 0,
+      "failed": 0
+    },
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "metadata": null
+  }
+}

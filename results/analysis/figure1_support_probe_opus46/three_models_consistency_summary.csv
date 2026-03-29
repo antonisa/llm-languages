@@ -1,0 +1,2 @@
+provider,model_slug,run_id,num_runs,non_refusal_runs_used,refusal_count,generic_refusal_count,list_refusal_count,intersection_size,union_size,stability_ratio,min_count,median_count,max_count,mean_count
+anthropic,claude-opus-4-6,run_20260328T224605Z_8c4e20f1,20,20,0,0,0,33,140,0.235714,33,67.5,137,68.3

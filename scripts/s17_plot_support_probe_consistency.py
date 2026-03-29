@@ -115,10 +115,18 @@ def short_model_name(label: str) -> str:
     label_l = label.lower()
     if "maverick" in label_l:
         return "Llama 4 Maverick"
+    if "gemini-3.1-flash-lite" in label_l or "3.1-flash-lite-preview" in label_l:
+        return "Gemini 3.1 Flash-Lite"
+    if "gemini-3.1-pro" in label_l or "3.1-pro-preview" in label_l:
+        return "Gemini 3.1 Pro"
     if "qwen3.5-397b" in label_l or "397b-a17b" in label_l:
         return "Qwen 3.5 397B"
+    if "gpt-5.4" in label_l:
+        return "GPT-5.4"
     if "gpt-4.1-mini" in label_l or "openai/" in label_l:
-        return "GPT-4.1 mini"
+        return "GPT-5.4"
+    if "claude-opus-4-6" in label_l or "opus 4.6" in label_l:
+        return "Claude Opus 4.6"
     if "claude" in label_l:
         return "Claude Haiku 4.5"
     if "gemini" in label_l:

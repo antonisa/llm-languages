@@ -1,0 +1,24 @@
+{
+  "name": "figure2_partb_r1",
+  "provider": "anthropic",
+  "model": "claude-opus-4-6",
+  "status": 200,
+  "data": {
+    "id": "msgbatch_01X77xwu2kUTSBG6oVqQFxQR",
+    "type": "message_batch",
+    "processing_status": "in_progress",
+    "request_counts": {
+      "processing": 1421,
+      "succeeded": 0,
+      "errored": 0,
+      "canceled": 0,
+      "expired": 0
+    },
+    "ended_at": null,
+    "created_at": "2026-03-28T22:48:53.473869+00:00",
+    "expires_at": "2026-03-29T22:48:53.473869+00:00",
+    "archived_at": null,
+    "cancel_initiated_at": null,
+    "results_url": null
+  }
+}

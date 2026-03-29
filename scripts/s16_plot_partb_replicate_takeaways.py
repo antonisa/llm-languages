@@ -618,7 +618,6 @@ def plot_takeaways(df: pd.DataFrame, out_path: Path, language_awareness_title: s
     marker_kws = dict(fmt="o", markersize=7.8, markeredgecolor="black", markeredgewidth=1.0, linestyle="None")
     task_offsets = [-0.12, 0.12]
     capsule_width = 0.13
-
     for ax in axes:
         style_axes(ax)
         ax.axhline(1.0, color="black", linewidth=0.6, linestyle="--", alpha=0.4, zorder=0)

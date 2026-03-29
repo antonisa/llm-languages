@@ -1,0 +1,3 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std,code_parseable_rate_mean,code_parseable_rate_std,code_executable_rate_mean,code_executable_rate_std,code_functional_correct_rate_mean,code_functional_correct_rate_std
+gemini,gemini-3.1-flash-lite-preview,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+gemini,gemini-3.1-flash-lite-preview,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

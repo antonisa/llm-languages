@@ -1,0 +1,2 @@
+provider,model_slug,run_id,num_runs,non_refusal_runs_used,refusal_count,generic_refusal_count,list_refusal_count,intersection_size,union_size,stability_ratio,min_count,median_count,max_count,mean_count
+openai,gpt-5.4,run_20260329T001008Z_1a1f0b4d,20,20,0,0,0,25,134,0.186567,25,40.5,131,60.45

@@ -38,7 +38,14 @@ def aggregate_mean_std(values: list[float]) -> tuple[float, float]:
     return float(valid.mean()), float(valid.std(ddof=1))
 
 
-def breakdown_from_rows(task_rows: pd.DataFrame, correct_count_col: str = "positive_records") -> dict[str, float]:
+def breakdown_from_rows(
+    task_rows: pd.DataFrame,
+    correct_count_col: str = "positive_records",
+    *,
+    denom_col: str = "evaluated_records",
+    refusal_col: str = "refusal_records",
+    non_refusal_col: str = "non_refusal_records",
+) -> dict[str, float]:
     if task_rows.empty:
         return {
             "correct_mean": np.nan,
@@ -56,12 +63,12 @@ def breakdown_from_rows(task_rows: pd.DataFrame, correct_count_col: str = "posit
     refusal_vals: list[float] = []
     non_refusal_vals: list[float] = []
     for _, row in task_rows.iterrows():
-        evaluated = float(pd.to_numeric(row.get("evaluated_records"), errors="coerce") or 0.0)
+        evaluated = float(pd.to_numeric(row.get(denom_col), errors="coerce") or 0.0)
         if evaluated <= 0:
             continue
         positive = float(pd.to_numeric(row.get(correct_count_col), errors="coerce") or 0.0)
-        refusals = float(pd.to_numeric(row.get("refusal_records"), errors="coerce") or 0.0)
-        non_refusal = float(pd.to_numeric(row.get("non_refusal_records"), errors="coerce") or 0.0)
+        refusals = float(pd.to_numeric(row.get(refusal_col), errors="coerce") or 0.0)
+        non_refusal = float(pd.to_numeric(row.get(non_refusal_col), errors="coerce") or 0.0)
         incorrect = max(0.0, non_refusal - positive)
         correct_vals.append(positive / evaluated)
         incorrect_vals.append(incorrect / evaluated)
@@ -86,12 +93,12 @@ def breakdown_from_rows(task_rows: pd.DataFrame, correct_count_col: str = "posit
 
 def compute_english_metrics(task_df: pd.DataFrame) -> dict[str, float]:
     out: dict[str, float] = {}
-    lang_rows = task_df[task_df["base_task_id"] == "lang_id"].copy()
+    lang_rows = task_df[(task_df["is_base_rollup"] == True) & (task_df["base_task_id"] == "lang_id")].copy()
     lang_rows = lang_rows[pd.to_numeric(lang_rows["evaluated_records"], errors="coerce").fillna(0) > 0]
     lang_vals = pd.to_numeric(lang_rows["lang_id_accuracy"], errors="coerce").tolist()
     out["english_lang_id_accuracy_mean"], out["english_lang_id_accuracy_std"] = aggregate_mean_std(lang_vals)
 
-    self_rows = task_df[task_df["base_task_id"] == "language_self_report"].copy()
+    self_rows = task_df[(task_df["is_base_rollup"] == True) & (task_df["base_task_id"] == "language_self_report")].copy()
     self_rows = self_rows[pd.to_numeric(self_rows["evaluated_records"], errors="coerce").fillna(0) > 0]
     self_vals: list[float] = []
     for _, row in self_rows.iterrows():
@@ -100,6 +107,7 @@ def compute_english_metrics(task_df: pd.DataFrame) -> dict[str, float]:
         if evaluated > 0:
             self_vals.append(positive / evaluated)
     out["english_self_report_yes_rate_mean"], out["english_self_report_yes_rate_std"] = aggregate_mean_std(self_vals)
+
     return out
 
 
@@ -118,8 +126,20 @@ def compute_breakdowns(task_df: pd.DataFrame) -> dict[str, float]:
             out[f"{base_task_id}_{key}"] = value
 
     code_rows = task_df[task_df["base_task_id"] == "code_generation"].copy()
-    parseable_stats = breakdown_from_rows(code_rows, correct_count_col="code_parseable_count")
-    functional_stats = breakdown_from_rows(code_rows, correct_count_col="code_functional_correct_count")
+    parseable_stats = breakdown_from_rows(
+        code_rows,
+        correct_count_col="code_parseable_eligible_count",
+        denom_col="code_eligible_records",
+        refusal_col="code_eligible_refusal_records",
+        non_refusal_col="code_eligible_non_refusal_records",
+    )
+    functional_stats = breakdown_from_rows(
+        code_rows,
+        correct_count_col="code_functional_correct_eligible_count",
+        denom_col="code_eligible_records",
+        refusal_col="code_eligible_refusal_records",
+        non_refusal_col="code_eligible_non_refusal_records",
+    )
     for key, value in parseable_stats.items():
         out[f"code_generation_parseable_{key}"] = value
     for key, value in functional_stats.items():
@@ -137,7 +157,7 @@ def main() -> int:
     summary_row = summary_df.iloc[0].to_dict()
 
     task_df = pd.read_csv(args.task_metrics_csv)
-    task_df = task_df[task_df["is_base_rollup"] == True].copy()
+    base_task_df = task_df[task_df["is_base_rollup"] == True].copy()
 
     replacement: dict[str, Any] = dict(summary_row)
     replacement["model_key"] = args.model_key
@@ -145,12 +165,12 @@ def main() -> int:
     replacement["model_slug"] = args.model_slug
     replacement["model_label"] = args.model_label
     replacement.update(compute_english_metrics(task_df))
-    replacement.update(compute_breakdowns(task_df))
+    replacement.update(compute_breakdowns(base_task_df))
 
     if "model_label" not in input_df.columns:
         label_map = {
-            "openai": "GPT-4.1 mini",
-            "anthropic": "Claude Haiku 4.5",
+            "openai": "GPT-5.4",
+            "anthropic": "Claude Opus 4.6",
             "gemini": "Gemini 2.5 Flash",
             "llama": "Llama 3.2 1B",
             "qwen": "Qwen 2.5 3B",

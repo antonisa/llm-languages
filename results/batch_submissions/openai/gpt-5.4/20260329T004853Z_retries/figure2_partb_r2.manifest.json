@@ -1,0 +1,96 @@
+{
+  "name": "figure2_partb_r2",
+  "provider": "openai",
+  "model": "gpt-5.4",
+  "retry_of_batch_id": "batch_69c86de31fe4819095ac386996e1f4dc",
+  "cancel_status": 200,
+  "cancel_data": {
+    "id": "batch_69c86de31fe4819095ac386996e1f4dc",
+    "object": "batch",
+    "endpoint": "/v1/chat/completions",
+    "model": "gpt-5.4-2026-03-05",
+    "errors": null,
+    "input_file_id": "file-SbySW1NRZ826DmEY578Q3S",
+    "completion_window": "24h",
+    "status": "cancelling",
+    "output_file_id": null,
+    "error_file_id": null,
+    "created_at": 1774743011,
+    "in_progress_at": 1774743012,
+    "expires_at": 1774829411,
+    "finalizing_at": null,
+    "completed_at": null,
+    "failed_at": null,
+    "expired_at": null,
+    "cancelling_at": 1774745017,
+    "cancelled_at": null,
+    "request_counts": {
+      "total": 1421,
+      "completed": 0,
+      "failed": 0
+    },
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "metadata": null
+  },
+  "file_status": 200,
+  "file_data": {
+    "object": "file",
+    "id": "file-WpqEbx3oevejxmA9uU6R2z",
+    "purpose": "batch",
+    "filename": "requests.jsonl",
+    "bytes": 882068,
+    "created_at": 1774745018,
+    "expires_at": 1777337018,
+    "status": "processed",
+    "status_details": null
+  },
+  "batch_status": 200,
+  "batch_data": {
+    "id": "batch_69c875babf088190ac8e01cb1a4223e5",
+    "object": "batch",
+    "endpoint": "/v1/chat/completions",
+    "model": null,
+    "errors": null,
+    "input_file_id": "file-WpqEbx3oevejxmA9uU6R2z",
+    "completion_window": "24h",
+    "status": "validating",
+    "output_file_id": null,
+    "error_file_id": null,
+    "created_at": 1774745018,
+    "in_progress_at": null,
+    "expires_at": 1774831418,
+    "finalizing_at": null,
+    "completed_at": null,
+    "failed_at": null,
+    "expired_at": null,
+    "cancelling_at": null,
+    "cancelled_at": null,
+    "request_counts": {
+      "total": 0,
+      "completed": 0,
+      "failed": 0
+    },
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      }
+    },
+    "metadata": null
+  }
+}

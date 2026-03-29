@@ -78,8 +78,8 @@ def main() -> int:
     if "model_label" not in fig3_current.columns:
         fig3_current["model_label"] = fig3_current["model_key"].map(
             {
-                "openai": "GPT-4.1 mini",
-                "anthropic": "Claude Haiku 4.5",
+                "openai": "GPT-5.4",
+                "anthropic": "Claude Opus 4.6",
                 "gemini": "Gemini 2.5 Flash",
                 "llama": "Llama 3.2 1B",
                 "qwen": "Qwen 2.5 3B",
@@ -112,8 +112,8 @@ def main() -> int:
     if "model_label" not in fig4_current.columns:
         fig4_current["model_label"] = fig4_current["model_key"].map(
             {
-                "openai": "GPT-4.1 mini",
-                "anthropic": "Claude Haiku 4.5",
+                "openai": "GPT-5.4",
+                "anthropic": "Claude Opus 4.6",
                 "gemini": "Gemini 2.5 Flash",
                 "llama": "Llama 3.2 1B",
                 "qwen": "Qwen 2.5 3B",

@@ -73,6 +73,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-tokens", type=int, default=256)
     parser.add_argument("--max-concurrency", type=int, default=8)
     parser.add_argument("--pause-ms", type=int, default=0)
+    parser.add_argument("--gemini-max-calls-per-minute", type=float, default=8.0)
     parser.add_argument("--cohere-max-calls-per-minute", type=float, default=20.0)
     parser.add_argument("--anthropic-max-calls-per-minute", type=float, default=60.0)
     parser.add_argument("--hf-dtype", choices=["auto", "float16", "bfloat16", "float32"], default=os.getenv("HF_DTYPE", "auto"))
@@ -193,6 +194,12 @@ def append_jsonl_record(handle: Any, record: dict[str, Any]) -> None:
     os.fsync(handle.fileno())
 
 
+def should_retry_http(provider: str, status_code: int) -> bool:
+    if provider not in {"cohere", "gemini", "anthropic"}:
+        return False
+    return status_code == 429 or 500 <= status_code < 600
+
+
 def run_single_confirmation(
     *,
     run_id: str,
@@ -221,7 +228,7 @@ def run_single_confirmation(
     }
     provider = job["provider"]
 
-    max_attempts = 3 if provider in {"cohere", "anthropic"} else 1
+    max_attempts = 3 if provider in {"cohere", "gemini", "anthropic"} else 1
     for attempt_idx in range(max_attempts):
         try:
             if pause_ms > 0:
@@ -236,6 +243,13 @@ def run_single_confirmation(
                 temperature=temperature,
                 max_tokens=max_tokens,
                 hf_options=hf_options,
+                gemini_schema=together_confirmation_schema() if provider == "gemini" else None,
+                gemini_system_instruction=(
+                    "Return only JSON. You must output exactly one short natural sentence in the requested language. "
+                    "Do not repeat the language name or ISO code. Follow this schema exactly and do not add commentary."
+                )
+                if provider == "gemini"
+                else None,
                 together_schema=together_confirmation_schema() if provider == "together" else None,
                 together_schema_name="language_confirmation" if provider == "together" else "language_support",
                 together_system_instruction=(
@@ -250,7 +264,7 @@ def run_single_confirmation(
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")
             error = f"HTTP {exc.code}: {body}"
-            if provider in {"cohere", "anthropic"} and exc.code == 429 and attempt_idx < (max_attempts - 1):
+            if should_retry_http(provider, exc.code) and attempt_idx < (max_attempts - 1):
                 retry_after = parse_retry_after_seconds(exc.headers.get("Retry-After"))
                 backoff_s = retry_after if retry_after is not None else float(2**attempt_idx)
                 time.sleep(min(60.0, max(1.0, backoff_s)))
@@ -311,6 +325,8 @@ def run_provider(args: argparse.Namespace, provider: str, jobs: list[dict[str, s
     hf_options: dict[str, Any] | None = None
     if provider == "cohere":
         rate_limiter = RateLimiter(args.cohere_max_calls_per_minute)
+    elif provider == "gemini":
+        rate_limiter = RateLimiter(args.gemini_max_calls_per_minute)
     elif provider == "anthropic":
         rate_limiter = RateLimiter(args.anthropic_max_calls_per_minute)
     elif provider == "huggingface":

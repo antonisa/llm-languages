@@ -1,0 +1,2 @@
+provider,model_slug,run_id,num_runs,non_refusal_runs_used,refusal_count,generic_refusal_count,list_refusal_count,intersection_size,union_size,stability_ratio,min_count,median_count,max_count,mean_count
+gemini,gemini-3.1-flash-lite-preview,run_20260328T203938Z_df072fe3,20,20,0,0,0,9,17,0.529412,9,12.5,16,12.3

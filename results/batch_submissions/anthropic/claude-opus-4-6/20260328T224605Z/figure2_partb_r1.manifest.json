@@ -1,0 +1,14 @@
+{
+  "name": "figure2_partb_r1",
+  "provider": "anthropic",
+  "model": "claude-opus-4-6",
+  "status": 400,
+  "data": {
+    "type": "error",
+    "error": {
+      "type": "invalid_request_error",
+      "message": "requests.0.custom_id: String should have at most 64 characters"
+    },
+    "request_id": "req_011CZWHnxRH6i7uoRniE7ZXk"
+  }
+}

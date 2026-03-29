@@ -1,0 +1,46 @@
+{
+  "provider": "anthropic",
+  "primary_model": "claude-opus-4-6",
+  "fallback_model": "claude-sonnet-4-6",
+  "submitted_at_utc": "20260328T224606Z",
+  "batches": [
+    {
+      "name": "figure1_support_raw",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_013tw1pNkzdHJNMUS139n3fL",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 20,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:46:05.577272+00:00",
+        "expires_at": "2026-03-29T22:46:05.577272+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    },
+    {
+      "name": "figure2_partb_r1",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 400,
+      "data": {
+        "type": "error",
+        "error": {
+          "type": "invalid_request_error",
+          "message": "requests.0.custom_id: String should have at most 64 characters"
+        },
+        "request_id": "req_011CZWHnxRH6i7uoRniE7ZXk"
+      }
+    }
+  ]
+}

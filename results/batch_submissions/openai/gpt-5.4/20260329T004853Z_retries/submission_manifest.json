@@ -1,0 +1,31 @@
+{
+  "retries": [
+    {
+      "name": "figure2_partb_r2",
+      "old_batch_id": "batch_69c86de31fe4819095ac386996e1f4dc",
+      "cancel_status": 200,
+      "new_file_status": 200,
+      "new_batch_status": 200,
+      "new_batch_id": "batch_69c875babf088190ac8e01cb1a4223e5",
+      "new_batch_state": "validating"
+    },
+    {
+      "name": "figure34_polywrite_r1",
+      "old_batch_id": "batch_69c86de7bed48190af44c1619bfb3e27",
+      "cancel_status": 200,
+      "new_file_status": 200,
+      "new_batch_status": 200,
+      "new_batch_id": "batch_69c875bc32388190b3fa40fa79c83fc3",
+      "new_batch_state": "validating"
+    },
+    {
+      "name": "figure34_polywrite_r4",
+      "old_batch_id": "batch_69c86dea3f008190bb24cb3bcb76c813",
+      "cancel_status": 200,
+      "new_file_status": 200,
+      "new_batch_status": 200,
+      "new_batch_id": "batch_69c875bd04288190be2f74ce4ca29f22",
+      "new_batch_state": "validating"
+    }
+  ]
+}

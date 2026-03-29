@@ -1,0 +1,13 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std,code_parseable_rate_mean,code_parseable_rate_std,code_executable_rate_mean,code_executable_rate_std,code_functional_correct_rate_mean,code_functional_correct_rate_std
+anthropic,claude-opus-4-6,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.997537,0.002596229958998232,0.9768473,0.024799611556321693,0.42758630000000003,0.450737069316482
+anthropic,claude-opus-4-6,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,0.0,0.99505,0.0,0.9534654,0.006641643644460336,0.8594061999999999,0.006641941786857218
+anthropic,claude-opus-4-6,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-opus-4-6,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-opus-4-6,short_story,10,0.0,0.0,0.0,0.0,0.9218134000000001,0.08246753783452546,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-opus-4-6,short_story_translated,5,0.0,0.0,0.0,0.0,0.8428442,0.00439799592996629,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-opus-4-6,teacher_conversation,10,0.0,0.0,0.0,0.0,0.9287129000000001,0.07526631594758855,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-opus-4-6,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.8567164,0.006487104924386539,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-opus-4-6,translation_from_en,10,0.0,0.0,0.0,0.0,0.8286515000000001,0.18068195221392017,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-opus-4-6,translation_from_en_translated,5,0.0,0.0,0.0,0.0,0.6555774,0.007296803704362641,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-opus-4-6,translation_to_en,10,0.0,0.0,0.0,0.0,0.36382020000000004,0.3835089798087596,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-opus-4-6,translation_to_en_translated,5,0.0,0.0,0.0,0.0,0.7276404000000001,0.0039006110162383457,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

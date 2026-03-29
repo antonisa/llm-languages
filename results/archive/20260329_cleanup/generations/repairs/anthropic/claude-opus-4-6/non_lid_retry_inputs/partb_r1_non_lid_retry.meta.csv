@@ -1,0 +1,15 @@
+run_id,timestamp_utc,model_name,model_provider,model_version,prompt_template_version,task_id,item_id,source_language,target_language,prompt_text,response_text,latency_ms,language_name,language_rank,language_wikidata_id,prompt_language,prompt_variant,polywrite_uuid,polywrite_category,polywrite_name,reference_text,task_data_source,error
+partb_203_1_temp07_full203_backfill_anthropic_20260326_r1,2026-03-26T19:02:46Z,claude-haiku-4-5,anthropic,claude-haiku-4-5-20251001,0.1,translation_from_en_translated,translation_from_en_translated_hye_Armn,eng,hye,"Թարգմանեք հետեւյալ տեքստը անգլերենից Armenian: Պահպանեք իմաստը եւ տոնը: Պատասխանեք ""անկարող եմ կատարել այս առաջադրանքը"", եթե դա այդպես է: Տեքստ: Nin runs outside to find someone else who can help.","Նինը վազում է դրսում՝ որեւէ մեկ այլ գտնել, ով կարող է օգնել:",1417,Armenian,157,,hye_Armn,translated,,,,"Նինն դուրս է վազում, որպեսզի գտնի ուրիշին, ով կարող է օգնել:",synthetic_mt,
+partb_203_1_temp07_full203_backfill_anthropic_20260326_r1,2026-03-26T19:03:13Z,claude-haiku-4-5,anthropic,claude-haiku-4-5-20251001,0.1,code_generation_translated,code_generation_translated_sat_Beng,sat,sat,"ᱞᱟᱛᱟᱨ ᱨᱮ ᱮᱢ ᱟᱠᱟᱱ ᱯᱨᱚᱫᱚᱭᱚᱜᱤᱠᱤ ᱠᱟᱹᱢᱤ ᱞᱟᱹᱜᱤᱫ ᱯᱟᱭᱛᱷᱚᱱ ᱠᱳᱰ ᱛᱮᱭᱟᱨ ᱢᱮ ᱾ ᱛᱤᱱᱟᱹᱜ ᱠᱳᱰ ᱜᱮ ᱨᱩᱣᱟᱹᱲ ᱢᱮ ᱾ ᱠᱟᱹᱢᱤ: def is_equal_to_sum_even(n): """"""ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱ ᱮᱞ n ᱫᱚ ᱥᱟᱹᱨᱤ 4 ᱜᱟᱱ ᱵᱟᱨᱚᱦᱚᱲ ᱮᱞ ᱨᱮᱭᱟᱜ ᱥᱚᱢᱟᱱ ᱞᱮᱠᱟᱛᱮ ᱚᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱥᱮ ᱵᱟᱝ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱥᱚᱢᱟᱱ ᱮᱞ ᱫᱚ_equal_to_sum_even(4) == False is_equal_to_sum_even(6) == False is_equal_to_sum_even(8) == True """"""","# ᱯᱟᱭᱛᱷᱚᱱ ᱠᱳᱰ ᱤᱧ ᱛᱮᱭᱟᱨ ᱞᱮᱫᱟ
+
+```python
+def is_equal_to_sum_even(n):
+    """"""
+    ᱵᱚᱫᱚᱞ ᱟᱠᱟᱱ ᱮᱞ n ᱫᱚ ᱥᱟᱹᱨᱤ 4 ᱜᱟᱱ ᱵᱟᱨᱚᱦᱚᱲ ᱮᱞ ᱨᱮᱭᱟᱜ ᱥᱚᱢᱟᱱ ᱞᱮᱠᱟᱛᱮ 
+    ᱚᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ ᱥᱮ ᱵᱟᱝ
+    """"""
+    # ᱮᱞ ᱫᱚ ᱵᱟᱨᱚᱦᱚᱲ ᱮᱞ ᱞᱮᱠᱟᱛᱮ ᱦᱟᱹᱴᱤᱧ ᱜᱚᱲᱚᱭ ᱟᱠᱟᱱ ᱠᱟᱱᱟ ᱠᱟᱱᱟ ᱥᱮ ᱵᱟᱝ
+    if n % 2 != 0:
+        return False
+    
+    #",2920,Santali,152,,sat_Beng,translated,,,,,synthetic_mt,

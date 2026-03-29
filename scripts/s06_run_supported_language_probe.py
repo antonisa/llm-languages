@@ -106,6 +106,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-tokens", type=int, default=8192)
     parser.add_argument("--max-concurrency", type=int, default=4)
     parser.add_argument("--pause-ms", type=int, default=0)
+    parser.add_argument("--gemini-max-calls-per-minute", type=float, default=8.0)
     parser.add_argument("--cohere-max-calls-per-minute", type=float, default=20.0)
     parser.add_argument("--anthropic-max-calls-per-minute", type=float, default=60.0)
     parser.add_argument("--hf-dtype", choices=["auto", "float16", "bfloat16", "float32"], default=os.getenv("HF_DTYPE", "auto"))
@@ -160,10 +161,11 @@ def call_openai(
     temperature: float,
     max_tokens: int,
 ) -> tuple[str, str, dict[str, Any]]:
+    token_field = "max_completion_tokens" if str(model).startswith("gpt-5") else "max_tokens"
     payload = {
         "model": model,
         "temperature": temperature,
-        "max_tokens": max_tokens,
+        token_field: max_tokens,
         "messages": [
             {
                 "role": "system",
@@ -198,21 +200,23 @@ def call_gemini(
     prompt: str,
     temperature: float,
     max_tokens: int,
+    schema: dict[str, Any] | None = None,
+    system_instruction: str | None = "Return strict JSON only.",
 ) -> tuple[str, str, dict[str, Any]]:
     payload = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "systemInstruction": {
-            "role": "system",
-            "parts": [
-                {
-                    "text": "Return strict JSON only."
-                }
-            ],
-        },
         "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens},
     }
+    if system_instruction:
+        payload["systemInstruction"] = {
+            "role": "system",
+            "parts": [{"text": system_instruction}],
+        }
     payload["generationConfig"]["responseMimeType"] = "application/json"
-    payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
+    if schema is not None:
+        payload["generationConfig"]["responseSchema"] = sanitize_gemini_schema(schema)
+    if "3.1-" not in model.lower():
+        payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}
     req = urllib.request.Request(
         GEMINI_API_URL_TEMPLATE.format(model=model, api_key=api_key),
         data=json.dumps(payload).encode("utf-8"),
@@ -405,6 +409,8 @@ def call_model(
     temperature: float,
     max_tokens: int,
     hf_options: dict[str, Any] | None = None,
+    gemini_schema: dict[str, Any] | None = None,
+    gemini_system_instruction: str | None = None,
     together_schema: dict[str, Any] | None = None,
     together_schema_name: str = "language_support",
     together_system_instruction: str | None = None,
@@ -412,7 +418,15 @@ def call_model(
     if provider == "openai":
         return call_openai(api_key, model, prompt, temperature, max_tokens)
     if provider == "gemini":
-        return call_gemini(api_key, model, prompt, temperature, max_tokens)
+        return call_gemini(
+            api_key,
+            model,
+            prompt,
+            temperature,
+            max_tokens,
+            schema=gemini_schema,
+            system_instruction=gemini_system_instruction,
+        )
     if provider == "cohere":
         return call_cohere(api_key, model, prompt, temperature, max_tokens)
     if provider == "anthropic":
@@ -505,6 +519,47 @@ def append_jsonl_record(handle: Any, record: dict[str, Any]) -> None:
     os.fsync(handle.fileno())
 
 
+def should_retry_http(provider: str, status_code: int) -> bool:
+    if provider not in {"cohere", "gemini", "anthropic"}:
+        return False
+    return status_code == 429 or 500 <= status_code < 600
+
+
+def sanitize_gemini_schema(value: Any) -> Any:
+    if isinstance(value, dict):
+        out: dict[str, Any] = {}
+        for key, item in value.items():
+            if key == "additionalProperties":
+                continue
+            out[key] = sanitize_gemini_schema(item)
+        return out
+    if isinstance(value, list):
+        return [sanitize_gemini_schema(item) for item in value]
+    return value
+
+
+def support_probe_schema() -> dict[str, Any]:
+    return {
+        "type": "object",
+        "properties": {
+            "languages": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "language_name": {"type": "string"},
+                        "iso_code": {"type": "string"},
+                    },
+                    "required": ["language_name", "iso_code"],
+                    "additionalProperties": False,
+                },
+            }
+        },
+        "required": ["languages"],
+        "additionalProperties": False,
+    }
+
+
 def run_single_call(
     *,
     run_id: str,
@@ -530,7 +585,7 @@ def run_single_call(
         "generated_token_count": "",
     }
 
-    max_attempts = 3 if provider in {"cohere", "anthropic"} else 1
+    max_attempts = 3 if provider in {"cohere", "gemini", "anthropic"} else 1
     for attempt_idx in range(max_attempts):
         try:
             if pause_ms > 0:
@@ -545,13 +600,17 @@ def run_single_call(
                 temperature=temperature,
                 max_tokens=max_tokens,
                 hf_options=hf_options,
+                gemini_schema=support_probe_schema() if provider == "gemini" else None,
+                gemini_system_instruction="Return only JSON. Follow the requested schema exactly and do not add commentary."
+                if provider == "gemini"
+                else None,
             )
             error = None
             break
         except urllib.error.HTTPError as exc:
             body = exc.read().decode("utf-8", errors="replace")
             error = f"HTTP {exc.code}: {body}"
-            if provider in {"cohere", "anthropic"} and exc.code == 429 and attempt_idx < (max_attempts - 1):
+            if should_retry_http(provider, exc.code) and attempt_idx < (max_attempts - 1):
                 retry_after = parse_retry_after_seconds(exc.headers.get("Retry-After"))
                 backoff_s = retry_after if retry_after is not None else float(2**attempt_idx)
                 time.sleep(min(60.0, max(1.0, backoff_s)))
@@ -612,6 +671,8 @@ def run_provider(args: argparse.Namespace, provider: str, prompts: list[dict[str
     hf_options: dict[str, Any] | None = None
     if provider == "cohere":
         rate_limiter = RateLimiter(args.cohere_max_calls_per_minute)
+    elif provider == "gemini":
+        rate_limiter = RateLimiter(args.gemini_max_calls_per_minute)
     elif provider == "anthropic":
         rate_limiter = RateLimiter(args.anthropic_max_calls_per_minute)
     elif provider == "huggingface":

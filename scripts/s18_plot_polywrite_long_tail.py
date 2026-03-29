@@ -49,8 +49,8 @@ BIN_COUNT = 30
 
 MODEL_ORDER = ["openai", "anthropic", "gemini", "llama", "qwen"]
 MODEL_LABELS = {
-    "openai": "GPT-4.1 mini",
-    "anthropic": "Claude Haiku 4.5",
+    "openai": "GPT-5.4",
+    "anthropic": "Claude Opus 4.6",
     "gemini": "Gemini 2.5 Flash",
     "llama": "Llama 3.2 1B",
     "qwen": "Qwen 2.5 3B",

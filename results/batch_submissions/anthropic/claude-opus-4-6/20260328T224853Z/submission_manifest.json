@@ -1,0 +1,248 @@
+{
+  "provider": "anthropic",
+  "primary_model": "claude-opus-4-6",
+  "fallback_model": "claude-sonnet-4-6",
+  "submitted_at_utc": "20260328T224858Z",
+  "batches": [
+    {
+      "name": "figure2_partb_r1",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_01X77xwu2kUTSBG6oVqQFxQR",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 1421,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:48:53.473869+00:00",
+        "expires_at": "2026-03-29T22:48:53.473869+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    },
+    {
+      "name": "figure2_partb_r2",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_01NKQ1cZrxw2trfvuEesDKQ8",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 1421,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:48:54.013067+00:00",
+        "expires_at": "2026-03-29T22:48:54.013067+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    },
+    {
+      "name": "figure2_partb_r3",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_018T5SNXRwwQZY5XXcmriEvB",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 1421,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:48:54.569647+00:00",
+        "expires_at": "2026-03-29T22:48:54.569647+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    },
+    {
+      "name": "figure2_partb_r4",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_014pq5GDGx5mchzgHqKnePKg",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 1421,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:48:55.111817+00:00",
+        "expires_at": "2026-03-29T22:48:55.111817+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    },
+    {
+      "name": "figure2_partb_r5",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_01EH61NmGRAiayVEZMGyA48P",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 1421,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:48:55.648406+00:00",
+        "expires_at": "2026-03-29T22:48:55.648406+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    },
+    {
+      "name": "figure34_polywrite_r1",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_0118WfsU4JSdpUKUYZ4AU6cG",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 500,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:48:56.061139+00:00",
+        "expires_at": "2026-03-29T22:48:56.061139+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    },
+    {
+      "name": "figure34_polywrite_r2",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_01LDMR3yns2wuyCypk662MtR",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 500,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:48:56.508685+00:00",
+        "expires_at": "2026-03-29T22:48:56.508685+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    },
+    {
+      "name": "figure34_polywrite_r3",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_017DdHcFYUb4MsQpGPweiwth",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 500,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:48:56.990050+00:00",
+        "expires_at": "2026-03-29T22:48:56.990050+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    },
+    {
+      "name": "figure34_polywrite_r4",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_01PuG2WZ5jNMvDiX2tDEBigA",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 500,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:48:57.440575+00:00",
+        "expires_at": "2026-03-29T22:48:57.440575+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    },
+    {
+      "name": "figure34_polywrite_r5",
+      "provider": "anthropic",
+      "model": "claude-opus-4-6",
+      "status": 200,
+      "data": {
+        "id": "msgbatch_01LHZesrj3Ukbg9wpHvVK8f3",
+        "type": "message_batch",
+        "processing_status": "in_progress",
+        "request_counts": {
+          "processing": 500,
+          "succeeded": 0,
+          "errored": 0,
+          "canceled": 0,
+          "expired": 0
+        },
+        "ended_at": null,
+        "created_at": "2026-03-28T22:48:57.916094+00:00",
+        "expires_at": "2026-03-29T22:48:57.916094+00:00",
+        "archived_at": null,
+        "cancel_initiated_at": null,
+        "results_url": null
+      }
+    }
+  ]
+}

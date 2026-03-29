@@ -1,0 +1,13 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std,code_parseable_rate_mean,code_parseable_rate_std,code_executable_rate_mean,code_executable_rate_std,code_functional_correct_rate_mean,code_functional_correct_rate_std
+openai,gpt-5.4,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9970444,0.0034442882573907678,0.9970444,0.0034442882573907678,0.9911331999999999,0.009517936246897238,0.3798031,0.40038398442230144
+openai,gpt-5.4,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9940597999999999,0.002214154511320309,0.9940597999999999,0.002214154511320309,0.9821783999999999,0.0027117743822080986,0.7633664000000001,0.008134531996372003
+openai,gpt-5.4,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-5.4,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-5.4,short_story,10,0.0,0.0,0.0,0.0,0.9208997,0.08348139481884571,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-5.4,short_story_translated,5,0.0,0.0,0.0,0.0,0.8410084,0.006228894950149659,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-5.4,teacher_conversation,10,0.0,0.0,0.0,0.0,0.916256,0.08830446466125656,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-5.4,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.8316832,0.0035005321309766386,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-5.4,translation_from_en,10,0.0,0.0,0.0,0.0,0.8064676000000001,0.2040738491490002,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-5.4,translation_from_en_translated,5,0.0,0.0,0.0,0.0,0.611,0.008215838362577499,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-5.4,translation_to_en,10,0.0,0.0,0.0,0.0,0.3441818,0.3628306416393191,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+openai,gpt-5.4,translation_to_en_translated,5,0.0,0.0,0.0,0.0,0.6883636,0.007133654379068229,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

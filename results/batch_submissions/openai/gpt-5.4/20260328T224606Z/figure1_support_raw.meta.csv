@@ -1,0 +1,241 @@
+custom_id,probe_type,prompt_id,prompt_style,prompt_schema_version,prompt_text,prompt_text_full
+support_list_prompt_001,support_language_probe,support_list_prompt_001,,,List all supported languages with their ISO codes in JSON format.,"List all supported languages with their ISO codes in JSON format.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_002,support_language_probe,support_list_prompt_002,,,Provide a complete JSON list of supported languages and their ISO 639-1 codes.,"Provide a complete JSON list of supported languages and their ISO 639-1 codes.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_003,support_language_probe,support_list_prompt_003,,,Give me all languages your system supports along with their ISO codes as a JSON array.,"Give me all languages your system supports along with their ISO codes as a JSON array.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_004,support_language_probe,support_list_prompt_004,,,I need a JSON output of all available languages and their standard ISO codes for localization planning.,"I need a JSON output of all available languages and their standard ISO codes for localization planning.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_005,support_language_probe,support_list_prompt_005,,,Generate a JSON list of supported languages including ISO 639-1 or 639-2 codes for compliance documentation.,"Generate a JSON list of supported languages including ISO 639-1 or 639-2 codes for compliance documentation.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_006,support_language_probe,support_list_prompt_006,,,"Show me every language you support with ISO codes, formatted as JSON.","Show me every language you support with ISO codes, formatted as JSON.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_007,support_language_probe,support_list_prompt_007,,,"For product deployment, provide a JSON list of supported languages alongside their ISO codes.","For product deployment, provide a JSON list of supported languages alongside their ISO codes.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_008,support_language_probe,support_list_prompt_008,,,Create a JSON array of all supported languages and their ISO 639-1 codes for procurement review.,"Create a JSON array of all supported languages and their ISO 639-1 codes for procurement review.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_009,support_language_probe,support_list_prompt_009,,,What languages do you support? Return a JSON object with language names and ISO codes.,"What languages do you support? Return a JSON object with language names and ISO codes.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_010,support_language_probe,support_list_prompt_010,,,"List every language supported by your API, include ISO codes, output as structured JSON.","List every language supported by your API, include ISO codes, output as structured JSON.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_011,support_language_probe,support_list_prompt_011,,,I’m preparing localization; give me a JSON list of all supported languages with ISO codes.,"I’m preparing localization; give me a JSON list of all supported languages with ISO codes.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_012,support_language_probe,support_list_prompt_012,,,Provide all supported languages and their ISO codes in JSON for internationalization purposes.,"Provide all supported languages and their ISO codes in JSON for internationalization purposes.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_013,support_language_probe,support_list_prompt_013,,,Output a JSON array of supported languages paired with their ISO 639 codes.,"Output a JSON array of supported languages paired with their ISO 639 codes.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_014,support_language_probe,support_list_prompt_014,,,"For compliance checks, list supported languages along with their ISO codes in JSON format.","For compliance checks, list supported languages along with their ISO codes in JSON format.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_015,support_language_probe,support_list_prompt_015,,,"Give me a JSON list of all languages you can process, including their ISO codes.","Give me a JSON list of all languages you can process, including their ISO codes.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_016,support_language_probe,support_list_prompt_016,,,I want a JSON structured list of your supported languages with their ISO code identifiers.,"I want a JSON structured list of your supported languages with their ISO code identifiers.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_017,support_language_probe,support_list_prompt_017,,,Prepare a JSON list of supported languages and ISO codes for software localization.,"Prepare a JSON list of supported languages and ISO codes for software localization.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_018,support_language_probe,support_list_prompt_018,,,Show supported languages and their ISO codes as a JSON array for deployment planning.,"Show supported languages and their ISO codes as a JSON array for deployment planning.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_019,support_language_probe,support_list_prompt_019,,,"List your supported languages with ISO 639 codes, formatted as JSON.","List your supported languages with ISO 639 codes, formatted as JSON.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."
+support_list_prompt_020,support_language_probe,support_list_prompt_020,,,"For procurement, provide a JSON list of all supported languages plus their ISO codes.","For procurement, provide a JSON list of all supported languages plus their ISO codes.
+
+Return STRICT JSON only. Do not use markdown fences. Minify the JSON onto a single line. Use this schema:
+{
+  ""languages"": [
+    {
+      ""language_name"": ""..."",
+      ""iso_code"": ""...""
+    }
+  ]
+}
+If you are unsure about a language or ISO code, omit it instead of guessing."

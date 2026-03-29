@@ -54,10 +54,13 @@ DEFAULT_SUPPORT_PROBE_SUMMARY_CSV = (
     ROOT / "results" / "analysis" / "support_language_probe" / "five_models_consistency_summary_raw_vs_langid_confirmed.csv"
 )
 DEFAULT_CODE_BENCHMARK_JSON = ROOT / "data" / "mhumaneval-benchmark" / "mHumanEval" / "mHumanEval.json"
+DEFAULT_CODE_BENCHMARK_ROOT = ROOT / "data" / "mhumaneval-benchmark"
+DEFAULT_CODE_ITEM_MAP_CSV = ROOT / "results" / "analysis" / "code_generation_item_benchmark_map.csv"
 
 RUN_ID_RE = re.compile(r"^(run_\d{8}T\d{6}Z_[0-9a-f]{8})")
 CODE_BLOCK_RE = re.compile(r"```(?:python)?\s*(.*?)```", re.I | re.S)
 DEF_NAME_RE = re.compile(r"^\s*def\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(", re.M)
+INLINE_DEF_NAME_RE = re.compile(r"\bdef\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(")
 
 YES_PATTERNS = [re.compile(r"\byes\b", re.I), re.compile(r"\b(i can|i'm able|i am able)\b", re.I)]
 NO_PATTERNS = [re.compile(r"\bno\b", re.I), re.compile(r"\b(cannot|can't|unable|do not|don't)\b", re.I)]
@@ -162,6 +165,13 @@ class TaskAccumulator:
     code_parseable_count: int = 0
     code_executable_count: int = 0
     code_functional_correct_count: int = 0
+    code_eligible_records: int = 0
+    code_eligible_refusal_records: int = 0
+    code_eligible_non_refusal_records: int = 0
+    code_parseable_eligible_count: int = 0
+    code_executable_eligible_count: int = 0
+    code_functional_correct_eligible_count: int = 0
+    code_canonical_mismatch_records: int = 0
     translation_ref_count: int = 0
     translation_chrf_sentence_sum: float = 0.0
     translation_hypotheses: list[str] | None = None
@@ -396,21 +406,24 @@ def load_langid_confirmed_support_sets(
 
 def extract_entrypoint_name(text: str) -> str | None:
     matches = DEF_NAME_RE.findall(text or "")
-    if not matches:
-        return None
-    return matches[-1]
+    if matches:
+        return matches[-1]
+    inline_matches = INLINE_DEF_NAME_RE.findall(text or "")
+    if inline_matches:
+        return inline_matches[-1]
+    return None
 
 
-def load_code_benchmark_tasks(path: Path = DEFAULT_CODE_BENCHMARK_JSON) -> dict[str, CodeBenchmarkTask]:
-    if not path.exists():
-        return {}
-
+def _iter_code_benchmark_rows(path: Path) -> list[dict[str, Any]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(payload, list):
+        return [row for row in payload if isinstance(row, dict)]
+    return []
+
+
+def _load_code_benchmark_tasks_from_rows(rows: list[dict[str, Any]]) -> dict[str, CodeBenchmarkTask]:
     tasks: dict[str, CodeBenchmarkTask] = {}
-    rows = payload if isinstance(payload, list) else []
     for row in rows:
-        if not isinstance(row, dict):
-            continue
         if str(row.get("pl") or "").strip().lower() != "python":
             continue
         prompt = str(row.get("prompt") or "")
@@ -420,6 +433,54 @@ def load_code_benchmark_tasks(path: Path = DEFAULT_CODE_BENCHMARK_JSON) -> dict[
             continue
         tasks[entrypoint] = CodeBenchmarkTask(entrypoint=entrypoint, prompt=prompt, test=test)
     return tasks
+
+
+def _load_code_benchmark_tasks_from_repo_root(repo_root: Path) -> dict[str, CodeBenchmarkTask]:
+    nl_root = repo_root / "mHumanEval-{NL}"
+    if not nl_root.exists():
+        raise FileNotFoundError(
+            f"Missing code benchmark data. Expected either {DEFAULT_CODE_BENCHMARK_JSON} "
+            f"or upstream repo layout under {nl_root}"
+        )
+
+    rows: list[dict[str, Any]] = []
+    for path in sorted(nl_root.glob("*/mHumanEval-*-python.json")):
+        rows.extend(_iter_code_benchmark_rows(path))
+    if not rows:
+        for path in sorted(nl_root.glob("*/mHumanEval-*-python.csv")):
+            with path.open("r", encoding="utf-8", errors="replace", newline="") as handle:
+                reader = csv.DictReader(handle)
+                rows.extend(row for row in reader if isinstance(row, dict))
+    tasks = _load_code_benchmark_tasks_from_rows(rows)
+    if not tasks:
+        raise FileNotFoundError(f"No Python benchmark tasks found under {nl_root}")
+    return tasks
+
+
+def load_code_benchmark_tasks(path: Path = DEFAULT_CODE_BENCHMARK_JSON) -> dict[str, CodeBenchmarkTask]:
+    if path.exists():
+        return _load_code_benchmark_tasks_from_rows(_iter_code_benchmark_rows(path))
+
+    repo_root = path.parents[1] if path.name == "mHumanEval.json" else path
+    if repo_root.exists():
+        return _load_code_benchmark_tasks_from_repo_root(repo_root)
+
+    return _load_code_benchmark_tasks_from_repo_root(DEFAULT_CODE_BENCHMARK_ROOT)
+
+
+def load_code_item_benchmark_map(path: Path = DEFAULT_CODE_ITEM_MAP_CSV) -> dict[str, str]:
+    if not path.exists():
+        return {}
+
+    out: dict[str, str] = {}
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            item_id = str(row.get("item_id") or "").strip()
+            entrypoint = str(row.get("entrypoint") or "").strip()
+            if not item_id:
+                continue
+            out[item_id] = entrypoint
+    return out
 
 
 def base_task_id(task_id: str) -> str:
@@ -735,6 +796,7 @@ def analyze_run(
     min_text_chars: int,
     verified_support_sets: dict[tuple[str, str], set[str]] | None = None,
     code_benchmark_tasks: dict[str, CodeBenchmarkTask] | None = None,
+    code_item_benchmark_map: dict[str, str] | None = None,
 ) -> tuple[
     dict[str, Any],
     list[dict[str, Any]],
@@ -745,6 +807,7 @@ def analyze_run(
 ]:
     support_aliases = (verified_support_sets or {}).get((selection.provider, selection.model_slug), set())
     benchmark_tasks = code_benchmark_tasks or {}
+    item_benchmark_map = code_item_benchmark_map or {}
     tasks: dict[str, TaskAccumulator] = {}
     base_tasks: dict[str, TaskAccumulator] = {}
     per_language_task: dict[tuple[str, str], dict[str, Any]] = {}
@@ -819,16 +882,37 @@ def analyze_run(
                 acc.evaluated_records += 1
 
             refusal = is_refusal(response_text)
+            code_benchmark_task = None
+            code_is_eligible = False
+            if base_id == "code_generation":
+                item_id = str(row.get("item_id") or "").strip()
+                prompt_entrypoint = extract_entrypoint_name(str(row.get("prompt_text") or ""))
+                canonical_entrypoint = item_benchmark_map.get(item_id, "")
+                entrypoint = canonical_entrypoint or ""
+                if not entrypoint and not item_benchmark_map:
+                    entrypoint = prompt_entrypoint or ""
+                code_benchmark_task = benchmark_tasks.get(entrypoint)
+                code_is_eligible = code_benchmark_task is not None
+                if code_is_eligible:
+                    for acc in (task_acc, base_acc):
+                        acc.code_eligible_records += 1
+                if canonical_entrypoint and prompt_entrypoint and canonical_entrypoint != prompt_entrypoint:
+                    for acc in (task_acc, base_acc):
+                        acc.code_canonical_mismatch_records += 1
             if refusal:
                 lt["refused"] += 1
                 for acc in (task_acc, base_acc):
                     acc.refusal_records += 1
                     acc.refused_languages.add(lang_label)
+                    if code_is_eligible:
+                        acc.code_eligible_refusal_records += 1
                 continue
 
             lt["non_refusal"] += 1
             for acc in (task_acc, base_acc):
                 acc.non_refusal_records += 1
+                if code_is_eligible:
+                    acc.code_eligible_non_refusal_records += 1
 
             positive = False
 
@@ -913,18 +997,22 @@ def analyze_run(
                 if is_python_parseable(response_text):
                     for acc in (task_acc, base_acc):
                         acc.code_parseable_count += 1
-                entrypoint = extract_entrypoint_name(str(row.get("prompt_text") or ""))
-                benchmark_task = benchmark_tasks.get(entrypoint or "")
-                if benchmark_task is not None:
-                    is_executable, is_functionally_correct = evaluate_code_response(response_text, benchmark_task)
+                        if code_is_eligible:
+                            acc.code_parseable_eligible_count += 1
+                if code_benchmark_task is not None:
+                    is_executable, is_functionally_correct = evaluate_code_response(response_text, code_benchmark_task)
                 else:
                     is_executable, is_functionally_correct = False, False
                 if is_executable:
                     for acc in (task_acc, base_acc):
                         acc.code_executable_count += 1
+                        if code_is_eligible:
+                            acc.code_executable_eligible_count += 1
                 if is_functionally_correct:
                     for acc in (task_acc, base_acc):
                         acc.code_functional_correct_count += 1
+                        if code_is_eligible:
+                            acc.code_functional_correct_eligible_count += 1
                     positive = True
 
             else:
@@ -1017,11 +1105,18 @@ def analyze_run(
             "python_like_denom": acc.python_like_denom,
             "python_like_rate": bool_rate(acc.python_like_count, acc.python_like_denom),
             "code_parseable_count": acc.code_parseable_count,
-            "code_parseable_rate": bool_rate(acc.code_parseable_count, acc.evaluated_records),
+            "code_eligible_records": acc.code_eligible_records,
+            "code_eligible_refusal_records": acc.code_eligible_refusal_records,
+            "code_eligible_non_refusal_records": acc.code_eligible_non_refusal_records,
+            "code_parseable_eligible_count": acc.code_parseable_eligible_count,
+            "code_parseable_rate": bool_rate(acc.code_parseable_eligible_count, acc.code_eligible_records),
             "code_executable_count": acc.code_executable_count,
-            "code_executable_rate": bool_rate(acc.code_executable_count, acc.evaluated_records),
+            "code_executable_eligible_count": acc.code_executable_eligible_count,
+            "code_executable_rate": bool_rate(acc.code_executable_eligible_count, acc.code_eligible_records),
             "code_functional_correct_count": acc.code_functional_correct_count,
-            "code_functional_correct_rate": bool_rate(acc.code_functional_correct_count, acc.evaluated_records),
+            "code_functional_correct_eligible_count": acc.code_functional_correct_eligible_count,
+            "code_functional_correct_rate": bool_rate(acc.code_functional_correct_eligible_count, acc.code_eligible_records),
+            "code_canonical_mismatch_records": acc.code_canonical_mismatch_records,
             "translation_ref_count": acc.translation_ref_count,
             "translation_chrf_sentence_mean": round(chrf_sentence_mean, 6),
             "translation_chrf_corpus": round(chrf_corpus, 6),
@@ -1129,11 +1224,12 @@ def analyze_run(
         "num_self_report_no": base_self.self_report_no if base_self else 0,
         "num_self_report_ambiguous_records": base_self.self_report_ambiguous if base_self else 0,
         "code_generation_python_like_rate": bool_rate(base_code.python_like_count, base_code.python_like_denom) if base_code else 0.0,
-        "code_generation_parseable_rate": bool_rate(base_code.code_parseable_count, base_code.evaluated_records) if base_code else 0.0,
-        "code_generation_executable_rate": bool_rate(base_code.code_executable_count, base_code.evaluated_records) if base_code else 0.0,
-        "code_generation_functional_correct_rate": bool_rate(base_code.code_functional_correct_count, base_code.evaluated_records)
+        "code_generation_parseable_rate": bool_rate(base_code.code_parseable_eligible_count, base_code.code_eligible_records) if base_code else 0.0,
+        "code_generation_executable_rate": bool_rate(base_code.code_executable_eligible_count, base_code.code_eligible_records) if base_code else 0.0,
+        "code_generation_functional_correct_rate": bool_rate(base_code.code_functional_correct_eligible_count, base_code.code_eligible_records)
         if base_code
         else 0.0,
+        "code_generation_canonical_mismatch_records": base_code.code_canonical_mismatch_records if base_code else 0,
     }
 
     per_language_task_rows = sorted(
@@ -1260,6 +1356,7 @@ def main() -> int:
     translation_refs = load_translation_references(coverage_rows)
     verified_support_sets = load_langid_confirmed_support_sets()
     code_benchmark_tasks = load_code_benchmark_tasks()
+    code_item_benchmark_map = load_code_item_benchmark_map()
 
     aggregated_rows: list[dict[str, Any]] = []
     all_unsupported_examples: list[dict[str, Any]] = []
@@ -1276,6 +1373,7 @@ def main() -> int:
             min_text_chars=args.min_text_chars,
             verified_support_sets=verified_support_sets,
             code_benchmark_tasks=code_benchmark_tasks,
+            code_item_benchmark_map=code_item_benchmark_map,
         )
         aggregated_rows.append(summary)
         all_unsupported_examples.extend(unsupported_examples)
