@@ -1,5 +1,55 @@
 # LLM Language Probing
 
+## Reproduce From Scratch
+
+If you downloaded the anonymous repository and want a clean reproduction path, use this order.
+
+1. Create a Python environment and install dependencies:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+2. Create your local environment file:
+
+```bash
+cp .env.example .env
+```
+
+3. Fill in the provider keys you actually plan to use in `.env`.
+
+Notes:
+
+- You only need API keys if you want to rerun model generations.
+- The repository already includes the curated `results/` tree used for the current figures.
+- The multilingual code benchmark used for the code-generation panel is already included under `data/mhumaneval-benchmark/`.
+
+4. To rerender the current canonical figures from the compact shipped inputs:
+
+```bash
+./.venv/bin/python scripts/s19_render_preserved_figures_from_inputs.py
+```
+
+5. To rebuild the compact figure-input CSVs from the archived baseline analysis and then rerender:
+
+```bash
+./.venv/bin/python scripts/s14_build_preserved_figure_inputs.py
+./.venv/bin/python scripts/s19_render_preserved_figures_from_inputs.py
+```
+
+6. To rerun generations yourself, set the provider/model fields in `.env` and use the active scripts in `scripts/`, especially:
+
+- `scripts/s03_run_probe.py` for the multilingual task families
+- `scripts/s06_run_supported_language_probe.py` for the support-list probe
+
+Practical distinction:
+
+- `results/inputs/` + `results/figures/` are enough to reproduce the paper-facing plots
+- `results/generations/` + `results/analysis/` are the shipped experiment artifacts behind those plots
+- provider API access is only needed if you want to regenerate or extend those artifacts
+
 ## Generation Paths Used For The Current Visualizations
 
 If you want to manually inspect the generations behind the current canonical figures, start here.
