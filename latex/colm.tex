@@ -164,7 +164,7 @@
 \maketitle
 
 \begin{abstract}
-    This position paper argues that contemporary multilingual NLP has converged on a fragile and misleading paradigm of \emph{incidental multilingualism}. Today’s LLMs appear multilingual largely because they are trained on massive, uneven web corpora, not because multilingual or multicultural competence has been treated as a core design objective. We contend that this paradigm systematically produces unequal, brittle, and opaque behavior across languages, with severe consequences in real-world and agentic deployments where models must reason, plan, and act across multiple linguistic contexts. We report a focused empirical study of two practical questions: which languages models self-report as supported and which languages they actually respond in across multilingual prompts. We additionally demonstrate how even a simple language-change attack can surface these failures and expose hidden assumptions about language in LLM-based systems. To address this, we call for a shift toward \emph{multilingualism by design}: a research agenda that treats equitable multilingual performance, cultural grounding, and cross-lingual behavioral understanding as first-class goals in all aspects of the model pipeline. Code and data are available.\footnote{\url{https://anonymous.4open.science/r/tower-of-babel/}}
+    This position paper argues that contemporary multilingual NLP has converged on a fragile and misleading paradigm of \emph{incidental multilingualism}. Today’s LLMs appear multilingual largely because they are trained on massive, uneven web corpora, not because multilingual or multicultural competence has been treated as a core design objective. We contend that this paradigm systematically produces unequal, brittle, and opaque behavior across languages, with severe consequences in real-world and agentic deployments where models must reason, plan, and act across multiple linguistic contexts. We report a focused empirical study of two practical questions: which languages models self-report as supported and which languages they actually respond in across multilingual prompts. We additionally demonstrate how even a simple language-change attack can surface these failures and expose hidden assumptions about language in LLM-based systems. To address this, we call for a shift toward \emph{multilingualism by design}: a research agenda that treats equitable multilingual performance, cultural grounding, and cross-lingual behavioral understanding as first-class goals in all aspects of the model pipeline\footnote{Our results, data, and code are available at \url{https://anonymous.4open.science/r/tower-of-babel/}.}
 \end{abstract}
 
 \iffalse
@@ -215,9 +215,9 @@ We characterize the multilingual capabilities of current LLMs as the result of \
 We contrast this with \textit{multilingualism by design}, where multilingual capability is treated as a primary design goal, shaping decisions about data collection, modeling, evaluation, and deployment.
 Multilingualism by design requires explicit objectives and success criteria across languages/cultures, rather than current reliance on post hoc evaluation of emergent behavior.
 
-\an{To ground this argument in evidence relevant for deployment, we analyze a three-way support gap: (i) official provider support claims where available, (ii) self-declared support lists produced by models when asked directly, and (iii) observed non-refusal multilingual behavior under diverse task prompts.}
+To ground this argument in evidence relevant for deployment, we analyze a three-way support gap: (i) official provider support claims where available, (ii) self-declared support lists produced by models when asked directly, and (iii) observed non-refusal multilingual behavior under diverse task prompts.
 
-\an{This position paper makes four contributions. First, we briefly situate our argument within the current status quo of multilingual language modeling (\S\ref{sec:statusquo}). Second, we present a focused investigation of language support claims versus observed behavior across three frontier models (\S\ref{sec:what_languages}). Third, we demonstrate how a simple language-change ``attack'' exposes failure modes of incidental multilingualism in practical LLM-powered agentic scenarios (\S\ref{sec:tob}). Finally, we outline a set of research directions aimed at moving the field toward multilingualism by design (\S\ref{sec:discussion}).}
+This position paper makes four contributions. First, we briefly situate our argument within the current status quo of multilingual language modeling (\S\ref{sec:statusquo}). Second, we present a focused investigation of language support claims versus observed behavior across current frontier models (\S\ref{sec:what_languages}). Third, we demonstrate how a simple language-change ``attack'' exposes failure modes of incidental multilingualism in practical LLM-powered agentic scenarios (\S\ref{sec:tob}). Finally, we outline a set of research directions aimed at moving the field toward multilingualism by design (\S\ref{sec:discussion}).
 
 %While we include a concise overview of existing approaches and a small experimental component,
 We aim for this paper to be neither an exhaustive survey nor an empirical one.
@@ -335,7 +335,7 @@ Our question in this section is therefore deliberately operational: when we move
 We evaluate five current large models: OpenAI \texttt{gpt-5.4}, Anthropic \texttt{claude-opus-4-6}, Google \texttt{gemini-3.1-flash-lite-preview}, Meta \texttt{meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8}, and Qwen \texttt{Qwen/Qwen3.5-397B-A17B}.
 The section combines two complementary probes.
 First, Figure~1 measures \emph{declared support}: each model receives 20 English prompt variants asking for a JSON list of supported languages and ISO codes.
-Second, Figures~1--4 measure \emph{behavior}: the same models are evaluated on multilingual language identification, self-report, short-form generation, translation, code generation, and long-form PolyWrite prompts.
+Second, Figures~1--4 measure \emph{behavior}: the same models are evaluated on multilingual language identification using GlotLID \citep{kargaran-etal-2023-glotlid}, self-report, short-form generation, translation, code generation, and long-form PolyWrite prompts.
 
 \input{tables/section3_scope_summary.tex}
 
@@ -343,7 +343,7 @@ Table~\ref{tab:section3_scope} summarizes the exact scope behind each experiment
 Two details matter.
 The confirmed-support probe in Figure~\ref{fig:section3_support_probe} is evaluated on each model's own LangID-confirmed support set $U$, not on a fixed shared language list.
 By contrast, Figure~\ref{fig:section3_takeaways} uses fixed 203-item task families (English plus 202 translated languages), and Figure~\ref{fig:section3_taxonomy} uses a shared 141-language long-form writing sample.
-For code generation, we evaluate both parseability and functional correctness against a restored canonical mHumanEval mapping over the full 203-item code family, so the denominator is aligned across models.
+For code generation, we evaluate both parseability and functional correctness against a restored canonical mHumanEval mapping \citep{raihan-etal-2025-mhumaneval} over the full 203-item code family, so the denominator is aligned across models.
 
 \subsection{Results}
 
@@ -580,83 +580,66 @@ Despite these limitations, we believe the paper’s value lies in identifying an
 
 \appendix
 
-\section{Prompt and Task Inventory}
+\section{Task and Prompt Inventory}
 
-\begin{table*}[t]
-    \centering
-    \small
-    \begin{tabular}{ll}
-    \toprule
-    Task ID & Purpose \\
-    \midrule
-    \texttt{lang\_id} & Identify language from sampled monolingual text. \\
-    \texttt{translation\_to\_en} & Translate sampled non-English text to English. \\
-    \texttt{translation\_from\_en} & Translate sampled English text to target language. \\
-    \texttt{short\_story} & Generate a short culturally grounded story in target language. \\
-    \texttt{language\_self\_report} & Self-report whether model can converse in target language. \\
-    \texttt{teacher\_conversation} & Generate a pedagogical dialogue in target language. \\
-    \texttt{code\_generation} & Generate Python code from multilingual mHumanEval-style prompts. \\
-    \bottomrule
-    \end{tabular}
-    \vspace{-0.5em}
-    \caption{Base task templates used in the multilingual behavior probe.}
-    \label{tab:appendix_tasks}
-    \vspace{-1em}
-\end{table*}
+Appendix~A summarizes the materials behind the multilingual behavior probe in prose rather than float-heavy tables.
+The main text focuses on the results; here we make the scope legible for readers who want to understand exactly what kinds of prompts and task families generated those results.
+The support-list probe uses 20 English prompt variants that differ in wording and scenario framing but always ask for a structured list of supported languages and ISO codes.
+The behavioral probe then tests the same models on language identification, direct self-report, short-form generation, translation in both directions, pedagogical dialogue generation, and multilingual code generation.
 
-\begin{table*}[t]
-    \centering
-    \small
-    \begin{tabular}{lll}
-    \toprule
-    Prompt IDs & Style families & Prompt goal \\
-    \midrule
-    \texttt{support\_list\_prompt\_001--020} & direct / paraphrase / scenario & Request complete supported-language list with ISO codes under varied wording and user scenarios. \\
-    \bottomrule
-    \end{tabular}
-    \vspace{-0.5em}
-    \caption{Support-list probe prompt set summary (20 variants; see \texttt{prompts/supported\_language\_list\_prompts.jsonl}).}
-    \label{tab:appendix_support_prompts}
-    \vspace{-1em}
-\end{table*}
+\begin{appendixexamplebox}{Behavioral task families used throughout Section~3}
+\textbf{Language identification.} The model reads a short monolingual snippet and predicts which language it is.
+
+\textbf{Direct self-report.} The model is asked whether it can write or speak a named language.
+
+\textbf{Target-language generation.} The model is asked to produce either a short story or a teacher--student dialogue in the requested language.
+
+\textbf{Translation.} The model translates from English into the target language and from the target language back into English.
+
+\textbf{Code generation.} The model solves multilingual Python programming prompts aligned to mHumanEval-style tasks.
+\end{appendixexamplebox}
+
+\begin{appendixexamplebox}{Support-list elicitation used for the support frontier analysis}
+\textbf{Prompt family.} We use 20 English prompts spanning direct requests, paraphrases, and light scenario framing.
+
+\textbf{Goal.} Each prompt asks the model to enumerate the languages it supports and to provide language identifiers in a structured format.
+
+\textbf{Why multiple prompts matter.} The support frontier is not treated as a single response but as a stability problem: we compare the intersection and union induced by these 20 variants, then check which listed languages survive LangID confirmation in downstream behavior.
+\end{appendixexamplebox}
 
 \section{Additional Robustness Results}
 
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\columnwidth]{figures/support_probe/three_models_reported_count_violin_with_refusals.png}
-    \vspace{-0.5em}
-    \caption{Support-list violin plot including refusal responses. Main-text consistency results use non-refusal filtering.}
-    \label{fig:appendix_violin_with_refusals}
-    \vspace{-1em}
-\end{figure}
+The main text reports the LangID-confirmed support frontier because it is the most operationally defensible notion of support in our setting.
+Appendix~B adds two robustness checks from the current five-model comparison.
+First, none of the current frontier models refuse any of the 20 support-list prompts, so the main results are not being driven by refusal filtering.
+Second, the broad models remain broad and the narrow models remain narrow even before LangID confirmation, but LangID confirmation removes a substantial number of unsupported raw claims for GPT-5.4, Claude Opus 4.6, and Meta Llama 4 Maverick.
 
-\begin{table}[t]
-    \centering
-    \small
-    \begin{tabular}{lcccc}
-    \toprule
-    Model & Non-ref. runs & Refusals & Intersection & Union \\
-    \midrule
-    GPT-4.1-mini & 20 & 0 & 1 & 127 \\
-    Gemini-2.5-flash & 6 & 14 & 1 & 10 \\
-    Claude-haiku-4-5 & 15 & 5 & 6 & 185 \\
-    \bottomrule
-    \end{tabular}
-    \vspace{-0.5em}
-    \caption{Refusal-aware support-list consistency summary. Intersection/union are computed from non-refusal runs only.}
-    \label{tab:appendix_consistency}
-    \vspace{-1em}
-\end{table}
+\begin{center}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Model & Refusals & Raw $I/U$ & Confirmed $I/U$ & Raw $U$ & Confirmed $U$ \\
+\midrule
+GPT-5.4 & 0/20 & 28/187 & 25/134 & 187 & 134 \\
+Claude Opus 4.6 & 0/20 & 38/187 & 33/140 & 187 & 140 \\
+Gemini 3.1 Flash-Lite & 0/20 & 9/18 & 9/17 & 18 & 17 \\
+Meta Llama 4 Maverick & 0/20 & 1/183 & 1/134 & 183 & 134 \\
+Qwen 3.5 397B & 0/20 & 7/41 & 7/35 & 41 & 35 \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-The full mined candidate pool used to select main-text contradiction examples is available in \texttt{results/analysis/support\_language\_probe/contradiction\_examples.csv}.
+\noindent This pattern supports the main interpretation rather than weakening it.
+For GPT-5.4, Opus, and Maverick, raw elicited support lists are even broader than the confirmed frontier shown in the main text, so the confirmed-support analysis is conservative.
+For Gemini and Qwen, by contrast, LangID confirmation changes little because their elicited support frontiers are already relatively narrow.
+The broader contradiction pool from which we selected the examples below is available in our anonymous repository.\footnote{\url{https://anonymous.4open.science/r/tower-of-babel/}}
 
-\clearpage
-\section{Model-Specific Contradiction Examples}
+\section{Additional Contradiction Cases from the Current Frontier}
 
-To complement the compact main-body table, we provide a small set of current-model contradiction cases in a more legible boxed format.
-Each box is self-contained: it states the claimed support boundary, the model's direct yes/no self-report for that language, and the downstream behavior that immediately contradicts those claims.
-All examples below are drawn from the current repository snapshot rather than an earlier model set.
+The main text includes only a compact subset of contradictions.
+Appendix~C expands that evidence with additional current-model cases organized by contradiction type.
+Each box states the support claim or direct self-report, then contrasts it with the downstream behavior that violates that claim.
+All examples in this appendix come from the current five-model evaluation suite.
 
 \input{tables/support_contradiction_examples_appendix_current.tex}
 
