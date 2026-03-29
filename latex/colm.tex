@@ -343,7 +343,7 @@ Table~\ref{tab:section3_scope} summarizes the exact scope behind each experiment
 Two details matter.
 The confirmed-support probe in Figure~\ref{fig:section3_support_probe} is evaluated on each model's own LangID-confirmed support set $U$, not on a fixed shared language list.
 By contrast, Figure~\ref{fig:section3_takeaways} uses fixed 203-item task families (English plus 202 translated languages), and Figure~\ref{fig:section3_taxonomy} uses a shared 141-language long-form writing sample.
-The 202 translated languages are the non-English members of our FLORES/NLLB-backed translatable inventory; together with English, they yield the 203-item families used in Figure~\ref{fig:section3_takeaways}.
+The 202 translated languages are the non-English members of our FLORES/NLLB-backed translatable inventory; together with English, they yield the 203-item families used in Figure~\ref{fig:section3_takeaways}. The translated prompts themselves are generated with NLLB-200 3.3B \citep{nllbteam2022languageleftbehindscaling}.
 For code generation, we evaluate both parseability and functional correctness against a restored canonical mHumanEval mapping \citep{raihan-etal-2025-mhumaneval} over the full 203-item code family, so the denominator is aligned across models.
 
 \subsection{Results}
