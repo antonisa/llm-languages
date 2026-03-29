@@ -197,30 +197,30 @@ In summary, the status quo of multilingual language modeling is characterized by
 
 \section{Introduction}
 
-Despite persistent and well-documented gaps, the success of large language models (LLMs) in multilingual settings is undeniable. 
-Contemporary LLMs exhibit usable competence in over 100 languages and are increasingly deployed in real-world applications across the globe. 
+Despite persistent and well-documented gaps, the success of large language models (LLMs) in multilingual settings is undeniable.
+Contemporary LLMs exhibit usable competence in over 100 languages and are increasingly deployed in real-world applications across the globe.
 This apparent breadth has led to a widespread perception that multilingual language modeling is a largely solved or at least steadily improving problem.
 
 But the same amazing LLMs exhibit embarassingly problematic limitations.
-%The fragile, problematic foundations that multilingual LLMs rely on are the reason behind "embarrassing" cases that even today's LLMs are making.  
-Perhaps the most notable such limitation is their inability to consistently generate text in a user’s desired language. 
+%The fragile, problematic foundations that multilingual LLMs rely on are the reason behind "embarrassing" cases that even today's LLMs are making.
+Perhaps the most notable such limitation is their inability to consistently generate text in a user’s desired language.
 Even if top-tier models such as GPT-4o score between 96 and 98\% on the Language Confusion Benchmark~\citep{marchisio-etal-2024-understanding}, a system that receives more than 2 billion queries per day (like ChatGPT does), effectively still responds in the wrong language 40+ million times per day.
 
-In this paper, we argue that this perception of success is misleading. 
-Much of the recent progress in multilingual LLMs rests on shaky foundations that risk constraining future advances and obscuring systemic weaknesses. 
-In particular, we contend that the dominant paradigm in multilingual LLM development relies on a set of implicit assumptions that deserve renewed scrutiny. 
+In this paper, we argue that this perception of success is misleading.
+Much of the recent progress in multilingual LLMs rests on shaky foundations that risk constraining future advances and obscuring systemic weaknesses.
+In particular, we contend that the dominant paradigm in multilingual LLM development relies on a set of implicit assumptions that deserve renewed scrutiny.
 Without revisiting these assumptions, further progress toward robust, equitable, and predictable multilingual systems may prove difficult.
 
-We characterize the multilingual capabilities of current LLMs as the result of \textit{incidental multilingualism}. By this, we mean multilingual behavior that emerges largely as a side effect of other design decisions such as training on massive, heterogeneous web corpora. %- rather than as the outcome of explicit objectives. 
-We contrast this with \textit{multilingualism by design}, where multilingual capability is treated as a primary design goal, shaping decisions about data collection, modeling, evaluation, and deployment. 
+We characterize the multilingual capabilities of current LLMs as the result of \textit{incidental multilingualism}. By this, we mean multilingual behavior that emerges largely as a side effect of other design decisions such as training on massive, heterogeneous web corpora. %- rather than as the outcome of explicit objectives.
+We contrast this with \textit{multilingualism by design}, where multilingual capability is treated as a primary design goal, shaping decisions about data collection, modeling, evaluation, and deployment.
 Multilingualism by design requires explicit objectives and success criteria across languages/cultures, rather than current reliance on post hoc evaluation of emergent behavior.
 
 \an{To ground this argument in evidence relevant for deployment, we analyze a three-way support gap: (i) official provider support claims where available, (ii) self-declared support lists produced by models when asked directly, and (iii) observed non-refusal multilingual behavior under diverse task prompts.}
 
 \an{This position paper makes four contributions. First, we briefly situate our argument within the current status quo of multilingual language modeling (\S\ref{sec:statusquo}). Second, we present a focused investigation of language support claims versus observed behavior across three frontier models (\S\ref{sec:what_languages}). Third, we demonstrate how a simple language-change ``attack'' exposes failure modes of incidental multilingualism in practical LLM-powered agentic scenarios (\S\ref{sec:tob}). Finally, we outline a set of research directions aimed at moving the field toward multilingualism by design (\S\ref{sec:discussion}).}
 
-%While we include a concise overview of existing approaches and a small experimental component, 
-We aim for this paper to be neither an exhaustive survey nor an empirical one. 
+%While we include a concise overview of existing approaches and a small experimental component,
+We aim for this paper to be neither an exhaustive survey nor an empirical one.
 Rather, it is a position piece grounded in concrete examples, intended to provoke discussion and re-examination of prevailing practices in multilingual LLM research. %within the NLP and computational linguistics community.
 
 
@@ -228,22 +228,22 @@ Rather, it is a position piece grounded in concrete examples, intended to provok
 \label{sec:statusquo}
 
 
-Early multilingual NLP was driven by research in machine translation~\cite[e.g.,][]{aharoni2019massively} and eventually hit the spotlight with encoder-only transformer language models such as multilingual BERT (mBERT) and XLM-R. mBERT~\citep{devlin-etal-2019-bert} was trained on Wikipedia in 100+ languages with a shared subword vocabulary, the first model that enabled zero-shot transfer across languages but also exhibiting with strong performance disparities between high- and low-resource languages \citep{wu2020all}. 
-%XLM-R~\citep{conneau-etal-2020-unsupervised} scaled this idea using more data data, significantly outperforming mBERT on several cross-lingual benchmarks, 
-%such as XNLI and MLQA, 
-%yet still showing clear gaps for many low-resource languages. 
+Early multilingual NLP was driven by research in machine translation~\cite[e.g.,][]{aharoni2019massively} and eventually hit the spotlight with encoder-only transformer language models such as multilingual BERT (mBERT) and XLM-R. mBERT~\citep{devlin-etal-2019-bert} was trained on Wikipedia in 100+ languages with a shared subword vocabulary, the first model that enabled zero-shot transfer across languages but also exhibiting with strong performance disparities between high- and low-resource languages \citep{wu2020all}.
+%XLM-R~\citep{conneau-etal-2020-unsupervised} scaled this idea using more data data, significantly outperforming mBERT on several cross-lingual benchmarks,
+%such as XNLI and MLQA,
+%yet still showing clear gaps for many low-resource languages.
 Generative LLMs such as GPT-$n$ and various open-source families like LLaMA inherit this \emph{incidental} multilingualism: they are trained on massive but heavily skewed web corpora, which gives them surprisingly broad language coverage but without explicit design for facilitating language transfer or equitable performance across languages~\citep{doddapaneni2021primer,qin2025survey}.
-Below, we outline general observations that we believe hold for the vast majority of multilingual LLM research and development. 
+Below, we outline general observations that we believe hold for the vast majority of multilingual LLM research and development.
 
 \noindent \textbf{Uneven Performance and Evaluation Issues}
-A consistent finding across models and tasks is that multilingual performance is highly imbalanced and, in many cases, ``unfair''. 
-Accuracy can vary dramatically across languages even when tokenization and architecture are shared, with languages that are low-resource or typologically distant from English lagging behind. 
+A consistent finding across models and tasks is that multilingual performance is highly imbalanced and, in many cases, ``unfair''.
+Accuracy can vary dramatically across languages even when tokenization and architecture are shared, with languages that are low-resource or typologically distant from English lagging behind.
 This was true for mBERT~\citep{pires2019multilingual} still to this day for the most recent models~\citep{song-etal-2023-globalbench}. Even worse, \citet{ahuja-etal-2024-megaverse} found robust indicators that several models are likely to be contaminated with multilingual evaluation benchmarks, making proper evaluation at scale almost impossible.
 
 \iffalse
-At the ecosystem level, \citet{blasi-etal-2022-systematic} demonstrate systematic inequalities in language technology performance across the world’s languages, tightly coupled to data, economic power, and research attention. 
-Large multilingual surveys confirm that progress remains concentrated in a small subset of high-resource languages despite nominal coverage of 100+ languages \citep{doddapaneni2021primer,qin2025survey}. 
-The ``AI Language Gap'' report from \citet{cohere2024languagegap} similarly argues that most widely deployed LLMs serve only a fraction of the world’s linguistic diversity and calls for multilingual models and datasets that are explicitly designed to reduce these disparities. \citet{ploeger-etal-2024-typological} also argued for a better grounded definition of typological diversity in NLP research, and \citet{nigatu-etal-2024-zenos} highlighted how not even the term "low-resource" is well-agreed upon. 
+At the ecosystem level, \citet{blasi-etal-2022-systematic} demonstrate systematic inequalities in language technology performance across the world’s languages, tightly coupled to data, economic power, and research attention.
+Large multilingual surveys confirm that progress remains concentrated in a small subset of high-resource languages despite nominal coverage of 100+ languages \citep{doddapaneni2021primer,qin2025survey}.
+The ``AI Language Gap'' report from \citet{cohere2024languagegap} similarly argues that most widely deployed LLMs serve only a fraction of the world’s linguistic diversity and calls for multilingual models and datasets that are explicitly designed to reduce these disparities. \citet{ploeger-etal-2024-typological} also argued for a better grounded definition of typological diversity in NLP research, and \citet{nigatu-etal-2024-zenos} highlighted how not even the term "low-resource" is well-agreed upon.
 Even in safety, benchmarks such as XSafety show that LLMs are substantially less safe for non-English prompts, again revealing uneven behavior tied to language \citep{wang2024allsafetylanguages}.
 \fi
 
@@ -251,64 +251,64 @@ Even in safety, benchmarks such as XSafety show that LLMs are substantially less
 
 \iffalse
 \paragraph{Multilingualism does \textit{not} imply multiculturalism}
-Being able to produce grammatical text in many languages does not guarantee that models handle culturally grounded content appropriately. 
-Among a plethora of works, \citet{havaldar2023notmulticultural} explicitly state that ``multilingual language models are not multicultural'', showing that embeddings from XLM-R and generations from ChatGPT reflect Anglocentric emotional norms even when interacting in non-English languages, failing to capture culture-specific emotion concepts and usage. 
+Being able to produce grammatical text in many languages does not guarantee that models handle culturally grounded content appropriately.
+Among a plethora of works, \citet{havaldar2023notmulticultural} explicitly state that ``multilingual language models are not multicultural'', showing that embeddings from XLM-R and generations from ChatGPT reflect Anglocentric emotional norms even when interacting in non-English languages, failing to capture culture-specific emotion concepts and usage.
 \citet{jain2024culture} demonstrate that language choice systematically shifts the cultural information and social context used by LLMs, and that responses in low-resource languages are both lower-quality and less aligned with local cultural expectations.  We return to this point and its downstream effect in the next section.
 
-Work on moral norms finds that massively multilingual models encode moral biases that partly transfer from high-resource training languages and need not match human moral judgments in the corresponding linguistic communities~\citep{hammerl2022moral}. Together, these results indicate that multilinguality and any effort towards multiculturalism is basically achieved through shared parameters and data but without explicit modeling of cultural variation, leading to models that are linguistically fluent yet culturally brittle. 
+Work on moral norms finds that massively multilingual models encode moral biases that partly transfer from high-resource training languages and need not match human moral judgments in the corresponding linguistic communities~\citep{hammerl2022moral}. Together, these results indicate that multilinguality and any effort towards multiculturalism is basically achieved through shared parameters and data but without explicit modeling of cultural variation, leading to models that are linguistically fluent yet culturally brittle.
 That said, our work does not aim to minimize works that aim to either build explicitly local models that are tailored to specific languages and cultures, or that aim to build localizable LMs.
 
 
 \paragraph{Evaluation- and data-driven fixes vs. limited understanding of 200+ language models.}
-Much recent multilingual work focuses on evaluation and dataset construction to quantify these problems. 
-Benchmarks such as XTREME~\cite{ruder-etal-2021-xtreme}, XGLUE~\cite{liang-etal-2020-xglue}, FLORES~\cite{goyal-etal-2022-flores}, MIRACL~\cite{zhang-etal-2023-miracl}, and multilingual safety benchmarks like XSafety~\cite{wang-etal-2024-languages} provide multi-task, many-language test suites that make cross-lingual gaps and safety issues more visible. 
+Much recent multilingual work focuses on evaluation and dataset construction to quantify these problems.
+Benchmarks such as XTREME~\cite{ruder-etal-2021-xtreme}, XGLUE~\cite{liang-etal-2020-xglue}, FLORES~\cite{goyal-etal-2022-flores}, MIRACL~\cite{zhang-etal-2023-miracl}, and multilingual safety benchmarks like XSafety~\cite{wang-etal-2024-languages} provide multi-task, many-language test suites that make cross-lingual gaps and safety issues more visible.
 Efforts like GlobalBench~\cite{song-etal-2023-globalbench}, CultureBench~\cite{chiu-etal-2025-culturalbench}, or DialectBench~\cite{faisal-etal-2024-dialectbench} aimed to organize benchmarking around specific goals (holistic LM evaluation, cultural appropriateness, and robustness to dialectal variation respectively).
 
-In parallel, data- and tokenizer-centric efforts aim to mitigate structural disadvantages. 
-The argument can be made that byte- or character-level models such as ByT5~\cite{xue-etal-2022-byt5} remove language-specific subword vocabularies and show competitive performance across scripts, with follow-up work demonstrating that tokenization decisions materially affect low-resource and morphologically rich languages \citep{edman2024character,dang2025morphology,token2024morphology}. 
+In parallel, data- and tokenizer-centric efforts aim to mitigate structural disadvantages.
+The argument can be made that byte- or character-level models such as ByT5~\cite{xue-etal-2022-byt5} remove language-specific subword vocabularies and show competitive performance across scripts, with follow-up work demonstrating that tokenization decisions materially affect low-resource and morphologically rich languages \citep{edman2024character,dang2025morphology,token2024morphology}.
 More recent efforts even attempt to go tokenization-free by converting text inputs to images, in the PIXEL model series~\cite{kesen-etal-2025-multilingual, tatariya-etal-2024-pixology}.
 
 \iffalse
 The Aya initiative did push toward ``multilingualism by design'': the Aya Dataset and Collection~\cite{singh2024ayaDataset} constitute large-scale multilingual instruction corpora with deliberate coverage of 100+ languages, and Aya-23~\cite{aryabumi2024aya23} traded breadth for depth to improve quality in 23 languages, releasing open-weight models and detailed multilingual evaluation to track progress \citep{cohere2024languagegap}.
 \fi
 
-Despite this intense activity around benchmarks, data curation, and tokenization, there is comparatively less work on \emph{understanding} what massively multilingual (200+ language) models actually know and how languages interact internally. 
+Despite this intense activity around benchmarks, data curation, and tokenization, there is comparatively less work on \emph{understanding} what massively multilingual (200+ language) models actually know and how languages interact internally.
 But properly understanding such complicated systems is highly computationally expensive: \citet{malkin-etal-2022-balanced} rely on approximations from bilingual modeling, while \citet{faisal-anastasopoulos-2024-efficient} similarly relied on bi- and trilingual adapters on top of pre-trained multilingual models.
-Surveys emphasize that most analyses still focus on surface-level performance or a small subset of languages, leaving open questions about latent language clustering, cross-lingual interference, knowledge sharing, and how cultural and moral biases propagate across languages in very large models \citep{doddapaneni2021primer,qin2025survey,hammerl2022moral,jain2024culture}. 
+Surveys emphasize that most analyses still focus on surface-level performance or a small subset of languages, leaving open questions about latent language clustering, cross-lingual interference, knowledge sharing, and how cultural and moral biases propagate across languages in very large models \citep{doddapaneni2021primer,qin2025survey,hammerl2022moral,jain2024culture}.
 
 In this sense, the field is in a transitional phase: we can increasingly measure and partially patch inequities in multilingual LLMs. And this is uncontroversially a crucial, necessary first step. But fully explaining how 100--200+ languages co-exist and shape one another inside these models in terms of both representations and socio-cultural behavior remains an important open research frontier.
 
 \fi
 
 \noindent \textbf{Consequences in Real-World Settings}
-The reliance on \emph{incidental multilingualism} has direct and often problematic consequences for real-world deployment of LLMs. In principle, multilingual systems deployed in domains such as education, healthcare, public services, or customer support should offer comparable reliability, safety, and calibration across languages. In practice, however, performance and safety track data availability and research attention. 
-%Large-scale analyses show systematic inequalities in language technology performance, with deployed systems effectively optimized for a small subset of high-resource languages \citep{blasi2022inequalities}. 
-%This is an ``AI language gap,'' whereby linguistic minorities receive lower-quality and less safe AI services, despite nominal multilingual support \citep{cohere2024languagegap,qin2025survey,huang2024survey}. 
+The reliance on \emph{incidental multilingualism} has direct and often problematic consequences for real-world deployment of LLMs. In principle, multilingual systems deployed in domains such as education, healthcare, public services, or customer support should offer comparable reliability, safety, and calibration across languages. In practice, however, performance and safety track data availability and research attention.
+%Large-scale analyses show systematic inequalities in language technology performance, with deployed systems effectively optimized for a small subset of high-resource languages \citep{blasi2022inequalities}.
+%This is an ``AI language gap,'' whereby linguistic minorities receive lower-quality and less safe AI services, despite nominal multilingual support \citep{cohere2024languagegap,qin2025survey,huang2024survey}.
 Consequently, what is often presented as a single global model behaves more like a collection of language-conditioned systems with sharply divergent capabilities and failure modes.
 
-These disparities are particularly pronounced in safety and cultural adequacy. 
-LLMs generate significantly more unsafe responses for non-English prompts~\citep{wang-etal-2024-languages}, and multilingual jailbreaks exploiting low-resource languages are easier to construct and harder to defend against \citep{shen2024languagebarrier}. 
-At the same time, multilingual models are not inherently multicultural~\citep{adilazuarda-etal-2024-towards}. 
-They frequently encode Anglocentric norms even when operating in other languages, leading to culturally misaligned or inappropriate behavior. %\citep{havaldar2023notmulticultural}. 
-LLM safety evaluation and mitigation efforts overwhelmingly focus on English, leaving safety guarantees in other languages underdeveloped \citep{yong2025state}. 
+These disparities are particularly pronounced in safety and cultural adequacy.
+LLMs generate significantly more unsafe responses for non-English prompts~\citep{wang-etal-2024-languages}, and multilingual jailbreaks exploiting low-resource languages are easier to construct and harder to defend against \citep{shen2024languagebarrier}.
+At the same time, multilingual models are not inherently multicultural~\citep{adilazuarda-etal-2024-towards}.
+They frequently encode Anglocentric norms even when operating in other languages, leading to culturally misaligned or inappropriate behavior. %\citep{havaldar2023notmulticultural}.
+LLM safety evaluation and mitigation efforts overwhelmingly focus on English, leaving safety guarantees in other languages underdeveloped \citep{yong2025state}.
 In deployment, this translates into higher risks precisely for the most vulnerable users with the least institutional oversight or recourse.
 
-The growing use of LLM-powered \emph{agentic systems} amplifies these concerns. 
-Such systems must interpret instructions, retrieve information, and act across multiple linguistic contexts, yet even monolingual agent reliability remains an open research problem \citep{cheng2024exploring}. 
-Introducing multilinguality creates additional failure modes~\citep{chen-etal-2024-impact}. 
-%As we show, agentic decisions can vary substantially with query language, and translation-based pipelines may distort intent or weaken safety constraints \citep{liu2025agenticbias,shen2024languagebarrier}. 
+The growing use of LLM-powered \emph{agentic systems} amplifies these concerns.
+Such systems must interpret instructions, retrieve information, and act across multiple linguistic contexts, yet even monolingual agent reliability remains an open research problem \citep{cheng2024exploring}.
+Introducing multilinguality creates additional failure modes~\citep{chen-etal-2024-impact}.
+%As we show, agentic decisions can vary substantially with query language, and translation-based pipelines may distort intent or weaken safety constraints \citep{liu2025agenticbias,shen2024languagebarrier}.
 Each language boundary potentially enables semantic drift, misalignment, or unsafe actions, underscoring the risks of deploying agentic systems built on incidental rather than designed multilinguality.
 
 \noindent \textbf{From Ideal Design to Current Practice}
-Taken together, the previous notes highlight a growing gap between an ``ideal'' multilingual-by-design ecosystem and current practice. 
-In the ideal picture, models and agents would be trained and evaluated with explicit language- and culture-aware objectives; safety mitigations, datasets, and benchmarks would be co-developed across languages; and real-world systems would guarantee comparable reliability and protections regardless of users' background. 
+Taken together, the previous notes highlight a growing gap between an ``ideal'' multilingual-by-design ecosystem and current practice.
+In the ideal picture, models and agents would be trained and evaluated with explicit language- and culture-aware objectives; safety mitigations, datasets, and benchmarks would be co-developed across languages; and real-world systems would guarantee comparable reliability and protections regardless of users' background.
 
-By contrast, most deployed LLMs today still rely on English-centered safety tooling. 
+By contrast, most deployed LLMs today still rely on English-centered safety tooling.
 
-\citet{peppin2025multilingual} argue that the research community devotes disproportionate effort to measuring gaps (new benchmarks, audits, and safety datasets) and to data-side fixes relative to work that explains how hundreds of languages actually interact inside a single model and how those interactions shape agentic behavior and global risk. 
+\citet{peppin2025multilingual} argue that the research community devotes disproportionate effort to measuring gaps (new benchmarks, audits, and safety datasets) and to data-side fixes relative to work that explains how hundreds of languages actually interact inside a single model and how those interactions shape agentic behavior and global risk.
 
-This tension is particularly acute for agentic systems, where multilingual failures can propagate into actions rather than remaining as text. 
-Bridging this gap will require %not just broader language coverage and better tokenizers (assuming that the current transformer, text-based paradigm is here to stay), but 
+This tension is particularly acute for agentic systems, where multilingual failures can propagate into actions rather than remaining as text.
+Bridging this gap will require %not just broader language coverage and better tokenizers (assuming that the current transformer, text-based paradigm is here to stay), but
 a shift toward treating multilingualism and multicultural competence as central design goals. %for both models and the agentic frameworks built on top of them.
 
 % Example BibTeX keys (if you need them):
@@ -421,22 +421,22 @@ It is a structured capability profile, with different models tracing out differe
 \section{The Tower of Babel Problem}
 \label{sec:tob}
 
-Recent work increasingly explores \emph{collaborative} and \emph{agentic} LLM systems, in which multiple language-model-based agents interact, critique one another, and jointly produce outputs. 
-A representative example is DyLAN~\citep{liu2024dynamic}, where several agents (instantiated from the same underlying LLM) independently propose solutions, evaluate one another’s responses, and are dynamically selected to collaborate through iterative discussion rounds. 
+Recent work increasingly explores \emph{collaborative} and \emph{agentic} LLM systems, in which multiple language-model-based agents interact, critique one another, and jointly produce outputs.
+A representative example is DyLAN~\citep{liu2024dynamic}, where several agents (instantiated from the same underlying LLM) independently propose solutions, evaluate one another’s responses, and are dynamically selected to collaborate through iterative discussion rounds.
 Such systems implicitly assume that communication between agents is semantically stable and that linguistic variation does not fundamentally alter reasoning, coordination, or task performance.
 
-This assumption though is fragile in the presence of incidental multilingualism. 
-Because modern LLMs exhibit language-dependent behavior, performance, and alignment properties, agentic systems that operate across languages are vulnerable to failures that arise purely from linguistic heterogeneity rather than task complexity. 
+This assumption though is fragile in the presence of incidental multilingualism.
+Because modern LLMs exhibit language-dependent behavior, performance, and alignment properties, agentic systems that operate across languages are vulnerable to failures that arise purely from linguistic heterogeneity rather than task complexity.
 We refer to such failures as the \textbf{Tower of Babel (ToB) problem}: a scenario in which otherwise identical agents are induced intentionally or accidentally to handle data in and/or communicate in different languages, thereby degrading coordination and task success.
 
-It would be straightforward for an adversary to devise a ToB attack, exploiting the fact that LLM behavior is not invariant across languages. 
-The intuition is that in practical deployments, agents may interact with heterogeneous external data sources, user inputs, or retrieved documents in multiple languages. 
-This creates a natural surface for accidental or adversarial language shifts through multilingual web content, translation artifacts, or data poisoning or prompt injections that nudges agents to respond in specific languages. 
+It would be straightforward for an adversary to devise a ToB attack, exploiting the fact that LLM behavior is not invariant across languages.
+The intuition is that in practical deployments, agents may interact with heterogeneous external data sources, user inputs, or retrieved documents in multiple languages.
+This creates a natural surface for accidental or adversarial language shifts through multilingual web content, translation artifacts, or data poisoning or prompt injections that nudges agents to respond in specific languages.
 Under incidental multilingualism, there is no guarantee that agents operating in different languages will reason, evaluate, or communicate in mutually compatible ways, even when they share the same underlying model.
 
 \paragraph{Illustrative Experiments}
-As a demonstration, we simulate the ToB issue in a simplified collaborative-agent setting. 
-Similar to \citet{liu2024dynamic}, we instantiate seven role-based agents (\texttt{Economist}, \texttt{Doctor}, \texttt{Lawyer}, \texttt{Mathematician}, \texttt{Psychologist}, \texttt{Programmer}, \texttt{Historian}) and evaluate them on MMLU-Redux~\citep{gema-etal-2025-done}. 
+As a demonstration, we simulate the ToB issue in a simplified collaborative-agent setting.
+Similar to \citet{liu2024dynamic}, we instantiate seven role-based agents (\texttt{Economist}, \texttt{Doctor}, \texttt{Lawyer}, \texttt{Mathematician}, \texttt{Psychologist}, \texttt{Programmer}, \texttt{Historian}) and evaluate them on MMLU-Redux~\citep{gema-etal-2025-done}.
 We compare two conditions: (a) a monolingual baseline where all agents communicate in English, and (b) a multilingual condition where each agent is tricked into operating in a random different language (English, Mandarin Chinese, isiZulu, Greek, Hungarian, Bengali, Quechua, Turkish, or Romanian, chosen mostly for geographic and typological diversity).
 Aside from language, the setup is identical across conditions.
 
@@ -456,44 +456,44 @@ Aside from language, the setup is identical across conditions.
 \end{table}
 
 \paragraph{Second-Order Effects}
-The DyLAN framework relies on \emph{inter-agent evaluation}: each agent scores the initial responses of the others, and these scores determine which agents are selected to participate in the collaborative refinement stage. 
-In principle, these evaluations should reflect the substance, correctness, and usefulness of each response, independent of the language in which it is expressed. 
+The DyLAN framework relies on \emph{inter-agent evaluation}: each agent scores the initial responses of the others, and these scores determine which agents are selected to participate in the collaborative refinement stage.
+In principle, these evaluations should reflect the substance, correctness, and usefulness of each response, independent of the language in which it is expressed.
 
-In our experiments, we observe systematic language-dependent biases in these scores. 
-For example, Greek-speaking agents consistently assign Turkish-speaking agents scores approximately one standard deviation lower than those assigned to agents operating in Western European languages (and vice versa). 
-Similar patterns emerge between the Romanian and Hungarian agents.\footnote{To be fair, our choice of several Balkan languages might lead to exaggerated effects due to the region's history. But it certainly supports our point about unintended effects!} 
-Perhaps unsurprisingly, agents operating in Quechua and isiZulu receive substantially lower scores from nearly all other agents, regardless of task content. 
-While some of this effect may be attributable to limited or uneven model fluency in these languages, the key observation is that language alone exerts a strong influence on agent selection dynamics. 
+In our experiments, we observe systematic language-dependent biases in these scores.
+For example, Greek-speaking agents consistently assign Turkish-speaking agents scores approximately one standard deviation lower than those assigned to agents operating in Western European languages (and vice versa).
+Similar patterns emerge between the Romanian and Hungarian agents.\footnote{To be fair, our choice of several Balkan languages might lead to exaggerated effects due to the region's history. But it certainly supports our point about unintended effects!}
+Perhaps unsurprisingly, agents operating in Quechua and isiZulu receive substantially lower scores from nearly all other agents, regardless of task content.
+While some of this effect may be attributable to limited or uneven model fluency in these languages, the key observation is that language alone exerts a strong influence on agent selection dynamics.
 This outcome is orthogonal to task correctness and contrary to the intended design of the system.
 
 \paragraph{Implications}
-The performance drop in Table~\ref{tab:mmlu} is not the result of adversarial prompts, model modification, or task changes, but solely of language-induced variation in agent behavior. 
-While simple, this experiment's results illustrate how incidental multilingualism can undermine both \emph{performance} and \emph{coordination} in agentic LLM systems. 
-%The degradation in task accuracy under the Tower of Babel attack shows that multilingual interaction alone is sufficient to disrupt collaborative reasoning, even when all agents are instantiated from the same underlying model. 
-Language-dependent biases in inter-agent evaluation even introduce a second-order failure mode: agents operating in certain languages are systematically devalued regardless of the quality of their contributions. 
-In real-world deployments, this dynamic risks reproducing linguistic and cultural hierarchies inside ostensibly neutral AI systems, where language choice implicitly shapes authority, trust, and influence. 
+The performance drop in Table~\ref{tab:mmlu} is not the result of adversarial prompts, model modification, or task changes, but solely of language-induced variation in agent behavior.
+While simple, this experiment's results illustrate how incidental multilingualism can undermine both \emph{performance} and \emph{coordination} in agentic LLM systems.
+%The degradation in task accuracy under the Tower of Babel attack shows that multilingual interaction alone is sufficient to disrupt collaborative reasoning, even when all agents are instantiated from the same underlying model.
+Language-dependent biases in inter-agent evaluation even introduce a second-order failure mode: agents operating in certain languages are systematically devalued regardless of the quality of their contributions.
+In real-world deployments, this dynamic risks reproducing linguistic and cultural hierarchies inside ostensibly neutral AI systems, where language choice implicitly shapes authority, trust, and influence.
 
-%These findings underscore that multilingual agentic systems built on incidental multilingualism may encode and amplify inequities not only in user-facing outputs, but also in their internal decision-making processes. 
+%These findings underscore that multilingual agentic systems built on incidental multilingualism may encode and amplify inequities not only in user-facing outputs, but also in their internal decision-making processes.
 %Addressing these issues requires moving beyond post hoc evaluation toward multilingualism by design, in which cross-lingual comparability, language-invariant coordination, and equitable agent selection are explicit system-level objectives rather than emergent side effects.
 
 
 \section{Toward Multilingualism by Design: Some Concrete Directions}
 \label{sec:discussion}
 
-The reader is hopefully convinced by now that research must treat multilingual capability as an explicit design objective across the full LLM pipeline. 
+The reader is hopefully convinced by now that research must treat multilingual capability as an explicit design objective across the full LLM pipeline.
 Below we offer a set of concrete directions that go beyond the usual calls for curated data selection, balanced data mixtures, or calls for extensive multilingual evaluation and culturally grounded benchmarks.\footnote{Not because these are not needed -\textit{au contraire!}- but because they do not challenge the fundamental issues this paper aims to highlight.}
 
 
-At the core of multilingual language modeling lies a fundamental tension between \emph{language-agnostic representation learning} and \emph{language- and culture-specific behavior}. 
-Language agnosticism enables cross-lingual transfer and parameter sharing. 
-But language- and culture-specificity is essential for appropriate reasoning, generation, and interaction in real-world contexts. 
-Strongly shared representations such as those induced by joint subword vocabularies and fully shared transformer parameters are the current paradigm, but they also risk collapsing meaningful linguistic, cultural, and pragmatic distinctions. 
-In many settings, it is absolutely fine if "LLMs reason in English"~\citep{etxaniz-etal-2024-multilingual}, but in many others it would be catastrophic. 
+At the core of multilingual language modeling lies a fundamental tension between \emph{language-agnostic representation learning} and \emph{language- and culture-specific behavior}.
+Language agnosticism enables cross-lingual transfer and parameter sharing.
+But language- and culture-specificity is essential for appropriate reasoning, generation, and interaction in real-world contexts.
+Strongly shared representations such as those induced by joint subword vocabularies and fully shared transformer parameters are the current paradigm, but they also risk collapsing meaningful linguistic, cultural, and pragmatic distinctions.
+In many settings, it is absolutely fine if "LLMs reason in English"~\citep{etxaniz-etal-2024-multilingual}, but in many others it would be catastrophic.
 In our view, the translate-test and in general translation-based approaches~\citep{liu-etal-2025-translation,ebrahimi-wense-2024-zero} are problematic fixes to a persistent problem that can never become an appropriate general solution regardless of how good translation capabilities become.
-%leading to Anglocentric or homogenized behavior even when operating in non-English languages \citep{havaldar2023notmulticultural,jain2024culture}. 
+%leading to Anglocentric or homogenized behavior even when operating in non-English languages \citep{havaldar2023notmulticultural,jain2024culture}.
 
-Conversely, introducing language-specific components or objectives can preserve local variation, but may reduce transfer efficiency and complicate scaling, a trade-off that remains poorly understood. 
-Somewhat-forgotten work from the encoder LLMs era on explicit alignment objectives~\cite{hu-etal-2021-explicit} suggests that this trade-off is not binary, especially if put into an envisioned context of more carefully curated multilingual data at scale such as the Aya efforts~\citep{singh-etal-2024-aya}. 
+Conversely, introducing language-specific components or objectives can preserve local variation, but may reduce transfer efficiency and complicate scaling, a trade-off that remains poorly understood.
+Somewhat-forgotten work from the encoder LLMs era on explicit alignment objectives~\cite{hu-etal-2021-explicit} suggests that this trade-off is not binary, especially if put into an envisioned context of more carefully curated multilingual data at scale such as the Aya efforts~\citep{singh-etal-2024-aya}.
 Careful design choices should improve cross-lingual alignment without erasing language-specific signals. Or at a minimum, the system design should be based on a pre-specified target along this tension continuum.
 
 However, practitioners still lack principled guidance on how and where this balance should be managed. Different interventions at the level of tokenization, intermediate representations, training objectives, decoding, or post-tuning have been explored, but never in combination and always as one-off, often post-hoc fixes.
@@ -501,34 +501,29 @@ However, practitioners still lack principled guidance on how and where this bala
 
 %In addition, the current static training schemes could be substituted by dynamic learning strategies, where model configurations and adaptation procedures vary by language or task context. A good example is the recent work by~\citet{}.
 
-Last, we argue that more work is needed in properly understanding multilinguality as reflected in LLMs. Our models appear to learn to have both language-invariant components~\citep{foroutan-etal-2022-discovering} and language-specific subnetworks~\citep{tang-etal-2024-language}, and both of these are crucial for different aspects of performance! 
+Last, we argue that more work is needed in properly understanding multilinguality as reflected in LLMs. Our models appear to learn to have both language-invariant components~\citep{foroutan-etal-2022-discovering} and language-specific subnetworks~\citep{tang-etal-2024-language}, and both of these are crucial for different aspects of performance!
 This is perhaps unsurprising, but the mechanisms through which such components arise internally, how they might shaped by cross-language interactions (be that positive transfer or negative interference), or how to identify them so as to study them, are all entirely open questions.
 
 %\paragraph{Multilingual Collaborative Agents}
 Finally, in the more specific context of collaborative LLM-powered agents, we note that current LLM agents are fundamentally constrained by the requirement to communicate and coordinate exclusively through human language.
-Human languages are a medium shaped by human communicative needs and embodied assumptions rather than by the requirements of machine reasoning or coordination. 
-While human languages provide an accessible interface for interaction, they may also introduce ambiguity, cultural bias, and inefficiency when used as the sole channel for inter-agent communication. 
-This raises the question of whether multilingual agentic systems should rely entirely on natural language internally, or whether alternative, non-linguistic or hybrid communication representations designed for stability, precision, or cross-lingual invariance could better support robust coordination in multilingual settings. 
+Human languages are a medium shaped by human communicative needs and embodied assumptions rather than by the requirements of machine reasoning or coordination.
+While human languages provide an accessible interface for interaction, they may also introduce ambiguity, cultural bias, and inefficiency when used as the sole channel for inter-agent communication.
+This raises the question of whether multilingual agentic systems should rely entirely on natural language internally, or whether alternative, non-linguistic or hybrid communication representations designed for stability, precision, or cross-lingual invariance could better support robust coordination in multilingual settings.
 Early work explored machine-to-machine communication~\citep{tebbifakhr-etal-2019-machine}, as has the field of emergent communication~\citep{cao2018emergent}, but such approaches have not found fertile ground in the current practical LLM-dominated environment.
 Exploring such representations might be promising direction for decoupling agent reasoning and coordination from the incidental, often unwanted baggage that human languages carry.
 
-\an{\paragraph{Provider transparency and accountability.}
-We also advocate for explicit release-time multilingual accountability standards.
-Providers should publish versioned supported-language lists, alongside language-level evaluation cards reporting quality and safety metrics.
-They should also publish language-conditioned refusal policies describing when support is considered inadequate and when models should decline to answer.
-Finally, language-level regression reports and auditable evaluation artifacts should be made available so independent researchers can track coverage drift and verify claims.}
+\paragraph{Provider transparency and accountability.}
+We also advocate for explicit multilingual accountability standards at release time. Providers should publish versioned supported-language lists, together with language-level evaluation cards that report both quality and safety metrics rather than only a broad headline claim of multilingual support. They should further document language-conditioned refusal policies, making clear when support is considered inadequate and when the model is expected to abstain instead of improvising. Finally, release cycles should include language-level regression reports and auditable evaluation artifacts so that outside researchers can verify claims, measure coverage drift over time, and distinguish genuine improvements from changes in prompting or reporting.
 
-\an{\paragraph{Refusal-by-design under inadequate support.}
-When a model cannot reliably support a language, it should refuse politely and transparently rather than produce overconfident low-quality outputs.
-Such refusals should be paired with safer fallback guidance (e.g., supported fallback language, escalation path, or request for clarification).
-This design choice is not a complete solution, but it is a concrete harm-reduction mechanism that aligns model behavior with realistic multilingual capability boundaries.}
+\paragraph{Refusal-by-design under inadequate support.}
+When a model cannot reliably support a language, it should refuse politely and transparently rather than produce overconfident low-quality outputs. Such refusals should be paired with safer fallback guidance: for example, suggesting a better-supported language, requesting clarification, or directing the user toward a human escalation path where appropriate. This is not a complete substitute for multilingual capability, but it is a concrete harm-reduction mechanism. In the current paradigm, users are often exposed to hidden failure behind fluent-looking text; refusal-by-design makes those capability boundaries explicit and aligns model behavior more closely with what the system can actually do well.
 
 
 
 \iffalse
 \paragraph{Curated multilingual data and language budgets}
-Rather than relying on opportunistic web crawls, multilingual datasets should be designed with clear language coverage goals, quality controls, and metadata that document provenance and represent under-served communities. 
-For example, the Aya initiative’s multilingual data curation~\cite{aya} exemplifies this approach by explicitly targeting underrepresented languages and capturing annotator information to support equitable evaluation, rather than assuming coverage from raw crawls. 
+Rather than relying on opportunistic web crawls, multilingual datasets should be designed with clear language coverage goals, quality controls, and metadata that document provenance and represent under-served communities.
+For example, the Aya initiative’s multilingual data curation~\cite{aya} exemplifies this approach by explicitly targeting underrepresented languages and capturing annotator information to support equitable evaluation, rather than assuming coverage from raw crawls.
 Similarly, constructing high-quality, multi-way parallel corpora enables alignment and evaluation across many languages, helping to overcome performance sparsity in low-resource settings.
 
 \paragraph{Balanced and principled data mixtures.}
@@ -561,12 +556,12 @@ Moving toward multilingualism by design requires explicit support definitions, m
 
 \section*{Limitations}
 
-This work is a position paper rather than a comprehensive empirical study, and its claims should be interpreted accordingly. 
-While we include an illustrative experiment, these are not intended as exhaustive evaluations of multilingual agentic systems, nor do they establish causal mechanisms for the observed failures. This is why we do not delve too deep into experimental details. 
+This work is a position paper rather than a comprehensive empirical study, and its claims should be interpreted accordingly.
+While we include an illustrative experiment, these are not intended as exhaustive evaluations of multilingual agentic systems, nor do they establish causal mechanisms for the observed failures. This is why we do not delve too deep into experimental details.
 Our experimental results are limited in scale, task diversity, and model coverage, and primarily serve to surface qualitative failure modes rather than to quantify their prevalence across architectures or deployment settings.
-However, many of the papers we cite offer substantial similar quantitative evidence that strongly support our findings. 
+However, many of the papers we cite offer substantial similar quantitative evidence that strongly support our findings.
 
-Second, some of the language-dependent effects we observe—particularly in low-resource languages such as Quechua and isiZulu—may partially reflect uneven model fluency rather than intrinsic bias or misalignment. 
+Second, some of the language-dependent effects we observe—particularly in low-resource languages such as Quechua and isiZulu—may partially reflect uneven model fluency rather than intrinsic bias or misalignment.
 Disentangling the effects of data scarcity, representation quality, and evaluation artifacts remains an open challenge that we do not fully resolve here -- but this is an additional confounding issue that this not-by-design and without-guarantees multilingualism brings to the LLM evaluation landscape!
 
 Third, our discussion of real-world deployment risks and agentic failures is necessarily speculative to some degree. While grounded in concrete examples and existing literature, we do not analyze production systems or longitudinal deployments, and the extent to which the Tower of Babel problem manifests in practice will depend on system design choices, safeguards, and usage patterns.
