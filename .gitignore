@@ -31,3 +31,11 @@ _archived_/results_20260327/
 _archived_/repo_surface_20260327/
 _archived_/results_surface_cleanup_20260327/
 _archived_/results_experiment_cleanup_20260328/
+
+# Only keep the curated paper sources/assets under latex/
+latex/*
+!latex/colm.tex
+!latex/figures/
+!latex/figures/**
+!latex/tables/
+!latex/tables/**

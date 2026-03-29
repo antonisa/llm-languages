@@ -1,0 +1,21 @@
+\begin{table*}[t]
+    \centering
+    \small
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{lcccccc}
+    \toprule
+    Model & chrF EN$\rightarrow$X & chrF X$\rightarrow$EN & Code parseable & Code functional & PolyWrite class 0 & PolyWrite class 1 \\
+    \midrule
+    GPT-5.4 & 35.44 & 45.46 & 0.994 & 0.760 & 0.739 & 0.883 \\
+    Claude Opus 4.6 & 29.95 & 31.11 & 0.995 & 0.855 & 0.868 & 0.908 \\
+    Gemini 3.1 Flash-Lite & 30.96 & 29.29 & 0.975 & 0.645 & 0.893 & 0.908 \\
+    Llama 4 Maverick & 27.58 & 24.34 & 0.987 & 0.651 & 0.696 & 0.864 \\
+    Qwen 3.5 397B & 24.99 & 31.06 & 0.869 & 0.594 & 0.765 & 0.713 \\
+    \bottomrule
+    \end{tabular}%
+    }
+    \vspace{-0.4em}
+    \caption{Headline multilingual task results from Figures~2 and~4. Translation columns report corpus-level chrF, code columns use the canonical mHumanEval alignment over the full 203-item code family, and PolyWrite columns report mean target-language success in the hardest Joshi taxonomy buckets.}
+    \label{tab:section3_multilingual_results}
+    \vspace{-1em}
+\end{table*}

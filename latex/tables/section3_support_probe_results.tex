@@ -1,0 +1,19 @@
+\begin{table}[t]
+    \centering
+    \small
+    \begin{tabular}{lccccc}
+    \toprule
+    Model & $I$ & $U$ & $I/U$ & LangID & Self-report \\
+    \midrule
+    GPT-5.4 & 25 & 134 & 0.187 & 0.583 & 0.995 \\
+    Claude Opus 4.6 & 33 & 140 & 0.236 & 0.649 & 0.889 \\
+    Gemini 3.1 Flash-Lite & 9 & 17 & 0.529 & 0.739 & 0.956 \\
+    Llama 4 Maverick & 1 & 134 & 0.007 & 0.590 & 0.640 \\
+    Qwen 3.5 397B & 7 & 35 & 0.200 & 0.557 & 0.700 \\
+    \bottomrule
+    \end{tabular}
+    \vspace{-0.4em}
+    \caption{Support-list stability from Figure~1 row~1, alongside row~2 accuracy on each model's own LangID-confirmed support set $U$. Higher self-report than LangID indicates that models are often better at claiming support than at producing text that is reliably identified as the target language.}
+    \label{tab:section3_support_probe}
+    \vspace{-1em}
+\end{table}
