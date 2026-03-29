@@ -35,6 +35,7 @@ _archived_/results_experiment_cleanup_20260328/
 # Only keep the curated paper sources/assets under latex/
 latex/*
 !latex/colm.tex
+!latex/custom.bib
 !latex/figures/
 !latex/figures/**
 !latex/tables/
