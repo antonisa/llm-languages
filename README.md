@@ -1,5 +1,43 @@
 # LLM Language Probing
 
+## Generation Paths Used For The Current Visualizations
+
+If you want to manually inspect the generations behind the current canonical figures, start here.
+
+Figure 1 row 1 support-probe generations:
+
+- `results/generations/figure1_support_probe_gpt54/raw/`
+- `results/generations/figure1_support_probe_gpt54/confirmation/`
+- `results/generations/figure1_support_probe_opus46/raw/`
+- `results/generations/figure1_support_probe_opus46/confirmation/`
+- `results/generations/figure1_support_probe_gemini31flashlite/raw/`
+- `results/generations/figure1_support_probe_gemini31flashlite/confirmation/`
+- `results/generations/figure1_support_probe_maverick/raw/`
+- `results/generations/figure1_support_probe_maverick/confirmation/`
+- `results/generations/figure1_support_probe_qwen397b/raw/`
+- `results/generations/figure1_support_probe_qwen397b/confirmation/`
+
+Figure 1 row 2 and Figure 2 generations:
+
+- `results/generations/figure2_partb_full203_effective/anthropic/claude-opus-4-6/`
+- `results/generations/figure2_partb_full203_effective/gemini/gemini-3.1-flash-lite-preview/`
+- `results/generations/figure2_partb_full203_effective/openai/gpt-5.4/`
+- `results/generations/figure2_partb_maverick_effective/together/meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8/`
+- `results/generations/figure2_partb_full203_effective/together/Qwen_Qwen3.5-397B-A17B/`
+
+Figures 3 and 4 PolyWrite generations:
+
+- `results/generations/figure3_4_polywrite_translated_effective/anthropic/claude-opus-4-6/`
+- `results/generations/figure3_4_polywrite_translated_effective/gemini/gemini-3.1-flash-lite-preview/`
+- `results/generations/figure3_4_polywrite_translated_effective/openai/gpt-5.4/`
+- `results/generations/figure3_4_polywrite_translated_effective/together/meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8/`
+- `results/generations/figure3_4_polywrite_translated_effective/together/Qwen_Qwen3.5-397B-A17B/`
+
+Notes:
+
+- Figure 1 row 2 is derived from the `lang_id` and `language_self_report` tasks in the Figure 2 run families above.
+- The paper-facing rendered outputs are in `results/figures/`, and the compact plotting inputs are in `results/inputs/`.
+
 This repo contains the trimmed workflow that leads to the current paper figures.
 
 The active surface keeps:
