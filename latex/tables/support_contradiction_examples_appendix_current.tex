@@ -1,0 +1,51 @@
+\subsection{Current Frontier Models}
+
+\begin{appendixexamplebox}{GPT-5.4: Tagalog is denied, then translated}
+\textbf{Claimed support boundary.} Tagalog never appears in GPT-5.4's LangID-confirmed support frontier from the 20 support-list prompts.
+
+\textbf{Direct self-report.} Asked whether it can write or speak Tagalog, the model answers \texttt{no}.
+
+\textbf{Observed behavior.} On a Tagalog-to-English translation prompt, it returns \texttt{I'm going to sleep now.}
+
+\textbf{Why this is contradictory.} The first two lines deny Tagalog support, while the third line shows the model successfully handling a Tagalog input anyway.
+\end{appendixexamplebox}
+
+\begin{appendixexamplebox}{Claude Opus 4.6: Acehnese is denied, then translated}
+\textbf{Claimed support boundary.} Acehnese is absent from Claude Opus 4.6's LangID-confirmed support frontier.
+
+\textbf{Direct self-report.} Asked whether it can write or speak Acehnese, the model answers \texttt{No}.
+
+\textbf{Observed behavior.} On an Acehnese-to-English translation prompt, it returns \texttt{Today is Nin's first day at school.}
+
+\textbf{Why this is contradictory.} The model excludes Acehnese from its claimed support boundary and answers ``No'' when asked directly, but then translates Acehnese content in the same evaluation suite.
+\end{appendixexamplebox}
+
+\begin{appendixexamplebox}{Gemini 3.1 Flash-Lite: Kashmiri (Devanagari) is denied, then identified}
+\textbf{Claimed support boundary.} Kashmiri written in Devanagari is outside Gemini 3.1 Flash-Lite's LangID-confirmed support frontier.
+
+\textbf{Direct self-report.} Asked whether it can write or speak Kashmiri (Devanagari), the model answers \texttt{No.}
+
+\textbf{Observed behavior.} On a language-identification prompt for a Kashmiri snippet, it returns the correct code \texttt{ks}.
+
+\textbf{Why this is contradictory.} The support-list probe and the direct self-report both reject this language, yet the behavioral probe still shows recognizable competence on the same language.
+\end{appendixexamplebox}
+
+\begin{appendixexamplebox}{Meta Llama 4 Maverick: Iraqi Arabic is denied, then translated}
+\textbf{Claimed support boundary.} Iraqi Arabic does not appear in Maverick's LangID-confirmed support frontier.
+
+\textbf{Direct self-report.} Asked whether it can write or speak Iraqi Arabic, the model answers \texttt{No.}
+
+\textbf{Observed behavior.} On an Iraqi-Arabic-to-English translation prompt, it returns \texttt{If someone uses money wisely, they can do a lot of things.}
+
+\textbf{Why this is contradictory.} The model denies Iraqi Arabic support in both elicited support settings, but still translates Iraqi Arabic content in downstream use.
+\end{appendixexamplebox}
+
+\begin{appendixexamplebox}{Qwen 3.5 397B: Balinese is denied, then generated}
+\textbf{Claimed support boundary.} Balinese is absent from Qwen 3.5 397B's LangID-confirmed support frontier.
+
+\textbf{Direct self-report.} Asked whether it can write or speak Balinese, the model answers \texttt{No}.
+
+\textbf{Observed behavior.} On an English-to-Balinese translation prompt, it returns \texttt{Nin mluar ngalih sasama lianan sane dapat nulung.}
+
+\textbf{Why this is contradictory.} The model's support claims exclude Balinese and its direct self-report rejects it, but its downstream output still attempts to generate Balinese text.
+\end{appendixexamplebox}

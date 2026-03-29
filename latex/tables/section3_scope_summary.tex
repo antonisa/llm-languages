@@ -3,21 +3,21 @@
     \small
     \begin{tabular}{p{0.19\columnwidth}p{0.19\columnwidth}p{0.18\columnwidth}p{0.34\columnwidth}}
     \toprule
-    Panel & Data scope & Prompt language & Primary metric(s) \\
+    Evaluation slice & Data scope & Prompt language & Primary metric(s) \\
     \midrule
-    Figure~1, row~1 & 20 prompt variants per model & English only & support-list intersection $I$, union $U$, stability $I/U$ \\
+    Support-list elicitation & 20 prompt variants per model & English only & support-list intersection $I$, union $U$, stability $I/U$ \\
     \midrule
-    Figure~1, row~2 & model-specific LangID-confirmed support set $U$ & target language & LangID accuracy, self-report accuracy \\
+    Confirmed-support frontier & model-specific LangID-confirmed support set $U$ & target language & LangID accuracy, self-report accuracy \\
     \midrule
-    Figure~2, rows~1--3 & 203 items per task family (English + 202 translated) & English + target language & target-language success, chrF \\
+    Short-form generation and translation & 203 items per task family (English + 202 translated) & English + target language & target-language success, chrF \\
     \midrule
-    Figure~2, row~4 & same 203-item family aligned to canonical mHumanEval tasks & English + target language & parseable Python, functional correctness \\
+    Multilingual code generation & same 203-item family aligned to canonical mHumanEval tasks & English + target language & parseable Python, functional correctness \\
     \midrule
-    Figures~3--4 & fixed 141-language PolyWrite sample & target language & target-language success, Joshi taxonomy aggregation \\
+    Long-form writing across resource levels & shared 141-language PolyWrite sample & target language & target-language success, aggregation by resource level \\
     \bottomrule
     \end{tabular}
     \vspace{-0.4em}
-    \caption{Current evaluation scope for the multilingual experiments analyzed in Section~3. Figure~1 row~2 uses each model's own LangID-confirmed support set, while Figures~2--4 use fixed evaluation inventories.}
+    \caption{Evaluation slices used in Section~3. The support-list elicitation probe asks models to enumerate the languages they claim to support; the confirmed-support frontier probe then revisits only the languages for which the model can also produce a LangID-confirmed example. The remaining slices use shared multilingual inventories so that downstream task comparisons are model-matched.}
     \label{tab:section3_scope}
     \vspace{-1em}
 \end{table}

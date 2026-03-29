@@ -67,6 +67,7 @@
     coltext=black,
     title={#1},
     fonttitle=\bfseries,
+    fontupper=\footnotesize,
     coltitle=white,
     colbacktitle=teal!70!black,
     boxrule=0.4mm,
@@ -75,7 +76,9 @@
     bottom=1mm,
     left=1mm,
     right=1mm,
-    boxsep=1.2mm
+    boxsep=1.2mm,
+    before skip=4pt,
+    after skip=4pt
 }
 
 
@@ -329,17 +332,17 @@ Our question in this section is therefore deliberately operational: when we move
 
 \subsection{Experimental Design}
 
-We evaluate five current large models: OpenAI \texttt{gpt-5.4}, Anthropic \texttt{claude-opus-4-6}, Google \texttt{gemini-3.1-flash-lite-preview}, Together-hosted \texttt{meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8}, and Together-hosted \texttt{Qwen/Qwen3.5-397B-A17B}.
+We evaluate five current large models: OpenAI \texttt{gpt-5.4}, Anthropic \texttt{claude-opus-4-6}, Google \texttt{gemini-3.1-flash-lite-preview}, Meta \texttt{meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8}, and Qwen \texttt{Qwen/Qwen3.5-397B-A17B}.
 The section combines two complementary probes.
 First, Figure~1 measures \emph{declared support}: each model receives 20 English prompt variants asking for a JSON list of supported languages and ISO codes.
 Second, Figures~1--4 measure \emph{behavior}: the same models are evaluated on multilingual language identification, self-report, short-form generation, translation, code generation, and long-form PolyWrite prompts.
 
 \input{tables/section3_scope_summary.tex}
 
-Table~\ref{tab:section3_scope} summarizes the exact scope behind each panel.
+Table~\ref{tab:section3_scope} summarizes the exact scope behind each experimental slice.
 Two details matter.
-Figure~1 row~2 is evaluated on each model's own LangID-confirmed support set $U$, not on a fixed shared language list.
-By contrast, Figure~2 uses fixed 203-item task families (English plus 202 translated languages), and Figures~3--4 use a fixed 141-language PolyWrite sample.
+The confirmed-support probe in Figure~\ref{fig:section3_support_probe} is evaluated on each model's own LangID-confirmed support set $U$, not on a fixed shared language list.
+By contrast, Figure~\ref{fig:section3_takeaways} uses fixed 203-item task families (English plus 202 translated languages), and Figure~\ref{fig:section3_taxonomy} uses a shared 141-language long-form writing sample.
 For code generation, we evaluate both parseability and functional correctness against a restored canonical mHumanEval mapping over the full 203-item code family, so the denominator is aligned across models.
 
 \subsection{Results}
@@ -348,7 +351,7 @@ For code generation, we evaluate both parseability and functional correctness ag
     \centering
     \includegraphics[width=\textwidth]{figures/figure1_support_probe_composite.pdf}
     \vspace{-0.5em}
-    \caption{Figure~1. Row~1 probes support-list stability from 20 English prompt variants; row~2 evaluates LangID and self-report accuracy on each model's own LangID-confirmed support set $U$.}
+    \caption{Prompt-sensitive support claims (top) and behavior on each model's confirmed support frontier (bottom). The upper panel shows how much the set of supposedly supported languages changes across 20 English paraphrases of the same question. The lower panel evaluates language identification and direct yes/no self-report only on languages that survive LangID confirmation for that model.}
     \label{fig:section3_support_probe}
     \vspace{-1em}
 \end{figure*}
@@ -363,16 +366,16 @@ Gemini behaves differently again: its LangID-confirmed support frontier is much 
 The practical lesson is that ``supported languages'' is not a crisp provider-side boundary; it is an elicited object whose size and composition depend strongly on how the question is asked.
 
 \paragraph{Self-report is usually easier than actual target-language production.}
-The same table also shows a systematic gap between row~2 self-report and row~2 LangID accuracy.
+The same table also shows a systematic gap between direct self-report and actual target-language production.
 For GPT-5.4, Opus, Gemini, and Qwen, self-report substantially exceeds LangID accuracy, often by a wide margin.
 That pattern implies that models are frequently better at claiming support than at producing text that a language identifier consistently accepts as the requested language.
-Maverick is again the outlier: its self-report accuracy ($0.640$) only slightly exceeds its LangID accuracy ($0.590$), consistent with the instability already visible in row~1.
+Maverick is again the outlier: its self-report accuracy ($0.640$) only slightly exceeds its LangID accuracy ($0.590$), consistent with the instability already visible in the support-list elicitation probe.
 
 \begin{figure*}[t]
     \centering
     \includegraphics[width=\textwidth]{figures/figure2_partb_main_takeaways.pdf}
     \vspace{-0.5em}
-    \caption{Figure~2. Multilingual task performance over fixed 203-item task families. Rows~1--3 cover target-language generation and translation; row~4 evaluates code generation with a canonical mHumanEval alignment over the same 203-item family.}
+    \caption{Multilingual task performance on shared 203-item evaluation families. Short stories and pedagogical dialogues test whether models stay in the requested language, the translation panels separate target-language retention from translation quality, and the code panel measures both parseable Python and functionally correct Python on multilingual mHumanEval prompts.}
     \label{fig:section3_takeaways}
     \vspace{-1em}
 \end{figure*}
@@ -381,7 +384,7 @@ Maverick is again the outlier: its self-report accuracy ($0.640$) only slightly 
 
 \paragraph{Task rankings diverge once we move beyond self-description.}
 Figure~\ref{fig:section3_takeaways} and Table~\ref{tab:section3_multilingual_results} reveal no single dominant model across multilingual tasks.
-Gemini leads row~2 LangID accuracy ($0.739$), GPT-5.4 leads both translation chrF directions (35.44 EN$\rightarrow$X and 45.46 X$\rightarrow$EN), and Claude Opus 4.6 leads code functional correctness ($0.855$).
+Gemini leads target-language retention in the short-form generation slice ($0.739$), GPT-5.4 leads both translation chrF directions (35.44 EN$\rightarrow$X and 45.46 X$\rightarrow$EN), and Claude Opus 4.6 leads code functional correctness ($0.855$).
 This divergence is not noise; it reflects different operational notions of ``speaks a language.''
 Translation rewards faithfulness to an English source, whereas LangID rewards target-language retention, and code generation demands that the model recover task semantics well enough to pass unit tests.
 The resulting picture is therefore explicitly multidimensional: a model can be the best translator without being the most reliable long-form native writer, and it can emit highly parseable code without leading on functional correctness.
@@ -390,7 +393,7 @@ The resulting picture is therefore explicitly multidimensional: a model can be t
     \centering
     \includegraphics[width=\textwidth]{figures/figure4_polywrite_taxonomy_slopegraph.pdf}
     \vspace{-0.5em}
-    \caption{Figure~4. Target-language success on the fixed 141-language PolyWrite sample, aggregated by Joshi taxonomy class. Lower-resource classes widen the gaps between models.}
+    \caption{Target-language retention in long-form writing across 141 shared languages, grouped by the six resource classes of \citet{joshi2020statefate}. Class~0 contains languages with the least NLP representation and class~5 the most. The hardest classes widen the gaps between models.}
     \label{fig:section3_taxonomy}
     \vspace{-1em}
 \end{figure*}
@@ -654,15 +657,12 @@ Despite these limitations, we believe the paper’s value lies in identifying an
 The full mined candidate pool used to select main-text contradiction examples is available in \texttt{results/analysis/support\_language\_probe/contradiction\_examples.csv}.
 
 \clearpage
-\onecolumn
 \section{Model-Specific Contradiction Examples}
 
-To complement the compact main-body table, we provide per-model contradiction examples in a more legible boxed format.
-Each box records the language, task, contradiction type, and short input/output excerpts.
-The full per-model appendix pool is available in \texttt{results/analysis/support\_language\_probe/contradiction\_examples\_appendix.csv}.
+To complement the compact main-body table, we provide a small set of current-model contradiction cases in a more legible boxed format.
+Each box is self-contained: it states the claimed support boundary, the model's direct yes/no self-report for that language, and the downstream behavior that immediately contradicts those claims.
+All examples below are drawn from the current repository snapshot rather than an earlier model set.
 
-\input{tables/support_contradiction_examples_appendix_openai_gpt-4.1-mini.tex}
-\input{tables/support_contradiction_examples_appendix_gemini_gemini-2.5-flash.tex}
-\input{tables/support_contradiction_examples_appendix_anthropic_claude-haiku-4-5.tex}
+\input{tables/support_contradiction_examples_appendix_current.tex}
 
 \end{document}
