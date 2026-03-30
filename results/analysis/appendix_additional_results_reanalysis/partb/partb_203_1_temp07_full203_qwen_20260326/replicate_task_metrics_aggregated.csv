@@ -1,0 +1,13 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std,code_parseable_rate_mean,code_parseable_rate_std,code_executable_rate_mean,code_executable_rate_std,code_functional_correct_rate_mean,code_functional_correct_rate_std
+huggingface,Qwen_Qwen2.5-3B-Instruct,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9809629,0.021314741374874296,0.9448276,0.059331826453149626,0.9039409999999999,0.10242004736703975,0.16256160000000003,0.17177928767216247
+huggingface,Qwen_Qwen2.5-3B-Instruct,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9617340000000001,0.010832280530894703,0.8891091999999998,0.017711573015968974,0.806931,0.023219903219005907,0.3267328,0.018189366500788295
+huggingface,Qwen_Qwen2.5-3B-Instruct,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,short_story,10,0.0,0.0,0.0,0.0,0.2527636,0.26674165957853513,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,short_story_translated,5,0.0,0.0,0.0,0.0,0.5055272,0.019141850372939417,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,teacher_conversation,10,0.0,0.0,0.0,0.0,0.718903,0.2968007991438777,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.4348904,0.025892652409515708,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,translation_from_en,10,0.0,0.0,0.0,0.0,0.1915549,0.2026067437790921,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,translation_from_en_translated,5,0.0,0.0,0.0,0.0,0.3831098,0.02506310277479626,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,translation_to_en,10,0.0,0.0,0.0,0.0,0.2984057,0.3147782037580147,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+huggingface,Qwen_Qwen2.5-3B-Instruct,translation_to_en_translated,5,0.0,0.0,0.0,0.0,0.5968114,0.018084801113089417,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

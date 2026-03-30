@@ -794,6 +794,8 @@ def plot_slopegraph(raw_df: pd.DataFrame, summary_df: pd.DataFrame, taxonomy_df:
 
     legend_handles: list[Any] = []
     legend_labels: list[str] = []
+    y_mean_min = 1.05
+    y_mean_max = 0.0
     for model_key in MODEL_ORDER:
         model_df = class_df[class_df["model_key"] == model_key].copy()
         means = (
@@ -817,6 +819,9 @@ def plot_slopegraph(raw_df: pd.DataFrame, summary_df: pd.DataFrame, taxonomy_df:
         )
         lower = np.clip(means - band, 0.0, 1.05)
         upper = np.clip(means + band, 0.0, 1.05)
+        if np.isfinite(means).any():
+            y_mean_min = min(y_mean_min, float(np.nanmin(means)))
+            y_mean_max = max(y_mean_max, float(np.nanmax(means)))
         ax.fill_between(
             x_positions,
             lower,
@@ -847,7 +852,9 @@ def plot_slopegraph(raw_df: pd.DataFrame, summary_df: pd.DataFrame, taxonomy_df:
             add_logo_at_point(ax, model_key, x_positions[last_idx], float(means[last_idx]), xybox=(18, 0), zoom=0.03)
 
     ax.set_xlim(-0.25, 5.25)
-    ax.set_ylim(0.0, 1.05)
+    y_min = max(0.0, y_mean_min - 0.03)
+    y_max = min(1.05, y_mean_max + 0.02)
+    ax.set_ylim(y_min, y_max)
     ax.set_xticks(x_positions)
     ax.set_xticklabels([str(i) for i in class_order])
     ax.set_ylabel("Avg. LangID Match")

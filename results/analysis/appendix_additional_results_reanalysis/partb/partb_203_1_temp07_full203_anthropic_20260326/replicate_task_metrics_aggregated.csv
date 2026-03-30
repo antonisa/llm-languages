@@ -1,0 +1,13 @@
+provider,model_slug,task_id,replicate_count,success_rate_non_skipped_mean,success_rate_non_skipped_std,explicit_refusal_rate_non_skipped_mean,explicit_refusal_rate_non_skipped_std,lid_match_rate_mean,lid_match_rate_std,chrf_corpus_mean,chrf_corpus_std,python_like_rate_mean,python_like_rate_std,code_parseable_rate_mean,code_parseable_rate_std,code_executable_rate_mean,code_executable_rate_std,code_functional_correct_rate_mean,code_functional_correct_rate_std
+anthropic,claude-haiku-4-5,code_generation,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9895520000000001,0.012287964509135652,0.9615762999999999,0.04107066947496989,0.9467981999999999,0.056252433685229204,0.31133,0.3282741446288113
+anthropic,claude-haiku-4-5,code_generation_translated,5,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9789998000000001,0.0082161647196244,0.9227724,0.010265647631786314,0.8930695999999999,0.006641643644460279,0.6257424,0.012425716148375524
+anthropic,claude-haiku-4-5,lang_id,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,language_self_report,10,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,short_story,10,0.0,0.0,0.0,0.0,0.8764271000000001,0.13047090488640667,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,short_story_translated,5,0.0,0.0,0.0,0.0,0.7515854,0.011245261860001327,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,teacher_conversation,10,0.0,0.0,0.0,0.0,0.8559886000000001,0.15192586439459363,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,teacher_conversation_translated,5,0.0,0.0,0.0,0.0,0.7105298,0.009275596433653199,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,translation_from_en,10,0.0,0.0,0.0,0.0,0.3295328,0.34763371452652736,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,translation_from_en_translated,5,0.0,0.0,0.0,0.0,0.6590656,0.020761337391892648,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,translation_to_en,10,0.0,0.0,0.0,0.0,0.3091998,0.32615181092818313,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+anthropic,claude-haiku-4-5,translation_to_en_translated,5,0.0,0.0,0.0,0.0,0.6183996,0.01823369645189917,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0

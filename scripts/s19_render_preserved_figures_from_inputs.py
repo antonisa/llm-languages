@@ -74,6 +74,8 @@ def render_polywrite_slope() -> Path:
 
     legend_handles: list[Any] = []
     legend_labels: list[str] = []
+    y_mean_min = 1.05
+    y_mean_max = 0.0
     for model_key in poly_plot.MODEL_ORDER:
         model_df = df[df["model_key"] == model_key].copy()
         if model_df.empty:
@@ -91,6 +93,9 @@ def render_polywrite_slope() -> Path:
         )
         lower = np.clip(means - band, 0.0, 1.05)
         upper = np.clip(means + band, 0.0, 1.05)
+        if np.isfinite(means).any():
+            y_mean_min = min(y_mean_min, float(np.nanmin(means)))
+            y_mean_max = max(y_mean_max, float(np.nanmax(means)))
         ax.fill_between(x_positions, lower, upper, color=poly_plot.MODEL_COLORS[model_key], alpha=0.12, linewidth=0, zorder=2)
         (line,) = ax.plot(
             x_positions,
@@ -117,7 +122,9 @@ def render_polywrite_slope() -> Path:
             poly_plot.add_logo_at_point(ax, model_key, x_positions[last_idx], float(means[last_idx]), xybox=(18, 0), zoom=0.03)
 
     ax.set_xlim(-0.25, 5.25)
-    ax.set_ylim(0.0, 1.05)
+    y_min = max(0.0, y_mean_min - 0.03)
+    y_max = min(1.05, y_mean_max + 0.02)
+    ax.set_ylim(y_min, y_max)
     ax.set_xticks(x_positions)
     ax.set_xticklabels([str(i) for i in class_order])
     ax.set_ylabel("Avg. LangID Match")

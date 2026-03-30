@@ -60,6 +60,11 @@
 \newcommand{\nertcomment}[4]{\ensuretext{\textcolor{#3}{[\ensuretext{\textcolor{#3}{\ensuremath{^{\textsc{#1}}_{\textsc{#2}}}}} #4]}}}
 \newcommand{\an}[1]{\nertcomment{A}{A}{magenta}{#1}}
 \newcommand{\anc}[2]{\sout{#1}\nertcomment{A}{A}{magenta}{#1}}
+\newcommand{\modelgpt}{\textsc{GPT-5.4}}
+\newcommand{\modelopus}{\textsc{Claude Opus 4.6}}
+\newcommand{\modelgemini}{\textsc{Gemini 3.1 Flash-Lite}}
+\newcommand{\modelmaverick}{\textsc{Llama 4 Maverick}}
+\newcommand{\modelqwen}{\textsc{Qwen 3.5 397B}}
 \newtcolorbox{appendixexamplebox}[1]{
     breakable,
     colback=teal!6,
@@ -332,19 +337,20 @@ Our question in this section is therefore deliberately operational: when we move
 
 \subsection{Experimental Design}
 
-We evaluate five current large models: OpenAI \texttt{gpt-5.4}, Anthropic \texttt{claude-opus-4-6}, Google \texttt{gemini-3.1-flash-lite-preview}, Meta \texttt{meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8}, and Qwen \texttt{Qwen/Qwen3.5-397B-A17B}.
+We evaluate five current large models: \modelgpt{}, \modelopus{}, \modelgemini{}, \modelmaverick{}, and \modelqwen{}.
 The section combines two complementary probes.
-First, Figure~1 measures \emph{declared support}: each model receives 20 English prompt variants asking for a JSON list of supported languages and ISO codes.
-Second, Figures~1--4 measure \emph{behavior}: the same models are evaluated on multilingual language identification using GlotLID \citep{kargaran-etal-2023-glotlid}, self-report, short-form generation, translation, code generation, and long-form PolyWrite prompts drawn from the EMMA-500 setup \citep{ji2025emma500enhancingmassivelymultilingual}.
+First, Figure~\ref{fig:section3_support_probe} measures \emph{declared support}: each model receives 20 English prompt variants asking for a JSON list of supported languages and ISO codes.
+Second, Figures~\ref{fig:section3_support_probe}--\ref{fig:section3_taxonomy} measure \emph{behavior}: the same models are evaluated on multilingual language identification using GlotLID \citep{kargaran-etal-2023-glotlid}, direct self-report, short-form generation, translation, code generation, and long-form PolyWrite prompts drawn from the EMMA-500 setup \citep{ji2025emma500enhancingmassivelymultilingual}.
 
-\input{tables/section3_scope_summary.tex}
+The behavioral support probe in the lower half of Figure~\ref{fig:section3_support_probe} is evaluated on each model's own LangID-confirmed support set $U$ derived from the upper half of the same figure.
+Concretely, after the support-list elicitation step, we keep the languages for which the model's claimed support can be confirmed from its own outputs, and then test those languages in two ways: we ask the model to produce a sentence in the language and score that output with GlotLID, and we ask a direct yes/no self-report question about whether the model can respond in that language.
 
-Table~\ref{tab:section3_scope} summarizes the exact scope behind each experimental slice.
-Two details matter.
-The confirmed-support probe in Figure~\ref{fig:section3_support_probe} is evaluated on each model's own LangID-confirmed support set $U$, not on a fixed shared language list.
-By contrast, Figure~\ref{fig:section3_takeaways} uses fixed 203-item task families (English plus 202 translated languages), and Figure~\ref{fig:section3_taxonomy} uses a shared 141-language long-form writing sample.
-The 202 translated languages are the non-English members of our FLORES/NLLB-backed translatable inventory; together with English, they yield the 203-item families used in Figure~\ref{fig:section3_takeaways}. The translated prompts themselves are generated with NLLB-200 3.3B \citep{nllbteam2022languageleftbehindscaling}.
-For code generation, we evaluate both parseability and functional correctness against a restored canonical mHumanEval mapping \citep{raihan-etal-2025-mhumaneval} over the full 203-item code family, so the denominator is aligned across models.
+Figure~\ref{fig:section3_takeaways} uses fixed 203-item task families.
+For \texttt{lang\_id} and \texttt{language\_self\_report}, this is the full 203-language inventory.
+For short stories, pedagogical dialogues, translation, and code generation, each task family consists of one English item plus 202 translated items, where the 202 translated languages are the non-English members of our FLORES/NLLB-backed translatable inventory.
+The translated prompts themselves are generated with NLLB-200 3.3B \citep{nllbteam2022languageleftbehindscaling}.
+We score target-language generation with GlotLID, translation quality with chrF++ \citep{popovic-2017-chrf}, and multilingual code generation with both parseability and functional correctness against a restored canonical mHumanEval mapping \citep{raihan-etal-2025-mhumaneval} over the full 203-item code family.
+Figures~\ref{fig:section3_taxonomy} and the corresponding long-tail analyses use a shared 141-language PolyWrite sample and then aggregate those languages by Joshi resource class \citep{joshi2020statefate}.
 
 \subsection{Results}
 
@@ -361,27 +367,27 @@ For code generation, we evaluate both parseability and functional correctness ag
 
 \paragraph{Prompting the same question 20 ways still produces a wide spread of claimed support frontiers.}
 Figure~\ref{fig:section3_support_probe} and Table~\ref{tab:section3_support_probe} show that self-declared support remains highly prompt-sensitive.
-The raw support unions already span from just 18 languages for Gemini 3.1 Flash-Lite to 187 for both GPT-5.4 and Claude Opus 4.6, with Maverick also reaching 183.
-Even within a single model, the prompt-level counts vary sharply across paraphrases: for example, GPT-5.4 ranges from 28 to 183 raw claimed languages, and Maverick from 1 to 183.
+The raw support unions already span from just 18 languages for \modelgemini{} to 187 for both \modelgpt{} and \modelopus{}, with \modelmaverick{} also reaching 183.
+Even within a single model, the prompt-level counts vary sharply across paraphrases: for example, \modelgpt{} ranges from 28 to 183 raw claimed languages, and \modelmaverick{} from 1 to 183.
 This spread means that ``what languages do you support?'' does not elicit a stable frontier even before any external verification step.
 
 \paragraph{Verification sharply reduces the upper bound of what models can plausibly claim.}
-Once the claimed lists are checked with GlotLID, the union decreases for every current model.
-GPT-5.4 shrinks from a raw union of 187 to a LangID-confirmed union of 134, Claude Opus 4.6 from 187 to 140, Maverick from 183 to 134, Qwen from 41 to 35, and Gemini from 18 to 17.
+Once the claimed lists are checked with GlotLID, the union decreases for every current model in Figure~\ref{fig:section3_support_probe}.
+\modelgpt{} shrinks from a raw union of 187 to a LangID-confirmed union of 134, \modelopus{} from 187 to 140, \modelmaverick{} from 183 to 134, \modelqwen{} from 41 to 35, and \modelgemini{} from 18 to 17.
 So the upper bound suggested by raw self-declared support is consistently too optimistic.
 The verification step does not eliminate the instability, but it removes a substantial layer of unsupported claims and makes the behavioral frontier more conservative.
 
 \paragraph{Low intersection is the deeper problem: many languages are not mentioned consistently even when models can sometimes handle them.}
 After verification, the intersections remain small for most models relative to their unions.
-Opus has the largest confirmed intersection ($I=33$), GPT-5.4 follows with $I=25$, Qwen has $I=7$, Gemini has $I=9$, and Maverick collapses to $I=1$.
+As Figure~\ref{fig:section3_support_probe} shows, \modelopus{} has the largest confirmed intersection ($I=33$), \modelgpt{} follows with $I=25$, \modelqwen{} has $I=7$, \modelgemini{} has $I=9$, and \modelmaverick{} collapses to $I=1$.
 These low intersections imply that many languages are only intermittently acknowledged as supported across paraphrases, so a missing language in one support-list answer cannot be treated as a reliable boundary.
-The Maverick result is the clearest example: its confirmed union is broad ($U=134$), yet only one language survives across all 20 prompt variants.
+The \modelmaverick{} result is the clearest example: its confirmed union is broad ($U=134$), yet only one language survives across all 20 prompt variants.
 
 \paragraph{Self-report is usually easier than actual target-language production.}
-The same table also shows a systematic gap between direct self-report and actual target-language production.
-For GPT-5.4, Opus, Gemini, and Qwen, self-report substantially exceeds LangID accuracy, often by a wide margin.
+Table~\ref{tab:section3_support_probe} also shows a systematic gap between direct self-report and actual target-language production.
+For \modelgpt{}, \modelopus{}, \modelgemini{}, and \modelqwen{}, self-report substantially exceeds LangID accuracy, often by a wide margin.
 That pattern implies that models are frequently better at claiming support than at producing text that a language identifier consistently accepts as the requested language.
-Maverick is again the outlier: its self-report accuracy ($0.640$) only slightly exceeds its LangID accuracy ($0.590$), consistent with the instability already visible in the support-list elicitation probe.
+\modelmaverick{} is again the outlier: its self-report accuracy ($0.640$) only slightly exceeds its LangID accuracy ($0.590$), consistent with the instability already visible in the support-list elicitation probe.
 Taken together, these results argue for much stronger provider transparency.
 If language support is unstable under simple paraphrase variation, then providers should publish explicit versioned language-support frontiers and should decline requests in languages that fall outside those frontiers instead of leaving users to discover the boundary implicitly.
 
@@ -403,8 +409,8 @@ In other words, many of the places where these models should arguably abstain in
 That matters operationally because a multilingual deployment sees an apparently cooperative model rather than a transparent admission of weak support.
 
 \paragraph{Task rankings diverge once models answer instead of refusing.}
-No single model dominates the full multilingual downstream benchmark.
-Short-form target-language generation is comparatively close among GPT-5.4, Claude Opus 4.6, and Gemini 3.1 Flash-Lite, while GPT-5.4 leads both translation chrF++ directions (35.44 EN$\rightarrow$X and 45.46 X$\rightarrow$EN) and Claude Opus 4.6 leads code functional correctness ($0.855$).
+Table~\ref{tab:section3_multilingual_results} shows that no single model dominates the full multilingual downstream benchmark.
+Short-form target-language generation is comparatively close among \modelgpt{}, \modelopus{}, and \modelgemini{}, while \modelgpt{} leads both translation chrF++ directions (35.44 EN$\rightarrow$X and 45.46 X$\rightarrow$EN) and \modelopus{} leads code functional correctness ($0.855$).
 This divergence is not noise; it reflects different operational notions of ``speaks a language.''
 Translation rewards faithfulness to an English source, whereas LangID rewards target-language retention, and code generation demands that the model recover task semantics well enough to pass unit tests.
 The resulting picture is therefore explicitly multidimensional: a model can be the best translator without being the most reliable long-form native writer, and it can emit highly parseable code without leading on functional correctness.
@@ -434,7 +440,7 @@ Otherwise, a single phrase such as ``supports 100+ languages'' collapses over ph
 
 The five-model comparison also suggests a stronger claim.
 Current frontier LLMs do not share a single multilingual ordering.
-GPT-5.4 is strongest at translation, Opus is strongest at multilingual code correctness, Gemini is strongest at target-language retention in our LangID and hardest PolyWrite buckets, and Maverick and Qwen are competitive on some mid-resource slices despite weaker support-list stability.
+\modelgpt{} is strongest at translation, \modelopus{} is strongest at multilingual code correctness, \modelgemini{} is strongest at target-language retention in our LangID and hardest PolyWrite buckets, and \modelmaverick{} and \modelqwen{} are competitive on some mid-resource slices despite weaker support-list stability.
 Multilingualism is therefore not a monolithic capability that can be summarized by one headline number.
 It is a structured capability profile, with different models tracing out different frontiers across support claims, translation, language retention, and long-tail generation.
 
@@ -668,5 +674,42 @@ When the original prompt uses script that is not robust under the current pdflat
 All examples in this appendix come from the current five-model evaluation suite.
 
 \input{tables/support_contradiction_examples_appendix_current.tex}
+
+\section{Additional Results}
+
+Figures~\ref{fig:appendix_legacy_support}, \ref{fig:appendix_legacy_partb}, and \ref{fig:appendix_legacy_taxonomy} provide the same support, downstream, and long-form-writing views for an additional smaller-model comparison set: GPT-4.1 mini, Claude Haiku 4.5, Gemini 2.5 Flash, Llama 3.2 1B, and Qwen 2.5 3B.
+The qualitative picture matches the main-paper comparison, but the absolute numbers are usually worse.
+Support-frontier instability is even more severe: in the LangID-confirmed support probe, GPT-4.1 mini reaches only $I/U=7/128$, Gemini 2.5 Flash reaches $1/113$, and Claude Haiku 4.5, Llama 3.2 1B, and Qwen 2.5 3B all collapse to zero confirmed intersection.
+The multilingual downstream benchmark also remains highly uneven.
+GPT-4.1 mini and Claude Haiku 4.5 are clearly below GPT-5.4 and Claude Opus 4.6 on both translation and code, while the smallest open-weight models degrade sharply on the long-tail writing benchmark (class~0 drops to 0.49 for Llama 3.2 1B and 0.21 for Qwen 2.5 3B).
+Gemini 2.5 Flash is the main exception: it remains strong on X$\rightarrow$EN translation (56.79 chrF++ in this comparison), yet it still exhibits unstable support declarations and very weak code functional correctness.
+So the newer large-model comparison changes the absolute frontier, but it does not change the central conclusion: multilingual support remains unstable, over-claimed, and strongly task-dependent.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/appendix_legacy_figure1_support_probe_composite.pdf}
+    \vspace{-0.5em}
+    \caption{Prompt-sensitive support claims and confirmed-support behavior for the earlier smaller-model comparison set: GPT-4.1 mini, Claude Haiku 4.5, Gemini 2.5 Flash, Llama 3.2 1B, and Qwen 2.5 3B. The same instability pattern from the main paper appears here too, but with even weaker confirmed intersections.}
+    \label{fig:appendix_legacy_support}
+    \vspace{-1em}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/appendix_legacy_figure2_partb_main_takeaways.pdf}
+    \vspace{-0.5em}
+    \caption{Multilingual downstream benchmark for the earlier smaller-model comparison set. The same task-dependent ranking pattern remains visible, but absolute performance is generally lower than in the current frontier-model results shown in the main paper.}
+    \label{fig:appendix_legacy_partb}
+    \vspace{-1em}
+\end{figure*}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/appendix_legacy_figure4_polywrite_taxonomy_slopegraph.pdf}
+    \vspace{-0.5em}
+    \caption{Long-form target-language retention by Joshi resource class for the earlier smaller-model comparison set. The hardest low-resource classes remain the main separator, and the smallest open-weight models degrade especially sharply there.}
+    \label{fig:appendix_legacy_taxonomy}
+    \vspace{-1em}
+\end{figure*}
 
 \end{document}
