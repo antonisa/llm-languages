@@ -201,7 +201,7 @@ In contrast, we argue for a shift toward \emph{multilingualism by design}, and o
 
 Early work on multilingual language modeling was dominated by encoder-only transformers such as multilingual BERT (mBERT) and XLM-R. mBERT is a single BERT model trained on the Wikipedias of the 104 largest languages, using shared WordPiece tokenization across scripts \citep{devlin2019bert,pires2019mbert}. Pires et al.\ show that mBERT learns surprisingly strong zero-shot cross-lingual representations, including across scripts, but with substantial performance variation across language families and tasks \citep{pires2019mbert}. Subsequent analysis finds that languages absent from mBERT or written in divergent scripts are particularly challenging, and that transliteration or script harmonization can partially mitigate this gap \citep{muller2021unseen}. XLM-R scales this paradigm up by pretraining RoBERTa-style models on CC-100, a CommonCrawl-derived multilingual corpus spanning 100 languages and orders of magnitude more data per language than Wikipedia, which markedly improves cross-lingual transfer, especially for lower-resource languages \citep{conneau2020xlmr}.
 
-The transition to generative large language models (LLMs) introduced a different multilingual landscape. GPT-3, trained on a mixture of filtered CommonCrawl, WebText-like corpora, digitized books, and Wikipedia, is nominally multilingual but strongly English-dominant in both data and performance \citep{brown2020gpt3}. GPT-4 extends this paradigm with larger and more heterogeneous training data (a mixture of licensed, human-generated, and web sources), and its technical report explicitly documents quality disparities across languages, with higher accuracy in English and other high-resource languages than in many low-resource ones \citep{openai2023gpt4}. Meta's LLaMA and LLaMA~2 families use multi-trillion-token mixtures derived from public corpora such as CommonCrawl (including C4-style filtering), GitHub, Wikipedia and books, again with a heavy skew toward English and a relatively small portion of tokens in truly low-resource languages \citep{touvron2023llama,touvron2023llama2}. Qwen, in contrast, is explicitly designed as a multilingual (and particularly Chinese--English) LLM series, trained on mixtures of Chinese and English web data, code, and domain text, and later extended with broader multilingual capabilities and vision-language variants \citep{bai2023qwen,qwenvl2023}.
+The transition to generative large language models (LLMs) introduced a different multilingual landscape. GPT-3, trained on a mixture of filtered CommonCrawl, WebText-like corpora, digitized books, and Wikipedia, is nominally multilingual but strongly English-dominant in both data and performance \citep{brown2020gpt3}. GPT-4 extends this paradigm with larger and more heterogeneous training data (a mixture of licensed, human-generated, and web sources), and its technical report explicitly documents quality disparities across languages, with higher accuracy in English and other high-resource languages than in many low-resource ones \citep{openai2023gpt4}. Meta's LLaMA and LLaMA~2 families use multi-trillion-token mixtures derived from public corpora such as CommonCrawl (including C4-style filtering), GitHub, Wikipedia and books, again with a heavy skew toward English and a relatively small portion of tokens in truly low-resource languages \citep{touvron2023llama,touvron2023llama2}. Qwen, in contrast, is explicitly designed as a multilingual (and particularly Chinese-English) LLM series, trained on mixtures of Chinese and English web data, code, and domain text, and later extended with broader multilingual capabilities and vision-language variants \citep{bai2023qwen,qwenvl2023}.
 
 Across these models, language inclusion is largely emergent from data collection pipelines rather than controlled design. Web-scale crawls such as CC-100, OSCAR, and C4 are dominated by a small set of high-resource languages, especially English and a few major European and East Asian languages, while many African, Indigenous, and minority languages remain severely under-represented \citep{conneau2020xlmr,oscar2019,c4dataset}. Analyses of multilingual encoders and LLMs consistently find that transfer works best between typologically or script-similar languages and that performance degrades sharply for low-resource or unseen languages, even when they are included in tokenizers \citep{pires2019mbert,muller2021unseen}. Large-scale translation efforts like No Language Left Behind (\benchnllb{}) explicitly tackle this inclusion problem by constructing training data and human evaluation for $200$ languages and $\sim$40{,}000 translation directions, using \benchflores{}-$101$/$200$ as high-quality benchmarks to track progress in a more language-balanced way \citep{nllb2022,goyal2022flores}. Still, most general-purpose LLMs report headline scores on English-centric benchmarks, with multilingual results either relegated to appendices or limited to a small set of “major” languages.
 
@@ -296,7 +296,7 @@ Despite this intense activity around benchmarks, data curation, and tokenization
 But properly understanding such complicated systems is highly computationally expensive: \citet{malkin-etal-2022-balanced} rely on approximations from bilingual modeling, while \citet{faisal-anastasopoulos-2024-efficient} similarly relied on bi- and trilingual adapters on top of pre-trained multilingual models.
 Surveys emphasize that most analyses still focus on surface-level performance or a small subset of languages, leaving open questions about latent language clustering, cross-lingual interference, knowledge sharing, and how cultural and moral biases propagate across languages in very large models \citep{doddapaneni2021primer,qin2025survey,hammerl2022moral,jain2024culture}.
 
-In this sense, the field is in a transitional phase: we can increasingly measure and partially patch inequities in multilingual LLMs. And this is uncontroversially a crucial, necessary first step. But fully explaining how 100--200+ languages co-exist and shape one another inside these models in terms of both representations and socio-cultural behavior remains an important open research frontier.
+In this sense, the field is in a transitional phase: we can increasingly measure and partially patch inequities in multilingual LLMs. And this is uncontroversially a crucial, necessary first step. But fully explaining how 100-200+ languages co-exist and shape one another inside these models in terms of both representations and socio-cultural behavior remains an important open research frontier.
 
 \fi
 
@@ -355,7 +355,7 @@ Our question in this section is therefore deliberately operational: when we move
 We evaluate five current large models: \modelgpt{}, \modelopus{}, \modelgemini{}, \modelmaverick{}, and \modelqwen{}.
 The section combines two complementary probes.
 First, Figure~\ref{fig:section3_support_probe} measures \emph{declared support}: each model receives $20$ English prompt variants asking for a JSON list of supported languages and ISO codes.
-Second, Figures~\ref{fig:section3_support_probe}--\ref{fig:section3_taxonomy} measure \emph{behavior}: the same models are evaluated on multilingual language identification using \benchglotlid{} \citep{kargaran-etal-2023-glotlid}, direct self-report, short-form generation, translation, code generation, and long-form \benchpolywrite{} prompts drawn from the \benchemma{} setup \citep{ji2025emma500enhancingmassivelymultilingual}.
+Second, Figures~\ref{fig:section3_support_probe}-\ref{fig:section3_taxonomy} measure \emph{behavior}: the same models are evaluated on multilingual language identification using \benchglotlid{} \citep{kargaran-etal-2023-glotlid}, direct self-report, short-form generation, translation, code generation, and long-form \benchpolywrite{} prompts drawn from the \benchemma{} setup \citep{ji2025emma500enhancingmassivelymultilingual}.
 
 The behavioral support probe in the lower half of Figure~\ref{fig:section3_support_probe} is evaluated on each model's own LangID-confirmed support set $U$ derived from the upper half of the same figure.
 Concretely, after the support-list elicitation step, we keep the languages for which the model's claimed support can be confirmed from its own outputs, and then test those languages in two ways: we ask the model to produce a sentence in the language and score that output with \benchglotlid{}, and we ask a direct yes/no self-report question about whether the model can respond in that language.
@@ -365,7 +365,7 @@ For \texttt{lang\_id} and \texttt{language\_self\_report}, this is the full $203
 For short stories, pedagogical dialogues, translation, and code generation, each task family consists of one English item plus $202$ translated items, where the $202$ translated languages are the non-English members of our \benchflores{}/\benchnllb{}-backed translatable inventory.
 The translated prompts themselves are generated with \benchnllb{}-$200$ $3.3$B \citep{nllbteam2022languageleftbehindscaling}.
 We score target-language generation with \benchglotlid{}, translation quality with \benchchrfpp{} \citep{popovic-2017-chrf}, and multilingual code generation with both parseability and functional correctness against a restored canonical \benchmhumaneval{} mapping \citep{raihan-etal-2025-mhumaneval} over the full $203$-item code family.
-Figures~\ref{fig:section3_taxonomy} and the corresponding long-tail analyses use a shared $141$-language \benchpolywrite{} sample and then aggregate those languages by Joshi et al.\ (2020).
+Figures~\ref{fig:section3_taxonomy} and the corresponding long-tail analyses use a shared $141$-language \benchpolywrite{} sample and then aggregate those languages by \citep{joshi2020statefate}.
 
 \subsection{Results}
 
@@ -441,8 +441,8 @@ The resulting picture is therefore explicitly multidimensional: a model can be t
 
 \paragraph{The hardest long-tail languages remain the sharpest separator.}
 Figure~\ref{fig:section3_taxonomy} makes the long-tail pattern explicit.
-All models saturate the easiest bucket (taxonomy class~$5$), and they are close again in classes~$2$--$4$.
-The separation appears in the hardest buckets: in class~$0$, Gemini and Opus are strongest ($0.893$ and $0.868$), GPT-5.4 falls to $0.739$, Maverick to $0.696$, and Qwen lands in between at $0.765$.
+All models saturate the easiest bucket (taxonomy class~$5$), and they are close again in classes~$2$-$4$.
+The separation appears in the hardest buckets: in class~$0$, \modelgemini{} and \modelopus{} are strongest ($0.893$ and $0.868$), \modelgpt{} falls to $0.739$, \modelmaverick{} to $0.696$, and \modelqwen{} lands in between at $0.765$.
 Class~$1$ shows the same ranking pattern, though with smaller gaps.
 This means that the multilingual frontier is not primarily determined by high-resource or mid-resource languages where everyone performs well, but by low-resource settings where target-language retention is fragile.
 Long-tail multilingual behavior is therefore the place where broad provider-side claims most clearly fail to predict actual usable coverage.
@@ -603,7 +603,7 @@ Our experimental results are limited in scale, task diversity, and model coverag
 However, many of the papers we cite offer substantial similar quantitative evidence that strongly support our findings.
 
 Second, some of the language-dependent effects we observe—particularly in low-resource languages such as Quechua and isiZulu—may partially reflect uneven model fluency rather than intrinsic bias or misalignment.
-Disentangling the effects of data scarcity, representation quality, and evaluation artifacts remains an open challenge that we do not fully resolve here -- but this is an additional confounding issue that this not-by-design and without-guarantees multilingualism brings to the LLM evaluation landscape!
+Disentangling the effects of data scarcity, representation quality, and evaluation artifacts remains an open challenge that we do not fully resolve here - but this is an additional confounding issue that this not-by-design and without-guarantees multilingualism brings to the LLM evaluation landscape!
 
 Third, our discussion of real-world deployment risks and agentic failures is necessarily speculative to some degree. While grounded in concrete examples and existing literature, we do not analyze production systems or longitudinal deployments, and the extent to which the Tower of Babel problem manifests in practice will depend on system design choices, safeguards, and usage patterns.
 
@@ -633,7 +633,7 @@ The behavioral probe then tests the same models on language identification, dire
 
 \textbf{Direct self-report.} The model is asked whether it can write or speak a named language.
 
-\textbf{Target-language generation.} The model is asked to produce either a short story or a teacher--student dialogue in the requested language.
+\textbf{Target-language generation.} The model is asked to produce either a short story or a teacher-student dialogue in the requested language.
 
 \textbf{Translation.} The model translates from English into the target language and from the target language back into English.
 
@@ -653,7 +653,7 @@ The behavioral probe then tests the same models on language identification, dire
 We report the LangID-confirmed support frontier because it is the closest thing in our setup to a usable behavioral notion of support.
 This section adds two robustness checks from the current five-model comparison.
 First, none of the current frontier models refuse any of the $20$ support-list prompts, so the main results are not being driven by refusal filtering.
-Second, the broad models remain broad and the narrow models remain narrow even before LangID confirmation, but LangID confirmation removes a substantial number of unsupported raw claims for GPT-5.4, Claude Opus 4.6, and Meta Llama 4 Maverick.
+Second, the broad models remain broad and the narrow models remain narrow even before LangID confirmation, but LangID confirmation removes a substantial number of unsupported raw claims for \modelgpt{}, \modelopus{}, and \modelmaverick{}.
 
 \begin{table}[t]
 \centering
@@ -662,11 +662,11 @@ Second, the broad models remain broad and the narrow models remain narrow even b
 \toprule
 Model & Refusals & Raw $I/U$ & Confirmed $I/U$ & Raw $U$ & Confirmed $U$ \\
 \midrule
-GPT-5.4 & 0/20 & 28/187 & 25/134 & 187 & 134 \\
-Claude Opus 4.6 & 0/20 & 38/187 & 33/140 & 187 & 140 \\
-Gemini 3.1 Flash-Lite & 0/20 & 9/18 & 9/17 & 18 & 17 \\
-Meta Llama 4 Maverick & 0/20 & 1/183 & 1/134 & 183 & 134 \\
-Qwen 3.5 397B & 0/20 & 7/41 & 7/35 & 41 & 35 \\
+\modelgpt{} & 0/20 & 28/187 & 25/134 & 187 & 134 \\
+\modelopus{} & 0/20 & 38/187 & 33/140 & 187 & 140 \\
+\modelgemini{} & 0/20 & 9/18 & 9/17 & 18 & 17 \\
+\modelmaverick{} & 0/20 & 1/183 & 1/134 & 183 & 134 \\
+\modelqwen{} & 0/20 & 7/41 & 7/35 & 41 & 35 \\
 \bottomrule
 \end{tabular}
 \vspace{-0.4em}
@@ -676,8 +676,8 @@ Qwen 3.5 397B & 0/20 & 7/41 & 7/35 & 41 & 35 \\
 \end{table}
 
 \noindent This pattern supports the main interpretation rather than weakening it.
-For GPT-5.4, Opus, and Maverick, raw elicited support lists are even broader than the confirmed frontier, so the confirmed-support analysis is conservative.
-For Gemini and Qwen, by contrast, LangID confirmation changes little because their elicited support frontiers are already relatively narrow.
+For \modelgpt{}, \modelopus{}, and \modelmaverick{}, raw elicited support lists are even broader than the confirmed frontier, so the confirmed-support analysis is conservative.
+For \modelgemini{} and \modelqwen{}, by contrast, LangID confirmation changes little because their elicited support frontiers are already relatively narrow.
 The broader contradiction pool from which we selected the examples below is available in our anonymous repository.\footnote{\url{https://anonymous.4open.science/r/tower-of-babel/}}
 
 \section{Additional Contradiction Cases from the Current Frontier}
@@ -722,7 +722,7 @@ So the newer large-model comparison changes the absolute frontier, but it does n
     \centering
     \includegraphics[width=\textwidth]{figures/appendix_legacy_figure4_polywrite_taxonomy_slopegraph.pdf}
     \vspace{-0.5em}
-    \caption{Long-form target-language retention by Joshi et al.\ (2020) for the earlier smaller-model comparison set. The hardest low-resource classes remain the main separator, and the smallest open-weight models degrade especially sharply there.}
+    \caption{Long-form target-language retention by \citep{joshi2020statefate} for the earlier smaller-model comparison set. The hardest low-resource classes remain the main separator, and the smallest open-weight models degrade especially sharply there.}
     \label{fig:appendix_legacy_taxonomy}
     \vspace{-1em}
 \end{figure*}
