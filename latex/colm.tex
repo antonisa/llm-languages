@@ -365,7 +365,7 @@ For \texttt{lang\_id} and \texttt{language\_self\_report}, this is the full $203
 For short stories, pedagogical dialogues, translation, and code generation, each task family consists of one English item plus $202$ translated items, where the $202$ translated languages are the non-English members of our \benchflores{}/\benchnllb{}-backed translatable inventory.
 The translated prompts themselves are generated with \benchnllb{}-$200$ $3.3$B \citep{nllbteam2022languageleftbehindscaling}.
 We score target-language generation with \benchglotlid{}, translation quality with \benchchrfpp{} \citep{popovic-2017-chrf}, and multilingual code generation with both parseability and functional correctness against a restored canonical \benchmhumaneval{} mapping \citep{raihan-etal-2025-mhumaneval} over the full $203$-item code family.
-Figures~\ref{fig:section3_taxonomy} and the corresponding long-tail analyses use a shared $141$-language \benchpolywrite{} sample and then aggregate those languages by \citep{joshi2020statefate}.
+Figures~\ref{fig:section3_taxonomy} and the corresponding long-tail analyses use a shared $141$-language \benchpolywrite{} sample and then group those languages using the six resource classes in \citep{joshi2020statefate}.
 
 \subsection{Results}
 
@@ -722,7 +722,7 @@ So the newer large-model comparison changes the absolute frontier, but it does n
     \centering
     \includegraphics[width=\textwidth]{figures/appendix_legacy_figure4_polywrite_taxonomy_slopegraph.pdf}
     \vspace{-0.5em}
-    \caption{Long-form target-language retention by \citep{joshi2020statefate} for the earlier smaller-model comparison set. The hardest low-resource classes remain the main separator, and the smallest open-weight models degrade especially sharply there.}
+    \caption{Long-form target-language retention for the earlier smaller-model comparison set, grouped using the six resource classes in \citep{joshi2020statefate}. The hardest low-resource classes remain the main separator, and the smallest open-weight models degrade especially sharply there.}
     \label{fig:appendix_legacy_taxonomy}
     \vspace{-1em}
 \end{figure*}
