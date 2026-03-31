@@ -15,6 +15,7 @@ import numpy as np
 import pandas as pd
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
+from matplotlib.ticker import FormatStrFormatter
 
 try:
     from scripts import s16_plot_partb_replicate_takeaways as partb_plot
@@ -68,7 +69,7 @@ def render_polywrite_slope() -> Path:
     class_order = [5, 4, 3, 2, 1, 0]
     x_positions = np.arange(len(class_order), dtype=float)
 
-    fig, ax = plt.subplots(figsize=(10.2, 5.8))
+    fig, ax = plt.subplots(figsize=(9.4, 4.0))
     for x in x_positions:
         ax.axvline(x, color="#D1D1D1", linewidth=1.0, zorder=0)
 
@@ -101,9 +102,9 @@ def render_polywrite_slope() -> Path:
             x_positions,
             means,
             color=poly_plot.MODEL_COLORS[model_key],
-            linewidth=2.8,
+            linewidth=3.0,
             marker="o",
-            markersize=5.4,
+            markersize=5.8,
             markerfacecolor="white",
             markeredgewidth=1.4,
             zorder=3,
@@ -118,35 +119,49 @@ def render_polywrite_slope() -> Path:
         if valid.size:
             first_idx = int(valid[0])
             last_idx = int(valid[-1])
-            poly_plot.add_logo_at_point(ax, model_key, x_positions[first_idx], float(means[first_idx]), xybox=(-18, 0), zoom=0.03)
+            first_xybox = (-17, -3) if first_idx == 0 else (-18, 0)
+            poly_plot.add_logo_at_point(ax, model_key, x_positions[first_idx], float(means[first_idx]), xybox=first_xybox, zoom=0.03)
             poly_plot.add_logo_at_point(ax, model_key, x_positions[last_idx], float(means[last_idx]), xybox=(18, 0), zoom=0.03)
 
-    ax.set_xlim(-0.25, 5.25)
-    y_min = max(0.0, y_mean_min - 0.03)
-    y_max = min(1.05, y_mean_max + 0.02)
+    ax.set_xlim(-0.28, 5.08)
+    y_min = max(0.0, y_mean_min - 0.02)
+    y_max = min(1.05, y_mean_max + 0.012)
     ax.set_ylim(y_min, y_max)
+    ax.set_yticks([0.7, 0.8, 0.9, 1.0])
+    ax.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
+    ax.yaxis.set_ticks_position("left")
+    ax.minorticks_off()
+    ax.tick_params(axis="y", which="both", left=True, labelleft=True, right=False, labelright=False, colors="black")
+    ax.tick_params(axis="x", which="both", top=False, colors="black")
     ax.set_xticks(x_positions)
     ax.set_xticklabels([str(i) for i in class_order])
-    ax.set_ylabel("Avg. LangID Match")
-    ax.set_xlabel("Language Class")
+    ax.set_ylabel("Avg. LangID Match", fontsize=9.8, labelpad=5)
+    ax.set_xlabel("Language Class", fontsize=9.8, labelpad=4)
+    ax.tick_params(axis="both", which="major", labelsize=9.0)
     ax.grid(axis="y", linestyle="--", linewidth=0.55, alpha=0.45)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
+    ax.spines["left"].set_color("black")
+    ax.spines["bottom"].set_color("black")
+    ax.spines["left"].set_linewidth(1.0)
+    ax.spines["bottom"].set_linewidth(1.0)
     ax.legend(
         legend_handles,
         legend_labels,
         frameon=True,
         fancybox=True,
-        framealpha=0.92,
+        framealpha=0.94,
         edgecolor="black",
-        fontsize=8.1,
-        loc="upper center",
-        ncol=len(legend_handles),
-        bbox_to_anchor=(0.5, 1.16),
+        fontsize=10.2,
+        loc="lower left",
+        ncol=2,
+        columnspacing=1.2,
+        handlelength=2.1,
+        bbox_to_anchor=(0.03, 0.04),
     )
-    fig.tight_layout(rect=[0, 0, 1, 0.95])
+    fig.tight_layout(pad=0.35)
     POLYWRITE_SLOPE_FIGURE.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(POLYWRITE_SLOPE_FIGURE, dpi=SAVEFIG_DPI, bbox_inches="tight")
+    fig.savefig(POLYWRITE_SLOPE_FIGURE, dpi=SAVEFIG_DPI, bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
     return POLYWRITE_SLOPE_FIGURE
 
