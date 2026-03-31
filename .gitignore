@@ -34,3 +34,6 @@ _archived_/results_experiment_cleanup_20260328/
 
 # Ignore the paper workspace
 latex/
+
+# Archived paper workspace
+_archived_/paper/
