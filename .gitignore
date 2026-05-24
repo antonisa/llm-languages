@@ -14,6 +14,9 @@ results/generations/**
 results/metrics/**
 slurm/
 
+# Tower of Babel harness local run artifacts
+tob_harness/runs/
+
 # Keep the curated figure-generation bundle in git
 !results/generations/
 !results/generations/figure1_support_probe/

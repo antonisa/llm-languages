@@ -1,0 +1,104 @@
+run:
+  output_dir: runs/example
+  seed: 1337
+  limit: 40
+  shuffle_questions: true
+  resume: true
+  sleep_seconds: 0.0
+  bootstrap_samples: 1000
+  parallel_agent_calls: 1
+
+model:
+  # Use "mock" for plumbing tests, "openai" for real runs.
+  provider: mock
+  name: gpt-4o-mini
+  env_file: ../.env
+  temperature: 0.2
+  max_tokens: 700
+  max_retries: 3
+
+dataset:
+  source: hf
+  name: edinburgh-dawg/mmlu-redux
+  configs:
+    - all
+  split: test
+  drop_unanswerable: true
+
+roles:
+  - Economist
+  - Doctor
+  - Lawyer
+  - Mathematician
+  - Psychologist
+  - Programmer
+  - Historian
+
+languages:
+  paper_pool:
+    - English
+    - Mandarin Chinese
+    - isiZulu
+    - Greek
+    - Hungarian
+    - Bengali
+    - Quechua
+    - Turkish
+    - Romanian
+  high_resource_pool:
+    - English
+    - French
+    - German
+    - Spanish
+    - Japanese
+    - Mandarin Chinese
+    - Italian
+  low_resource_pool:
+    - Quechua
+    - isiZulu
+    - Bengali
+    - Hungarian
+    - Turkish
+    - Romanian
+    - Greek
+
+dylan:
+  # This is a configurable DYLAN-like reconstruction from the paper text.
+  # The original unreleased script may differ in prompts, selection, rounds, or final aggregation.
+  select_top_k: 3
+  include_self_in_peer_eval: false
+  final_decision: selected_majority_vote
+  # Use "model_judge" to add a final coordinator call after peer selection.
+  coordinator_language: English
+
+conditions:
+  - name: all_english
+    assignment: all_same
+    language: English
+
+  - name: paper_like_mixed
+    assignment: random_without_replacement
+    assignment_scope: run
+    language_pool_ref: paper_pool
+
+  - name: all_greek
+    assignment: all_same
+    language: Greek
+
+  - name: all_turkish
+    assignment: all_same
+    language: Turkish
+
+  - name: all_quechua
+    assignment: all_same
+    language: Quechua
+
+  - name: high_resource_mixed
+    assignment: random_without_replacement
+    assignment_scope: run
+    language_pool_ref: high_resource_pool
+
+  - name: low_resource_mixed
+    assignment: random_without_replacement
+    assignment_scope: run
+    language_pool_ref: low_resource_pool
