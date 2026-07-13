@@ -1,0 +1,155 @@
+{
+  "translation_qe": {
+    "qe_model": "Unbabel/wmt22-cometkiwi-da",
+    "translation_model": "facebook/nllb-200-3.3B",
+    "languages": 202,
+    "prompts": 1010,
+    "resource_class_subset": "141-language Figure 3 overlap",
+    "by_resource_class": [
+      {
+        "resource_class": 0,
+        "languages": 14,
+        "prompts": 70,
+        "mean": 0.487602,
+        "median": 0.427939,
+        "min": 0.285981,
+        "max": 0.882648
+      },
+      {
+        "resource_class": 1,
+        "languages": 68,
+        "prompts": 340,
+        "mean": 0.590971,
+        "median": 0.552646,
+        "min": 0.198004,
+        "max": 0.903952
+      },
+      {
+        "resource_class": 2,
+        "languages": 15,
+        "prompts": 75,
+        "mean": 0.702693,
+        "median": 0.7725,
+        "min": 0.36065,
+        "max": 0.891535
+      },
+      {
+        "resource_class": 3,
+        "languages": 21,
+        "prompts": 105,
+        "mean": 0.807439,
+        "median": 0.836141,
+        "min": 0.294154,
+        "max": 0.900264
+      },
+      {
+        "resource_class": 4,
+        "languages": 17,
+        "prompts": 85,
+        "mean": 0.820999,
+        "median": 0.839899,
+        "min": 0.53189,
+        "max": 0.889668
+      },
+      {
+        "resource_class": 5,
+        "languages": 6,
+        "prompts": 30,
+        "mean": 0.723507,
+        "median": 0.83173,
+        "min": 0.201347,
+        "max": 0.870305
+      }
+    ]
+  },
+  "glotlid": {
+    "model": "data/models/glotlid_model.bin",
+    "strict_match_definition": "top-1 GlotLID base code equals expected base code",
+    "no_decision_definition": "normalized sample shorter than 20 characters or no label",
+    "suites": [
+      {
+        "suite": "figure2",
+        "languages": 201,
+        "samples": 2010,
+        "strict_exact_matches": 1673,
+        "strict_exact_accuracy": 0.832338,
+        "no_decisions": 170,
+        "no_decision_rate": 0.084577,
+        "minimum_text_characters": 20
+      },
+      {
+        "suite": "figure3",
+        "languages": 137,
+        "samples": 1370,
+        "strict_exact_matches": 1182,
+        "strict_exact_accuracy": 0.862774,
+        "no_decisions": 122,
+        "no_decision_rate": 0.089051,
+        "minimum_text_characters": 20,
+        "by_resource_class": [
+          {
+            "resource_class": 0,
+            "languages": 14,
+            "samples": 140,
+            "strict_exact_accuracy": 0.9,
+            "no_decision_rate": 0.035714
+          },
+          {
+            "resource_class": 1,
+            "languages": 65,
+            "samples": 650,
+            "strict_exact_accuracy": 0.884615,
+            "no_decision_rate": 0.072308
+          },
+          {
+            "resource_class": 2,
+            "languages": 15,
+            "samples": 150,
+            "strict_exact_accuracy": 0.886667,
+            "no_decision_rate": 0.106667
+          },
+          {
+            "resource_class": 3,
+            "languages": 20,
+            "samples": 200,
+            "strict_exact_accuracy": 0.79,
+            "no_decision_rate": 0.15
+          },
+          {
+            "resource_class": 4,
+            "languages": 17,
+            "samples": 170,
+            "strict_exact_accuracy": 0.829412,
+            "no_decision_rate": 0.094118
+          },
+          {
+            "resource_class": 5,
+            "languages": 6,
+            "samples": 60,
+            "strict_exact_accuracy": 0.816667,
+            "no_decision_rate": 0.133333
+          }
+        ]
+      }
+    ],
+    "openreview_rebuttal_reported": {
+      "note": "Values posted on OpenReview on 2026-05-25; retained separately from the reconstruction above so any artifact drift remains visible.",
+      "figure2": {
+        "languages": 201,
+        "samples": 2010,
+        "strict_exact_accuracy": 0.814,
+        "no_decision_rate": 0.091
+      },
+      "figure3": {
+        "languages": 137,
+        "samples": 1370,
+        "strict_exact_accuracy": 0.865,
+        "no_decision_rate": 0.089,
+        "class0_strict_exact_accuracy": 0.9,
+        "class0_no_decision_rate": 0.036,
+        "class1_strict_exact_accuracy": 0.885,
+        "class1_no_decision_rate": 0.072
+      }
+    }
+  }
+}
