@@ -5,11 +5,11 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$REPO_ROOT"
 
-ACCOUNT="${ACCOUNT:-aanastasopoulos}"
+: "${ACCOUNT:?Set ACCOUNT to your Slurm account before running this script}"
 TAG="${TAG:-support_probe_stopreason_$(date -u +%Y%m%dT%H%M%SZ)}"
 DEFAULT_PYTHON_BIN=""
-if [[ -x /scratch/amukher6/nanotron-b200/bin/python ]]; then
-  DEFAULT_PYTHON_BIN="/scratch/amukher6/nanotron-b200/bin/python"
+if [[ -x "/scratch/${USER}/nanotron-b200/bin/python" ]]; then
+  DEFAULT_PYTHON_BIN="/scratch/${USER}/nanotron-b200/bin/python"
 elif [[ -x "$REPO_ROOT/.venv/bin/python" ]]; then
   DEFAULT_PYTHON_BIN="$REPO_ROOT/.venv/bin/python"
 elif command -v python3 >/dev/null 2>&1; then
