@@ -1,6 +1,6 @@
 #!/bin/bash
 # Submit with account at invocation time, for example:
-# sbatch --account=aanastasopoulos scripts/s20_run_probe_api.sbatch
+# sbatch --account="$ACCOUNT" scripts/s20_run_probe_api.sbatch
 
 #SBATCH --job-name=babel_probe_api
 #SBATCH --partition=normal

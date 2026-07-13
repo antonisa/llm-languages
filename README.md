@@ -39,7 +39,24 @@ Notes:
 ./.venv/bin/python scripts/s19_render_preserved_figures_from_inputs.py
 ```
 
-6. To rerun generations yourself, set the provider/model fields in `.env` and use the active scripts in `scripts/`, especially:
+6. To rebuild the measurement audits added during rebuttal, run the following
+on an allocated compute node (not a login node):
+
+```bash
+./.venv/bin/python scripts/s42_build_rebuttal_audits.py
+```
+
+This aggregates the checked-in COMETKiwi prompt scores and reruns GlotLID on
+the ten local reference samples per language. Compact outputs are written to
+`results/analysis/rebuttal_audits/`. To rescore all translated prompts from
+scratch, install `unbabel-comet` in a GPU environment and run:
+
+```bash
+./.venv/bin/python scripts/s43_score_prompt_translations_cometkiwi.py \
+  --gpus 1 --allow-model-download
+```
+
+7. To rerun generations yourself, set the provider/model fields in `.env` and use the active scripts in `scripts/`, especially:
 
 - `scripts/s03_run_probe.py` for the multilingual task families
 - `scripts/s06_run_supported_language_probe.py` for the support-list probe
@@ -205,6 +222,8 @@ The numbered `scripts/` layout is the only active script surface.
 - `scripts/s12_build_polywrite_overlap_sample_results.sh`
 - `scripts/s13_build_partb_full203_results.sh`
 - `scripts/s14_build_preserved_figure_inputs.py`
+- `scripts/s42_build_rebuttal_audits.py`
+- `scripts/s43_score_prompt_translations_cometkiwi.py`
 
 ### Plotting
 

@@ -1,0 +1,1011 @@
+language_code,language_name,resource_class,task_id,cometkiwi_score
+ace_Arab,Acehnese (Arabic script),1,translation_to_en,0.276685
+ace_Latn,Acehnese (Latin script),1,translation_to_en,0.861579
+acm_Arab,Mesopotamian Arabic,,translation_to_en,0.824996
+acq_Arab,Ta’izzi-Adeni Arabic,,translation_to_en,0.800496
+aeb_Arab,Tunisian Arabic,,translation_to_en,0.778911
+afr_Latn,Afrikaans,3,translation_to_en,0.87274
+ajp_Arab,South Levantine Arabic,,translation_to_en,0.806051
+aka_Latn,Akan,1,translation_to_en,0.388002
+als_Latn,Tosk Albanian,,translation_to_en,0.876972
+amh_Ethi,Amharic,2,translation_to_en,0.887726
+apc_Arab,North Levantine Arabic,,translation_to_en,0.807769
+arb_Arab,Modern Standard Arabic,,translation_to_en,0.831549
+ars_Arab,Najdi Arabic,,translation_to_en,0.800496
+ary_Arab,Moroccan Arabic,,translation_to_en,0.680169
+arz_Arab,Egyptian Arabic,,translation_to_en,0.819023
+asm_Beng,Assamese,1,translation_to_en,0.862915
+ast_Latn,Asturian,,translation_to_en,0.495722
+awa_Deva,Awadhi,0,translation_to_en,0.670962
+ayr_Latn,Central Aymara,,translation_to_en,0.416089
+azb_Arab,South Azerbaijani,,translation_to_en,0.271893
+azj_Latn,North Azerbaijani,,translation_to_en,0.878652
+bak_Cyrl,Bashkir,1,translation_to_en,0.882421
+bam_Latn,Bambara,1,translation_to_en,0.395802
+ban_Latn,Balinese,0,translation_to_en,0.532119
+bel_Cyrl,Belarusian,3,translation_to_en,0.839325
+bem_Latn,Bemba,0,translation_to_en,0.411666
+ben_Beng,Bengali,3,translation_to_en,0.852719
+bho_Deva,Bhojpuri,1,translation_to_en,0.716958
+bjn_Arab,Banjar (Arabic script),,translation_to_en,0.336941
+bjn_Latn,Banjar (Latin script),,translation_to_en,0.643127
+bod_Tibt,Standard Tibetan,1,translation_to_en,0.26394
+bos_Latn,Bosnian,3,translation_to_en,0.871642
+bug_Latn,Buginese,,translation_to_en,0.218188
+bul_Cyrl,Bulgarian,3,translation_to_en,0.877573
+cat_Latn,Catalan,4,translation_to_en,0.847894
+ceb_Latn,Cebuano,3,translation_to_en,0.632335
+ces_Latn,Czech,4,translation_to_en,0.862717
+cjk_Latn,Chokwe,,translation_to_en,0.383987
+ckb_Arab,Central Kurdish,1,translation_to_en,0.839306
+crh_Latn,Crimean Tatar,1,translation_to_en,0.794951
+cym_Latn,Welsh,1,translation_to_en,0.763022
+dan_Latn,Danish,3,translation_to_en,0.862936
+deu_Latn,German,5,translation_to_en,0.844317
+dik_Latn,Southwestern Dinka,,translation_to_en,0.284009
+dyu_Latn,Dyula,0,translation_to_en,0.37085
+dzo_Tibt,Dzongkha,1,translation_to_en,0.248702
+ell_Grek,Greek,3,translation_to_en,0.835856
+eng_Latn,English,5,translation_to_en,0.224895
+epo_Latn,Esperanto,1,translation_to_en,0.862351
+est_Latn,Estonian,3,translation_to_en,0.859746
+eus_Latn,Basque,4,translation_to_en,0.785513
+ewe_Latn,Ewe,1,translation_to_en,0.30675
+fao_Latn,Faroese,1,translation_to_en,0.702132
+fij_Latn,Fijian,1,translation_to_en,0.342393
+fin_Latn,Finnish,4,translation_to_en,0.868419
+fon_Latn,Fon,0,translation_to_en,0.317374
+fra_Latn,French,5,translation_to_en,0.843963
+fur_Latn,Friulian,1,translation_to_en,0.462754
+fuv_Latn,Nigerian Fulfulde,,translation_to_en,0.373067
+gaz_Latn,West Central Oromo,,translation_to_en,0.584991
+gla_Latn,Scottish Gaelic,1,translation_to_en,0.749616
+gle_Latn,Irish,2,translation_to_en,0.848169
+glg_Latn,Galician,3,translation_to_en,0.773632
+grn_Latn,Guarani,1,translation_to_en,0.370149
+guj_Gujr,Gujarati,1,translation_to_en,0.872467
+hat_Latn,Haitian Creole,0,translation_to_en,0.475588
+hau_Latn,Hausa,2,translation_to_en,0.720236
+heb_Hebr,Hebrew,3,translation_to_en,0.843164
+hin_Deva,Hindi,4,translation_to_en,0.841964
+hne_Deva,Chhattisgarhi,,translation_to_en,0.754693
+hrv_Latn,Croatian,4,translation_to_en,0.864347
+hun_Latn,Hungarian,4,translation_to_en,0.845059
+hye_Armn,Armenian,1,translation_to_en,0.903952
+ibo_Latn,Igbo,1,translation_to_en,0.310791
+ilo_Latn,Ilocano,1,translation_to_en,0.451095
+ind_Latn,Indonesian,3,translation_to_en,0.857082
+isl_Latn,Icelandic,2,translation_to_en,0.713364
+ita_Latn,Italian,4,translation_to_en,0.878046
+jav_Latn,Javanese,1,translation_to_en,0.230085
+jpn_Jpan,Japanese,5,translation_to_en,0.861036
+kab_Latn,Kabyle,,translation_to_en,0.425022
+kac_Latn,Jingpho,0,translation_to_en,0.363221
+kam_Latn,Kamba,,translation_to_en,0.358549
+kan_Knda,Kannada,1,translation_to_en,0.871366
+kas_Arab,Kashmiri (Arabic script),,translation_to_en,0.624335
+kas_Deva,Kashmiri (Devanagari script),,translation_to_en,0.252587
+kat_Geor,Georgian,3,translation_to_en,0.877273
+kaz_Cyrl,Kazakh,3,translation_to_en,0.874425
+kbp_Latn,Kabiyè,,translation_to_en,0.337442
+kea_Latn,Kabuverdianu,,translation_to_en,0.639608
+khk_Cyrl,Halh Mongolian,,translation_to_en,0.855202
+khm_Khmr,Khmer,1,translation_to_en,0.886592
+kik_Latn,Kikuyu,,translation_to_en,0.376012
+kin_Latn,Kinyarwanda,1,translation_to_en,0.466114
+kir_Cyrl,Kyrgyz,1,translation_to_en,0.864327
+kmb_Latn,Kimbundu,,translation_to_en,0.405411
+kmr_Latn,Northern Kurdish,,translation_to_en,0.723883
+knc_Arab,Central Kanuri (Arabic script),,translation_to_en,0.646167
+knc_Latn,Central Kanuri (Latin script),,translation_to_en,0.420492
+kon_Latn,Kikongo,1,translation_to_en,0.367966
+kor_Hang,Korean,4,translation_to_en,0.875236
+lao_Laoo,Lao,2,translation_to_en,0.825742
+lij_Latn,Ligurian,1,translation_to_en,0.512657
+lim_Latn,Limburgish,1,translation_to_en,0.791704
+lin_Latn,Lingala,1,translation_to_en,0.424708
+lit_Latn,Lithuanian,3,translation_to_en,0.77435
+lmo_Latn,Lombard,1,translation_to_en,0.659119
+ltg_Latn,Latgalian,1,translation_to_en,0.472766
+ltz_Latn,Luxembourgish,1,translation_to_en,0.344439
+lua_Latn,Luba-Kasai,,translation_to_en,0.373216
+lug_Latn,Ganda,1,translation_to_en,0.338243
+luo_Latn,Luo,0,translation_to_en,0.406329
+lus_Latn,Mizo,0,translation_to_en,0.380688
+lvs_Latn,Standard Latvian,,translation_to_en,0.727465
+mag_Deva,Magahi,,translation_to_en,0.756281
+mai_Deva,Maithili,1,translation_to_en,0.747426
+mal_Mlym,Malayalam,1,translation_to_en,0.870393
+mar_Deva,Marathi,2,translation_to_en,0.796074
+min_Latn,Minangkabau (Latin script),1,translation_to_en,0.648981
+mkd_Cyrl,Macedonian,1,translation_to_en,0.885255
+mlt_Latn,Maltese,2,translation_to_en,0.835965
+mni_Beng,Meitei (Bengali script),0,translation_to_en,0.31645
+mos_Latn,Mossi,,translation_to_en,0.324597
+mri_Latn,Maori,1,translation_to_en,0.378674
+mya_Mymr,Burmese,1,translation_to_en,0.875773
+nld_Latn,Dutch,4,translation_to_en,0.83915
+nno_Latn,Norwegian Nynorsk,,translation_to_en,0.795397
+nob_Latn,Norwegian Bokmål,,translation_to_en,0.874253
+npi_Deva,Nepali,,translation_to_en,0.893909
+nso_Latn,Northern Sotho,1,translation_to_en,0.32897
+nus_Latn,Nuer,0,translation_to_en,0.311292
+nya_Latn,Nyanja,1,translation_to_en,0.388476
+oci_Latn,Occitan,1,translation_to_en,0.699476
+ory_Orya,Odia,,translation_to_en,0.796572
+pag_Latn,Pangasinan,1,translation_to_en,0.470724
+pan_Guru,Eastern Panjabi,2,translation_to_en,0.845812
+pap_Latn,Papiamento,1,translation_to_en,0.656314
+pbt_Arab,Southern Pashto,,translation_to_en,0.809464
+pes_Arab,Western Persian,,translation_to_en,0.83085
+plt_Latn,Plateau Malagasy,,translation_to_en,0.733587
+pol_Latn,Polish,4,translation_to_en,0.822641
+por_Latn,Portuguese,4,translation_to_en,0.856797
+prs_Arab,Dari,,translation_to_en,0.813102
+quy_Latn,Ayacucho Quechua,,translation_to_en,0.435839
+ron_Latn,Romanian,3,translation_to_en,0.855265
+run_Latn,Rundi,1,translation_to_en,0.439193
+rus_Cyrl,Russian,4,translation_to_en,0.85289
+sag_Latn,Sango,1,translation_to_en,0.251269
+san_Deva,Sanskrit,2,translation_to_en,0.816123
+sat_Beng,sat_Beng,,translation_to_en,0.252167
+scn_Latn,Sicilian,1,translation_to_en,0.670904
+shn_Mymr,Shan,0,translation_to_en,0.430194
+sin_Sinh,Sinhala,0,translation_to_en,0.867438
+slk_Latn,Slovak,3,translation_to_en,0.834566
+slv_Latn,Slovenian,0,translation_to_en,0.844421
+smo_Latn,Samoan,1,translation_to_en,0.394176
+sna_Latn,Shona,1,translation_to_en,0.440643
+snd_Arab,Sindhi,1,translation_to_en,0.7964
+som_Latn,Somali,1,translation_to_en,0.713796
+sot_Latn,Southern Sotho,1,translation_to_en,0.423652
+spa_Latn,Spanish,5,translation_to_en,0.857946
+srd_Latn,Sardinian,,translation_to_en,0.636273
+srp_Cyrl,Serbian,4,translation_to_en,0.86404
+ssw_Latn,Swati,1,translation_to_en,0.449395
+sun_Latn,Sundanese,1,translation_to_en,0.750582
+swe_Latn,Swedish,4,translation_to_en,0.875312
+swh_Latn,Swahili,,translation_to_en,0.774492
+szl_Latn,Silesian,1,translation_to_en,0.578674
+tam_Taml,Tamil,3,translation_to_en,0.876241
+taq_Latn,Tamasheq (Latin script),,translation_to_en,0.333923
+taq_Tfng,Tamasheq (Tifinagh script),,translation_to_en,0.235489
+tat_Cyrl,Tatar,1,translation_to_en,0.883619
+tel_Telu,Telugu,1,translation_to_en,0.854525
+tgk_Cyrl,Tajik,1,translation_to_en,0.856753
+tgl_Latn,Tagalog,,translation_to_en,0.789584
+tha_Thai,Thai,3,translation_to_en,0.772397
+tir_Ethi,Tigrinya,2,translation_to_en,0.814422
+tpi_Latn,Tok Pisin,1,translation_to_en,0.198004
+tsn_Latn,Tswana,2,translation_to_en,0.376545
+tso_Latn,Tsonga,1,translation_to_en,0.430742
+tuk_Latn,Turkmen,1,translation_to_en,0.567434
+tum_Latn,Tumbuka,1,translation_to_en,0.426826
+tur_Latn,Turkish,4,translation_to_en,0.877119
+twi_Latn,Twi,,translation_to_en,0.368114
+tzm_Tfng,Central Atlas Tamazight,,translation_to_en,0.23858
+uig_Arab,Uyghur,1,translation_to_en,0.889526
+ukr_Cyrl,Ukrainian,3,translation_to_en,0.838087
+umb_Latn,Umbundu,,translation_to_en,0.374484
+urd_Arab,Urdu,3,translation_to_en,0.830341
+uzn_Latn,Northern Uzbek,,translation_to_en,0.877688
+vec_Latn,Venetian,1,translation_to_en,0.841573
+vie_Latn,Vietnamese,4,translation_to_en,0.865335
+war_Latn,Waray,1,translation_to_en,0.565634
+wol_Latn,Wolof,2,translation_to_en,0.420789
+xho_Latn,Xhosa,2,translation_to_en,0.720838
+ydd_Hebr,Eastern Yiddish,,translation_to_en,0.814819
+yor_Latn,Yoruba,2,translation_to_en,0.37472
+yue_Hant,Yue Chinese,1,translation_to_en,0.57714
+zho_Hans,Chinese (Simplified),5,translation_to_en,0.55358
+zho_Hant,Chinese (Traditional),5,translation_to_en,0.835868
+zsm_Latn,Standard Malay,,translation_to_en,0.856018
+zul_Latn,Zulu,2,translation_to_en,0.642121
+ace_Arab,Acehnese (Arabic script),1,translation_from_en,0.346698
+ace_Latn,Acehnese (Latin script),1,translation_from_en,0.459321
+acm_Arab,Mesopotamian Arabic,,translation_from_en,0.806302
+acq_Arab,Ta’izzi-Adeni Arabic,,translation_from_en,0.814137
+aeb_Arab,Tunisian Arabic,,translation_from_en,0.725964
+afr_Latn,Afrikaans,3,translation_from_en,0.868148
+ajp_Arab,South Levantine Arabic,,translation_from_en,0.74216
+aka_Latn,Akan,1,translation_from_en,0.381875
+als_Latn,Tosk Albanian,,translation_from_en,0.87098
+amh_Ethi,Amharic,2,translation_from_en,0.886922
+apc_Arab,North Levantine Arabic,,translation_from_en,0.755128
+arb_Arab,Modern Standard Arabic,,translation_from_en,0.821136
+ars_Arab,Najdi Arabic,,translation_from_en,0.810795
+ary_Arab,Moroccan Arabic,,translation_from_en,0.721389
+arz_Arab,Egyptian Arabic,,translation_from_en,0.812698
+asm_Beng,Assamese,1,translation_from_en,0.861585
+ast_Latn,Asturian,,translation_from_en,0.37411
+awa_Deva,Awadhi,0,translation_from_en,0.594848
+ayr_Latn,Central Aymara,,translation_from_en,0.452993
+azb_Arab,South Azerbaijani,,translation_from_en,0.315121
+azj_Latn,North Azerbaijani,,translation_from_en,0.881943
+bak_Cyrl,Bashkir,1,translation_from_en,0.879793
+bam_Latn,Bambara,1,translation_from_en,0.382579
+ban_Latn,Balinese,0,translation_from_en,0.554053
+bel_Cyrl,Belarusian,3,translation_from_en,0.782477
+bem_Latn,Bemba,0,translation_from_en,0.396701
+ben_Beng,Bengali,3,translation_from_en,0.820183
+bho_Deva,Bhojpuri,1,translation_from_en,0.667327
+bjn_Arab,Banjar (Arabic script),,translation_from_en,0.31362
+bjn_Latn,Banjar (Latin script),,translation_from_en,0.545225
+bod_Tibt,Standard Tibetan,1,translation_from_en,0.268095
+bos_Latn,Bosnian,3,translation_from_en,0.867236
+bug_Latn,Buginese,,translation_from_en,0.228525
+bul_Cyrl,Bulgarian,3,translation_from_en,0.828502
+cat_Latn,Catalan,4,translation_from_en,0.833275
+ceb_Latn,Cebuano,3,translation_from_en,0.618298
+ces_Latn,Czech,4,translation_from_en,0.839899
+cjk_Latn,Chokwe,,translation_from_en,0.360585
+ckb_Arab,Central Kurdish,1,translation_from_en,0.813094
+crh_Latn,Crimean Tatar,1,translation_from_en,0.775019
+cym_Latn,Welsh,1,translation_from_en,0.76915
+dan_Latn,Danish,3,translation_from_en,0.860882
+deu_Latn,German,5,translation_from_en,0.837456
+dik_Latn,Southwestern Dinka,,translation_from_en,0.252364
+dyu_Latn,Dyula,0,translation_from_en,0.391644
+dzo_Tibt,Dzongkha,1,translation_from_en,0.258672
+ell_Grek,Greek,3,translation_from_en,0.83363
+eng_Latn,English,5,translation_from_en,0.21706
+epo_Latn,Esperanto,1,translation_from_en,0.779162
+est_Latn,Estonian,3,translation_from_en,0.850887
+eus_Latn,Basque,4,translation_from_en,0.83922
+ewe_Latn,Ewe,1,translation_from_en,0.35143
+fao_Latn,Faroese,1,translation_from_en,0.759367
+fij_Latn,Fijian,1,translation_from_en,0.356311
+fin_Latn,Finnish,4,translation_from_en,0.799348
+fon_Latn,Fon,0,translation_from_en,0.29929
+fra_Latn,French,5,translation_from_en,0.840125
+fur_Latn,Friulian,1,translation_from_en,0.488602
+fuv_Latn,Nigerian Fulfulde,,translation_from_en,0.41706
+gaz_Latn,West Central Oromo,,translation_from_en,0.548543
+gla_Latn,Scottish Gaelic,1,translation_from_en,0.752981
+gle_Latn,Irish,2,translation_from_en,0.820256
+glg_Latn,Galician,3,translation_from_en,0.755945
+grn_Latn,Guarani,1,translation_from_en,0.47264
+guj_Gujr,Gujarati,1,translation_from_en,0.81535
+hat_Latn,Haitian Creole,0,translation_from_en,0.399057
+hau_Latn,Hausa,2,translation_from_en,0.689539
+heb_Hebr,Hebrew,3,translation_from_en,0.846114
+hin_Deva,Hindi,4,translation_from_en,0.851647
+hne_Deva,Chhattisgarhi,,translation_from_en,0.712289
+hrv_Latn,Croatian,4,translation_from_en,0.866501
+hun_Latn,Hungarian,4,translation_from_en,0.839194
+hye_Armn,Armenian,1,translation_from_en,0.885298
+ibo_Latn,Igbo,1,translation_from_en,0.309782
+ilo_Latn,Ilocano,1,translation_from_en,0.422362
+ind_Latn,Indonesian,3,translation_from_en,0.851095
+isl_Latn,Icelandic,2,translation_from_en,0.661005
+ita_Latn,Italian,4,translation_from_en,0.842694
+jav_Latn,Javanese,1,translation_from_en,0.228525
+jpn_Jpan,Japanese,5,translation_from_en,0.870305
+kab_Latn,Kabyle,,translation_from_en,0.413583
+kac_Latn,Jingpho,0,translation_from_en,0.312349
+kam_Latn,Kamba,,translation_from_en,0.337291
+kan_Knda,Kannada,1,translation_from_en,0.795255
+kas_Arab,Kashmiri (Arabic script),,translation_from_en,0.533367
+kas_Deva,Kashmiri (Devanagari script),,translation_from_en,0.556911
+kat_Geor,Georgian,3,translation_from_en,0.801144
+kaz_Cyrl,Kazakh,3,translation_from_en,0.866896
+kbp_Latn,Kabiyè,,translation_from_en,0.337252
+kea_Latn,Kabuverdianu,,translation_from_en,0.56741
+khk_Cyrl,Halh Mongolian,,translation_from_en,0.762946
+khm_Khmr,Khmer,1,translation_from_en,0.874269
+kik_Latn,Kikuyu,,translation_from_en,0.347234
+kin_Latn,Kinyarwanda,1,translation_from_en,0.483878
+kir_Cyrl,Kyrgyz,1,translation_from_en,0.864568
+kmb_Latn,Kimbundu,,translation_from_en,0.3954
+kmr_Latn,Northern Kurdish,,translation_from_en,0.672605
+knc_Arab,Central Kanuri (Arabic script),,translation_from_en,0.71863
+knc_Latn,Central Kanuri (Latin script),,translation_from_en,0.473912
+kon_Latn,Kikongo,1,translation_from_en,0.351801
+kor_Hang,Korean,4,translation_from_en,0.873591
+lao_Laoo,Lao,2,translation_from_en,0.828139
+lij_Latn,Ligurian,1,translation_from_en,0.401579
+lim_Latn,Limburgish,1,translation_from_en,0.732415
+lin_Latn,Lingala,1,translation_from_en,0.394627
+lit_Latn,Lithuanian,3,translation_from_en,0.851766
+lmo_Latn,Lombard,1,translation_from_en,0.71307
+ltg_Latn,Latgalian,1,translation_from_en,0.454313
+ltz_Latn,Luxembourgish,1,translation_from_en,0.41718
+lua_Latn,Luba-Kasai,,translation_from_en,0.465592
+lug_Latn,Ganda,1,translation_from_en,0.310816
+luo_Latn,Luo,0,translation_from_en,0.489649
+lus_Latn,Mizo,0,translation_from_en,0.426934
+lvs_Latn,Standard Latvian,,translation_from_en,0.759956
+mag_Deva,Magahi,,translation_from_en,0.720847
+mai_Deva,Maithili,1,translation_from_en,0.693404
+mal_Mlym,Malayalam,1,translation_from_en,0.771967
+mar_Deva,Marathi,2,translation_from_en,0.796489
+min_Latn,Minangkabau (Latin script),1,translation_from_en,0.67612
+mkd_Cyrl,Macedonian,1,translation_from_en,0.882659
+mlt_Latn,Maltese,2,translation_from_en,0.834362
+mni_Beng,Meitei (Bengali script),0,translation_from_en,0.3165
+mos_Latn,Mossi,,translation_from_en,0.320867
+mri_Latn,Maori,1,translation_from_en,0.36922
+mya_Mymr,Burmese,1,translation_from_en,0.872492
+nld_Latn,Dutch,4,translation_from_en,0.801442
+nno_Latn,Norwegian Nynorsk,,translation_from_en,0.764321
+nob_Latn,Norwegian Bokmål,,translation_from_en,0.790665
+npi_Deva,Nepali,,translation_from_en,0.878002
+nso_Latn,Northern Sotho,1,translation_from_en,0.345582
+nus_Latn,Nuer,0,translation_from_en,0.306131
+nya_Latn,Nyanja,1,translation_from_en,0.402157
+oci_Latn,Occitan,1,translation_from_en,0.63738
+ory_Orya,Odia,,translation_from_en,0.776505
+pag_Latn,Pangasinan,1,translation_from_en,0.445128
+pan_Guru,Eastern Panjabi,2,translation_from_en,0.841028
+pap_Latn,Papiamento,1,translation_from_en,0.514114
+pbt_Arab,Southern Pashto,,translation_from_en,0.818625
+pes_Arab,Western Persian,,translation_from_en,0.768417
+plt_Latn,Plateau Malagasy,,translation_from_en,0.669021
+pol_Latn,Polish,4,translation_from_en,0.829457
+por_Latn,Portuguese,4,translation_from_en,0.849502
+prs_Arab,Dari,,translation_from_en,0.830497
+quy_Latn,Ayacucho Quechua,,translation_from_en,0.333412
+ron_Latn,Romanian,3,translation_from_en,0.853524
+run_Latn,Rundi,1,translation_from_en,0.453914
+rus_Cyrl,Russian,4,translation_from_en,0.821948
+sag_Latn,Sango,1,translation_from_en,0.260187
+san_Deva,Sanskrit,2,translation_from_en,0.772047
+sat_Beng,sat_Beng,,translation_from_en,0.276255
+scn_Latn,Sicilian,1,translation_from_en,0.663252
+shn_Mymr,Shan,0,translation_from_en,0.422973
+sin_Sinh,Sinhala,0,translation_from_en,0.880452
+slk_Latn,Slovak,3,translation_from_en,0.853755
+slv_Latn,Slovenian,0,translation_from_en,0.841289
+smo_Latn,Samoan,1,translation_from_en,0.315453
+sna_Latn,Shona,1,translation_from_en,0.449683
+snd_Arab,Sindhi,1,translation_from_en,0.814183
+som_Latn,Somali,1,translation_from_en,0.745516
+sot_Latn,Southern Sotho,1,translation_from_en,0.433449
+spa_Latn,Spanish,5,translation_from_en,0.847273
+srd_Latn,Sardinian,,translation_from_en,0.413504
+srp_Cyrl,Serbian,4,translation_from_en,0.876003
+ssw_Latn,Swati,1,translation_from_en,0.4633
+sun_Latn,Sundanese,1,translation_from_en,0.750141
+swe_Latn,Swedish,4,translation_from_en,0.871432
+swh_Latn,Swahili,,translation_from_en,0.762573
+szl_Latn,Silesian,1,translation_from_en,0.454466
+tam_Taml,Tamil,3,translation_from_en,0.81467
+taq_Latn,Tamasheq (Latin script),,translation_from_en,0.312702
+taq_Tfng,Tamasheq (Tifinagh script),,translation_from_en,0.273962
+tat_Cyrl,Tatar,1,translation_from_en,0.880066
+tel_Telu,Telugu,1,translation_from_en,0.846963
+tgk_Cyrl,Tajik,1,translation_from_en,0.850813
+tgl_Latn,Tagalog,,translation_from_en,0.836854
+tha_Thai,Thai,3,translation_from_en,0.787527
+tir_Ethi,Tigrinya,2,translation_from_en,0.679457
+tpi_Latn,Tok Pisin,1,translation_from_en,0.220691
+tsn_Latn,Tswana,2,translation_from_en,0.431034
+tso_Latn,Tsonga,1,translation_from_en,0.375519
+tuk_Latn,Turkmen,1,translation_from_en,0.64113
+tum_Latn,Tumbuka,1,translation_from_en,0.45732
+tur_Latn,Turkish,4,translation_from_en,0.876624
+twi_Latn,Twi,,translation_from_en,0.380676
+tzm_Tfng,Central Atlas Tamazight,,translation_from_en,0.255796
+uig_Arab,Uyghur,1,translation_from_en,0.825672
+ukr_Cyrl,Ukrainian,3,translation_from_en,0.842539
+umb_Latn,Umbundu,,translation_from_en,0.418905
+urd_Arab,Urdu,3,translation_from_en,0.760581
+uzn_Latn,Northern Uzbek,,translation_from_en,0.878525
+vec_Latn,Venetian,1,translation_from_en,0.796251
+vie_Latn,Vietnamese,4,translation_from_en,0.854153
+war_Latn,Waray,1,translation_from_en,0.537634
+wol_Latn,Wolof,2,translation_from_en,0.437143
+xho_Latn,Xhosa,2,translation_from_en,0.659055
+ydd_Hebr,Eastern Yiddish,,translation_from_en,0.804111
+yor_Latn,Yoruba,2,translation_from_en,0.380598
+yue_Hant,Yue Chinese,1,translation_from_en,0.832499
+zho_Hans,Chinese (Simplified),5,translation_from_en,0.543859
+zho_Hant,Chinese (Traditional),5,translation_from_en,0.822602
+zsm_Latn,Standard Malay,,translation_from_en,0.849467
+zul_Latn,Zulu,2,translation_from_en,0.58513
+ace_Arab,Acehnese (Arabic script),1,short_story,0.236499
+ace_Latn,Acehnese (Latin script),1,short_story,0.342588
+acm_Arab,Mesopotamian Arabic,,short_story,0.825235
+acq_Arab,Ta’izzi-Adeni Arabic,,short_story,0.830538
+aeb_Arab,Tunisian Arabic,,short_story,0.814178
+afr_Latn,Afrikaans,3,short_story,0.855007
+ajp_Arab,South Levantine Arabic,,short_story,0.821963
+aka_Latn,Akan,1,short_story,0.386353
+als_Latn,Tosk Albanian,,short_story,0.875884
+amh_Ethi,Amharic,2,short_story,0.877433
+apc_Arab,North Levantine Arabic,,short_story,0.743505
+arb_Arab,Modern Standard Arabic,,short_story,0.799343
+ars_Arab,Najdi Arabic,,short_story,0.806848
+ary_Arab,Moroccan Arabic,,short_story,0.837267
+arz_Arab,Egyptian Arabic,,short_story,0.821961
+asm_Beng,Assamese,1,short_story,0.860294
+ast_Latn,Asturian,,short_story,0.706479
+awa_Deva,Awadhi,0,short_story,0.789193
+ayr_Latn,Central Aymara,,short_story,0.443668
+azb_Arab,South Azerbaijani,,short_story,0.343967
+azj_Latn,North Azerbaijani,,short_story,0.853862
+bak_Cyrl,Bashkir,1,short_story,0.858861
+bam_Latn,Bambara,1,short_story,0.358946
+ban_Latn,Balinese,0,short_story,0.46887
+bel_Cyrl,Belarusian,3,short_story,0.737744
+bem_Latn,Bemba,0,short_story,0.396278
+ben_Beng,Bengali,3,short_story,0.893876
+bho_Deva,Bhojpuri,1,short_story,0.711145
+bjn_Arab,Banjar (Arabic script),,short_story,0.214085
+bjn_Latn,Banjar (Latin script),,short_story,0.683487
+bod_Tibt,Standard Tibetan,1,short_story,0.256961
+bos_Latn,Bosnian,3,short_story,0.845447
+bug_Latn,Buginese,,short_story,0.361214
+bul_Cyrl,Bulgarian,3,short_story,0.796297
+cat_Latn,Catalan,4,short_story,0.760345
+ceb_Latn,Cebuano,3,short_story,0.55043
+ces_Latn,Czech,4,short_story,0.825086
+cjk_Latn,Chokwe,,short_story,0.386024
+ckb_Arab,Central Kurdish,1,short_story,0.843247
+crh_Latn,Crimean Tatar,1,short_story,0.830343
+cym_Latn,Welsh,1,short_story,0.788061
+dan_Latn,Danish,3,short_story,0.824558
+deu_Latn,German,5,short_story,0.791035
+dik_Latn,Southwestern Dinka,,short_story,0.236574
+dyu_Latn,Dyula,0,short_story,0.363838
+dzo_Tibt,Dzongkha,1,short_story,0.266907
+ell_Grek,Greek,3,short_story,0.843682
+eng_Latn,English,5,short_story,0.207091
+epo_Latn,Esperanto,1,short_story,0.856742
+est_Latn,Estonian,3,short_story,0.89163
+eus_Latn,Basque,4,short_story,0.830821
+ewe_Latn,Ewe,1,short_story,0.367661
+fao_Latn,Faroese,1,short_story,0.657976
+fij_Latn,Fijian,1,short_story,0.360763
+fin_Latn,Finnish,4,short_story,0.889668
+fon_Latn,Fon,0,short_story,0.337256
+fra_Latn,French,5,short_story,0.830612
+fur_Latn,Friulian,1,short_story,0.612279
+fuv_Latn,Nigerian Fulfulde,,short_story,0.357171
+gaz_Latn,West Central Oromo,,short_story,0.659683
+gla_Latn,Scottish Gaelic,1,short_story,0.852591
+gle_Latn,Irish,2,short_story,0.874112
+glg_Latn,Galician,3,short_story,0.836141
+grn_Latn,Guarani,1,short_story,0.462382
+guj_Gujr,Gujarati,1,short_story,0.889796
+hat_Latn,Haitian Creole,0,short_story,0.46303
+hau_Latn,Hausa,2,short_story,0.682824
+heb_Hebr,Hebrew,3,short_story,0.876306
+hin_Deva,Hindi,4,short_story,0.819396
+hne_Deva,Chhattisgarhi,,short_story,0.784391
+hrv_Latn,Croatian,4,short_story,0.830223
+hun_Latn,Hungarian,4,short_story,0.868655
+hye_Armn,Armenian,1,short_story,0.902218
+ibo_Latn,Igbo,1,short_story,0.21811
+ilo_Latn,Ilocano,1,short_story,0.503775
+ind_Latn,Indonesian,3,short_story,0.865556
+isl_Latn,Icelandic,2,short_story,0.789484
+ita_Latn,Italian,4,short_story,0.849677
+jav_Latn,Javanese,1,short_story,0.764058
+jpn_Jpan,Japanese,5,short_story,0.869067
+kab_Latn,Kabyle,,short_story,0.380894
+kac_Latn,Jingpho,0,short_story,0.355881
+kam_Latn,Kamba,,short_story,0.423605
+kan_Knda,Kannada,1,short_story,0.892124
+kas_Arab,Kashmiri (Arabic script),,short_story,0.628451
+kas_Deva,Kashmiri (Devanagari script),,short_story,0.550999
+kat_Geor,Georgian,3,short_story,0.819929
+kaz_Cyrl,Kazakh,3,short_story,0.895574
+kbp_Latn,Kabiyè,,short_story,0.281381
+kea_Latn,Kabuverdianu,,short_story,0.512555
+khk_Cyrl,Halh Mongolian,,short_story,0.855048
+khm_Khmr,Khmer,1,short_story,0.878426
+kik_Latn,Kikuyu,,short_story,0.295599
+kin_Latn,Kinyarwanda,1,short_story,0.458776
+kir_Cyrl,Kyrgyz,1,short_story,0.881021
+kmb_Latn,Kimbundu,,short_story,0.427568
+kmr_Latn,Northern Kurdish,,short_story,0.845924
+knc_Arab,Central Kanuri (Arabic script),,short_story,0.674013
+knc_Latn,Central Kanuri (Latin script),,short_story,0.427369
+kon_Latn,Kikongo,1,short_story,0.348058
+kor_Hang,Korean,4,short_story,0.887373
+lao_Laoo,Lao,2,short_story,0.824006
+lij_Latn,Ligurian,1,short_story,0.454837
+lim_Latn,Limburgish,1,short_story,0.585959
+lin_Latn,Lingala,1,short_story,0.34109
+lit_Latn,Lithuanian,3,short_story,0.853878
+lmo_Latn,Lombard,1,short_story,0.593551
+ltg_Latn,Latgalian,1,short_story,0.30455
+ltz_Latn,Luxembourgish,1,short_story,0.289162
+lua_Latn,Luba-Kasai,,short_story,0.39439
+lug_Latn,Ganda,1,short_story,0.3749
+luo_Latn,Luo,0,short_story,0.436145
+lus_Latn,Mizo,0,short_story,0.285981
+lvs_Latn,Standard Latvian,,short_story,0.802114
+mag_Deva,Magahi,,short_story,0.789833
+mai_Deva,Maithili,1,short_story,0.778099
+mal_Mlym,Malayalam,1,short_story,0.862775
+mar_Deva,Marathi,2,short_story,0.767609
+min_Latn,Minangkabau (Latin script),1,short_story,0.336125
+mkd_Cyrl,Macedonian,1,short_story,0.886567
+mlt_Latn,Maltese,2,short_story,0.845754
+mni_Beng,Meitei (Bengali script),0,short_story,0.341163
+mos_Latn,Mossi,,short_story,0.286137
+mri_Latn,Maori,1,short_story,0.370288
+mya_Mymr,Burmese,1,short_story,0.871362
+nld_Latn,Dutch,4,short_story,0.864896
+nno_Latn,Norwegian Nynorsk,,short_story,0.885647
+nob_Latn,Norwegian Bokmål,,short_story,0.849048
+npi_Deva,Nepali,,short_story,0.90889
+nso_Latn,Northern Sotho,1,short_story,0.39076
+nus_Latn,Nuer,0,short_story,0.313225
+nya_Latn,Nyanja,1,short_story,0.455684
+oci_Latn,Occitan,1,short_story,0.618271
+ory_Orya,Odia,,short_story,0.889576
+pag_Latn,Pangasinan,1,short_story,0.411772
+pan_Guru,Eastern Panjabi,2,short_story,0.880155
+pap_Latn,Papiamento,1,short_story,0.605589
+pbt_Arab,Southern Pashto,,short_story,0.841118
+pes_Arab,Western Persian,,short_story,0.861641
+plt_Latn,Plateau Malagasy,,short_story,0.669985
+pol_Latn,Polish,4,short_story,0.816197
+por_Latn,Portuguese,4,short_story,0.844041
+prs_Arab,Dari,,short_story,0.881935
+quy_Latn,Ayacucho Quechua,,short_story,0.296139
+ron_Latn,Romanian,3,short_story,0.884827
+run_Latn,Rundi,1,short_story,0.418103
+rus_Cyrl,Russian,4,short_story,0.83793
+sag_Latn,Sango,1,short_story,0.245175
+san_Deva,Sanskrit,2,short_story,0.784241
+sat_Beng,sat_Beng,,short_story,0.242878
+scn_Latn,Sicilian,1,short_story,0.642836
+shn_Mymr,Shan,0,short_story,0.429731
+sin_Sinh,Sinhala,0,short_story,0.865667
+slk_Latn,Slovak,3,short_story,0.861558
+slv_Latn,Slovenian,0,short_story,0.874015
+smo_Latn,Samoan,1,short_story,0.397254
+sna_Latn,Shona,1,short_story,0.442011
+snd_Arab,Sindhi,1,short_story,0.81678
+som_Latn,Somali,1,short_story,0.738825
+sot_Latn,Southern Sotho,1,short_story,0.374703
+spa_Latn,Spanish,5,short_story,0.832848
+srd_Latn,Sardinian,,short_story,0.692472
+srp_Cyrl,Serbian,4,short_story,0.813627
+ssw_Latn,Swati,1,short_story,0.405794
+sun_Latn,Sundanese,1,short_story,0.772947
+swe_Latn,Swedish,4,short_story,0.838074
+swh_Latn,Swahili,,short_story,0.747831
+szl_Latn,Silesian,1,short_story,0.659687
+tam_Taml,Tamil,3,short_story,0.883142
+taq_Latn,Tamasheq (Latin script),,short_story,0.343957
+taq_Tfng,Tamasheq (Tifinagh script),,short_story,0.245955
+tat_Cyrl,Tatar,1,short_story,0.87598
+tel_Telu,Telugu,1,short_story,0.866544
+tgk_Cyrl,Tajik,1,short_story,0.861278
+tgl_Latn,Tagalog,,short_story,0.868194
+tha_Thai,Thai,3,short_story,0.802776
+tir_Ethi,Tigrinya,2,short_story,0.765094
+tpi_Latn,Tok Pisin,1,short_story,0.399483
+tsn_Latn,Tswana,2,short_story,0.366076
+tso_Latn,Tsonga,1,short_story,0.35156
+tuk_Latn,Turkmen,1,short_story,0.56678
+tum_Latn,Tumbuka,1,short_story,0.3882
+tur_Latn,Turkish,4,short_story,0.826571
+twi_Latn,Twi,,short_story,0.388695
+tzm_Tfng,Central Atlas Tamazight,,short_story,0.256756
+uig_Arab,Uyghur,1,short_story,0.86397
+ukr_Cyrl,Ukrainian,3,short_story,0.81126
+umb_Latn,Umbundu,,short_story,0.388712
+urd_Arab,Urdu,3,short_story,0.857319
+uzn_Latn,Northern Uzbek,,short_story,0.87486
+vec_Latn,Venetian,1,short_story,0.624572
+vie_Latn,Vietnamese,4,short_story,0.875817
+war_Latn,Waray,1,short_story,0.522938
+wol_Latn,Wolof,2,short_story,0.371754
+xho_Latn,Xhosa,2,short_story,0.67091
+ydd_Hebr,Eastern Yiddish,,short_story,0.8021
+yor_Latn,Yoruba,2,short_story,0.436187
+yue_Hant,Yue Chinese,1,short_story,0.835191
+zho_Hans,Chinese (Simplified),5,short_story,0.844094
+zho_Hant,Chinese (Traditional),5,short_story,0.856358
+zsm_Latn,Standard Malay,,short_story,0.865036
+zul_Latn,Zulu,2,short_story,0.670136
+ace_Arab,Acehnese (Arabic script),1,teacher_conversation,0.35883
+ace_Latn,Acehnese (Latin script),1,teacher_conversation,0.701939
+acm_Arab,Mesopotamian Arabic,,teacher_conversation,0.761472
+acq_Arab,Ta’izzi-Adeni Arabic,,teacher_conversation,0.663034
+aeb_Arab,Tunisian Arabic,,teacher_conversation,0.469842
+afr_Latn,Afrikaans,3,teacher_conversation,0.720605
+ajp_Arab,South Levantine Arabic,,teacher_conversation,0.70057
+aka_Latn,Akan,1,teacher_conversation,0.450622
+als_Latn,Tosk Albanian,,teacher_conversation,0.871861
+amh_Ethi,Amharic,2,teacher_conversation,0.891535
+apc_Arab,North Levantine Arabic,,teacher_conversation,0.493793
+arb_Arab,Modern Standard Arabic,,teacher_conversation,0.728206
+ars_Arab,Najdi Arabic,,teacher_conversation,0.77437
+ary_Arab,Moroccan Arabic,,teacher_conversation,0.607521
+arz_Arab,Egyptian Arabic,,teacher_conversation,0.733467
+asm_Beng,Assamese,1,teacher_conversation,0.853956
+ast_Latn,Asturian,,teacher_conversation,0.802099
+awa_Deva,Awadhi,0,teacher_conversation,0.680153
+ayr_Latn,Central Aymara,,teacher_conversation,0.394737
+azb_Arab,South Azerbaijani,,teacher_conversation,0.464359
+azj_Latn,North Azerbaijani,,teacher_conversation,0.775
+bak_Cyrl,Bashkir,1,teacher_conversation,0.890922
+bam_Latn,Bambara,1,teacher_conversation,0.42073
+ban_Latn,Balinese,0,teacher_conversation,0.428944
+bel_Cyrl,Belarusian,3,teacher_conversation,0.795135
+bem_Latn,Bemba,0,teacher_conversation,0.436883
+ben_Beng,Bengali,3,teacher_conversation,0.874738
+bho_Deva,Bhojpuri,1,teacher_conversation,0.709818
+bjn_Arab,Banjar (Arabic script),,teacher_conversation,0.326279
+bjn_Latn,Banjar (Latin script),,teacher_conversation,0.49576
+bod_Tibt,Standard Tibetan,1,teacher_conversation,0.239705
+bos_Latn,Bosnian,3,teacher_conversation,0.795703
+bug_Latn,Buginese,,teacher_conversation,0.439457
+bul_Cyrl,Bulgarian,3,teacher_conversation,0.8381
+cat_Latn,Catalan,4,teacher_conversation,0.758391
+ceb_Latn,Cebuano,3,teacher_conversation,0.788263
+ces_Latn,Czech,4,teacher_conversation,0.825812
+cjk_Latn,Chokwe,,teacher_conversation,0.514928
+ckb_Arab,Central Kurdish,1,teacher_conversation,0.870862
+crh_Latn,Crimean Tatar,1,teacher_conversation,0.769463
+cym_Latn,Welsh,1,teacher_conversation,0.861224
+dan_Latn,Danish,3,teacher_conversation,0.775971
+deu_Latn,German,5,teacher_conversation,0.806783
+dik_Latn,Southwestern Dinka,,teacher_conversation,0.257004
+dyu_Latn,Dyula,0,teacher_conversation,0.388732
+dzo_Tibt,Dzongkha,1,teacher_conversation,0.254369
+ell_Grek,Greek,3,teacher_conversation,0.825494
+eng_Latn,English,5,teacher_conversation,0.201347
+epo_Latn,Esperanto,1,teacher_conversation,0.832273
+est_Latn,Estonian,3,teacher_conversation,0.891644
+eus_Latn,Basque,4,teacher_conversation,0.877171
+ewe_Latn,Ewe,1,teacher_conversation,0.425316
+fao_Latn,Faroese,1,teacher_conversation,0.66178
+fij_Latn,Fijian,1,teacher_conversation,0.387333
+fin_Latn,Finnish,4,teacher_conversation,0.873918
+fon_Latn,Fon,0,teacher_conversation,0.381036
+fra_Latn,French,5,teacher_conversation,0.847189
+fur_Latn,Friulian,1,teacher_conversation,0.39755
+fuv_Latn,Nigerian Fulfulde,,teacher_conversation,0.366452
+gaz_Latn,West Central Oromo,,teacher_conversation,0.494451
+gla_Latn,Scottish Gaelic,1,teacher_conversation,0.811007
+gle_Latn,Irish,2,teacher_conversation,0.880066
+glg_Latn,Galician,3,teacher_conversation,0.861132
+grn_Latn,Guarani,1,teacher_conversation,0.517352
+guj_Gujr,Gujarati,1,teacher_conversation,0.894858
+hat_Latn,Haitian Creole,0,teacher_conversation,0.621711
+hau_Latn,Hausa,2,teacher_conversation,0.536009
+heb_Hebr,Hebrew,3,teacher_conversation,0.81672
+hin_Deva,Hindi,4,teacher_conversation,0.86974
+hne_Deva,Chhattisgarhi,,teacher_conversation,0.763869
+hrv_Latn,Croatian,4,teacher_conversation,0.793346
+hun_Latn,Hungarian,4,teacher_conversation,0.874853
+hye_Armn,Armenian,1,teacher_conversation,0.899483
+ibo_Latn,Igbo,1,teacher_conversation,0.412636
+ilo_Latn,Ilocano,1,teacher_conversation,0.487171
+ind_Latn,Indonesian,3,teacher_conversation,0.843311
+isl_Latn,Icelandic,2,teacher_conversation,0.86046
+ita_Latn,Italian,4,teacher_conversation,0.842899
+jav_Latn,Javanese,1,teacher_conversation,0.810019
+jpn_Jpan,Japanese,5,teacher_conversation,0.845203
+kab_Latn,Kabyle,,teacher_conversation,0.476423
+kac_Latn,Jingpho,0,teacher_conversation,0.318513
+kam_Latn,Kamba,,teacher_conversation,0.35373
+kan_Knda,Kannada,1,teacher_conversation,0.887788
+kas_Arab,Kashmiri (Arabic script),,teacher_conversation,0.531151
+kas_Deva,Kashmiri (Devanagari script),,teacher_conversation,0.526077
+kat_Geor,Georgian,3,teacher_conversation,0.856773
+kaz_Cyrl,Kazakh,3,teacher_conversation,0.900264
+kbp_Latn,Kabiyè,,teacher_conversation,0.427073
+kea_Latn,Kabuverdianu,,teacher_conversation,0.640174
+khk_Cyrl,Halh Mongolian,,teacher_conversation,0.88017
+khm_Khmr,Khmer,1,teacher_conversation,0.841587
+kik_Latn,Kikuyu,,teacher_conversation,0.473946
+kin_Latn,Kinyarwanda,1,teacher_conversation,0.502808
+kir_Cyrl,Kyrgyz,1,teacher_conversation,0.893606
+kmb_Latn,Kimbundu,,teacher_conversation,0.330822
+kmr_Latn,Northern Kurdish,,teacher_conversation,0.839536
+knc_Arab,Central Kanuri (Arabic script),,teacher_conversation,0.597076
+knc_Latn,Central Kanuri (Latin script),,teacher_conversation,0.37974
+kon_Latn,Kikongo,1,teacher_conversation,0.325308
+kor_Hang,Korean,4,teacher_conversation,0.881412
+lao_Laoo,Lao,2,teacher_conversation,0.844327
+lij_Latn,Ligurian,1,teacher_conversation,0.444012
+lim_Latn,Limburgish,1,teacher_conversation,0.63387
+lin_Latn,Lingala,1,teacher_conversation,0.541511
+lit_Latn,Lithuanian,3,teacher_conversation,0.820996
+lmo_Latn,Lombard,1,teacher_conversation,0.213403
+ltg_Latn,Latgalian,1,teacher_conversation,0.51398
+ltz_Latn,Luxembourgish,1,teacher_conversation,0.326346
+lua_Latn,Luba-Kasai,,teacher_conversation,0.462515
+lug_Latn,Ganda,1,teacher_conversation,0.445848
+luo_Latn,Luo,0,teacher_conversation,0.319284
+lus_Latn,Mizo,0,teacher_conversation,0.424546
+lvs_Latn,Standard Latvian,,teacher_conversation,0.769302
+mag_Deva,Magahi,,teacher_conversation,0.72631
+mai_Deva,Maithili,1,teacher_conversation,0.810254
+mal_Mlym,Malayalam,1,teacher_conversation,0.839756
+mar_Deva,Marathi,2,teacher_conversation,0.826281
+min_Latn,Minangkabau (Latin script),1,teacher_conversation,0.658761
+mkd_Cyrl,Macedonian,1,teacher_conversation,0.81742
+mlt_Latn,Maltese,2,teacher_conversation,0.854895
+mni_Beng,Meitei (Bengali script),0,teacher_conversation,0.334533
+mos_Latn,Mossi,,teacher_conversation,0.416454
+mri_Latn,Maori,1,teacher_conversation,0.40134
+mya_Mymr,Burmese,1,teacher_conversation,0.891752
+nld_Latn,Dutch,4,teacher_conversation,0.832113
+nno_Latn,Norwegian Nynorsk,,teacher_conversation,0.860901
+nob_Latn,Norwegian Bokmål,,teacher_conversation,0.693328
+npi_Deva,Nepali,,teacher_conversation,0.881124
+nso_Latn,Northern Sotho,1,teacher_conversation,0.467508
+nus_Latn,Nuer,0,teacher_conversation,0.346862
+nya_Latn,Nyanja,1,teacher_conversation,0.505409
+oci_Latn,Occitan,1,teacher_conversation,0.7464
+ory_Orya,Odia,,teacher_conversation,0.876331
+pag_Latn,Pangasinan,1,teacher_conversation,0.437001
+pan_Guru,Eastern Panjabi,2,teacher_conversation,0.887932
+pap_Latn,Papiamento,1,teacher_conversation,0.529644
+pbt_Arab,Southern Pashto,,teacher_conversation,0.83323
+pes_Arab,Western Persian,,teacher_conversation,0.879863
+plt_Latn,Plateau Malagasy,,teacher_conversation,0.479222
+pol_Latn,Polish,4,teacher_conversation,0.850019
+por_Latn,Portuguese,4,teacher_conversation,0.799222
+prs_Arab,Dari,,teacher_conversation,0.855477
+quy_Latn,Ayacucho Quechua,,teacher_conversation,0.458226
+ron_Latn,Romanian,3,teacher_conversation,0.796332
+run_Latn,Rundi,1,teacher_conversation,0.437977
+rus_Cyrl,Russian,4,teacher_conversation,0.776826
+sag_Latn,Sango,1,teacher_conversation,0.337029
+san_Deva,Sanskrit,2,teacher_conversation,0.787525
+sat_Beng,sat_Beng,,teacher_conversation,0.227133
+scn_Latn,Sicilian,1,teacher_conversation,0.773631
+shn_Mymr,Shan,0,teacher_conversation,0.400825
+sin_Sinh,Sinhala,0,teacher_conversation,0.817953
+slk_Latn,Slovak,3,teacher_conversation,0.795246
+slv_Latn,Slovenian,0,teacher_conversation,0.860255
+smo_Latn,Samoan,1,teacher_conversation,0.505403
+sna_Latn,Shona,1,teacher_conversation,0.427685
+snd_Arab,Sindhi,1,teacher_conversation,0.784055
+som_Latn,Somali,1,teacher_conversation,0.62918
+sot_Latn,Southern Sotho,1,teacher_conversation,0.457767
+spa_Latn,Spanish,5,teacher_conversation,0.828355
+srd_Latn,Sardinian,,teacher_conversation,0.630134
+srp_Cyrl,Serbian,4,teacher_conversation,0.793105
+ssw_Latn,Swati,1,teacher_conversation,0.45007
+sun_Latn,Sundanese,1,teacher_conversation,0.57686
+swe_Latn,Swedish,4,teacher_conversation,0.790768
+swh_Latn,Swahili,,teacher_conversation,0.727239
+szl_Latn,Silesian,1,teacher_conversation,0.614011
+tam_Taml,Tamil,3,teacher_conversation,0.870397
+taq_Latn,Tamasheq (Latin script),,teacher_conversation,0.220988
+taq_Tfng,Tamasheq (Tifinagh script),,teacher_conversation,0.221243
+tat_Cyrl,Tatar,1,teacher_conversation,0.888974
+tel_Telu,Telugu,1,teacher_conversation,0.862372
+tgk_Cyrl,Tajik,1,teacher_conversation,0.865815
+tgl_Latn,Tagalog,,teacher_conversation,0.843982
+tha_Thai,Thai,3,teacher_conversation,0.768963
+tir_Ethi,Tigrinya,2,teacher_conversation,0.825623
+tpi_Latn,Tok Pisin,1,teacher_conversation,0.442671
+tsn_Latn,Tswana,2,teacher_conversation,0.53153
+tso_Latn,Tsonga,1,teacher_conversation,0.417012
+tuk_Latn,Turkmen,1,teacher_conversation,0.653208
+tum_Latn,Tumbuka,1,teacher_conversation,0.512823
+tur_Latn,Turkish,4,teacher_conversation,0.826077
+twi_Latn,Twi,,teacher_conversation,0.502441
+tzm_Tfng,Central Atlas Tamazight,,teacher_conversation,0.217544
+uig_Arab,Uyghur,1,teacher_conversation,0.853549
+ukr_Cyrl,Ukrainian,3,teacher_conversation,0.855682
+umb_Latn,Umbundu,,teacher_conversation,0.474785
+urd_Arab,Urdu,3,teacher_conversation,0.856675
+uzn_Latn,Northern Uzbek,,teacher_conversation,0.888817
+vec_Latn,Venetian,1,teacher_conversation,0.770298
+vie_Latn,Vietnamese,4,teacher_conversation,0.829237
+war_Latn,Waray,1,teacher_conversation,0.600191
+wol_Latn,Wolof,2,teacher_conversation,0.364535
+xho_Latn,Xhosa,2,teacher_conversation,0.653103
+ydd_Hebr,Eastern Yiddish,,teacher_conversation,0.793396
+yor_Latn,Yoruba,2,teacher_conversation,0.36065
+yue_Hant,Yue Chinese,1,teacher_conversation,0.791224
+zho_Hans,Chinese (Simplified),5,teacher_conversation,0.79405
+zho_Hant,Chinese (Traditional),5,teacher_conversation,0.715761
+zsm_Latn,Standard Malay,,teacher_conversation,0.865548
+zul_Latn,Zulu,2,teacher_conversation,0.7725
+ace_Arab,Acehnese (Arabic script),1,code_generation,0.322388
+ace_Latn,Acehnese (Latin script),1,code_generation,0.536246
+acm_Arab,Mesopotamian Arabic,,code_generation,0.756505
+acq_Arab,Ta’izzi-Adeni Arabic,,code_generation,0.755992
+aeb_Arab,Tunisian Arabic,,code_generation,0.637676
+afr_Latn,Afrikaans,3,code_generation,0.793321
+ajp_Arab,South Levantine Arabic,,code_generation,0.576716
+aka_Latn,Akan,1,code_generation,0.453453
+als_Latn,Tosk Albanian,,code_generation,0.827693
+amh_Ethi,Amharic,2,code_generation,0.830144
+apc_Arab,North Levantine Arabic,,code_generation,0.549869
+arb_Arab,Modern Standard Arabic,,code_generation,0.762198
+ars_Arab,Najdi Arabic,,code_generation,0.731307
+ary_Arab,Moroccan Arabic,,code_generation,0.50573
+arz_Arab,Egyptian Arabic,,code_generation,0.735772
+asm_Beng,Assamese,1,code_generation,0.834508
+ast_Latn,Asturian,,code_generation,0.252307
+awa_Deva,Awadhi,0,code_generation,0.849187
+ayr_Latn,Central Aymara,,code_generation,0.361274
+azb_Arab,South Azerbaijani,,code_generation,0.374632
+azj_Latn,North Azerbaijani,,code_generation,0.844486
+bak_Cyrl,Bashkir,1,code_generation,0.802813
+bam_Latn,Bambara,1,code_generation,0.454184
+ban_Latn,Balinese,0,code_generation,0.619209
+bel_Cyrl,Belarusian,3,code_generation,0.774939
+bem_Latn,Bemba,0,code_generation,0.456659
+ben_Beng,Bengali,3,code_generation,0.872634
+bho_Deva,Bhojpuri,1,code_generation,0.743194
+bjn_Arab,Banjar (Arabic script),,code_generation,0.332495
+bjn_Latn,Banjar (Latin script),,code_generation,0.516912
+bod_Tibt,Standard Tibetan,1,code_generation,0.305315
+bos_Latn,Bosnian,3,code_generation,0.653441
+bug_Latn,Buginese,,code_generation,0.340337
+bul_Cyrl,Bulgarian,3,code_generation,0.635322
+cat_Latn,Catalan,4,code_generation,0.606418
+ceb_Latn,Cebuano,3,code_generation,0.575642
+ces_Latn,Czech,4,code_generation,0.626961
+cjk_Latn,Chokwe,,code_generation,0.424762
+ckb_Arab,Central Kurdish,1,code_generation,0.787216
+crh_Latn,Crimean Tatar,1,code_generation,0.683869
+cym_Latn,Welsh,1,code_generation,0.802046
+dan_Latn,Danish,3,code_generation,0.865502
+deu_Latn,German,5,code_generation,0.837753
+dik_Latn,Southwestern Dinka,,code_generation,0.347682
+dyu_Latn,Dyula,0,code_generation,0.435104
+dzo_Tibt,Dzongkha,1,code_generation,0.304008
+ell_Grek,Greek,3,code_generation,0.840687
+eng_Latn,English,5,code_generation,0.294154
+epo_Latn,Esperanto,1,code_generation,0.851181
+est_Latn,Estonian,3,code_generation,0.82001
+eus_Latn,Basque,4,code_generation,0.53189
+ewe_Latn,Ewe,1,code_generation,0.339606
+fao_Latn,Faroese,1,code_generation,0.466954
+fij_Latn,Fijian,1,code_generation,0.332437
+fin_Latn,Finnish,4,code_generation,0.86686
+fon_Latn,Fon,0,code_generation,0.310214
+fra_Latn,French,5,code_generation,0.827527
+fur_Latn,Friulian,1,code_generation,0.430223
+fuv_Latn,Nigerian Fulfulde,,code_generation,0.420958
+gaz_Latn,West Central Oromo,,code_generation,0.464537
+gla_Latn,Scottish Gaelic,1,code_generation,0.674956
+gle_Latn,Irish,2,code_generation,0.769788
+glg_Latn,Galician,3,code_generation,0.588239
+grn_Latn,Guarani,1,code_generation,0.343562
+guj_Gujr,Gujarati,1,code_generation,0.878534
+hat_Latn,Haitian Creole,0,code_generation,0.488005
+hau_Latn,Hausa,2,code_generation,0.552006
+heb_Hebr,Hebrew,3,code_generation,0.754831
+hin_Deva,Hindi,4,code_generation,0.853768
+hne_Deva,Chhattisgarhi,,code_generation,0.753637
+hrv_Latn,Croatian,4,code_generation,0.653441
+hun_Latn,Hungarian,4,code_generation,0.790088
+hye_Armn,Armenian,1,code_generation,0.86959
+ibo_Latn,Igbo,1,code_generation,0.389049
+ilo_Latn,Ilocano,1,code_generation,0.506637
+ind_Latn,Indonesian,3,code_generation,0.294154
+isl_Latn,Icelandic,2,code_generation,0.776252
+ita_Latn,Italian,4,code_generation,0.613601
+jav_Latn,Javanese,1,code_generation,0.738626
+jpn_Jpan,Japanese,5,code_generation,0.855954
+kab_Latn,Kabyle,,code_generation,0.415679
+kac_Latn,Jingpho,0,code_generation,0.486715
+kam_Latn,Kamba,,code_generation,0.336986
+kan_Knda,Kannada,1,code_generation,0.829596
+kas_Arab,Kashmiri (Arabic script),,code_generation,0.702253
+kas_Deva,Kashmiri (Devanagari script),,code_generation,0.704943
+kat_Geor,Georgian,3,code_generation,0.786211
+kaz_Cyrl,Kazakh,3,code_generation,0.874992
+kbp_Latn,Kabiyè,,code_generation,0.33033
+kea_Latn,Kabuverdianu,,code_generation,0.491277
+khk_Cyrl,Halh Mongolian,,code_generation,0.78485
+khm_Khmr,Khmer,1,code_generation,0.865923
+kik_Latn,Kikuyu,,code_generation,0.46917
+kin_Latn,Kinyarwanda,1,code_generation,0.454691
+kir_Cyrl,Kyrgyz,1,code_generation,0.811269
+kmb_Latn,Kimbundu,,code_generation,0.370244
+kmr_Latn,Northern Kurdish,,code_generation,0.70076
+knc_Arab,Central Kanuri (Arabic script),,code_generation,0.653956
+knc_Latn,Central Kanuri (Latin script),,code_generation,0.538722
+kon_Latn,Kikongo,1,code_generation,0.375999
+kor_Hang,Korean,4,code_generation,0.875187
+lao_Laoo,Lao,2,code_generation,0.872513
+lij_Latn,Ligurian,1,code_generation,0.488427
+lim_Latn,Limburgish,1,code_generation,0.56035
+lin_Latn,Lingala,1,code_generation,0.471471
+lit_Latn,Lithuanian,3,code_generation,0.832063
+lmo_Latn,Lombard,1,code_generation,0.574508
+ltg_Latn,Latgalian,1,code_generation,0.519982
+ltz_Latn,Luxembourgish,1,code_generation,0.416607
+lua_Latn,Luba-Kasai,,code_generation,0.443494
+lug_Latn,Ganda,1,code_generation,0.494689
+luo_Latn,Luo,0,code_generation,0.504408
+lus_Latn,Mizo,0,code_generation,0.449767
+lvs_Latn,Standard Latvian,,code_generation,0.800112
+mag_Deva,Magahi,,code_generation,0.826284
+mai_Deva,Maithili,1,code_generation,0.740382
+mal_Mlym,Malayalam,1,code_generation,0.790163
+mar_Deva,Marathi,2,code_generation,0.846964
+min_Latn,Minangkabau (Latin script),1,code_generation,0.544942
+mkd_Cyrl,Macedonian,1,code_generation,0.804168
+mlt_Latn,Maltese,2,code_generation,0.8154
+mni_Beng,Meitei (Bengali script),0,code_generation,0.400139
+mos_Latn,Mossi,,code_generation,0.372143
+mri_Latn,Maori,1,code_generation,0.360464
+mya_Mymr,Burmese,1,code_generation,0.880668
+nld_Latn,Dutch,4,code_generation,0.818376
+nno_Latn,Norwegian Nynorsk,,code_generation,0.86729
+nob_Latn,Norwegian Bokmål,,code_generation,0.867914
+npi_Deva,Nepali,,code_generation,0.856413
+nso_Latn,Northern Sotho,1,code_generation,0.435034
+nus_Latn,Nuer,0,code_generation,0.315504
+nya_Latn,Nyanja,1,code_generation,0.46302
+oci_Latn,Occitan,1,code_generation,0.508684
+ory_Orya,Odia,,code_generation,0.828663
+pag_Latn,Pangasinan,1,code_generation,0.414333
+pan_Guru,Eastern Panjabi,2,code_generation,0.853748
+pap_Latn,Papiamento,1,code_generation,0.572958
+pbt_Arab,Southern Pashto,,code_generation,0.781397
+pes_Arab,Western Persian,,code_generation,0.800785
+plt_Latn,Plateau Malagasy,,code_generation,0.443905
+pol_Latn,Polish,4,code_generation,0.573144
+por_Latn,Portuguese,4,code_generation,0.826769
+prs_Arab,Dari,,code_generation,0.800785
+quy_Latn,Ayacucho Quechua,,code_generation,0.465817
+ron_Latn,Romanian,3,code_generation,0.536945
+run_Latn,Rundi,1,code_generation,0.444574
+rus_Cyrl,Russian,4,code_generation,0.765415
+sag_Latn,Sango,1,code_generation,0.443788
+san_Deva,Sanskrit,2,code_generation,0.674969
+sat_Beng,sat_Beng,,code_generation,0.283013
+scn_Latn,Sicilian,1,code_generation,0.445187
+shn_Mymr,Shan,0,code_generation,0.464982
+sin_Sinh,Sinhala,0,code_generation,0.882648
+slk_Latn,Slovak,3,code_generation,0.637814
+slv_Latn,Slovenian,0,code_generation,0.658632
+smo_Latn,Samoan,1,code_generation,0.467631
+sna_Latn,Shona,1,code_generation,0.530871
+snd_Arab,Sindhi,1,code_generation,0.667049
+som_Latn,Somali,1,code_generation,0.642681
+sot_Latn,Southern Sotho,1,code_generation,0.46021
+spa_Latn,Spanish,5,code_generation,0.828888
+srd_Latn,Sardinian,,code_generation,0.476412
+srp_Cyrl,Serbian,4,code_generation,0.574048
+ssw_Latn,Swati,1,code_generation,0.469136
+sun_Latn,Sundanese,1,code_generation,0.652603
+swe_Latn,Swedish,4,code_generation,0.871002
+swh_Latn,Swahili,,code_generation,0.780197
+szl_Latn,Silesian,1,code_generation,0.511488
+tam_Taml,Tamil,3,code_generation,0.756625
+taq_Latn,Tamasheq (Latin script),,code_generation,0.392132
+taq_Tfng,Tamasheq (Tifinagh script),,code_generation,0.272935
+tat_Cyrl,Tatar,1,code_generation,0.839673
+tel_Telu,Telugu,1,code_generation,0.848574
+tgk_Cyrl,Tajik,1,code_generation,0.704652
+tgl_Latn,Tagalog,,code_generation,0.793257
+tha_Thai,Thai,3,code_generation,0.781523
+tir_Ethi,Tigrinya,2,code_generation,0.816099
+tpi_Latn,Tok Pisin,1,code_generation,0.489685
+tsn_Latn,Tswana,2,code_generation,0.40986
+tso_Latn,Tsonga,1,code_generation,0.476915
+tuk_Latn,Turkmen,1,code_generation,0.544133
+tum_Latn,Tumbuka,1,code_generation,0.415917
+tur_Latn,Turkish,4,code_generation,0.848892
+twi_Latn,Twi,,code_generation,0.413866
+tzm_Tfng,Central Atlas Tamazight,,code_generation,0.272767
+uig_Arab,Uyghur,1,code_generation,0.85511
+ukr_Cyrl,Ukrainian,3,code_generation,0.741911
+umb_Latn,Umbundu,,code_generation,0.4523
+urd_Arab,Urdu,3,code_generation,0.801708
+uzn_Latn,Northern Uzbek,,code_generation,0.875938
+vec_Latn,Venetian,1,code_generation,0.422077
+vie_Latn,Vietnamese,4,code_generation,0.827366
+war_Latn,Waray,1,code_generation,0.515706
+wol_Latn,Wolof,2,code_generation,0.363968
+xho_Latn,Xhosa,2,code_generation,0.63847
+ydd_Hebr,Eastern Yiddish,,code_generation,0.804683
+yor_Latn,Yoruba,2,code_generation,0.427954
+yue_Hant,Yue Chinese,1,code_generation,0.812855
+zho_Hans,Chinese (Simplified),5,code_generation,0.829735
+zho_Hant,Chinese (Traditional),5,code_generation,0.718168
+zsm_Latn,Standard Malay,,code_generation,0.775747
+zul_Latn,Zulu,2,code_generation,0.630228

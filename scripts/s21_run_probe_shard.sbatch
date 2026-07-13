@@ -1,9 +1,9 @@
 #!/bin/bash
 # Submit with account/qos flags at invocation time, for example:
-# sbatch --account=aanastasopoulos scripts/s21_run_probe_shard.sbatch
+# sbatch --account="$ACCOUNT" scripts/s21_run_probe_shard.sbatch
 #
 # Override runtime params with env vars, for example:
-# sbatch --account=aanastasopoulos \
+# sbatch --account="$ACCOUNT" \
 #   --export=ALL,PROVIDER=openai,MODEL=gpt-4.1-mini,RUN_ID=partb_203_1,TASKS=translation_to_en,translation_from_en,polywrite,SHARD_COUNT=8,SHARD_INDEX=0,MAX_CONCURRENCY=16 \
 #   scripts/s21_run_probe_shard.sbatch
 
