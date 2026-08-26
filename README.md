@@ -32,6 +32,13 @@ Notes:
 ./.venv/bin/python scripts/s19_render_preserved_figures_from_inputs.py
 ```
 
+The additional smaller-model comparison figures used in the paper appendix are
+rebuilt from the shipped reanalysis with:
+
+```bash
+./.venv/bin/python scripts/s41_render_appendix_legacy_figures.py
+```
+
 5. To rebuild the compact figure-input CSVs from the archived baseline analysis and then rerender:
 
 ```bash
@@ -121,12 +128,20 @@ Older results, bulky intermediate analysis, and unused workflow surface were mov
 
 ## Current Canonical Figures
 
-The current paper-facing figures are:
+The current paper references these main figure assets:
 
-- `results/figures/figure1_support_probe_composite.png`
-- `results/figures/figure2_partb_main_takeaways.png`
-- `results/figures/figure3_polywrite_long_tail_main.png`
-- `results/figures/figure4_polywrite_taxonomy_slopegraph.png`
+- `results/figures/figure1_support_probe_composite.pdf`
+- `results/figures/figure2_partb_main_takeaways.pdf`
+- `results/figures/figure4_polywrite_taxonomy_slopegraph.pdf`
+
+The paper appendix uses the smaller-model comparison PDFs under
+`results/figures/appendix_additional_results_reanalysis/`. These are rendered
+by `scripts/s41_render_appendix_legacy_figures.py` from the checked-in
+`results/analysis/appendix_additional_results_reanalysis/` inputs.
+
+The PNG files beside the main PDFs are repository previews.
+`results/figures/figure3_polywrite_long_tail_main.pdf` and the appendix Figure
+3 counterpart remain available as supplementary long-tail views.
 
 The compact inputs used to rerender them are:
 
@@ -154,6 +169,9 @@ These canonical figures now reflect the final replacement set with:
 The kept generation families are:
 
 - `results/generations/figure1_support_probe/`
+- `results/generations/figure1_support_probe_gpt54/`
+- `results/generations/figure1_support_probe_opus46/`
+- `results/generations/figure1_support_probe_gemini31flashlite/`
 - `results/generations/figure1_support_probe_stopreason/`
 - `results/generations/figure1_support_probe_maverick/`
 - `results/generations/figure1_support_probe_qwen397b/`
@@ -232,6 +250,7 @@ The numbered `scripts/` layout is the only active script surface.
 - `scripts/s17_plot_support_probe_consistency.py`
 - `scripts/s18_plot_polywrite_long_tail.py`
 - `scripts/s19_render_preserved_figures_from_inputs.py`
+- `scripts/s41_render_appendix_legacy_figures.py`
 
 ## Active Configs
 

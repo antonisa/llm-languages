@@ -2,12 +2,29 @@
 
 This directory keeps the canonical paper figures, the compact input CSVs used to render them, the model logos needed by the plotting code, and the curated generations and analysis for the retained reruns.
 
-## Figures
+## Paper figures
 
-- `figures/figure1_support_probe_composite.png`
-- `figures/figure2_partb_main_takeaways.png`
-- `figures/figure3_polywrite_long_tail_main.png`
-- `figures/figure4_polywrite_taxonomy_slopegraph.png`
+- `figures/figure1_support_probe_composite.pdf`
+- `figures/figure2_partb_main_takeaways.pdf`
+- `figures/figure4_polywrite_taxonomy_slopegraph.pdf`
+
+The PNG files beside the main PDFs are repository previews.
+`figures/figure3_polywrite_long_tail_main.pdf` is retained as a supplementary
+long-tail view.
+
+## Appendix figures
+
+The smaller-model comparison figures used in the paper appendix are under
+`figures/appendix_additional_results_reanalysis/`. They are rebuilt from the
+checked-in `analysis/appendix_additional_results_reanalysis/` inputs by
+`scripts/s41_render_appendix_legacy_figures.py`.
+
+- `appendix_legacy_figure1_support_probe_composite.pdf`
+- `appendix_legacy_figure2_partb_main_takeaways.pdf`
+- `appendix_legacy_figure4_polywrite_taxonomy_slopegraph.pdf`
+
+The appendix Figure 3 PDF in the same directory is retained as a supplementary
+long-tail view.
 
 ## Inputs
 
@@ -19,9 +36,12 @@ This directory keeps the canonical paper figures, the compact input CSVs used to
 
 ## Final generation files
 
-- Figure 1 top row: `generations/figure1_support_probe/raw/` and `generations/figure1_support_probe/confirmation/`
+- Figure 1 GPT-5.4: `generations/figure1_support_probe_gpt54/`
+- Figure 1 Claude Opus 4.6: `generations/figure1_support_probe_opus46/`
+- Figure 1 Gemini 3.1 Flash-Lite: `generations/figure1_support_probe_gemini31flashlite/`
 - Figure 1 Maverick replacement: `generations/figure1_support_probe_maverick/raw/` and `generations/figure1_support_probe_maverick/confirmation/`
 - Figure 1 Qwen 397B replacement: `generations/figure1_support_probe_qwen397b/raw/` and `generations/figure1_support_probe_qwen397b/confirmation/`
+- Appendix Figure 1 smaller-model set: `generations/figure1_support_probe/`
 - Figure 1 stop-reason diagnostic rerun: `generations/figure1_support_probe_stopreason/raw/` and `generations/figure1_support_probe_stopreason/confirmation/`
 - Figure 1 second-row Maverick rerun: `generations/figure1_partb_maverick_effective/`
 - Figure 2 canonical runs: `generations/figure2_partb_full203_effective/`

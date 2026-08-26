@@ -21,7 +21,7 @@ except ImportError:  # pragma: no cover
 
 ROOT = Path(__file__).resolve().parents[1]
 REANALYSIS = ROOT / "results" / "analysis" / "appendix_additional_results_reanalysis"
-LATEX_FIGURES = ROOT / "latex" / "figures"
+APPENDIX_FIGURES = ROOT / "results" / "figures" / "appendix_additional_results_reanalysis"
 
 LEGACY_SUPPORT_PROMPTS = REANALYSIS / "support_language_probe" / "prompt_level_metrics.csv"
 LEGACY_SUPPORT_SUMMARY = REANALYSIS / "support_language_probe" / "consistency_summary_raw_vs_langid_confirmed.csv"
@@ -29,9 +29,9 @@ LEGACY_PARTB_INPUT = REANALYSIS / "inputs" / "figure2_partb_main_takeaways_input
 LEGACY_POLYWRITE_SUMMARY = REANALYSIS / "polywrite" / "polywrite_long_tail_summary.csv"
 LEGACY_POLYWRITE_TAXONOMY = REANALYSIS / "polywrite" / "polywrite_language_taxonomy_classes.csv"
 
-LEGACY_SUPPORT_FIG = LATEX_FIGURES / "appendix_legacy_figure1_support_probe_composite.pdf"
-LEGACY_PARTB_FIG = LATEX_FIGURES / "appendix_legacy_figure2_partb_main_takeaways.pdf"
-LEGACY_SLOPE_FIG = LATEX_FIGURES / "appendix_legacy_figure4_polywrite_taxonomy_slopegraph.pdf"
+LEGACY_SUPPORT_FIG = APPENDIX_FIGURES / "appendix_legacy_figure1_support_probe_composite.pdf"
+LEGACY_PARTB_FIG = APPENDIX_FIGURES / "appendix_legacy_figure2_partb_main_takeaways.pdf"
+LEGACY_SLOPE_FIG = APPENDIX_FIGURES / "appendix_legacy_figure4_polywrite_taxonomy_slopegraph.pdf"
 
 LEGACY_MODEL_LABELS = {
     "openai": "GPT-4.1 mini",
@@ -152,7 +152,7 @@ def main() -> int:
     original_slope_input = render_preserved.POLYWRITE_SLOPE_INPUT_CSV
     original_slope_fig = render_preserved.POLYWRITE_SLOPE_FIGURE
 
-    LATEX_FIGURES.mkdir(parents=True, exist_ok=True)
+    APPENDIX_FIGURES.mkdir(parents=True, exist_ok=True)
 
     try:
         support_plot.short_model_name = legacy_short_model_name
@@ -179,7 +179,7 @@ def main() -> int:
             legacy_slope_df.to_csv(handle, index=False)
         render_preserved.POLYWRITE_SLOPE_INPUT_CSV = legacy_slope_tmp
         render_preserved.POLYWRITE_SLOPE_FIGURE = LEGACY_SLOPE_FIG
-        print(f"Wrote {render_preserved.render_polywrite_slope()}")
+        print(f"Wrote {render_preserved.render_polywrite_slope(compact=False)}")
     finally:
         support_plot.short_model_name = original_support_short_name
         poly_plot.MODEL_LABELS = original_poly_labels

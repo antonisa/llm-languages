@@ -18,8 +18,24 @@ slurm/
 !results/generations/
 !results/generations/figure1_support_probe/
 !results/generations/figure1_support_probe/**
+!results/generations/figure1_support_probe_gpt54/
+!results/generations/figure1_support_probe_gpt54/**
+!results/generations/figure1_support_probe_opus46/
+!results/generations/figure1_support_probe_opus46/**
+!results/generations/figure1_support_probe_gemini31flashlite/
+!results/generations/figure1_support_probe_gemini31flashlite/**
+!results/generations/figure1_support_probe_maverick/
+!results/generations/figure1_support_probe_maverick/**
+!results/generations/figure1_support_probe_qwen397b/
+!results/generations/figure1_support_probe_qwen397b/**
+!results/generations/figure1_support_probe_stopreason/
+!results/generations/figure1_support_probe_stopreason/**
+!results/generations/figure1_partb_maverick_effective/
+!results/generations/figure1_partb_maverick_effective/**
 !results/generations/figure2_partb_full203_effective/
 !results/generations/figure2_partb_full203_effective/**
+!results/generations/figure2_partb_maverick_effective/
+!results/generations/figure2_partb_maverick_effective/**
 !results/generations/figure3_4_polywrite_translated_effective/
 !results/generations/figure3_4_polywrite_translated_effective/**
 

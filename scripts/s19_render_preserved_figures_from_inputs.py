@@ -64,12 +64,12 @@ def render_polywrite_main() -> Path:
     return POLYWRITE_MAIN_FIGURE
 
 
-def render_polywrite_slope() -> Path:
+def render_polywrite_slope(*, compact: bool = True) -> Path:
     df = pd.read_csv(POLYWRITE_SLOPE_INPUT_CSV)
     class_order = [5, 4, 3, 2, 1, 0]
     x_positions = np.arange(len(class_order), dtype=float)
 
-    fig, ax = plt.subplots(figsize=(9.4, 4.0))
+    fig, ax = plt.subplots(figsize=(9.4, 4.0) if compact else (10.2, 5.8))
     for x in x_positions:
         ax.axvline(x, color="#D1D1D1", linewidth=1.0, zorder=0)
 
@@ -102,9 +102,9 @@ def render_polywrite_slope() -> Path:
             x_positions,
             means,
             color=poly_plot.MODEL_COLORS[model_key],
-            linewidth=3.0,
+            linewidth=3.0 if compact else 2.8,
             marker="o",
-            markersize=5.8,
+            markersize=5.8 if compact else 5.4,
             markerfacecolor="white",
             markeredgewidth=1.4,
             zorder=3,
@@ -119,49 +119,60 @@ def render_polywrite_slope() -> Path:
         if valid.size:
             first_idx = int(valid[0])
             last_idx = int(valid[-1])
-            first_xybox = (-17, -3) if first_idx == 0 else (-18, 0)
+            first_xybox = (-17, -3) if compact and first_idx == 0 else (-18, 0)
             poly_plot.add_logo_at_point(ax, model_key, x_positions[first_idx], float(means[first_idx]), xybox=first_xybox, zoom=0.03)
             poly_plot.add_logo_at_point(ax, model_key, x_positions[last_idx], float(means[last_idx]), xybox=(18, 0), zoom=0.03)
 
-    ax.set_xlim(-0.28, 5.08)
-    y_min = max(0.0, y_mean_min - 0.02)
-    y_max = min(1.05, y_mean_max + 0.012)
+    ax.set_xlim((-0.28, 5.08) if compact else (-0.25, 5.25))
+    y_min = max(0.0, y_mean_min - (0.02 if compact else 0.03))
+    y_max = min(1.05, y_mean_max + (0.012 if compact else 0.02))
     ax.set_ylim(y_min, y_max)
-    ax.set_yticks([0.7, 0.8, 0.9, 1.0])
-    ax.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
-    ax.yaxis.set_ticks_position("left")
-    ax.minorticks_off()
-    ax.tick_params(axis="y", which="both", left=True, labelleft=True, right=False, labelright=False, colors="black")
-    ax.tick_params(axis="x", which="both", top=False, colors="black")
+    if compact:
+        ax.set_yticks([0.7, 0.8, 0.9, 1.0])
+        ax.yaxis.set_major_formatter(FormatStrFormatter("%.1f"))
+        ax.yaxis.set_ticks_position("left")
+        ax.minorticks_off()
+        ax.tick_params(axis="y", which="both", left=True, labelleft=True, right=False, labelright=False, colors="black")
+        ax.tick_params(axis="x", which="both", top=False, colors="black")
     ax.set_xticks(x_positions)
     ax.set_xticklabels([str(i) for i in class_order])
-    ax.set_ylabel("Avg. LangID Match", fontsize=9.8, labelpad=5)
-    ax.set_xlabel("Language Class", fontsize=9.8, labelpad=4)
-    ax.tick_params(axis="both", which="major", labelsize=9.0)
+    if compact:
+        ax.set_ylabel("Avg. LangID Match", fontsize=9.8, labelpad=5)
+        ax.set_xlabel("Language Class", fontsize=9.8, labelpad=4)
+        ax.tick_params(axis="both", which="major", labelsize=9.0)
+    else:
+        ax.set_ylabel("Avg. LangID Match")
+        ax.set_xlabel("Language Class")
     ax.grid(axis="y", linestyle="--", linewidth=0.55, alpha=0.45)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("black")
-    ax.spines["bottom"].set_color("black")
-    ax.spines["left"].set_linewidth(1.0)
-    ax.spines["bottom"].set_linewidth(1.0)
-    ax.legend(
-        legend_handles,
-        legend_labels,
-        frameon=True,
-        fancybox=True,
-        framealpha=0.94,
-        edgecolor="black",
-        fontsize=10.2,
-        loc="lower left",
-        ncol=2,
-        columnspacing=1.2,
-        handlelength=2.1,
-        bbox_to_anchor=(0.03, 0.04),
-    )
-    fig.tight_layout(pad=0.35)
+    if compact:
+        ax.spines["left"].set_color("black")
+        ax.spines["bottom"].set_color("black")
+        ax.spines["left"].set_linewidth(1.0)
+        ax.spines["bottom"].set_linewidth(1.0)
+    legend_kwargs: dict[str, Any] = {
+        "frameon": True,
+        "fancybox": True,
+        "framealpha": 0.94 if compact else 0.92,
+        "edgecolor": "black",
+        "fontsize": 10.2 if compact else 8.1,
+        "loc": "lower left" if compact else "upper center",
+        "ncol": 2 if compact else len(legend_handles),
+        "bbox_to_anchor": (0.03, 0.04) if compact else (0.5, 1.16),
+    }
+    if compact:
+        legend_kwargs.update(columnspacing=1.2, handlelength=2.1)
+    ax.legend(legend_handles, legend_labels, **legend_kwargs)
+    if compact:
+        fig.tight_layout(pad=0.35)
+    else:
+        fig.tight_layout(rect=[0, 0, 1, 0.95])
     POLYWRITE_SLOPE_FIGURE.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(POLYWRITE_SLOPE_FIGURE, dpi=SAVEFIG_DPI, bbox_inches="tight", pad_inches=0.02)
+    savefig_kwargs: dict[str, Any] = {"dpi": SAVEFIG_DPI, "bbox_inches": "tight"}
+    if compact:
+        savefig_kwargs["pad_inches"] = 0.02
+    fig.savefig(POLYWRITE_SLOPE_FIGURE, **savefig_kwargs)
     plt.close(fig)
     return POLYWRITE_SLOPE_FIGURE
 
